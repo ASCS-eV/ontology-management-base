@@ -25,75 +25,14 @@
 =                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioUniqueReference> Literal("UUID-UNIQUE-5678", datatype=xsd:string) ;  =
 =                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioVersion> Literal("2.0.0", datatype=xsd:string) ;                     =
 =                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioVisualisationURL> Literal("https://example.com/visualization.png",   =
-=                      datatype=xsd:string) ; rdf:type <https://w3id.org/ascs-ev/envited-x/openlabel/v2/AdminTag>, [ owl:allValuesFrom xsd:dateTime  =
-=                      ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioCreatedDate> ; rdf:type owl:Restriction,            =
-=                      rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-                          =
-=                      ev/envited-x/openlabel/v2/licenseURI> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom xsd:string =
-=                      ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerEmail> ; rdf:type owl:Restriction, rdfs:Class,         =
-=                      rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerName>  =
-=                      ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty                      =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerURL> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [         =
-=                      owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioDefinition> ; rdf:type =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-         =
-=                      ev/envited-x/openlabel/v2/scenarioDefinitionLanguageURI> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [           =
-=                      owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioDescription> ;         =
-=                      rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty                        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioName> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [     =
-=                      owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioParentReference> ;     =
-=                      rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty                        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioUniqueReference> ; rdf:type owl:Restriction, rdfs:Class,             =
-=                      rdfs:Resource ], [ owl:allValuesFrom xsd:string ; owl:onProperty <https://w3id.org/ascs-                                      =
-=                      ev/envited-x/openlabel/v2/scenarioVersion> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom       =
-=                      xsd:string ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioVisualisationURL> ; rdf:type             =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/licenseURI> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [       =
-=                      owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/ownerEmail> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality           =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerName> ; rdf:type    =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerURL> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [         =
-=                      owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/scenarioCreatedDate> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality  =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioDefinition> ;    =
-=                      rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ;              =
-=                      owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioDefinitionLanguageURI> ; rdf:type owl:Restriction,    =
-=                      rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs- =
-=                      ev/envited-x/openlabel/v2/scenarioDescription> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality  =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioName> ; rdf:type =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioParentReference> ; rdf:type owl:Restriction, rdfs:Class,             =
-=                      rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-             =
-=                      ev/envited-x/openlabel/v2/scenarioUniqueReference> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [                 =
-=                      owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/scenarioVersion> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality      =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                                   =
-=                      ev/envited-x/openlabel/v2/scenarioVisualisationURL> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [                =
-=                      owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/licenseURI> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality           =
-=                      Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerEmail> ; rdf:type   =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/ownerName> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [        =
-=                      owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/ownerURL> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality             =
-=                      Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioCreatedDate> ;   =
-=                      rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality Literal("0", datatype=xsd:integer) ;              =
-=                      owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioDefinition> ; rdf:type owl:Restriction, rdfs:Class,   =
-=                      rdfs:Resource ], [ owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-             =
-=                      ev/envited-x/openlabel/v2/scenarioDefinitionLanguageURI> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [           =
-=                      owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/scenarioDescription> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality  =
-=                      Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioName> ; rdf:type =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/scenarioParentReference> ; rdf:type owl:Restriction, rdfs:Class,             =
-=                      rdfs:Resource ], [ owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-             =
-=                      ev/envited-x/openlabel/v2/scenarioUniqueReference> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [                 =
-=                      owl:minCardinality Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/openlabel/v2/scenarioVersion> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:minCardinality      =
-=                      Literal("0", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                                   =
-=                      ev/envited-x/openlabel/v2/scenarioVisualisationURL> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], rdfs:Resource ]  =
-=                      is closed. It cannot have value: Literal("should not be allowed", datatype=xsd:string)                                        =
+=                      datatype=xsd:string) ; rdf:type <https://w3id.org/ascs-ev/envited-x/openlabel/v2/AdminTag> ] is closed. It cannot have value: =
+=                      Literal("should not be allowed", datatype=xsd:string)                                                                         =
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: [BNODE]                                                                                                                       =
 =    Property:         https://w3id.org/ascs-ev/envited-x/openlabel/v2/unknownOddProperty                                                            =
-=    Error:            Node [ ... ] is closed. It cannot have value: Literal("this should fail on closed shape", datatype=xsd:string)                =
+=    Error:            Node [ <https://w3id.org/ascs-ev/envited-x/openlabel/v2/WeatherWind> Literal("true" = True, datatype=xsd:boolean) ;           =
+=                      <https://w3id.org/ascs-ev/envited-x/openlabel/v2/unknownOddProperty> Literal("this should fail on closed shape",              =
+=                      datatype=xsd:string) ; <https://w3id.org/ascs-ev/envited-x/openlabel/v2/weatherWindValue> Literal("5", datatype=xsd:decimal)  =
+=                      ; rdf:type <https://w3id.org/ascs-ev/envited-x/openlabel/v2/Odd> ] is closed. It cannot have value: Literal("this should fail =
+=                      on closed shape", datatype=xsd:string)                                                                                        =
 ======================================================================================================================================================
