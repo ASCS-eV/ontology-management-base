@@ -48,8 +48,20 @@ SDO = Namespace("https://schema.org/")
 PAV_VERSION = URIRef("http://purl.org/pav/version")
 PAV_CREATED_BY = URIRef("http://purl.org/pav/createdBy")
 
-LINKML_DOMAINS = ["openlabel", "manifest", "georeference", "envited-x", "ositrace"]
-STANDALONE_LINKML_DOMAINS = ["openlabel", "manifest", "georeference"]
+LINKML_DOMAINS = [
+    "openlabel",
+    "manifest",
+    "georeference",
+    "envited-x",
+    "ositrace",
+    "simulation-asset",
+]
+STANDALONE_LINKML_DOMAINS = [
+    "openlabel",
+    "manifest",
+    "georeference",
+    "simulation-asset",
+]
 
 IMPORT_CLOSURE = {
     "manifest": ["manifest"],
@@ -57,6 +69,7 @@ IMPORT_CLOSURE = {
     "envited-x": ["envited-x", "manifest", "gx"],
     "ositrace": ["ositrace", "envited-x", "georeference", "manifest", "gx"],
     "openlabel": ["openlabel"],
+    "simulation-asset": ["simulation-asset"],
 }
 
 
@@ -100,7 +113,7 @@ def test_ontology_header_meets_metadata_purpose(domain):
         DCTERMS.contributor,
         RDFS.seeAlso,
     ]
-    if domain != "openlabel":
+    if domain not in ("openlabel", "simulation-asset"):
         iri_predicates.append(OWL.priorVersion)
     for predicate in iri_predicates:
         values = list(graph.objects(ontology, predicate))
@@ -131,6 +144,7 @@ def test_ontology_header_meets_metadata_purpose(domain):
         assert isinstance(graph.value(ontology, DCTERMS.creator), Literal)
 
 
+<<<<<<< HEAD
 @pytest.mark.parametrize("domain", LINKML_DOMAINS)
 def test_owl_2_dl_and_shacl_consistency_gate(domain):
     """Block OWL 2 DL regressions and OWL-vs-SHACL contradictions across every LinkML domain."""
@@ -215,13 +229,14 @@ def test_owl_2_dl_and_shacl_consistency_gate(domain):
         )
     )["@context"]
     forbidden = {
-        "prov",
         "shex",
         "ontologyheader_ontology",
         "envitedx_ontology",
         "georeference_ontology",
         "gaiax_ontology",
     }
+    if domain != "simulation-asset":
+        forbidden.add("prov")
     leaked = sorted(forbidden & set(ctx))
     assert not leaked, f"{domain} context leaks unused/internal prefixes: {leaked}"
 
@@ -252,7 +267,7 @@ def test_standalone_schemas_load_offline_with_schemaview(domain):
     assert len(sv.all_classes()) > 0
 
 
-@pytest.mark.parametrize("domain", ["envited-x", "openlabel"])
+@pytest.mark.parametrize("domain", ["envited-x", "openlabel", "simulation-asset"])
 def test_context_defines_schema_for_schema_org_https(domain):
     """Data writes schema.org terms as ``schema:``; the models declare ``sdo`` because
     linkml:types holds ``schema`` for http://schema.org/. The context defines both."""

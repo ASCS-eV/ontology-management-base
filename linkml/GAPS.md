@@ -10,12 +10,15 @@ or as a measured gap below, never as a post-processing patch.
 
 ## Status
 
-`openlabel`, `manifest`, `georeference`, `envited-x` and `ositrace` are
-generated from `linkml/<domain>/<domain>.yaml` by `just generate` (through
-`scripts/build_linkml_domain.sh` and `linkml/<domain>/gen-flags.env`;
-`openlabel`'s JSON Schema from its structural schema `openlabel-schema.yaml`);
-their generated `artifacts/<domain>/` files are never edited by hand. The other
-domains remain hand-written until migrated and import the generated ones.
+`openlabel`, `manifest`, `georeference`, `envited-x`, `ositrace` and
+`simulation-asset` are generated from `linkml/<domain>/<domain>.yaml` by
+`just generate` (through `scripts/build_linkml_domain.sh` and
+`linkml/<domain>/gen-flags.env`; `openlabel`'s JSON Schema from its structural
+schema `openlabel-schema.yaml`); their generated `artifacts/<domain>/` files
+are never edited by hand. `simulation-asset` has no hand-written predecessor:
+it is a profile of DCAT 3, PROV-O and SPDX 2.3
+(`docs/concepts/simulation-asset-core.md`). The other domains remain
+hand-written until migrated and import the generated ones.
 
 What the generated artifacts still cannot state natively in LinkML, per domain:
 
@@ -26,6 +29,7 @@ What the generated artifacts still cannot state natively in LinkML, per domain:
 | envited-x | D11 (bare class terms); D13 (two statements of the simulation manifest rule); G5 (two-hop external manifest path enforced via `envited-x-constraints.shacl.ttl`); G16; G19; G21; G22 |
 | ositrace | D14 (MCAP metadata not modelled in full); G16; G19 (the OWL of `Format` does not state which properties each of its two forms requires); G22 |
 | openlabel | G20 (`minValue <= maxValue` in `openlabel-vocabulary.shacl.ttl`); G16; G22 |
+| simulation-asset | G16; G22; G25 (shape IRIs in the DCAT, PROV-O and SPDX namespaces); R7 (`dcat:byteSize` typed as `xsd:integer >= 0`) |
 
 The generators come from the ASCS-eV LinkML fork (`envited-x/2026.12.16.3` in
 `pyproject.toml` / `uv.lock`). Besides upstream LinkML, the models use:
@@ -208,6 +212,7 @@ that pattern (`osiTraceFormatVersion` is the `version` entry of the
 
 ## Generator gaps
 
+<<<<<<< HEAD
 | | Gap | Status / Consequence |
 |---|---|---|
 | G3 | gen-shacl narrows slot-level `exactly_one_of` to default range | Open; avoided via class-level `any_of` + explicit exclusions |
@@ -226,7 +231,9 @@ that pattern (`osiTraceFormatVersion` is the `version` entry of the
 | G21 | `--message-template` omits `sh:message` on anonymous shapes | Open upstream |
 | G22 | metamodel lacks distinct `owl:versionIRI` (`linkml/linkml#768`) | Open upstream; `registry_updater.py` uses versioned ontology IRI cleanly (R6 resolved) |
 | G23–G24 | wrong `owl:onDatatype` on facets; `xsd:anyURI owl:equivalentClass xsd:string` | **Resolved in `envited-x/2026.12.15`** (`linkml/linkml#4380`) |
+| G25 | `gen-shacl` names shapes after `class_uri`; `--use-native-names` swaps `sh:class` for `sh:node` | Open; `simulation-asset` shapes keep DCAT/PROV-O/SPDX names (`dcat:DatasetShape`, etc.) so `sh:class` checks stay intact |
 | G27–G31 | OWL slot-condition range, XSD regex, literal enums, `any_of` property kind, mixed unions | **Resolved** (`envited-x/2026.12.03` + `equals_string_in` adoption per M7) |
+| R7 | Oxigraph rewrites derived integer types (`xsd:nonNegativeInteger`, `xsd:int`, …) to `xsd:integer` | Open in store; `simulation-asset` types `dcat:byteSize` as `xsd:integer >= 0` |
 
 ---
 
