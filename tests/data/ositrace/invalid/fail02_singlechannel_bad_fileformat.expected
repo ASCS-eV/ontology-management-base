@@ -9,12 +9,12 @@
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: [BNODE]                                                                                                                       =
 =    Error:            Node [ ... ] must conform to one or more shapes in [ rdfs:comment Literal("Single-channel trace file (.osi binary or .txth    =
-=                      text).", lang=en) ; sh:property [ sh:in ( Literal("OSI", datatype=xsd:string) Literal("TXTH", datatype=xsd:string) ) ;        =
-=                      sh:path ositrace:fileFormat ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:formatType ], [            =
-=                      sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:version ] ] , [ rdfs:comment Literal("Multi-channel MCAP    =
-=                      container.", lang=en) ; sh:property [ sh:in ( Literal("MCAP", datatype=xsd:string) ) ; sh:minCount Literal("1",               =
-=                      datatype=xsd:integer) ; sh:path ositrace:fileFormat ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path             =
-=                      ositrace:hasChannel ] ]                                                                                                       =
+=                      text).", lang=en, datatype=rdf:langString) ; sh:property [ sh:in ( Literal("OSI", datatype=xsd:string) Literal("TXTH",        =
+=                      datatype=xsd:string) ) ; sh:path ositrace:fileFormat ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path            =
+=                      ositrace:formatType ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:version ] ] , [ rdfs:comment       =
+=                      Literal("Multi-channel MCAP container.", lang=en, datatype=rdf:langString) ; sh:property [ sh:in ( Literal("MCAP",            =
+=                      datatype=xsd:string) ) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:fileFormat ], [ sh:minCount        =
+=                      Literal("1", datatype=xsd:integer) ; sh:path ositrace:hasChannel ] ]                                                          =
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: [BNODE]                                                                                                                       =
 =    Property:         https://w3id.org/ascs-ev/envited-x/ositrace/v7/hasFormat                                                                      =

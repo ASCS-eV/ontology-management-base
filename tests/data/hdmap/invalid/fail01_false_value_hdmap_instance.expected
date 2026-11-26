@@ -136,9 +136,9 @@
 =                      Literal("restricted", datatype=xsd:string) Literal("roadWorks", datatype=xsd:string) Literal("shoulder", datatype=xsd:string) =
 =                      Literal("sidewalk", datatype=xsd:string) Literal("special1", datatype=xsd:string) Literal("special2", datatype=xsd:string)    =
 =                      Literal("special3", datatype=xsd:string) Literal("stop", datatype=xsd:string) Literal("tram", datatype=xsd:string) ) ;        =
-=                      sh:message Literal("laneTypes must be a known OpenDRIVE e_laneType for v1.4 and older.", lang=en) ; sh:path (                 =
-=                      hdmap:hasContent hdmap:laneTypes ) ] ] ) ] , [ sh:or ( [ sh:not [ sh:node hdmap:OpenDriveV15ToV17Shape ] ] [ sh:property [    =
-=                      sh:in ( Literal("HOV", datatype=xsd:string) Literal("bidirectional", datatype=xsd:string) Literal("biking",                   =
+=                      sh:message Literal("laneTypes must be a known OpenDRIVE e_laneType for v1.4 and older.", lang=en, datatype=rdf:langString) ;  =
+=                      sh:path ( hdmap:hasContent hdmap:laneTypes ) ] ] ) ] , [ sh:or ( [ sh:not [ sh:node hdmap:OpenDriveV15ToV17Shape ] ] [        =
+=                      sh:property [ sh:in ( Literal("HOV", datatype=xsd:string) Literal("bidirectional", datatype=xsd:string) Literal("biking",     =
 =                      datatype=xsd:string) Literal("border", datatype=xsd:string) Literal("bus", datatype=xsd:string) Literal("connectingRamp",     =
 =                      datatype=xsd:string) Literal("driving", datatype=xsd:string) Literal("entry", datatype=xsd:string) Literal("exit",            =
 =                      datatype=xsd:string) Literal("median", datatype=xsd:string) Literal("mwyEntry", datatype=xsd:string) Literal("mwyExit",       =
@@ -148,5 +148,6 @@
 =                      datatype=xsd:string) Literal("special1", datatype=xsd:string) Literal("special2", datatype=xsd:string) Literal("special3",    =
 =                      datatype=xsd:string) Literal("stop", datatype=xsd:string) Literal("taxi", datatype=xsd:string) Literal("tram",                =
 =                      datatype=xsd:string) ) ; sh:message Literal("laneTypes must be a known OpenDRIVE e_laneType for v1.5–v1.7; curb, shared,      =
-=                      slipLane and walking were introduced in v1.8.", lang=en) ; sh:path ( hdmap:hasContent hdmap:laneTypes ) ] ] ) ]               =
+=                      slipLane and walking were introduced in v1.8.", lang=en, datatype=rdf:langString) ; sh:path ( hdmap:hasContent                =
+=                      hdmap:laneTypes ) ] ] ) ]                                                                                                     =
 ======================================================================================================================================================

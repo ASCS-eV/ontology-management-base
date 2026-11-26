@@ -120,9 +120,9 @@
 =                      Literal("restricted", datatype=xsd:string) Literal("roadWorks", datatype=xsd:string) Literal("shoulder", datatype=xsd:string) =
 =                      Literal("sidewalk", datatype=xsd:string) Literal("special1", datatype=xsd:string) Literal("special2", datatype=xsd:string)    =
 =                      Literal("special3", datatype=xsd:string) Literal("stop", datatype=xsd:string) Literal("tram", datatype=xsd:string) ) ;        =
-=                      sh:message Literal("laneTypes must be a known OpenDRIVE e_laneType for v1.4 and older.", lang=en) ; sh:path (                 =
-=                      hdmap:hasContent hdmap:laneTypes ) ] ] ) ] , [ sh:or ( [ sh:not [ sh:node hdmap:OpenDriveV15ToV17Shape ] ] [ sh:property [    =
-=                      sh:in ( Literal("HOV", datatype=xsd:string) Literal("bidirectional", datatype=xsd:string) Literal("biking",                   =
+=                      sh:message Literal("laneTypes must be a known OpenDRIVE e_laneType for v1.4 and older.", lang=en, datatype=rdf:langString) ;  =
+=                      sh:path ( hdmap:hasContent hdmap:laneTypes ) ] ] ) ] , [ sh:or ( [ sh:not [ sh:node hdmap:OpenDriveV15ToV17Shape ] ] [        =
+=                      sh:property [ sh:in ( Literal("HOV", datatype=xsd:string) Literal("bidirectional", datatype=xsd:string) Literal("biking",     =
 =                      datatype=xsd:string) Literal("border", datatype=xsd:string) Literal("bus", datatype=xsd:string) Literal("connectingRamp",     =
 =                      datatype=xsd:string) Literal("driving", datatype=xsd:string) Literal("entry", datatype=xsd:string) Literal("exit",            =
 =                      datatype=xsd:string) Literal("median", datatype=xsd:string) Literal("mwyEntry", datatype=xsd:string) Literal("mwyExit",       =
@@ -132,7 +132,8 @@
 =                      datatype=xsd:string) Literal("special1", datatype=xsd:string) Literal("special2", datatype=xsd:string) Literal("special3",    =
 =                      datatype=xsd:string) Literal("stop", datatype=xsd:string) Literal("taxi", datatype=xsd:string) Literal("tram",                =
 =                      datatype=xsd:string) ) ; sh:message Literal("laneTypes must be a known OpenDRIVE e_laneType for v1.5–v1.7; curb, shared,      =
-=                      slipLane and walking were introduced in v1.8.", lang=en) ; sh:path ( hdmap:hasContent hdmap:laneTypes ) ] ] ) ]               =
+=                      slipLane and walking were introduced in v1.8.", lang=en, datatype=rdf:langString) ; sh:path ( hdmap:hasContent                =
+=                      hdmap:laneTypes ) ] ] ) ]                                                                                                     =
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: [BNODE]                                                                                                                       =
 =    Error:            Node [ <https://w3id.org/ascs-ev/envited-x/envited-x/v4/hasContent> [ <https://w3id.org/ascs-ev/envited-x/hdmap/v6/laneTypes> =
@@ -250,8 +251,8 @@
 =                      datatype=xsd:string) Literal("train", datatype=xsd:string) Literal("tram", datatype=xsd:string) Literal("tree",               =
 =                      datatype=xsd:string) Literal("truck", datatype=xsd:string) Literal("van", datatype=xsd:string) Literal("vegetation",          =
 =                      datatype=xsd:string) Literal("wind", datatype=xsd:string) ) ; sh:message Literal("levelOfDetail must be a known OpenDRIVE     =
-=                      e_objectType for v1.5+. Use 'none' for unmapped custom values.", lang=en) ; sh:path ( hdmap:hasContent hdmap:levelOfDetail )  =
-=                      ] ]                                                                                                                           =
+=                      e_objectType for v1.5+. Use 'none' for unmapped custom values.", lang=en, datatype=rdf:langString) ; sh:path (                =
+=                      hdmap:hasContent hdmap:levelOfDetail ) ] ]                                                                                    =
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: [BNODE]                                                                                                                       =
 =    Error:            Value does not conform to Shape hdmap:OpenDriveObjectTypeRevisionShape. See details for more information.                     =
