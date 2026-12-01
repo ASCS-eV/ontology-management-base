@@ -15,12 +15,29 @@ patterns). This is deliberately a *subset*: only the rules that materialize the
   - rdfs9  ``?c1 rdfs:subClassOf ?c2 . ?x a ?c1``      =>  ``?x a ?c2``
 
 rdfs5 and rdfs11 (transitivity of ``rdfs:subPropertyOf`` / ``rdfs:subClassOf``)
-are not applied as rules, but iterating rdfs7 and rdfs9 to a fixpoint yields
-every ``rdf:type`` and property triple they would have produced: a chain
-``c1 ⊑ c2 ⊑ c3`` types an instance of ``c1`` as ``c2`` in one round and as
-``c3`` in the next. Only the transitive *schema* triples themselves are left
-unmaterialized, and SHACL does not read them. This is why the hierarchy rules
-iterate and the domain/range rules do not.
+are not applied as rules. Iterating rdfs7 and rdfs9 instead climbs a hierarchy
+one level per round: a chain ``c1 ⊑ c2 ⊑ c3`` types an instance of ``c1`` as
+``c2`` in one round and as ``c3`` in the next. The transitive *schema* triples
+themselves are never materialized.
+
+Two limits follow from how the rounds are scheduled. The SPARQL rules below
+share both, and the indexed engine is checked against them:
+
+  - The hierarchy rules run for at most ``MAX_ITERATIONS`` rounds, so a chain
+    deeper than that is cut off. Reaching the cap while the last round still
+    concluded something logs a warning.
+  - rdfs2 and rdfs3 run once, after the hierarchy rounds, so a type they
+    conclude is not extended to that class's superclasses.
+
+For classes, neither changes a verdict of merged validation: the ontology is
+part of its data graph, and SHACL's class checks (``sh:targetClass``,
+``sh:class``) follow ``rdfs:subClassOf*`` there. SHACL does not follow
+``rdfs:subPropertyOf``, so a property chain deeper than the cap does change a
+merged verdict. Per-resource validation runs its own pass loop
+(``ShaclValidator._abox_inference``), which applies all four rules in every
+pass, so domain and range types do reach their superclasses, but within one
+shared budget of ``MAX_ITERATIONS`` passes: every subproperty step, the domain
+or range step and every subclass step costs one.
 
 The axiomatic and "everything is a resource" rules (rdfs1, rdfs4a/b, rdfs6,
 rdfs8, rdfs10, rdfs12, rdfs13) are NOT applied. They would add an
@@ -36,7 +53,7 @@ HOW IT EVALUATES THEM:
     what the graph costs
   - The fixpoint loop is semi-naive: after the first full round, each round
     only considers joins with at least one premise among the previous round's
-    conclusions, instead of rederiving the whole closure every round
+    conclusions, instead of rederiving every earlier conclusion every round
   - Nothing in the hot path calls ``len(graph)``. On the Oxigraph store that is
     a ``SELECT (COUNT(DISTINCT ...))`` full scan (``oxrdflib.store.__len__``),
     which on an ontology-sized graph cost more than all of the rules together
@@ -272,8 +289,10 @@ def apply_rdfs_inference(
             frontier = new
         else:
             if frontier:
-                logger.debug(
-                    "RDFS inference stopped at the %d-iteration cap", max_iterations
+                logger.warning(
+                    "RDFS inference stopped at the %d-iteration cap; deeper "
+                    "rdfs:subClassOf/subPropertyOf chains may be cut off",
+                    max_iterations,
                 )
 
         # Apply domain/range rules once (they don't need iteration)
@@ -302,9 +321,9 @@ def apply_rdfs_inference_sparql(
     Apply the same RDFS rules as :func:`apply_rdfs_inference`, via SPARQL.
 
     Kept as the executable reading of the rule strings above: it is the
-    reference the indexed engine is checked against, not a path validation
-    takes. It is orders of magnitude slower on an ontology-sized graph, which
-    is why it was replaced.
+    reference the indexed engine is checked against. Validation does not use it
+    because it is slower: every round re-runs each rule over the whole graph
+    and counts the graph twice, which on the Oxigraph store is a full scan.
 
     Args:
         data_graph: Data graph to infer on

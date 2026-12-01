@@ -74,7 +74,8 @@ import re
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
-from urllib.request import Request, build_opener, HTTPSHandler
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 import rdflib
 from rdflib import Graph
@@ -316,6 +317,13 @@ def load_jsonld_with_context(file_path: Path) -> Tuple[Graph, Dict[str, str]]:
     return graph, prefixes
 
 
+class _RefuseRedirects(HTTPRedirectHandler):
+    """Turn every 3xx response into an ``HTTPError`` instead of following it."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def _load_online_did_web_document(
     iri: str,
     graph: Graph,
@@ -337,12 +345,22 @@ def _load_online_did_web_document(
         },
     )
 
-    # Use a custom opener that does NOT follow redirects to prevent SSRF
-    # via attacker-controlled 3xx responses targeting internal services.
-    _no_redirect_opener = build_opener(HTTPSHandler)
+    # An opener that does NOT follow redirects, to prevent SSRF via
+    # attacker-controlled 3xx responses targeting internal services. Passing a
+    # subclass of HTTPRedirectHandler replaces build_opener's default one.
+    _no_redirect_opener = build_opener(_RefuseRedirects, HTTPSHandler)
 
-    with _no_redirect_opener.open(request, timeout=10) as response:
-        payload = response.read().decode("utf-8")
+    try:
+        with _no_redirect_opener.open(request, timeout=10) as response:
+            payload = response.read().decode("utf-8")
+    except HTTPError as error:
+        error.close()
+        if 300 <= error.code < 400:
+            raise ValueError(
+                f"{document_url} answered {error.code}; did:web redirects are "
+                "not followed"
+            ) from None
+        raise
 
     did_document = json.loads(payload)
     if not isinstance(did_document, dict):
@@ -386,6 +404,7 @@ def load_fixtures_for_iris(
     context_url_map: Optional[Dict[str, Path]] = None,
     allow_online_fallback: bool = True,
     verbose: bool = False,
+    cache: Optional[Dict[str, Optional[Graph]]] = None,
 ) -> Tuple[int, List[str]]:
     """
     Load fixture files for external IRI references.
@@ -406,6 +425,11 @@ def load_fixtures_for_iris(
         allow_online_fallback: If True, attempt online resolution for
             unresolved IRIs, including ``did:web`` documents. Default True.
         verbose: If True, print details about each resolved fixture.
+        cache: Optional mapping of IRI → resolved graph, or ``None`` for an IRI
+            that could not be resolved. When given, each IRI is resolved at
+            most once across calls that share the mapping, so a reference
+            repeated in many documents costs one catalog parse or one online
+            fetch, not one per document.
 
     Returns:
         Tuple of (fixtures_loaded_count, list_of_unresolved_iris)
@@ -421,65 +445,95 @@ def load_fixtures_for_iris(
                 print(f"    ✓ Already in graph: {iri}")
             continue
 
-        # Step 1: Try to resolve via catalog (local fixtures)
-        fixture_path = resolver.resolve_fixture_iri(iri)
-        if fixture_path:
-            abs_path = resolver.to_absolute(fixture_path)
-            if abs_path.exists():
-                try:
-                    if context_url_map:
-                        from omb.utils.context_resolver import (
-                            load_jsonld_with_local_contexts,
-                        )
+        if cache is not None and iri in cache:
+            resolved = cache[iri]
+        else:
+            resolved = _resolve_fixture_iri(
+                iri,
+                resolver,
+                root_dir,
+                context_url_map=context_url_map,
+                allow_online_fallback=allow_online_fallback,
+                verbose=verbose,
+            )
+            if cache is not None:
+                cache[iri] = resolved
 
-                        json_str = load_jsonld_with_local_contexts(
-                            abs_path, context_url_map
-                        )
-                        graph.parse(data=json_str, format="json-ld")
-                    else:
-                        graph.parse(str(abs_path), format="json-ld")
-                    rel_path = normalize_path_for_display(abs_path, root_dir)
-                    logger.debug("Loaded fixture: %s for %s", rel_path, iri)
-                    if verbose:
-                        print(f"    ✓ Loaded fixture: {rel_path}")
-                    fixtures_loaded += 1
-                    continue
-                except Exception as e:
-                    logger.warning("Could not load fixture for %s: %s", iri, e)
-
-        # Step 2: Try online did:web resolution if enabled
-        if allow_online_fallback and is_did_web(iri):
-            try:
-                document_url = _load_online_did_web_document(
-                    iri,
-                    graph,
-                    context_url_map=context_url_map,
-                )
-                logger.info("Resolved did:web online: %s via %s", iri, document_url)
-                if verbose:
-                    print(f"    ⚡ Resolved did:web: {iri} -> {document_url}")
-                fixtures_loaded += 1
-                continue
-            except Exception as e:
-                logger.warning("Could not resolve did:web %s online: %s", iri, e)
-
-        # Step 3: Try online HTTP(S) resolution if enabled
-        if allow_online_fallback and iri.startswith(("http://", "https://")):
-            try:
-                graph.parse(iri, format="json-ld")
-                logger.info("Resolved online: %s", iri)
-                if verbose:
-                    print(f"    ⚡ Resolved online: {iri}")
-                fixtures_loaded += 1
-                continue
-            except Exception as e:
-                logger.warning("Could not resolve online %s: %s", iri, e)
-
-        # Step 4: Mark as unresolved (warning, not error)
-        unresolved_iris.append(iri)
-        logger.warning("Unresolved IRI (continuing validation): %s", iri)
+        if resolved is None:
+            unresolved_iris.append(iri)
+            continue
+        graph += resolved
+        fixtures_loaded += 1
 
     return fixtures_loaded, unresolved_iris
+
+
+def _resolve_fixture_iri(
+    iri: str,
+    resolver: "RegistryResolver",  # noqa: F821 - forward reference
+    root_dir: Path,
+    context_url_map: Optional[Dict[str, Path]],
+    allow_online_fallback: bool,
+    verbose: bool,
+) -> Optional[Graph]:
+    """Resolve one IRI to the graph describing it, or ``None`` if unresolved."""
+    # Step 1: Try to resolve via catalog (local fixtures)
+    fixture_path = resolver.resolve_fixture_iri(iri)
+    if fixture_path:
+        abs_path = resolver.to_absolute(fixture_path)
+        if abs_path.exists():
+            try:
+                found = Graph(store=FAST_STORE)
+                if context_url_map:
+                    from omb.utils.context_resolver import (
+                        load_jsonld_with_local_contexts,
+                    )
+
+                    json_str = load_jsonld_with_local_contexts(
+                        abs_path, context_url_map
+                    )
+                    found.parse(data=json_str, format="json-ld")
+                else:
+                    found.parse(str(abs_path), format="json-ld")
+                rel_path = normalize_path_for_display(abs_path, root_dir)
+                logger.debug("Loaded fixture: %s for %s", rel_path, iri)
+                if verbose:
+                    print(f"    ✓ Loaded fixture: {rel_path}")
+                return found
+            except Exception as e:
+                logger.warning("Could not load fixture for %s: %s", iri, e)
+
+    # Step 2: Try online did:web resolution if enabled
+    if allow_online_fallback and is_did_web(iri):
+        try:
+            found = Graph(store=FAST_STORE)
+            document_url = _load_online_did_web_document(
+                iri,
+                found,
+                context_url_map=context_url_map,
+            )
+            logger.info("Resolved did:web online: %s via %s", iri, document_url)
+            if verbose:
+                print(f"    ⚡ Resolved did:web: {iri} -> {document_url}")
+            return found
+        except Exception as e:
+            logger.warning("Could not resolve did:web %s online: %s", iri, e)
+
+    # Step 3: Try online HTTP(S) resolution if enabled
+    if allow_online_fallback and iri.startswith(("http://", "https://")):
+        try:
+            found = Graph(store=FAST_STORE)
+            found.parse(iri, format="json-ld")
+            logger.info("Resolved online: %s", iri)
+            if verbose:
+                print(f"    ⚡ Resolved online: {iri}")
+            return found
+        except Exception as e:
+            logger.warning("Could not resolve online %s: %s", iri, e)
+
+    # Step 4: Unresolved (warning, not error)
+    logger.warning("Unresolved IRI (continuing validation): %s", iri)
+    return None
 
 
 def _extract_prefixes_from_jsonld(file_path: Path) -> Dict[str, str]:

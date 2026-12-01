@@ -7,8 +7,9 @@ FEATURE SET:
 ``per_resource=True`` isolates input documents from one another. It must not
 also isolate a document from the resources it points at, or the two paths
 disagree about the same file. Both causes of such a disagreement are covered
-here: an external reference that only the catalog can resolve, and an
-individual that only the ontology declares.
+here: an external reference that only the catalog can resolve, an individual
+that only the ontology declares, and a nested object without ``@id`` or
+``@type`` that only ``rdfs:range`` types.
 
 USAGE:
 ======
@@ -47,7 +48,8 @@ w:name a owl:DatatypeProperty .
 SHAPES = f"""@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix w: <{NS}> .
 w:WidgetShape a sh:NodeShape ; sh:targetClass w:Widget ;
-    sh:property [ sh:path w:category ; sh:class w:LicenseCategory ; sh:minCount 1 ] .
+    sh:property [ sh:path w:category ; sh:class w:LicenseCategory ; sh:minCount 1 ] ;
+    sh:property [ sh:path w:ownedBy ; sh:class w:Owner ] .
 w:OwnerShape a sh:NodeShape ; sh:targetClass w:Owner ;
     sh:property [ sh:path w:name ; sh:minCount 1 ] .
 """
@@ -186,3 +188,92 @@ def test_isolation_between_input_documents_is_kept(repo: Path):
     assert merged.conforms, "merging is what hides the missing category"
     assert not isolated.conforms
     assert [Path(v.file).name for v in isolated.violations] == [second.name]
+
+
+def test_validate_data_untyped_nested_object_is_typed_by_range_on_both_paths(
+    repo: Path,
+):
+    """A nested object without ``@id`` is a blank node, and ``rdfs:range`` types it.
+
+    The merged path applies rdfs3 to every non-literal object. The per-resource
+    path must do the same for blank nodes, or ``sh:class w:Owner`` fails on one
+    path only. Once typed, the owner is validated as one on both paths: without
+    a name it fails ``w:OwnerShape`` either way.
+    """
+
+    def write_owner(owner: dict) -> None:
+        (repo / "data" / "widget.json").write_text(
+            json.dumps(
+                {
+                    "@context": {"@vocab": NS},
+                    "@id": "urn:item:widget",
+                    "@type": "Widget",
+                    "category": {"@id": f"{NS}isLicense"},
+                    "ownedBy": owner,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    write_owner({"name": "Acme"})
+    merged = _validate(repo, per_resource=False)
+    isolated = _validate(repo, per_resource=True)
+
+    assert merged.conforms, merged.report_text
+    assert isolated.conforms, [str(v) for v in isolated.violations] or (
+        isolated.report_text
+    )
+
+    write_owner({"homepage": "https://acme.example"})
+    merged = _validate(repo, per_resource=False)
+    isolated = _validate(repo, per_resource=True)
+
+    assert (
+        [v.component for v in isolated.violations]
+        == [v.component for v in merged.violations]
+        == ["MinCountConstraintComponent"]
+    )
+
+
+def test_validate_data_per_resource_resolves_a_shared_reference_once(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Many documents citing one unreachable issuer cost one fetch, not one each."""
+    from omb.utils import graph_loader
+
+    issuer = "did:web:issuer.unreachable.example"
+    attempts = []
+
+    def unreachable(iri, graph, context_url_map=None):
+        attempts.append(iri)
+        raise OSError("connection refused")
+
+    monkeypatch.setattr(graph_loader, "_load_online_did_web_document", unreachable)
+    for n in range(3):
+        (repo / "data" / f"widget_{n}.json").write_text(
+            json.dumps(
+                {
+                    "@context": {"@vocab": NS},
+                    "@id": f"urn:item:widget-{n}",
+                    "@type": "Widget",
+                    "category": {"@id": f"{NS}isLicense"},
+                    "ownedBy": {"@id": issuer},
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    result = validate_data(
+        [repo / "data"],
+        artifacts=[repo / "artifacts"],
+        root_dir=repo,
+        per_resource=True,
+        strict=False,
+        allow_online=True,
+    )
+
+    assert attempts == [issuer]
+    # The issuer stays unresolved, so each citing file reports it on its own.
+    assert sorted(Path(v.file).name for v in result.violations) == [
+        f"widget_{n}.json" for n in range(3)
+    ]

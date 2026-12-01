@@ -350,7 +350,7 @@ def test_validation_session_resolves_relative_artifacts_at_construction(
 def test_validation_session_separates_cache_entries_by_inference_mode(widget_repo):
     """Two sessions over the same schemas but not the same mode must not collide.
 
-    The cached ontology closure is a real RDFS closure under ``rdfs`` and the raw
+    The cached ontology has the RDFS rules applied under ``rdfs`` and is the raw
     graph otherwise, so the mode belongs in the key.
     """
     artifacts = [widget_repo / "artifacts"]

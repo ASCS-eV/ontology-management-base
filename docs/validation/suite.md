@@ -132,11 +132,21 @@ Options: `rdfs` (default), `owlrl`, `none`, `both`
 `rdfs` applies a deliberate subset of the RDFS entailment patterns of
 [RDF 1.1 Semantics §9.2.1](https://www.w3.org/TR/rdf11-mt/#rdfs-entailment):
 `rdfs2` and `rdfs3` (`rdfs:domain`/`rdfs:range`), and `rdfs7` and `rdfs9`
-(`rdfs:subPropertyOf`/`rdfs:subClassOf`) iterated to a fixpoint. That is
-everything SHACL reads when it evaluates `sh:targetClass`, `sh:class` and
-`sh:closed`: iterating `rdfs9` types an instance against every superclass in a
-chain, which is what `rdfs11` would have given, without materialising the
-transitive schema triples themselves.
+(`rdfs:subPropertyOf`/`rdfs:subClassOf`). The hierarchy rules repeat, one level
+of a chain per round, for at most 10 rounds; a deeper chain is cut off with a
+warning. The domain and range rules run once, after them, so a type they
+conclude is not extended to that class's superclasses. The transitive schema
+triples (`rdfs5`, `rdfs11`) are not materialised.
+
+For classes, these limits do not change a verdict of merged validation, because
+the ontology is part of its data graph and SHACL's `sh:targetClass` and
+`sh:class` follow `rdfs:subClassOf*` there. SHACL does not follow
+`rdfs:subPropertyOf`, so a property chain deeper than 10 levels does change a
+merged verdict. Per-resource validation applies all four rules in every round,
+so domain and range types reach their superclasses there too, but all of them
+share one budget of 10 rounds: every `rdfs:subPropertyOf` step, the domain or
+range step and every `rdfs:subClassOf` step costs one, and a type that needs
+more is not inferred there.
 
 It does **not** apply the axiomatic and container rules (`rdfs1`, `rdfs4a/b`,
 `rdfs6`, `rdfs8`, `rdfs10`, `rdfs12`, `rdfs13`); those mainly assert that every

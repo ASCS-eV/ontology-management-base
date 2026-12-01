@@ -330,7 +330,7 @@ def validate_data_conformance_all(
         )
 
         # Per-resource mode: validate each file in its own graph (no merging),
-        # sharing loaded shapes + ontology closure. Correct for VC/DID documents
+        # sharing loaded shapes + the inferred ontology. Correct for VC/DID documents
         # that legitimately reuse IRIs across files.
         if per_resource:
             from pathlib import Path as _Path
