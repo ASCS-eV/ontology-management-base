@@ -6,6 +6,8 @@ Unit tests for omb.validators.shacl.inference.
 import pytest
 from rdflib import RDF, RDFS, BNode, Graph, Literal, Namespace
 
+from omb.utils.context_resolver import build_context_url_map
+from omb.utils.graph_loader import load_jsonld_files
 from omb.validators.shacl.inference import (
     apply_rdfs_inference,
     apply_rdfs_inference_sparql,
@@ -164,20 +166,24 @@ def test_indexed_engine_matches_the_sparql_rules(case, iterate_to_fixpoint):
     assert indexed_count == reference_count
 
 
-def test_indexed_engine_matches_the_sparql_rules_on_repository_artifacts(root_dir):
+def test_indexed_engine_matches_the_sparql_rules_on_repository_artifacts(
+    root_dir, registry_resolver
+):
     """Same check against a real ontology and a real instance document.
 
     The synthetic cases above isolate individual rule interactions; this one
     exercises the rules against the shape of data the suite actually validates,
-    where the ontology dwarfs the data and most conclusions are redundant.
+    where the ontology dwarfs the data and most conclusions are redundant. The
+    instance's ``@context`` is resolved from the repository, as the validator
+    does, so the test reads the checkout and needs no network.
     """
     ont = Graph()
     for artifact in sorted((root_dir / "artifacts" / "manifest").glob("*.ttl")):
         ont.parse(artifact, format="turtle")
-    data = Graph()
-    data.parse(
-        root_dir / "tests" / "data" / "manifest" / "valid" / "manifest_instance.json",
-        format="json-ld",
+    data, _ = load_jsonld_files(
+        [root_dir / "tests" / "data" / "manifest" / "valid" / "manifest_instance.json"],
+        root_dir,
+        context_url_map=build_context_url_map(registry_resolver, root_dir),
     )
     assert len(ont) > 0 and len(data) > 0
 

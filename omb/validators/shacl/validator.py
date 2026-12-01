@@ -38,7 +38,7 @@ from io import StringIO
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
-from rdflib import Graph
+from rdflib import Graph, Literal
 from rdflib.term import Node
 
 from omb.core.logging import get_logger
@@ -58,7 +58,7 @@ from omb.utils.print_formatter import (
 )
 from omb.utils.registry_resolver import RegistryResolver
 
-from .inference import apply_rdfs_inference
+from .inference import MAX_ITERATIONS, apply_rdfs_inference
 from .schema_discovery import (
     discover_required_schemas,
     extract_datatype_iris,
@@ -89,7 +89,8 @@ class _LoadedSchemas:
 
     ontology: Graph
     shacl: Graph
-    #: RDFS closure of ``ontology``; filled lazily, only the per-resource path needs it.
+    #: ``ontology`` with the RDFS rules applied to itself; filled lazily, only the
+    #: per-resource path needs it.
     closed_ontology: Optional[Graph] = None
 
 
@@ -179,7 +180,7 @@ class ShaclValidator:
             schema_cache: Optional caller-owned mapping (see :class:`SchemaCache`)
                 memoising parsed ontology and shapes graphs. Supplying one lets a
                 long-lived caller — see :class:`omb.api.ValidationSession` — pay
-                the parse and ontology-closure cost once instead of once per
+                the parse and ontology-inference cost once instead of once per
                 validator. Omitted means an instance-private
                 :class:`SchemaCache` with the default bound.
 
@@ -397,15 +398,18 @@ class ShaclValidator:
         Isolation is between *input documents*. Each document still resolves its
         own external references exactly as :meth:`validate` does, so
         ``validate_each([f])`` and ``validate([f])`` reach the same verdict for
-        any single file; per-resource mode changes how several inputs relate to
-        each other, never how one document is resolved. Resolution cannot
-        conflate anything, because a fixture is merged only for an IRI the
-        document references without describing (``load_fixtures_for_iris``
-        skips IRIs that are already subjects), so a document's own subjects
-        never acquire a referenced resource's properties.
+        any single file whose types are reached within the pass budget of
+        :meth:`_abox_inference`; per-resource mode changes how several inputs relate to
+        each other, never how one document is resolved. A fixture is loaded
+        only for an IRI the document references without describing
+        (``load_fixtures_for_iris`` skips IRIs that are already subjects), but
+        the fixture's file is merged whole, as on the merged path. If that file
+        also describes one of the document's own subjects, both descriptions
+        meet in one graph, and a conflict between them (two values for a
+        ``sh:maxCount 1`` property, say) is reported against the document.
 
-        The data-INDEPENDENT work — parsing the shapes graph and computing the
-        ontology's RDFS closure — is done ONCE and reused across all files, so
+        The data-INDEPENDENT work — parsing the shapes graph and applying the
+        RDFS rules to the ontology — is done ONCE and reused across all files, so
         this is dramatically faster than calling ``validate()`` per file (which
         re-parses shapes and re-infers the ontology every time).
 
@@ -433,18 +437,21 @@ class ShaclValidator:
         union_types: Set[str] = set()
         union_predicates: Set[str] = set()
         union_datatypes: Set[str] = set()
+        # Resolve each external reference once for the whole batch: many
+        # documents citing one issuer must not cost one online fetch each.
+        fixture_cache: Dict[str, Optional[Graph]] = {}
         for f in jsonld_files:
             # Attribute unresolved references to the file that made them, rather
             # than carrying one file's unresolved IRIs into the next.
             self._unresolved_iris = []
-            data_graph, _ = self._load_data([f])
+            data_graph, _ = self._load_data([f], fixture_cache=fixture_cache)
             per_file.append((f, data_graph, self._unresolved_iris))
             union_types |= extract_rdf_types(data_graph)
             union_predicates |= extract_predicates(data_graph)
             union_datatypes |= extract_datatype_iris(data_graph)
 
-        # Step 2 + 3: Load the union of required schemas and pre-compute the
-        # ontology's RDFS closure ONCE, then reuse across files. Both are
+        # Step 2 + 3: Load the union of required schemas and apply the RDFS
+        # rules to the ontology ONCE, then reuse across files. Both are
         # data-independent, so they are memoised by the schema files they were
         # built from, in a cache that may be owned by the caller — a
         # session-scoped validator running many validate_each() calls (e.g. a
@@ -588,16 +595,20 @@ class ShaclValidator:
                 yield from closed_ontology.triples((node, None, None))
 
     def _abox_inference(self, data_graph: Graph, closed_ontology: Graph) -> Graph:
-        """Fast ABox RDFS inference against a pre-closed TBox.
+        """Fast ABox RDFS inference over one document's data graph.
 
-        Given an ontology whose ``rdfs:subClassOf`` / ``rdfs:subPropertyOf``
-        relations are already transitively closed (done once in
-        ``validate_each``), this propagates types and predicates over the
-        (small) *data* graph using indexed TBox lookups, iterating to a
-        fixpoint. It applies the same RDFS rules as ``apply_rdfs_inference``
-        (rdfs2 domain, rdfs3 range, rdfs7 subPropertyOf, rdfs9 subClassOf) but
-        without re-scanning the full ontology graph for every resource — which
-        is what makes per-resource validation fast.
+        Propagates types and predicates over the (small) *data* graph through
+        indexed lookups in the ontology. It applies the same RDFS rules as
+        ``apply_rdfs_inference`` to the same nodes (rdfs2 domain, rdfs3 range on
+        every non-literal object, blank nodes included, rdfs7 subPropertyOf,
+        rdfs9 subClassOf) but without re-scanning the full ontology graph for
+        every resource, which is what makes per-resource validation fast.
+
+        The ontology's hierarchy is not transitively closed beforehand (see
+        :meth:`_closed_ontology`), so each pass climbs one level of
+        ``rdfs:subClassOf`` / ``rdfs:subPropertyOf``. Passes repeat until one
+        concludes nothing new, at most ``MAX_ITERATIONS`` times; hitting that
+        cap logs a warning.
 
         Returns the data plus inferred instance triples, together with the
         ontology's description of the individuals the data refers to (see
@@ -605,13 +616,13 @@ class ShaclValidator:
         since fully-materialized ``rdf:type`` triples are sufficient for SHACL
         ``sh:class`` / ``sh:closed`` evaluation.
         """
-        from rdflib import RDF, RDFS, URIRef
+        from rdflib import RDF, RDFS
 
         work = Graph(store=FAST_STORE)
         work += data_graph
         for triple in self._referenced_individuals(work, closed_ontology):
             work.add(triple)
-        for _ in range(10):  # TBox already closed -> converges in 1-2 passes
+        for _ in range(MAX_ITERATIONS):
             new = []
             for s, p, o in list(work):
                 for sup in closed_ontology.objects(p, RDFS.subPropertyOf):
@@ -620,7 +631,7 @@ class ShaclValidator:
                 for cls in closed_ontology.objects(p, RDFS.domain):
                     if (s, RDF.type, cls) not in work:
                         new.append((s, RDF.type, cls))
-                if isinstance(o, URIRef):
+                if not isinstance(o, Literal):
                     for cls in closed_ontology.objects(p, RDFS.range):
                         if (o, RDF.type, cls) not in work:
                             new.append((o, RDF.type, cls))
@@ -632,18 +643,32 @@ class ShaclValidator:
                 break
             for triple in new:
                 work.add(triple)
+        else:
+            logger.warning(
+                "Per-resource RDFS inference stopped at the %d-pass cap; "
+                "deeper rdfs:subClassOf/subPropertyOf chains may be cut off",
+                MAX_ITERATIONS,
+            )
         return work
 
-    def _load_data(self, jsonld_files: List[Path]) -> Tuple[Graph, Dict[str, str]]:
+    def _load_data(
+        self,
+        jsonld_files: List[Path],
+        fixture_cache: Optional[Dict[str, Optional[Graph]]] = None,
+    ) -> Tuple[Graph, Dict[str, str]]:
         """Load JSON-LD files and resolve their external references.
 
         References (e.g. issuer/subject DIDs) are resolved from the catalogs,
         falling back online when allowed, and merged into the data graph. Only
-        IRIs the documents reference *without* describing are resolved, so a
-        resolved fixture never adds properties to a subject the input itself
-        describes. Both validation paths load data this way: per-resource
-        isolation (:meth:`validate_each`) separates input documents from one
-        another, not a document from the resources it points at.
+        IRIs the documents reference *without* describing are resolved, but a
+        resolved fixture's file is merged whole: if it also describes a subject
+        the input describes, both descriptions meet in the data graph. Both
+        validation paths load data this way: per-resource isolation
+        (:meth:`validate_each`) separates input documents from one another, not
+        a document from the resources it points at.
+
+        ``fixture_cache`` is shared across calls so that a reference repeated
+        in many documents is resolved once (see ``load_fixtures_for_iris``).
         """
         data_graph = Graph(store=FAST_STORE)
         prefixes = {}
@@ -677,6 +702,7 @@ class ShaclValidator:
                 context_url_map=self._context_url_map,
                 allow_online_fallback=self.allow_online,
                 verbose=self.verbose,
+                cache=fixture_cache,
             )
             if fixtures_loaded > 0:
                 self._log(f"  Fixtures loaded: {fixtures_loaded}")
@@ -725,8 +751,8 @@ class ShaclValidator:
         * each file's absolute path, size and modification time, so a schema
           edited on disk is reloaded rather than served stale, and validators
           registered with different artifact directories can never collide;
-        * ``inference_mode``, which decides whether the cached closure is a real
-          RDFS closure or the raw ontology (see :meth:`_closed_ontology`).
+        * ``inference_mode``, which decides whether the cached ontology has the
+          RDFS rules applied or is the raw ontology (see :meth:`_closed_ontology`).
 
         Not keyed, because it cannot change what is parsed: ``strict`` and
         ``allow_online`` only affect how unresolved data is reported or fetched,
@@ -798,16 +824,21 @@ class ShaclValidator:
         return schemas
 
     def _closed_ontology(self, schemas: _LoadedSchemas) -> Graph:
-        """RDFS closure of the ontology, computed once per cached schema entry.
+        """The ontology with the RDFS rules applied to its own statements.
+
+        Computed once per cached schema entry. This types the ontology's named
+        individuals; it does not materialize transitive ``rdfs:subClassOf`` /
+        ``rdfs:subPropertyOf`` triples (see :mod:`.inference`), so
+        :meth:`_abox_inference` still climbs the hierarchy one level per pass.
 
         Kept on the entry rather than in a second cache so one eviction drops
         both, and computed lazily because only the per-resource path
-        (:meth:`validate_each`) needs a pre-closed TBox. Under any other
+        (:meth:`validate_each`) needs it. Under any other
         inference mode the raw ontology is what that path uses.
         """
         if schemas.closed_ontology is None:
             if self.inference_mode == "rdfs":
-                self._log("Step 3: Pre-computing ontology RDFS closure (once)...")
+                self._log("Step 3: Applying RDFS rules to the ontology (once)...")
                 schemas.closed_ontology, _ = apply_rdfs_inference(
                     Graph(store=FAST_STORE), schemas.ontology
                 )

@@ -56,7 +56,15 @@ By default, positive inputs are merged into one RDF graph, including resolved re
 documents. Use `per_resource=True` / `--per-resource` to validate each requested file in
 its own graph. Isolation is between input documents: each file still resolves its own
 external references and sees the ontology's declared individuals, so a single file gets
-the same verdict either way. Both modes require each input file to
+the same verdict either way, as long as each of its types is reached within 10 inference
+passes: every `rdfs:subPropertyOf` step, the `rdfs:domain`/`rdfs:range` step and every
+`rdfs:subClassOf` step costs one (per-resource inference stops there; see
+[Inference Mode](suite.md#inference-mode)). A resolved reference document is merged whole, as in merged mode: if it also describes
+one of the file's own subjects, a conflict between the two descriptions (two values for a
+`sh:maxCount 1` property, say) is reported against the file. With `strict=True` (the API
+default), a reference that resolves nowhere fails the file in per-resource mode and the
+whole result in merged mode. Each reference is resolved once per validation call, however
+many files cite it. Both modes require each input file to
 contribute at least one RDF term targeted by an active shape. Empty documents and files
 with no applicable target fail with 210. Targets and inferred classes follow pySHACL;
 property shapes and implicitly declared node shapes are supported.

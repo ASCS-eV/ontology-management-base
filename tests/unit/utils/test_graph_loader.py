@@ -536,3 +536,116 @@ def test_load_fixtures_for_iris_rejects_ssrf_private_ip(
     assert loaded == 0
     assert len(unresolved) == 3
     assert len(g) == 0
+
+
+def _empty_repository(root: Path) -> RegistryResolver:
+    (root / "docs").mkdir()
+    (root / "docs" / "registry.json").write_text('{"version":"1.0.0","ontologies":{}}')
+    (root / "artifacts").mkdir()
+    (root / "artifacts" / "catalog-v001.xml").write_text(
+        '<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"></catalog>'
+    )
+    return RegistryResolver(root)
+
+
+def test_load_fixtures_for_iris_shared_cache_resolves_each_iri_once(
+    temp_dir: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Calls that share a cache fetch a DID once, resolved or not."""
+    resolver = _empty_repository(temp_dir)
+    fetched = []
+
+    def fake_urlopen(request, timeout=10):
+        fetched.append(request.full_url)
+        if "down.example" in request.full_url:
+            raise OSError("connection refused")
+        return _FakeUrlopenResponse(
+            json.dumps(
+                {
+                    "@context": {"id": "@id", "name": "http://example.org/name"},
+                    "id": "did:web:up.example",
+                    "name": "Up",
+                }
+            )
+        )
+
+    _patch_opener(monkeypatch, fake_urlopen)
+
+    cache: dict = {}
+    results = []
+    for _ in range(3):
+        g = Graph()
+        loaded, unresolved = graph_loader.load_fixtures_for_iris(
+            {"did:web:up.example", "did:web:down.example"},
+            resolver,
+            g,
+            temp_dir,
+            allow_online_fallback=True,
+            cache=cache,
+        )
+        results.append((loaded, unresolved, len(g)))
+
+    assert sorted(fetched) == [
+        "https://down.example/.well-known/did.json",
+        "https://up.example/.well-known/did.json",
+    ]
+    assert results == [(1, ["did:web:down.example"], 1)] * 3
+
+
+def test_load_fixtures_for_iris_refuses_did_web_redirects(
+    temp_dir: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+):
+    """A 3xx from a DID host is an error, never a request to the redirect target."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    requested = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            requested.append(self.path)
+            if self.path == "/did.json":
+                self.send_response(302)
+                self.send_header("Location", "/internal")
+                self.end_headers()
+                return
+            body = json.dumps(
+                {
+                    "@context": {"id": "@id", "name": "http://example.org/name"},
+                    "id": "did:web:redirect.example",
+                    "name": "Followed",
+                }
+            ).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    # urllib does not bypass a configured proxy for 127.0.0.1 on its own.
+    monkeypatch.setenv("no_proxy", "*")
+    monkeypatch.setenv("NO_PROXY", "*")
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/did.json"
+        monkeypatch.setattr(graph_loader, "did_web_to_url", lambda iri: url)
+        resolver = _empty_repository(temp_dir)
+        g = Graph()
+        loaded, unresolved = graph_loader.load_fixtures_for_iris(
+            {"did:web:redirect.example"},
+            resolver,
+            g,
+            temp_dir,
+            allow_online_fallback=True,
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert (loaded, unresolved, len(g)) == (0, ["did:web:redirect.example"], 0)
+    assert requested == ["/did.json"]
+    assert "answered 302; did:web redirects are not followed" in caplog.text
