@@ -17,7 +17,7 @@
       "scenarioCreatedDate": "2024-01-15T10:00:00",
       "scenarioDefinition": "Scenario Definition Content",
       "scenarioDefinitionLanguageURI": "https://www.asam.net/standards/detail/openscenario/",
-      "scenarioDescription": "Invalid: ISO 34503 value slots (SpeedLimit, DimensionHeight, trafficSpecialVehicleValue) without their boolean flag set to true",
+      "scenarioDescription": "Invalid: ISO 34503 value slots (laneSpecificationSpeedLimitValue, specialStructuresDimensionHeightValue, trafficSpecialVehicleValue) without their boolean flag set to true",
       "scenarioName": "Invalid_Value_Without_Flag_ISO34503",
       "scenarioParentReference": "UUID-PARENT-1234",
       "scenarioUniqueReference": "UUID-UNIQUE-5678",
@@ -26,11 +26,11 @@
    },
    "Odd": {
       "@type": "Odd",
-      "SpeedLimit": 50.0,
+      "laneSpecificationSpeedLimitValue": 50.0,
       "SpecialStructuresDimensionHeight": false,
-      "DimensionHeight": 4.5,
+      "specialStructuresDimensionHeightValue": 4.5,
       "trafficSpecialVehicleValue": [
-         "TrafficSpecialVehicleAmbulance"
+         "TrafficAgentSpecialVehicleAmbulance"
       ]
    }
 }

@@ -5,6 +5,23 @@ Comprehensive comparison between the handcrafted v1 ontology
 (`artifacts/openlabel-v2/`). The v2 schema source is
 `linkml/openlabel-v2/openlabel-v2.yaml`.
 
+> **Historical sections.** Sections 1–6 describe the first LinkML port of
+> v1 and are kept for reference; their counts and enum lists predate the
+> alignment with ISO 34503:2023, PAS 1883:2025 and BSI Flex 1891. The current
+> state is in sections 7–11. One correction applies to the historical text:
+> enum values are generated as `owl:Class` with `rdfs:subClassOf` the enum
+> class, not as `owl:NamedIndividual`.
+
+### Current state
+
+| Aspect | Count |
+|--------|-------|
+| Schema classes | 9 |
+| Schema slots | 153 (71 boolean, 32 enum, 21 decimal, 13 string, 9 `any_of`, 2 integer, 5 class-valued) |
+| Enums / permissible values | 32 / 269 |
+| Flag↔value rules (generated as `sh:sparql`) | 32 |
+| Test data | 3 valid + 15 invalid instances, each invalid one with a `.expected` snapshot |
+
 ---
 
 ## 1. Structural overview
@@ -51,8 +68,8 @@ v2 has 7 flat structural classes:
 Tag, AdminTag, Odd, Behaviour, RoadUser, QuantitativeValue, Scenario
 ```
 
-All enum values are `owl:NamedIndividual` instances — no intermediate
-category classes.
+All enum values are generated as `owl:Class` with `rdfs:subClassOf` their
+enum class — no intermediate category classes.
 
 ### 1.2 Enum families comparison
 
@@ -287,45 +304,62 @@ These are deliberate improvements or generator-default behaviors:
 
 ---
 
-## 7. ISO 34503 alignment with the internal OpenLABEL ontology
+## 7. ISO 34503:2023 alignment
 
-The ODD part of the schema was aligned with the ASCS internal OpenLABEL OWL
-ontology (ISO 34503:2023 tags). Counts in sections 1–6 predate this change.
-The class hierarchy of the internal ontology is flattened as described in the
-header of `openlabel-v2.yaml`.
+The referenced standards are the source of truth for the vocabulary.
+Identifiers use the terms of ISO 34503:2023, PAS 1883:2025 and BSI Flex 1891;
+when an element is renamed, its previous identifier is kept in `aliases`
+(`skos:altLabel`). The ISO 34503 hierarchy is flattened as described in the
+header of `openlabel-v2.yaml`. Every slot and ISO value cites its clause with
+the lettered sub-item (e.g. `ISO 34503:2023, 9.3.7 c) 2)`).
 
 ### Added
 
 | Area (ISO 34503:2023) | Change |
 |------|--------|
-| Zones (9.2) | 11 values: FixedZone, DynamicZone, EnviromentalZone, IndustrialZone, ParkingLot, FreightDistributionCentre, ZoneMobileWork, ZonePort, ZoneUrbanCanyon, ZoneOverheadWires, ZoneDenseFoliage |
-| Drivable area type (9.3.2) | RoadTypePrimary + managed/unmanaged variants for all road types |
-| Transverse geometry (9.3.3) | TransverseSuperelevationBanking |
-| Lane specification (9.3.4) | LaneSpecificationMarking is now an enum (clear, blurred, no line, temporary); LaneSpecificationSpeedLimit + SpeedLimit; LaneSpecificationUsage |
-| Signs (9.3.5) | SignFeature slot (fixed, movable); Uniform/Variable parent values |
+| Zones (9.2) | ZoneFixed, ZoneDynamic, ZoneEnvironmental, ZoneIndustrial, ZoneParkingLot, ZoneFreightDistributionCentre, ZoneMobileWork, ZonePort, ZoneUrbanCanyon, ZoneOverheadWires, ZoneDenseFoliage |
+| Drivable area type (9.3.2) | RoadTypePrimary; `RoadType<X>Managed` / `RoadType<X>Unmanaged` (with / without active traffic management) for every type; DrivableAreaSpeedLimit + drivableAreaSpeedLimitValue |
+| Transverse geometry (9.3.3 b)) | TransverseSuperelevationBanking |
+| Lane specification (9.3.4) | LaneSpecificationMarking enum (clear, blurred, no lane marking, temporary); LaneSpecificationSpeedLimit + laneSpecificationSpeedLimitValue; LaneSpecificationUsage + laneSpecificationUsageValue; LaneTypeShared |
+| Signs (9.3.5) | SignFeature slot (fixed, movable); uniform / variable parent values |
 | Drivable area edge (9.3.6) | EdgeShoulder, EdgeSnowbanks |
-| Surface type (9.3.7) | Asphalt, cement concrete, pavers, cobblestone, granite setts, gravel |
-| Roundabout (9.4.2) | Size parents, RoundaboutMultiple with signalised / non-signalised |
+| Surface (9.3.7) | Surface materials (asphalt, cement concrete, pavers, cobblestone, granite setts, gravel); SurfaceFeatureArtificial, SurfaceFeatureSpeedBump |
+| Roundabout (9.4.2) | Size parents; `Roundabout<Size>Signalised` / `NonSignalised`; `NonSignalisedWithYielding` / `WithoutYielding` for every size |
 | Intersection (9.4.3) | Signalised / non-signalised for every intersection type |
-| Special structures (9.6) | SpecialStructuresUsage slot; 4 dimension flag + value pairs |
-| Particulates (10.3) | Sand, blowing debris; ParticulatesIntensity, ParticulatesSize |
-| Illumination (10.4) | IlluminationNatural slot (day, night, low-ambient); indoor lights |
-| Connectivity (10.5) | Communication type/technology/downlink/uplink values; BeiDou, RTK, local positioning; ConnectivityRTKCorrection slot |
-| Traffic agents (11.1) | TrafficAgentTypeEnum (ISO agent types); trafficSpecialVehicleValue |
-| Rules | 6 new flag↔value rules (SpeedLimit, 4 dimensions, special vehicles) |
+| Special structures (9.6) | SpecialStructuresUsage slot; four dimension flag + value pairs (`specialStructuresDimension<X>Value`) |
+| Ambient air temperature (10.2.2) | WeatherAmbientAirTemperature + weatherAmbientAirTemperatureValue (°C) |
+| Particulates (10.3) | Sand, blowing debris, water spray; ParticulatesIntensity / ParticulatesSize flags with value slots |
+| Illumination (10.4) | IlluminationNatural slot (IlluminationDaytime, IlluminationNightTime, IlluminationLowAmbient); ArtificialIndoorLights |
+| Connectivity (10.5) | Communication type / technology / downlink / uplink values; BeiDou, RTK, local positioning; ConnectivityRTKCorrection slot |
+| Traffic agents (11.1) | TrafficAgentTypeEnum (ISO agent types 1)–5)); trafficSpecialVehicleValue |
+| Rules | Flag↔value rules for every new value slot (32 in total) |
 
 ### Removed or replaced
 
 | Removed | Replacement |
 |---------|-------------|
 | V2iCellular, V2iSatellite, V2iWifi, V2vCellular, V2vSatellite, V2vWifi | Combine a communication type value with a technology value |
-| SurfaceTypeLoose, SurfaceTypeSegmented, SurfaceTypeUniform (PAS 1883:2020) | ISO 34503 surface materials |
-| ParticulatesMarine (PAS 1883:2020) | — |
-| IlluminationLowLight slot, IlluminationLowLightEnum, LowLightAmbient | IlluminationNatural slot; value IlluminationLowLight |
+| ParticulatesMarine, SurfaceConditionMirage (PAS 1883:2020) | — (not in any current standard) |
+| IlluminationLowLight slot, IlluminationLowLightEnum, LowLightAmbient | IlluminationNatural slot; value IlluminationLowAmbient |
 | LaneSpecificationMarking as boolean | LaneSpecificationMarking enum |
 | trafficAgentTypeValue range RoadUserHumanEnum / RoadUserVehicleEnum | TrafficAgentTypeEnum |
 
-ConnectivityCommunication and ConnectivityPositioning are now multivalued.
+SurfaceTypeLoose, SurfaceTypeSegmented and SurfaceTypeUniform are kept: they
+are current ISO 34504:2024, 4.4.5.7 tags and group the ISO 34503 surface
+materials (loose: gravel; segmented: cobblestone, granite setts, pavers;
+uniform: asphalt, cement concrete).
+
+ConnectivityCommunication and ConnectivityPositioning are multivalued.
+
+### Units and definitions
+
+| Slot | Definition |
+|------|------------|
+| trafficAgentDensityValue | Decimal, agents per kilometre (ISO 34503, 11.1: agents per unit distance) |
+| trafficVolumeValue | Number of agents passing a reference point during a specified period (ISO 34503, 11.1) |
+| trafficFlowRateValue | Agents per hour (ISO 34503, 11.1) |
+| particulatesIntensityValue, particulatesSizeValue | No unit; ISO 34503, 10.3 b), c) defines none (the former mm/h was a precipitation unit) |
+| weatherAmbientAirTemperatureValue | °C (ISO 34503, 10.2.2 allows °C or °F) |
 
 ## 8. PAS 1883:2025 extensions
 
@@ -335,38 +369,140 @@ with a `PAS 1883:2025, 5.x` comment.
 
 | PAS 1883:2025 | Extends (ISO 34503:2023) | Values |
 |---------------|--------------------------|--------|
-| 5.1 Motor vehicle type | 11.1 agent type (motor vehicle) | VehicleAgricultural, VehicleBus, VehicleCar, VehicleConstruction, VehicleEmergency, VehicleTram, VehicleTruck, VehicleVan |
-| 5.2 Vulnerable road users | 11.1 agent type (VRU) | HumanCyclist, HumanMotorcycle, HumanTransporter, HumanStroller, VehicleWheelchair, HumanPedestrian, HumanEscooter |
-| 5.4 UK National Risk Register | 9.3.7 surface condition | ContaminationLava, ContaminationSandSilt, ContaminationSettledAsh, FloodedFlowingWater, StandingWaterStill, SurfaceConditionIcyBlack, SurfaceConditionIcyPacked |
-| 5.4 | 9.3.7 surface features | SurfaceFeatureCut, SurfaceFeatureEarthquake (+ Horizontal, Vertical) |
+| 5.1 Motor vehicle type | 11.1 a) 1) motor vehicle | VehicleAgricultural, VehicleBus, VehicleCar, VehicleConstruction, VehicleEmergency, VehicleTram, VehicleTruck, VehicleVan |
+| 5.2 Vulnerable road users | 11.1 a) 3) vulnerable road users | HumanCyclist, HumanMotorcycle, HumanPersonalTransporter, HumanStroller, HumanWheelchair, HumanPedestrian, HumanEscooter |
+| 5.4 UK National Risk Register | 9.3.7 c) surface condition | SurfaceConditionContaminationLava, SurfaceConditionContaminationSandSilt, SurfaceConditionContaminationSettledAsh, SurfaceConditionFloodedFlowingWater, SurfaceConditionStandingWaterStill, SurfaceConditionIcyBlack, SurfaceConditionIcyPacked |
+| 5.4 | 9.3.7 b) surface features | SurfaceFeatureCutRoadSurface, SurfaceFeatureEarthquake (+ Horizontal, Vertical) |
 | 5.4 | 9.3.6 drivable area edge | EdgeBurningMaterials, EdgeSheerDrop, EdgeWaterOnRoadside |
-| 5.4 | 10.3 particulates | ParticulatesInsectSwarms (enum value and flag) |
+| 5.4 | 10.3 a) particulates | ParticulatesInsectSwarms (enum value and flag) |
+
+VehicleEmergency (PAS 5.1) overlaps with the ISO 34503, 11.1 b) special
+vehicles ambulance, police vehicle and fire engine: VehicleEmergency states
+that emergency vehicles are among the agent types, while
+`trafficSpecialVehicleValue` states which kinds of special vehicles are present.
 
 ## 9. BSI Flex 1891 behaviour alignment
 
-`Behaviour` now follows the BSI Flex 1891 v1.0:2025-01 taxonomy, as in the
-internal ontology. The ISO 34504:2023 / ISO 34501:2022 references are kept next
-to the Flex 1891 clause as the international cross-reference; behaviours that
-are new in Flex 1891 and have no direct ISO 34504 tag carry the Flex reference
-only.
+`Behaviour` follows the BSI Flex 1891 v1.0:2025-01 taxonomy (definition 3.1,
+Clause 5). ISO 34504:2024 / ISO 34501:2022 references are kept next to the
+Flex clause as the international cross-reference. A reference marked
+"related" points to an ISO 34504 tag that is close but not equivalent.
+The OpenLABEL `Motion` prefix is kept; the Flex manoeuvre term is the alias.
 
 | Flex 1891 | Schema |
 |-----------|--------|
 | 5.2 Signalling | `BehaviourSignalling` → BehaviourSignallingEnum (external/internal × warning, intent, emergency) |
 | 5.3 Positioning | `BehaviourPositioning` → BehaviourPositioningEnum (pre-/post-manoeuvre) |
-| 5.4.2.2 Vehicle absolute tactical | MotionDrive, MotionTurnRight, MotionTurnLeft, MotionLaneChange (+ Left/Right), MotionReverse, MotionStop, MotionUTurn, MotionParkingManoeuvre |
+| 5.4.2.2 Vehicle absolute tactical | MotionDrive, MotionTurnRight / MotionTurnLeft (each with Signalised, NonSignalised, Unprotected), MotionLaneChange (+ Left/Right), MotionReverse, MotionStop, MotionTurnabout, MotionParkingManoeuvre |
 | 5.4.2.3 Vehicle absolute operational | MotionAccelerate (+ MotionAccelerateEgo, MotionAccelerateTrafficAgent with values), MotionDecelerate |
-| 5.4.2.4.2 Non-vehicle absolute tactical | MotionNonVehicleTurnRight, MotionNonVehicleTurnLeft, MotionCross, MotionNonVehicleWait |
-| 5.4.2.4.3 Non-vehicle absolute operational | MotionWalk, MotionNonVehicleJog, MotionRun, MotionSlide |
+| 5.4.2.4.2 Non-vehicle absolute tactical | MotionNonVehicleTurnRight, MotionNonVehicleTurnLeft, MotionNonVehicleCross, MotionNonVehicleWait |
+| 5.4.2.4.3 Non-vehicle absolute operational | MotionNonVehicleWalk, MotionNonVehicleJog, MotionNonVehicleRun, MotionNonVehicleSlide, MotionNonVehicleJump |
 | 5.4.3 Relative | MotionOvertake, MotionCutIn, MotionCutOut, MotionCutAcross, MotionYield, MotionPass |
 
-Removed (not in the internal ontology): `BehaviourCommunication` and
-BehaviourCommunicationEnum (mapping to Flex signalling values is recorded in
-the enum notes), MotionAway, MotionTowards, MotionTurn, motionAccelerateValue
-(split into ego / traffic agent), and the ISO 34504 based `RoadUser` class with
-RoadUserAnimal, RoadUserHuman, RoadUserVehicle and their enums — road users are
-covered by `trafficAgentTypeValue`.
+The value slots `motionAccelerateEgoValue`, `motionAccelerateTrafficAgentValue`,
+`motionDecelerateValue` and `motionDriveValue` are extensions of this schema:
+neither Flex 1891 nor ISO 34504 quantifies a manoeuvre.
 
-Not modelled (also absent from the internal ontology): Flex 5.4.2.4.3 e)
-"jump", and the signalised / non-signalised / unprotected sub-classification
-of turn right and turn left (5.4.2.2.3, 5.4.2.2.4).
+Removed: `BehaviourCommunication` and BehaviourCommunicationEnum (the mapping to
+Flex signalling values is recorded in the enum notes and is not lossless),
+MotionAway, MotionTowards, MotionTurn, motionAccelerateValue (split into ego /
+traffic agent), and the `RoadUser` class with its enums. See section 11 for
+the open questions on these.
+
+### Renamed identifiers
+
+Each old identifier is kept as an alias of the new one.
+
+| Old | New |
+|-----|-----|
+| FixedZone, DynamicZone, EnviromentalZone, IndustrialZone, ParkingLot, FreightDistributionCentre | ZoneFixed, ZoneDynamic, ZoneEnvironmental, ZoneIndustrial, ZoneParkingLot, ZoneFreightDistributionCentre |
+| IntersectionGradeSeperated, GradeSignalised, GradeNonSignalised, TTJunctionsNonSignalised | IntersectionGradeSeparated, GradeSeparatedSignalised, GradeSeparatedNonSignalised, TJunctionNonSignalised |
+| Roundabout&lt;Size&gt;Signal / Nosignal, MultipleSignalised, MultipleNonSignalised | Roundabout&lt;Size&gt;Signalised / NonSignalised, RoundaboutMultipleSignalised, RoundaboutMultipleNonSignalised |
+| &lt;X&gt;Managed / &lt;X&gt;Unmanaged (e.g. DistributorRoadsManaged) | RoadType&lt;X&gt;Managed / Unmanaged (e.g. RoadTypeDistributorManaged) |
+| PositioningLocalIRINSS, CommunicationV2i, CommunicationV2v | PositioningLocalIRNSS, CommunicationV2I, CommunicationV2V |
+| ArtificialVehicleIndorLights, IlluminationDay, LowLightNight, IlluminationLowLight | ArtificialIndoorLights, IlluminationDaytime, IlluminationNightTime, IlluminationLowAmbient |
+| LaneMarkingNoLine | NoLaneMarking |
+| StandingWaterStill, FloodedFlowingWater, ContaminationLava, ContaminationSandSilt, ContaminationSettledAsh, SurfaceFeatureCut | SurfaceConditionStandingWaterStill, SurfaceConditionFloodedFlowingWater, SurfaceConditionContaminationLava, SurfaceConditionContaminationSandSilt, SurfaceConditionContaminationSettledAsh, SurfaceFeatureCutRoadSurface |
+| TrafficAgentTypeNonMotor, TrafficAgentTypeHuman, HumanAnimalRider | TrafficAgentTypeNonMotorVehicle, TrafficAgentTypeVulnerableRoadUser, TrafficAgentTypeHorseRider |
+| HumanTransporter, VehicleWheelchair | HumanPersonalTransporter, HumanWheelchair |
+| TrafficSpecialVehicle&lt;X&gt; (values), TrafficSpecialVehicleWork | TrafficAgentSpecialVehicle&lt;X&gt;, TrafficAgentSpecialVehicleWorkVehicle |
+| SpeedLimit, DimensionHeight / Length / Width / ShoulderWidth | laneSpecificationSpeedLimitValue, specialStructuresDimension&lt;X&gt;Value |
+| ParticulatesIntensity, ParticulatesSize (decimal) | particulatesIntensityValue, particulatesSizeValue (the old names are now the boolean flags) |
+| MotionUTurn, MotionCross, MotionWalk, MotionRun, MotionSlide | MotionTurnabout, MotionNonVehicleCross, MotionNonVehicleWalk, MotionNonVehicleRun, MotionNonVehicleSlide |
+
+## 10. Not modelled
+
+Items of the referenced standards that this schema does not model.
+
+### ISO 34503:2023 and PAS 1883:2025
+
+| Clause | Item |
+|--------|------|
+| ISO 34503, Clause 12; PAS 1883:2025, Clause 4 | ODD definition modes (permissive, restrictive, default) and include / exclude / conditional qualifiers. The schema describes attribute values, not ODD statements. |
+| PAS 1883:2025, 5.3 | Traffic agent characteristics (height, width, length, type, colour, external attachment, lighting features; handled / mounted relation) |
+| ISO 34503, 9.3.5 | Sign language and sign quality ("may") |
+| ISO 34503, 10.2.3 | Wind direction (head, tail, cross wind), gust value and Beaufort categories |
+| ISO 34503, 10.3 b), c) | Particulates intensity and size are not tied to a particulate type |
+| ISO 34503, 10.4 | Further weather attributes ("may"): humidity, air pressure, surface temperature, hail, freezing rain, solar flares |
+| ISO 34503, 10.5 | Signal strength and interference ("may"); the link between a communication type and its technology; latency and throughput as quantities |
+| ISO 34503, 11.1 | Stationary / moving traffic agents; position relative to the subject vehicle (e.g. lead vehicle) |
+| ISO 34503, 11.2 | Pre-defined routes and vehicle weight ("may") |
+
+### ISO 34504:2024 coverage
+
+ISO 34504:2024, 4.4.4 says the tags for a dynamic entity shall address items
+a)–i). OpenLABEL is a scenario tagging format, so this coverage matters:
+
+| ISO 34504, 4.4.4 | Coverage |
+|------------------|----------|
+| a) road user type | Not covered since `RoadUser` was removed. `trafficAgentTypeValue` (ISO 34503, 11.1) states which agent types are present in the ODD; it is not a tag per dynamic entity. Open question (section 11). |
+| b) longitudinal action | Partial: accelerating, decelerating, reversing, standing still. Keeping speed is not modelled. |
+| c) lateral action | Partial: turning, lane change, U-turn. Double lane change left / right is not modelled. |
+| d) mixed action | Partial: parking manoeuvre. |
+| e) state | Not modelled |
+| f) role (yielding / prioritized) | Not modelled; MotionYield is related |
+| g) enhancing conspicuity | Not modelled; BehaviourSignalling is related. Open question (section 11). |
+| h) visibility | Not modelled |
+| i) collision information | Not modelled |
+
+Further ISO 34504:2024 tags without a counterpart:
+
+- Scenery: driveway (4.4.5.1 i)), curved left / right (4.4.5.2), road surface
+  marking (4.4.5.6), special structures parking area / garage / skyway / ferry
+  ramp (4.4.5.9), emergency corridor (4.4.5.11), edge unstructured / covered by
+  snow (4.4.5.5), raised manhole cover (4.4.5.7).
+- Signs: supplementary, corrupted, blurred (4.4.5.4).
+- Environment: gust and freezing rain (4.4.6.1), direct sun glare (4.4.6.3),
+  V2O (4.4.6.4).
+
+## 11. Open questions and follow-ups
+
+Open questions raised on the pull request:
+
+1. **Taxonomy hierarchy.** Enum values carry the hierarchy only in notes
+   (e.g. RoundaboutCompactSignalised under RoundaboutCompact). Use `is_a` on
+   permissible values or `skos:broader`? ISO 34503, 12.4/12.5 relies on parent
+   attributes for include / exclude statements.
+2. **Behaviour actor.** BSI Flex 1891, 4.2 requires the behaviour taxonomy to
+   cover the subject vehicle and other actors. Only acceleration has an ego /
+   traffic agent split. Add a general actor dimension, or revert the split?
+3. **Internal ontology.** Apply the renames of section 9 in the internal
+   OpenLABEL ontology as well, with the old names as aliases?
+4. **RoadUser and conspicuity tags.** Reinstate `RoadUser` (ISO 34504, 4.4.4.1)
+   and the conspicuity tags (ISO 34504, 4.4.4.7: left / right signal, hazard
+   light, horn, siren, gesture), or keep them as not modelled?
+
+Follow-ups (separate issues):
+
+- Child-to-parent rules (e.g. MotionLaneChangeLeft ⇒ MotionLaneChange,
+  MotionAccelerateEgo ⇒ MotionAccelerate) and negative fixtures for them.
+- Sun position applies to daytime only (ISO 34503, 10.4 a) 1)).
+- Particulates are modelled twice (boolean flags and EnvironmentParticulates);
+  keep only a multivalued enum.
+- Cardinality: DrivableAreaSurfaceCondition, DrivableAreaSurfaceFeature,
+  IlluminationArtificial, SceneryZone, Scenery*Structure and Signs* are
+  single-valued although combinations are normal.
+- Connectivity: nest the technology under each communication type and give
+  latency / throughput values.
+- OWL class names end in `Enum` (e.g. TrafficAgentTypeEnum); consider labels
+  with the standard terms.

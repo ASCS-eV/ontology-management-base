@@ -62,7 +62,15 @@
 #   BSI Flex 1891 v1.0:2025-01 — Behaviour taxonomy for automated driving
 #   system (ADS) applications — Specification. Clause 5: signalling (5.2),
 #   positioning (5.3) and manoeuvre (5.4) behaviours. Used for Behaviour,
-#   next to the ISO 34504:2023, 4.4.4 references (international cross-reference).
+#   next to the ISO 34504:2024, 4.4.4 references (international cross-reference).
+#
+#   ISO 34504:2024 — Road vehicles — Test scenarios for automated driving
+#   systems — Scenario categorization (first edition, 2024-02). Cited as the
+#   international cross-reference for behaviour tags and surface types.
+#
+#   ISO 34501:2022 — Road vehicles — Test scenarios for automated driving
+#   systems — Vocabulary. Cited for the terms action (3.15) and
+#   manoeuvre (3.18).
 #
 # Structural correspondence:
 #
@@ -88,27 +96,29 @@
 #   discoverability of the legacy name via skos:altLabel.
 #
 # =============================================================================
-# ISO 34503 alignment with the ASCS internal OpenLABEL ontology
+# Alignment with ISO 34503:2023, PAS 1883:2025 and BSI Flex 1891
 # =============================================================================
 #
-# The ODD (ISO 34503:2023) part of this schema mirrors the internally updated
-# OpenLABEL OWL ontology. Its class hierarchy is flattened as follows:
+# The referenced standards are the source of truth for the vocabulary:
+# identifiers use the terms of the standards, and a previous identifier is
+# kept in `aliases` whenever an element is renamed. The ISO 34503 taxonomy is
+# a hierarchy; this schema flattens it as follows:
 #
-#   - a class with sub-classes becomes a slot whose enum lists its leaves and
-#     its meaningful intermediate classes (e.g. FixedZone, RoundaboutCompact);
-#   - pure grouping classes (ZoneType, SignType, TransverseType,
-#     ParticulatesType, SpecialStructuresType, CommunicationType,
-#     CommunicationTechnology, CommunicationDownlink/Uplink) are not modelled;
-#   - a class carrying a datatype property becomes a boolean flag slot plus a
+#   - an attribute with sub-attributes becomes a slot whose enum lists its
+#     leaves and its meaningful intermediate attributes
+#     (e.g. ZoneFixed, RoundaboutCompact);
+#   - pure grouping attributes (zone type, sign type, transverse type,
+#     particulates type, special structures type, communication type,
+#     communication technology, downlink/uplink) are not modelled;
+#   - an attribute carrying a quantity becomes a boolean flag slot plus a
 #     value slot, linked by a conditional rule (e.g. LaneSpecificationSpeedLimit
-#     + SpeedLimit).
+#     + laneSpecificationSpeedLimitValue).
 #
 # PAS 1883:2025 extensions are added as values of the ISO 34503 enums they
 # extend (comment "PAS 1883:2025, 5.x"). Behaviour follows the BSI Flex 1891
-# taxonomy of the internal ontology; the former ASAM OpenLABEL
-# BehaviourCommunication slot, MotionAway, MotionTowards, MotionTurn and the
-# ISO 34504 based RoadUser class were removed because the internal ontology
-# does not contain them (road users are covered by trafficAgentTypeValue).
+# taxonomy. The former ASAM OpenLABEL BehaviourCommunication slot,
+# MotionAway, MotionTowards, MotionTurn and the RoadUser class are not part
+# of this version; see GAP_ANALYSIS.md for what is not modelled.
 #
 # =============================================================================
 
@@ -116,8 +126,10 @@ id: https://w3id.org/ascs-ev/envited-x/openlabel/v2
 name: openlabel-v2
 title: ASAM OpenLABEL Scenario Tagging Ontology
 description: >-
-  Ontology for scenario tagging based on the ASAM OpenLABEL standard
-  and ISO 34503:2023 Operational Design Domain taxonomy.
+  Ontology for scenario tagging based on the ASAM OpenLABEL standard,
+  the ISO 34503:2023 operational design domain taxonomy with its
+  PAS 1883:2025 extensions, and the BSI Flex 1891 v1.0:2025-01
+  behaviour taxonomy.
 version: "2.0.0"
 license: https://www.eclipse.org/legal/epl-2.0/
 
@@ -189,12 +201,12 @@ classes:
       Act that changes the state or position of an on-road actor, classified
       into signalling, positioning and manoeuvre behaviours.
     comments:
-      - "ISO 34504:2023, 4.4.4 (Tags for a dynamic entity — longitudinal, lateral, and mixed actions); ISO 34501:2022, Term 2.15 (action/activity)"
-      - "BSI Flex 1891 v1.0:2025-01, Clause 5"
+      - "BSI Flex 1891 v1.0:2025-01, 3.1 (behaviour) and Clause 5"
+      - "ISO 34504:2024, 4.4.4 b)–d) (Tags for a dynamic entity — longitudinal, lateral and mixed actions); ISO 34501:2022, 3.15 (action) and 3.18 (manoeuvre)"
     notes:
-      - "Structure aligned with the internal OpenLABEL ontology, which follows BSI Flex 1891. ISO 34504 / ISO 34501 references are kept as the international cross-reference; behaviours introduced by BSI Flex 1891 without a direct ISO 34504 tag carry the Flex reference only."
-      - "Internal hierarchy: BehaviourSignalling (5.2); BehaviourPositioning (5.3); BehaviourMotion (manoeuvre, 5.4) with AbsoluteManoeuvre (vehicle tactical, vehicle operational, non-vehicle tactical, non-vehicle operational) and RelativeManoeuvre. Manoeuvres are modelled as boolean flags."
-      - "Conditional rules (boolean+value co-occurrence) are ontology integrity constraints motivated by ISO 34503:2023, 12.4 (conditional attribute dependencies in ODD specifications)."
+      - "Structure follows BSI Flex 1891. ISO 34504 / ISO 34501 references are kept as the international cross-reference; behaviours introduced by BSI Flex 1891 without an ISO 34504 tag carry the Flex reference only. Where an ISO 34504 tag is related but not equivalent, the comment says \"related\"."
+      - "Flex hierarchy: signalling (5.2); positioning (5.3); manoeuvre (5.4) with absolute manoeuvres (vehicle tactical, vehicle operational, non-vehicle tactical, non-vehicle operational) and relative manoeuvres. Manoeuvres are modelled as boolean flags; the Motion prefix of ASAM OpenLABEL is kept, and the Flex manoeuvre term is given as alias."
+      - "Conditional rules (boolean+value co-occurrence) are data integrity constraints of this schema."
     class_uri: openlabel_v2:Behaviour
     slots:
       - BehaviourPositioning
@@ -204,7 +216,6 @@ classes:
       - motionAccelerateEgoValue
       - MotionAccelerateTrafficAgent
       - motionAccelerateTrafficAgentValue
-      - MotionCross
       - MotionCutAcross
       - MotionCutIn
       - MotionCutOut
@@ -215,21 +226,29 @@ classes:
       - MotionLaneChange
       - MotionLaneChangeLeft
       - MotionLaneChangeRight
+      - MotionNonVehicleCross
       - MotionNonVehicleJog
+      - MotionNonVehicleJump
+      - MotionNonVehicleRun
+      - MotionNonVehicleSlide
       - MotionNonVehicleTurnLeft
       - MotionNonVehicleTurnRight
       - MotionNonVehicleWait
+      - MotionNonVehicleWalk
       - MotionOvertake
       - MotionParkingManoeuvre
       - MotionPass
       - MotionReverse
-      - MotionRun
-      - MotionSlide
       - MotionStop
+      - MotionTurnabout
       - MotionTurnLeft
+      - MotionTurnLeftNonSignalised
+      - MotionTurnLeftSignalised
+      - MotionTurnLeftUnprotected
       - MotionTurnRight
-      - MotionUTurn
-      - MotionWalk
+      - MotionTurnRightNonSignalised
+      - MotionTurnRightSignalised
+      - MotionTurnRightUnprotected
       - MotionYield
     rules:
       - description: >-
@@ -284,7 +303,7 @@ classes:
       - "ODD"
     notes:
       - "v1 label: \"ODD\"."
-      - "Conditional rules (boolean+value co-occurrence) are ontology integrity constraints motivated by ISO 34503:2023, 12.4 (conditional attribute dependencies in ODD specifications)."
+      - "Conditional rules (boolean+value co-occurrence) are data integrity constraints of this schema."
     see_also:
       - https://www.iso.org/standard/78952.html
     class_uri: openlabel_v2:Odd
@@ -295,11 +314,13 @@ classes:
       - DaySunElevation
       - daySunElevationValue
       - DaySunPosition
-      - DimensionHeight
-      - DimensionLength
-      - DimensionShoulderWidth
-      - DimensionWidth
+      - specialStructuresDimensionHeightValue
+      - specialStructuresDimensionLengthValue
+      - specialStructuresDimensionShoulderWidthValue
+      - specialStructuresDimensionWidthValue
       - DrivableAreaEdge
+      - DrivableAreaSpeedLimit
+      - drivableAreaSpeedLimitValue
       - DrivableAreaSurfaceCondition
       - DrivableAreaSurfaceFeature
       - DrivableAreaSurfaceType
@@ -324,6 +345,7 @@ classes:
       - LaneSpecificationTravelDirection
       - LaneSpecificationType
       - LaneSpecificationUsage
+      - laneSpecificationUsageValue
       - LongitudinalDownSlope
       - longitudinalDownSlopeValue
       - LongitudinalLevelPlane
@@ -333,12 +355,15 @@ classes:
       - ParticulatesDust
       - ParticulatesInsectSwarms
       - ParticulatesIntensity
+      - particulatesIntensityValue
       - ParticulatesPollution
       - ParticulatesSand
       - ParticulatesSize
+      - particulatesSizeValue
       - ParticulatesVolcanic
       - ParticulatesWater
       - particulatesWaterValue
+      - ParticulatesWaterSpray
       - RainType
       - SceneryFixedStructure
       - ScenerySpecialStructure
@@ -353,7 +378,7 @@ classes:
       - SpecialStructuresDimensionShoulderWidth
       - SpecialStructuresDimensionWidth
       - SpecialStructuresUsage
-      - SpeedLimit
+      - laneSpecificationSpeedLimitValue
       - SubjectVehicleSpeed
       - subjectVehicleSpeedValue
       - TrafficAgentDensity
@@ -366,6 +391,8 @@ classes:
       - trafficSpecialVehicleValue
       - TrafficVolume
       - trafficVolumeValue
+      - WeatherAmbientAirTemperature
+      - weatherAmbientAirTemperatureValue
       - WeatherRain
       - weatherRainValue
       - WeatherSnow
@@ -534,54 +561,104 @@ classes:
             ParticulatesWater:
               equals_string: "true"
       - description: >-
-          If SpeedLimit is provided, LaneSpecificationSpeedLimit must be true.
+          If laneSpecificationSpeedLimitValue is provided, LaneSpecificationSpeedLimit must be true.
         preconditions:
           slot_conditions:
-            SpeedLimit:
+            laneSpecificationSpeedLimitValue:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
             LaneSpecificationSpeedLimit:
               equals_string: "true"
       - description: >-
-          If DimensionHeight is provided, SpecialStructuresDimensionHeight must be true.
+          If specialStructuresDimensionHeightValue is provided, SpecialStructuresDimensionHeight must be true.
         preconditions:
           slot_conditions:
-            DimensionHeight:
+            specialStructuresDimensionHeightValue:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
             SpecialStructuresDimensionHeight:
               equals_string: "true"
       - description: >-
-          If DimensionLength is provided, SpecialStructuresDimensionLength must be true.
+          If specialStructuresDimensionLengthValue is provided, SpecialStructuresDimensionLength must be true.
         preconditions:
           slot_conditions:
-            DimensionLength:
+            specialStructuresDimensionLengthValue:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
             SpecialStructuresDimensionLength:
               equals_string: "true"
       - description: >-
-          If DimensionShoulderWidth is provided, SpecialStructuresDimensionShoulderWidth must be true.
+          If specialStructuresDimensionShoulderWidthValue is provided, SpecialStructuresDimensionShoulderWidth must be true.
         preconditions:
           slot_conditions:
-            DimensionShoulderWidth:
+            specialStructuresDimensionShoulderWidthValue:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
             SpecialStructuresDimensionShoulderWidth:
               equals_string: "true"
       - description: >-
-          If DimensionWidth is provided, SpecialStructuresDimensionWidth must be true.
+          If specialStructuresDimensionWidthValue is provided, SpecialStructuresDimensionWidth must be true.
         preconditions:
           slot_conditions:
-            DimensionWidth:
+            specialStructuresDimensionWidthValue:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
             SpecialStructuresDimensionWidth:
+              equals_string: "true"
+      - description: >-
+          If weatherAmbientAirTemperatureValue is provided, WeatherAmbientAirTemperature must be true.
+        preconditions:
+          slot_conditions:
+            weatherAmbientAirTemperatureValue:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            WeatherAmbientAirTemperature:
+              equals_string: "true"
+      - description: >-
+          If drivableAreaSpeedLimitValue is provided, DrivableAreaSpeedLimit must be true.
+        preconditions:
+          slot_conditions:
+            drivableAreaSpeedLimitValue:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            DrivableAreaSpeedLimit:
+              equals_string: "true"
+      - description: >-
+          If laneSpecificationUsageValue is provided, LaneSpecificationUsage must be true.
+        preconditions:
+          slot_conditions:
+            laneSpecificationUsageValue:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            LaneSpecificationUsage:
+              equals_string: "true"
+      - description: >-
+          If particulatesIntensityValue is provided, ParticulatesIntensity must be true.
+        preconditions:
+          slot_conditions:
+            particulatesIntensityValue:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            ParticulatesIntensity:
+              equals_string: "true"
+      - description: >-
+          If particulatesSizeValue is provided, ParticulatesSize must be true.
+        preconditions:
+          slot_conditions:
+            particulatesSizeValue:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            ParticulatesSize:
               equals_string: "true"
       - description: >-
           If trafficSpecialVehicleValue is provided, TrafficSpecialVehicle must be true.
@@ -667,6 +744,9 @@ classes:
       ParticulatesIntensity:
         maximum_cardinality: 0
         multivalued: true
+      particulatesIntensityValue:
+        maximum_cardinality: 0
+        multivalued: true
       ParticulatesPollution:
         maximum_cardinality: 0
         multivalued: true
@@ -676,6 +756,9 @@ classes:
       ParticulatesSize:
         maximum_cardinality: 0
         multivalued: true
+      particulatesSizeValue:
+        maximum_cardinality: 0
+        multivalued: true
       ParticulatesVolcanic:
         maximum_cardinality: 0
         multivalued: true
@@ -683,6 +766,9 @@ classes:
         maximum_cardinality: 0
         multivalued: true
       particulatesWaterValue:
+        maximum_cardinality: 0
+        multivalued: true
+      ParticulatesWaterSpray:
         maximum_cardinality: 0
         multivalued: true
       RainType:
@@ -704,6 +790,12 @@ classes:
         maximum_cardinality: 0
         multivalued: true
       weatherWindValue:
+        maximum_cardinality: 0
+        multivalued: true
+      WeatherAmbientAirTemperature:
+        maximum_cardinality: 0
+        multivalued: true
+      weatherAmbientAirTemperatureValue:
         maximum_cardinality: 0
         multivalued: true
       # --- Restrict DynamicElements slots (ISO 34503 Clause 11) ---
@@ -855,10 +947,19 @@ classes:
       LaneSpecificationSpeedLimit:
         maximum_cardinality: 0
         multivalued: true
-      SpeedLimit:
+      laneSpecificationSpeedLimitValue:
         maximum_cardinality: 0
         multivalued: true
       LaneSpecificationUsage:
+        maximum_cardinality: 0
+        multivalued: true
+      laneSpecificationUsageValue:
+        maximum_cardinality: 0
+        multivalued: true
+      DrivableAreaSpeedLimit:
+        maximum_cardinality: 0
+        multivalued: true
+      drivableAreaSpeedLimitValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresUsage:
@@ -867,25 +968,25 @@ classes:
       SpecialStructuresDimensionHeight:
         maximum_cardinality: 0
         multivalued: true
-      DimensionHeight:
+      specialStructuresDimensionHeightValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresDimensionLength:
         maximum_cardinality: 0
         multivalued: true
-      DimensionLength:
+      specialStructuresDimensionLengthValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresDimensionShoulderWidth:
         maximum_cardinality: 0
         multivalued: true
-      DimensionShoulderWidth:
+      specialStructuresDimensionShoulderWidthValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresDimensionWidth:
         maximum_cardinality: 0
         multivalued: true
-      DimensionWidth:
+      specialStructuresDimensionWidthValue:
         maximum_cardinality: 0
         multivalued: true
       # --- Restrict DynamicElements slots (ISO 34503 Clause 11) ---
@@ -1037,10 +1138,19 @@ classes:
       LaneSpecificationSpeedLimit:
         maximum_cardinality: 0
         multivalued: true
-      SpeedLimit:
+      laneSpecificationSpeedLimitValue:
         maximum_cardinality: 0
         multivalued: true
       LaneSpecificationUsage:
+        maximum_cardinality: 0
+        multivalued: true
+      laneSpecificationUsageValue:
+        maximum_cardinality: 0
+        multivalued: true
+      DrivableAreaSpeedLimit:
+        maximum_cardinality: 0
+        multivalued: true
+      drivableAreaSpeedLimitValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresUsage:
@@ -1049,25 +1159,25 @@ classes:
       SpecialStructuresDimensionHeight:
         maximum_cardinality: 0
         multivalued: true
-      DimensionHeight:
+      specialStructuresDimensionHeightValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresDimensionLength:
         maximum_cardinality: 0
         multivalued: true
-      DimensionLength:
+      specialStructuresDimensionLengthValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresDimensionShoulderWidth:
         maximum_cardinality: 0
         multivalued: true
-      DimensionShoulderWidth:
+      specialStructuresDimensionShoulderWidthValue:
         maximum_cardinality: 0
         multivalued: true
       SpecialStructuresDimensionWidth:
         maximum_cardinality: 0
         multivalued: true
-      DimensionWidth:
+      specialStructuresDimensionWidthValue:
         maximum_cardinality: 0
         multivalued: true
       # --- Restrict Environment slots (ISO 34503 Clause 10) ---
@@ -1116,6 +1226,9 @@ classes:
       ParticulatesIntensity:
         maximum_cardinality: 0
         multivalued: true
+      particulatesIntensityValue:
+        maximum_cardinality: 0
+        multivalued: true
       ParticulatesPollution:
         maximum_cardinality: 0
         multivalued: true
@@ -1125,6 +1238,9 @@ classes:
       ParticulatesSize:
         maximum_cardinality: 0
         multivalued: true
+      particulatesSizeValue:
+        maximum_cardinality: 0
+        multivalued: true
       ParticulatesVolcanic:
         maximum_cardinality: 0
         multivalued: true
@@ -1132,6 +1248,9 @@ classes:
         maximum_cardinality: 0
         multivalued: true
       particulatesWaterValue:
+        maximum_cardinality: 0
+        multivalued: true
+      ParticulatesWaterSpray:
         maximum_cardinality: 0
         multivalued: true
       RainType:
@@ -1153,6 +1272,12 @@ classes:
         maximum_cardinality: 0
         multivalued: true
       weatherWindValue:
+        maximum_cardinality: 0
+        multivalued: true
+      WeatherAmbientAirTemperature:
+        maximum_cardinality: 0
+        multivalued: true
+      weatherAmbientAirTemperatureValue:
         maximum_cardinality: 0
         multivalued: true
 
@@ -1286,10 +1411,11 @@ slots:
     description: Signalling behaviour indicating the current or future intent of an actor.
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.2"
+      - "ISO 34504:2024, 4.4.4.7 (related: enhancing conspicuity — light, sound, gesture)"
     aliases:
       - "Signalling"
     notes:
-      - "Replaces the ASAM OpenLABEL BehaviourCommunication slot."
+      - "Replaces the ASAM OpenLABEL BehaviourCommunication slot. The mapping is not lossless (e.g. left and right signal both map to ExternalIntentSignalling); whether the ISO 34504 conspicuity tags are reinstated is an open question, see GAP_ANALYSIS.md."
     slot_uri: openlabel_v2:BehaviourSignalling
     range: BehaviourSignallingEnum
     multivalued: true
@@ -1310,8 +1436,8 @@ slots:
   MotionDrive:
     description: Drive in-lane; the vehicle remains in its lane (physically demarcated or virtual lanes).
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — driving forward)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.2"
+      - "ISO 34504:2024, 4.4.4.3 a) (Lateral action — following lane)"
     aliases:
       - "Drive in-lane"
     slot_uri: openlabel_v2:MotionDrive
@@ -1320,58 +1446,114 @@ slots:
   MotionTurnRight:
     description: Turn right; the vehicle's trajectory changes its forward direction toward the right where the road layout allows a turn.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — turning, right)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.3"
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — turning right)"
     aliases:
       - "Turn right"
     slot_uri: openlabel_v2:MotionTurnRight
     range: boolean
 
+  MotionTurnRightSignalised:
+    description: Turn right with working traffic signal infrastructure for aid.
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.3 (signalized)"
+    aliases:
+      - "Turn right signalized"
+    slot_uri: openlabel_v2:MotionTurnRightSignalised
+    range: boolean
+
+  MotionTurnRightNonSignalised:
+    description: Turn right without working traffic signal infrastructure for aid.
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.3 (non-signalized)"
+    aliases:
+      - "Turn right non-signalized"
+    slot_uri: openlabel_v2:MotionTurnRightNonSignalised
+    range: boolean
+
+  MotionTurnRightUnprotected:
+    description: Unprotected turn right; working traffic infrastructure for aid may or may not be present, but the turn is still permitted.
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.3 (unprotected)"
+    aliases:
+      - "Turn right unprotected"
+    slot_uri: openlabel_v2:MotionTurnRightUnprotected
+    range: boolean
+
   MotionTurnLeft:
     description: Turn left; the vehicle's trajectory changes its forward direction toward the left where the road layout allows a turn.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — turning, left)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.4"
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — turning left)"
     aliases:
       - "Turn left"
     slot_uri: openlabel_v2:MotionTurnLeft
     range: boolean
 
+  MotionTurnLeftSignalised:
+    description: Turn left with working traffic signal infrastructure for aid.
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.4 (signalized)"
+    aliases:
+      - "Turn left signalized"
+    slot_uri: openlabel_v2:MotionTurnLeftSignalised
+    range: boolean
+
+  MotionTurnLeftNonSignalised:
+    description: Turn left without working traffic signal infrastructure for aid.
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.4 (non-signalized)"
+    aliases:
+      - "Turn left non-signalized"
+    slot_uri: openlabel_v2:MotionTurnLeftNonSignalised
+    range: boolean
+
+  MotionTurnLeftUnprotected:
+    description: Unprotected turn left; working traffic infrastructure for aid may or may not be present, but the turn is still permitted.
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.4 (unprotected)"
+    aliases:
+      - "Turn left unprotected"
+    slot_uri: openlabel_v2:MotionTurnLeftUnprotected
+    range: boolean
+
   MotionLaneChange:
     description: Lane change; the vehicle moves from its current lane of travel to an adjacent lane.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.5"
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — changing lane)"
     aliases:
       - "Lane change"
+    notes:
+      - "ISO 34504:2024, 4.4.4.3 also has double lane change left / right; these are not modelled."
     slot_uri: openlabel_v2:MotionLaneChange
     range: boolean
 
   MotionLaneChangeLeft:
     description: Lane change to the left.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane, left)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.5 NOTE 2"
-    notes:
-      - "Not in the internal ontology; kept because BSI Flex 1891, 5.4.2.2.5 NOTE 2 allows lane change to be further classified into left and right."
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — changing lane left)"
+    aliases:
+      - "Lane change left"
     slot_uri: openlabel_v2:MotionLaneChangeLeft
     range: boolean
 
   MotionLaneChangeRight:
     description: Lane change to the right.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane, right)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.5 NOTE 2"
-    notes:
-      - "Not in the internal ontology; kept because BSI Flex 1891, 5.4.2.2.5 NOTE 2 allows lane change to be further classified into left and right."
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — changing lane right)"
+    aliases:
+      - "Lane change right"
     slot_uri: openlabel_v2:MotionLaneChangeRight
     range: boolean
 
   MotionReverse:
     description: Reverse; the vehicle moves in the reverse or opposite direction.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — reversing)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.6"
+      - "ISO 34504:2024, 4.4.4.2 c) (Longitudinal action — reversing)"
     aliases:
       - "Reverse"
     slot_uri: openlabel_v2:MotionReverse
@@ -1380,27 +1562,31 @@ slots:
   MotionStop:
     description: Stop position; the vehicle reaches zero velocity and maintains its position.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — standing still)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.7"
+      - "ISO 34504:2024, 4.4.4.2 a) (Longitudinal action — standing still)"
     aliases:
       - "Stop position"
+    notes:
+      - "ISO 34504 describes the state (standing still); BSI Flex 1891 describes the manoeuvre that ends in standstill."
     slot_uri: openlabel_v2:MotionStop
     range: boolean
 
-  MotionUTurn:
-    description: Turnabout; the vehicle changes its direction of travel by 180 degrees (e.g. U-turn, three-point turn).
+  MotionTurnabout:
+    description: Turnabout; the vehicle changes its direction of travel by 180 degrees (e.g. U-turn, three-point turn, K-turn).
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — turning, left U-turn / right U-turn)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.8"
+      - "ISO 34504:2024, 4.4.4.3 (related: Lateral action — left U-turn / right U-turn; a U-turn is one kind of turnabout)"
     aliases:
+      - "MotionUTurn"
       - "Turnabout"
-    slot_uri: openlabel_v2:MotionUTurn
+    slot_uri: openlabel_v2:MotionTurnabout
     range: boolean
 
   MotionParkingManoeuvre:
     description: Parking manoeuvre; the vehicle moves into a demarcated or non-demarcated parking area, ending stopped.
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.9"
+      - "ISO 34504:2024, 4.4.4.4 a) (Mixed action — parking manoeuvre)"
     aliases:
       - "Parking manoeuvre"
     slot_uri: openlabel_v2:MotionParkingManoeuvre
@@ -1412,8 +1598,8 @@ slots:
   MotionAccelerate:
     description: Accelerate; the vehicle's velocity gradient is positive.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.2"
+      - "ISO 34504:2024, 4.4.4.2 (Longitudinal action — accelerating, a sub-tag of driving forward and reversing)"
     aliases:
       - "Accelerate"
     slot_uri: openlabel_v2:MotionAccelerate
@@ -1422,28 +1608,28 @@ slots:
   MotionAccelerateEgo:
     description: Acceleration of the ego (subject) vehicle.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.2"
+      - "ISO 34504:2024, 4.4.4.2 (Longitudinal action — accelerating)"
     notes:
-      - "Internal ontology extension: acceleration is distinguished for the ego vehicle and for traffic agents."
+      - "Extension of this schema: acceleration is distinguished for the ego vehicle and for traffic agents. Whether this actor dimension is generalised to all manoeuvres (BSI Flex 1891, 4.2) or removed is an open question; see GAP_ANALYSIS.md."
     slot_uri: openlabel_v2:MotionAccelerateEgo
     range: boolean
 
   MotionAccelerateTrafficAgent:
     description: Acceleration of a traffic agent.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.2"
+      - "ISO 34504:2024, 4.4.4.2 (Longitudinal action — accelerating)"
     notes:
-      - "Internal ontology extension: acceleration is distinguished for the ego vehicle and for traffic agents."
+      - "Extension of this schema: acceleration is distinguished for the ego vehicle and for traffic agents. Whether this actor dimension is generalised to all manoeuvres (BSI Flex 1891, 4.2) or removed is an open question; see GAP_ANALYSIS.md."
     slot_uri: openlabel_v2:MotionAccelerateTrafficAgent
     range: boolean
 
   MotionDecelerate:
     description: Decelerate; the vehicle's velocity gradient is negative.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — decelerating)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.3"
+      - "ISO 34504:2024, 4.4.4.2 (Longitudinal action — decelerating, a sub-tag of driving forward and reversing)"
     aliases:
       - "Decelerate"
     slot_uri: openlabel_v2:MotionDecelerate
@@ -1456,8 +1642,9 @@ slots:
     description: Turn right by a non-vehicle actor (e.g. pedestrian, animal).
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.2 a)"
+      - "ISO 34504:2024, 4.4.4.3 (related: Lateral action — turning right, applies to every dynamic entity)"
     aliases:
-      - "Turn right (non-vehicle)"
+      - "Turn right"
     slot_uri: openlabel_v2:MotionNonVehicleTurnRight
     range: boolean
 
@@ -1465,25 +1652,28 @@ slots:
     description: Turn left by a non-vehicle actor (e.g. pedestrian, animal).
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.2 b)"
+      - "ISO 34504:2024, 4.4.4.3 (related: Lateral action — turning left, applies to every dynamic entity)"
     aliases:
-      - "Turn left (non-vehicle)"
+      - "Turn left"
     slot_uri: openlabel_v2:MotionNonVehicleTurnLeft
     range: boolean
 
-  MotionCross:
+  MotionNonVehicleCross:
     description: Cross the road at a demarcated or non-demarcated point (non-vehicle actor).
     comments:
-      - "ISO 34504:2023, 4.4.4.5 (State or initial state — direction: crossing)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.2 c)"
+      - "ISO 34504:2024, 4.4.4.5 (related: direction — crossing; ISO describes the direction relative to the subject vehicle)"
     aliases:
-      - "Cross (non-vehicle)"
-    slot_uri: openlabel_v2:MotionCross
+      - "MotionCross"
+      - "Cross"
+    slot_uri: openlabel_v2:MotionNonVehicleCross
     range: boolean
 
   MotionNonVehicleWait:
     description: Wait (non-vehicle actor).
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.2 d)"
+      - "ISO 34504:2024, 4.4.4.2 a) (related: Longitudinal action — standing still, applies to every dynamic entity)"
     aliases:
       - "Wait"
     slot_uri: openlabel_v2:MotionNonVehicleWait
@@ -1492,13 +1682,14 @@ slots:
   # ---------------------------------------------------------------------------
   # Manoeuvre flags — non-vehicle absolute operational manoeuvres (BSI Flex 1891, 5.4.2.4.3)
   # ---------------------------------------------------------------------------
-  MotionWalk:
+  MotionNonVehicleWalk:
     description: Walk or slow speed (under 4 km/h).
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.3 a)"
     aliases:
+      - "MotionWalk"
       - "Walk"
-    slot_uri: openlabel_v2:MotionWalk
+    slot_uri: openlabel_v2:MotionNonVehicleWalk
     range: boolean
 
   MotionNonVehicleJog:
@@ -1510,22 +1701,33 @@ slots:
     slot_uri: openlabel_v2:MotionNonVehicleJog
     range: boolean
 
-  MotionRun:
+  MotionNonVehicleRun:
     description: Run or fast speed (over 6 km/h).
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.3 c)"
     aliases:
+      - "MotionRun"
       - "Run"
-    slot_uri: openlabel_v2:MotionRun
+    slot_uri: openlabel_v2:MotionNonVehicleRun
     range: boolean
 
-  MotionSlide:
+  MotionNonVehicleSlide:
     description: Slide; unintentional movement such as tripping, falling or skidding.
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.3 d)"
     aliases:
+      - "MotionSlide"
       - "Slide"
-    slot_uri: openlabel_v2:MotionSlide
+    slot_uri: openlabel_v2:MotionNonVehicleSlide
+    range: boolean
+
+  MotionNonVehicleJump:
+    description: Jump (non-vehicle actor).
+    comments:
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.4.3 e)"
+    aliases:
+      - "Jump"
+    slot_uri: openlabel_v2:MotionNonVehicleJump
     range: boolean
 
   # ---------------------------------------------------------------------------
@@ -1534,8 +1736,8 @@ slots:
   MotionOvertake:
     description: Overtake; the subject vehicle moves from behind to in front of another actor in the same lane.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.3.2"
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — changing lane) and 4.4.4.5 a), b) (longitudinal / lateral position); partial correspondence"
     aliases:
       - "Overtake"
     slot_uri: openlabel_v2:MotionOvertake
@@ -1544,8 +1746,8 @@ slots:
   MotionCutIn:
     description: Cut-in; the subject vehicle moves in front of another actor by a lane change.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.3.3"
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — changing lane) and 4.4.4.5 a), b) (longitudinal / lateral position); partial correspondence"
     aliases:
       - "Cut-in"
     slot_uri: openlabel_v2:MotionCutIn
@@ -1554,8 +1756,8 @@ slots:
   MotionCutOut:
     description: Cut-out; the subject vehicle changes lane to move away from an actor it is in front of.
     comments:
-      - "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.3.4"
+      - "ISO 34504:2024, 4.4.4.3 (Lateral action — changing lane) and 4.4.4.5 a), b) (longitudinal / lateral position); partial correspondence"
     aliases:
       - "Cut-out"
     slot_uri: openlabel_v2:MotionCutOut
@@ -1574,6 +1776,7 @@ slots:
     description: Yield; the subject vehicle stops and waits in reaction to another actor or road feature.
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.4.3.6"
+      - "ISO 34504:2024, 4.4.4.6 (related: role — yielding; the other entity is prioritized)"
     aliases:
       - "Yield"
     slot_uri: openlabel_v2:MotionYield
@@ -1589,59 +1792,47 @@ slots:
     range: boolean
 
   # ---------------------------------------------------------------------------
-  # Behaviour value slots (decimal measurements)
+  # Behaviour value slots (decimal measurements; extensions of this schema)
   # ---------------------------------------------------------------------------
   motionAccelerateEgoValue:
-    description: Rate of acceleration of the ego vehicle (m/s²).
+    description: Rate of acceleration of the ego vehicle in metres per second squared.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating, quantification)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.2"
-    aliases:
-      - "Rate of acceleration (ms-2)"
     notes:
-      - "Quantification of the manoeuvre is an extension of the internal ontology; BSI Flex 1891 defines the manoeuvre only."
+      - "Extension of this schema: neither BSI Flex 1891 nor ISO 34504:2024 quantifies the manoeuvre."
     slot_uri: openlabel_v2:motionAccelerateEgoValue
     any_of:
       - range: decimal
       - range: QuantitativeValue
 
   motionAccelerateTrafficAgentValue:
-    description: Rate of acceleration of a traffic agent (m/s²).
+    description: Rate of acceleration of a traffic agent in metres per second squared.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating, quantification)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.2"
-    aliases:
-      - "Rate of acceleration (ms-2)"
     notes:
-      - "Quantification of the manoeuvre is an extension of the internal ontology; BSI Flex 1891 defines the manoeuvre only."
+      - "Extension of this schema: neither BSI Flex 1891 nor ISO 34504:2024 quantifies the manoeuvre."
     slot_uri: openlabel_v2:motionAccelerateTrafficAgentValue
     any_of:
       - range: decimal
       - range: QuantitativeValue
 
   motionDecelerateValue:
-    description: Rate of deceleration (m/s²).
+    description: Rate of deceleration in metres per second squared.
     comments:
-      - "ISO 34504:2023, 4.4.4.2 (Longitudinal action — decelerating, quantification)"
       - "BSI Flex 1891 v1.0:2025-01, 5.4.2.3.3"
-    aliases:
-      - "Rate of deceleration (ms-2)"
     notes:
-      - "Quantification of the manoeuvre is an extension of the internal ontology; BSI Flex 1891 defines the manoeuvre only."
+      - "Extension of this schema: neither BSI Flex 1891 nor ISO 34504:2024 quantifies the manoeuvre."
     slot_uri: openlabel_v2:motionDecelerateValue
     any_of:
       - range: decimal
       - range: QuantitativeValue
 
   motionDriveValue:
-    description: Speed (km/h).
+    description: Absolute speed of the vehicle while driving in-lane, in kilometres per hour.
     comments:
-      - "ISO 34504:2023, 4.4.4.5 (State or initial state — relative speed)"
-      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.2"
-    aliases:
-      - "Speed (km/h)"
+      - "BSI Flex 1891 v1.0:2025-01, 5.4.2.2.2 (drive in-lane)"
     notes:
-      - "Quantification of the manoeuvre is an extension of the internal ontology; BSI Flex 1891 defines the manoeuvre only."
+      - "Extension of this schema: BSI Flex 1891 defines drive in-lane without a speed. ISO 34504:2024, 4.4.4.5 d) relative speed is categorical and relative to the subject vehicle, so it is not an equivalent."
     slot_uri: openlabel_v2:motionDriveValue
     any_of:
       - range: decimal
@@ -1660,7 +1851,7 @@ slots:
       - "Communication"
     notes:
       - "v1 label: \"Communication\" (PAS 1883:2020, Section 5.3.4.a)."
-      - "Multivalued so that type, technology and link attributes can be combined (e.g. CommunicationV2v + CommunicationTechnologyCellular)."
+      - "Multivalued so that type, technology and link attributes can be combined (e.g. CommunicationV2V + CommunicationTechnologyCellular)."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ConnectivityCommunication
@@ -1683,8 +1874,6 @@ slots:
     description: Type of real-time kinematic (RTK) correction service.
     comments:
       - "ISO 34503:2023, 10.5 c)"
-    aliases:
-      - "RTK correction"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ConnectivityRTKCorrection
@@ -1703,10 +1892,30 @@ slots:
     slot_uri: openlabel_v2:DrivableAreaEdge
     range: DrivableAreaEdgeEnum
     multivalued: true
+  DrivableAreaSpeedLimit:
+    description: Presence of a specified speed limit for the drivable area type.
+    comments:
+      - "ISO 34503:2023, 9.3.2"
+    notes:
+      - "ISO 34503:2023, 9.3.2: each drivable area type should have associated speed limit(s). The lane speed limit (9.3.4 e)) is LaneSpecificationSpeedLimit."
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:DrivableAreaSpeedLimit
+    range: boolean
+  drivableAreaSpeedLimitValue:
+    description: Speed limit of the drivable area type in kilometres per hour.
+    comments:
+      - "ISO 34503:2023, 9.3.2"
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:drivableAreaSpeedLimitValue
+    any_of:
+      - range: decimal
+      - range: QuantitativeValue
   DrivableAreaSurfaceCondition:
     description: Type of drivable area surface condition.
     comments:
-      - "ISO 34503:2023, 9.3.7"
+      - "ISO 34503:2023, 9.3.7 c)"
     aliases:
       - "Road surface condition"
     notes:
@@ -1718,7 +1927,7 @@ slots:
   DrivableAreaSurfaceFeature:
     description: Type of drivable area surface feature.
     comments:
-      - "ISO 34503:2023, 9.3.7"
+      - "ISO 34503:2023, 9.3.7 b)"
     aliases:
       - "Road surface feature"
     notes:
@@ -1730,7 +1939,7 @@ slots:
   DrivableAreaSurfaceType:
     description: Type of drivable area surface.
     comments:
-      - "ISO 34503:2023, 9.3.7"
+      - "ISO 34503:2023, 9.3.7 a)"
     aliases:
       - "Road surface type"
     notes:
@@ -1754,7 +1963,7 @@ slots:
   EnvironmentParticulates:
     description: Type of particulates present in the environment.
     comments:
-      - "ISO 34503:2023, 10.3"
+      - "ISO 34503:2023, 10.3 a)"
     aliases:
       - "Particulates (obscuration by nonPrecipitating water droplets and other particulates)"
     notes:
@@ -1766,7 +1975,7 @@ slots:
   GeometryTransverse:
     description: Type of transverse geometry.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 b)"
     aliases:
       - "Transverse plane"
     notes:
@@ -1794,7 +2003,8 @@ slots:
     aliases:
       - "Natural illumination"
     notes:
-      - "Replaces the former IlluminationLowLight slot. IlluminationLowLight is now a value of this slot, alongside IlluminationDay and LowLightNight."
+      - "Replaces the former IlluminationLowLight slot. The low-ambient lighting condition is now the value IlluminationLowAmbient, alongside IlluminationDaytime and IlluminationNightTime."
+      - "Sun position (DaySunPosition) applies to daytime only (ISO 34503:2023, 10.4 a) 1)); a rule enforcing this is a follow-up."
       - "v1 label of the former slot: \"Night or lowAmbient lighting condition\" (PAS 1883:2020, Section 5.3.3.b)."
     see_also:
       - https://www.iso.org/standard/78952.html
@@ -1827,7 +2037,7 @@ slots:
   LaneSpecificationTravelDirection:
     description: Direction of travel.
     comments:
-      - "ISO 34503:2023, 9.3.4"
+      - "ISO 34503:2023, 9.3.4 d)"
     aliases:
       - "Direction of travel"
     notes:
@@ -1839,7 +2049,7 @@ slots:
   LaneSpecificationType:
     description: Type of lane.
     comments:
-      - "ISO 34503:2023, 9.3.4"
+      - "ISO 34503:2023, 9.3.4 c)"
     aliases:
       - "Lane type"
     notes:
@@ -1876,7 +2086,7 @@ slots:
   ScenerySpecialStructure:
     description: Type of special structure present in the scenery.
     comments:
-      - "ISO 34503:2023, 9.6"
+      - "ISO 34503:2023, 9.6 a)"
     aliases:
       - "Special structures"
     notes:
@@ -1889,8 +2099,6 @@ slots:
     description: How the special structure is used by the vehicle (driving on or under it).
     comments:
       - "ISO 34503:2023, 9.6 c)"
-    aliases:
-      - "Usage"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SpecialStructuresUsage
@@ -1900,8 +2108,6 @@ slots:
     description: Presence of a specified special structure height.
     comments:
       - "ISO 34503:2023, 9.6 b)"
-    aliases:
-      - "Height"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SpecialStructuresDimensionHeight
@@ -1910,8 +2116,6 @@ slots:
     description: Presence of a specified special structure length.
     comments:
       - "ISO 34503:2023, 9.6 b)"
-    aliases:
-      - "Length"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SpecialStructuresDimensionLength
@@ -1920,8 +2124,6 @@ slots:
     description: Presence of a specified special structure shoulder width.
     comments:
       - "ISO 34503:2023, 9.6 b)"
-    aliases:
-      - "Shoulder width"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SpecialStructuresDimensionShoulderWidth
@@ -1930,51 +2132,49 @@ slots:
     description: Presence of a specified special structure width.
     comments:
       - "ISO 34503:2023, 9.6 b)"
-    aliases:
-      - "Width"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SpecialStructuresDimensionWidth
     range: boolean
-  DimensionHeight:
+  specialStructuresDimensionHeightValue:
     description: Special structure height in metres.
     comments:
       - "ISO 34503:2023, 9.6 b)"
     aliases:
-      - "Dimension height (m)"
+      - "DimensionHeight"
     see_also:
       - https://www.iso.org/standard/78952.html
-    slot_uri: openlabel_v2:DimensionHeight
+    slot_uri: openlabel_v2:specialStructuresDimensionHeightValue
     range: decimal
-  DimensionLength:
+  specialStructuresDimensionLengthValue:
     description: Special structure length in metres.
     comments:
       - "ISO 34503:2023, 9.6 b)"
     aliases:
-      - "Dimension length (m)"
+      - "DimensionLength"
     see_also:
       - https://www.iso.org/standard/78952.html
-    slot_uri: openlabel_v2:DimensionLength
+    slot_uri: openlabel_v2:specialStructuresDimensionLengthValue
     range: decimal
-  DimensionShoulderWidth:
+  specialStructuresDimensionShoulderWidthValue:
     description: Special structure shoulder width in metres.
     comments:
       - "ISO 34503:2023, 9.6 b)"
     aliases:
-      - "Dimension shoulder width (m)"
+      - "DimensionShoulderWidth"
     see_also:
       - https://www.iso.org/standard/78952.html
-    slot_uri: openlabel_v2:DimensionShoulderWidth
+    slot_uri: openlabel_v2:specialStructuresDimensionShoulderWidthValue
     range: decimal
-  DimensionWidth:
+  specialStructuresDimensionWidthValue:
     description: Special structure width in metres.
     comments:
       - "ISO 34503:2023, 9.6 b)"
     aliases:
-      - "Dimension width (m)"
+      - "DimensionWidth"
     see_also:
       - https://www.iso.org/standard/78952.html
-    slot_uri: openlabel_v2:DimensionWidth
+    slot_uri: openlabel_v2:specialStructuresDimensionWidthValue
     range: decimal
   SceneryTemporaryStructure:
     description: Type of temporary drivable area structure present in the scenery.
@@ -1991,11 +2191,12 @@ slots:
   SceneryZone:
     description: Type of zone.
     comments:
-      - "ISO 34503:2023, 9.2"
+      - "ISO 34503:2023, 9.2 a) (geo-fenced areas), b) (zone type) and c) (regions or states)"
     aliases:
       - "Zones"
     notes:
       - "v1 label: \"Zones\" (PAS 1883:2020, Section 5.2.1.a)."
+      - "One enum holds the values of 9.2 a), b) and c); each value cites its own sub-item."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SceneryZone
@@ -2003,7 +2204,7 @@ slots:
   SignsInformation:
     description: Type of information sign.
     comments:
-      - "ISO 34503:2023, 9.3.5"
+      - "ISO 34503:2023, 9.3.5 a)"
     aliases:
       - "Information signs"
     notes:
@@ -2015,7 +2216,7 @@ slots:
   SignsRegulatory:
     description: Type of regulatory sign.
     comments:
-      - "ISO 34503:2023, 9.3.5"
+      - "ISO 34503:2023, 9.3.5 a)"
     aliases:
       - "Regulatory signs"
     notes:
@@ -2027,7 +2228,7 @@ slots:
   SignsWarning:
     description: Type of warning sign.
     comments:
-      - "ISO 34503:2023, 9.3.5"
+      - "ISO 34503:2023, 9.3.5 a)"
     aliases:
       - "Warning signs"
     notes:
@@ -2040,8 +2241,6 @@ slots:
     description: Sign feature (fixed or movable).
     comments:
       - "ISO 34503:2023, 9.3.5 b)"
-    aliases:
-      - "Sign feature"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:SignFeature
@@ -2074,7 +2273,7 @@ slots:
   HorizontalCurves:
     description: Presence of curved roadway geometry.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 a) 2) (horizontal plane — curves)"
     aliases:
       - "Curves"
     notes:
@@ -2086,7 +2285,7 @@ slots:
   HorizontalStraights:
     description: Presence of straight roadway geometry.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 a) 1) (horizontal plane — straight lines)"
     aliases:
       - "Straight lines"
     notes:
@@ -2110,7 +2309,7 @@ slots:
   LaneSpecificationDimensions:
     description: Presence of specified lane dimensions.
     comments:
-      - "ISO 34503:2023, 9.3.4"
+      - "ISO 34503:2023, 9.3.4 a)"
     aliases:
       - "Lane dimensions"
     notes:
@@ -2149,36 +2348,42 @@ slots:
     description: Presence of a specified lane speed limit.
     comments:
       - "ISO 34503:2023, 9.3.4 e)"
-    aliases:
-      - "Speed limit"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:LaneSpecificationSpeedLimit
     range: boolean
-  SpeedLimit:
+  laneSpecificationSpeedLimitValue:
     description: Lane speed limit in kilometres per hour.
     comments:
       - "ISO 34503:2023, 9.3.4 e)"
     aliases:
-      - "Speed Limit (km/h)"
+      - "SpeedLimit"
     see_also:
       - https://www.iso.org/standard/78952.html
-    slot_uri: openlabel_v2:SpeedLimit
+    slot_uri: openlabel_v2:laneSpecificationSpeedLimitValue
     range: decimal
   LaneSpecificationUsage:
     description: Presence of a specified lane usage.
     comments:
       - "ISO 34503:2023, 9.3.4 f)"
-    aliases:
-      - "Lane usage"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:LaneSpecificationUsage
     range: boolean
+  laneSpecificationUsageValue:
+    description: Description of the lane usage.
+    comments:
+      - "ISO 34503:2023, 9.3.4 f)"
+    notes:
+      - "ISO 34503:2023 lists lane usage as an attribute without defining its values, so the value is free text stated by the specifier."
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:laneSpecificationUsageValue
+    range: string
   LongitudinalDownSlope:
     description: Presence of a downhill gradient.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 c) 2. (longitudinal plane — down-slope)"
     aliases:
       - "Dow-slope (negativeGradient)"
     notes:
@@ -2190,7 +2395,7 @@ slots:
   LongitudinalLevelPlane:
     description: Presence of a level longitudinal plane.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 c) 3. (longitudinal plane — level plane)"
     aliases:
       - "Level plane"
     notes:
@@ -2202,7 +2407,7 @@ slots:
   LongitudinalUpSlope:
     description: Presence of an uphill gradient.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 c) 1. (longitudinal plane — up-slope)"
     aliases:
       - "Up-slope (positive gradient)"
     notes:
@@ -2214,7 +2419,7 @@ slots:
   longitudinalUpSlopeValue:
     description: Upward gradient as a percentage.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 c) 1."
     notes:
       - "v1 description: \"Gradient (%)\" (PAS 1883:2020, Section 5.2.3.3.i)."
     see_also:
@@ -2225,8 +2430,6 @@ slots:
     description: Presence of blowing debris particulates.
     comments:
       - "ISO 34503:2023, 10.3 a)"
-    aliases:
-      - "Blowing debris"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ParticulatesBlowingDebris
@@ -2236,7 +2439,6 @@ slots:
     comments:
       - "ISO 34503:2023, 10.3 a)"
     aliases:
-      - "Dust"
       - "Sand and dust"
     notes:
       - "v1 label: \"Sand and dust\" (PAS 1883:2020, Section 5.3.2.c). ISO 34503:2023 lists sand and dust separately; sand is ParticulatesSand."
@@ -2247,51 +2449,59 @@ slots:
   ParticulatesInsectSwarms:
     description: Presence of insect swarms.
     comments:
-      - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 10.3)"
-    aliases:
-      - "Insect swarms"
+      - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 10.3 a))"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ParticulatesInsectSwarms
     range: boolean
   ParticulatesIntensity:
-    description: Particulates intensity (mm/h).
+    description: Presence of a specified particulates intensity.
     comments:
       - "ISO 34503:2023, 10.3 b)"
-    aliases:
-      - "Particulates intensity (mm/h)"
-    notes:
-      - "In the internal ontology ParticulatesIntensity is both a class and a decimal datatype property; modelled here as a single decimal slot."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ParticulatesIntensity
+    range: boolean
+  particulatesIntensityValue:
+    description: Intensity of the particulates.
+    comments:
+      - "ISO 34503:2023, 10.3 b)"
+    notes:
+      - "Previously the decimal slot ParticulatesIntensity (mm/h). ISO 34503:2023 defines no unit for particulates intensity, so the precipitation unit mm/h was dropped; the specifier states the unit. The value is not tied to a particulate type (see GAP_ANALYSIS.md)."
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:particulatesIntensityValue
     range: decimal
   ParticulatesSand:
     description: Presence of sand particulates.
     comments:
       - "ISO 34503:2023, 10.3 a)"
-    aliases:
-      - "Sand"
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ParticulatesSand
     range: boolean
   ParticulatesSize:
-    description: Particulates size.
+    description: Presence of a specified particulates size.
     comments:
       - "ISO 34503:2023, 10.3 c)"
-    aliases:
-      - "Size"
-    notes:
-      - "In the internal ontology ParticulatesSize is both a class and a decimal datatype property; modelled here as a single decimal slot."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:ParticulatesSize
+    range: boolean
+  particulatesSizeValue:
+    description: Size of the particulates.
+    comments:
+      - "ISO 34503:2023, 10.3 c)"
+    notes:
+      - "Previously the decimal slot ParticulatesSize. ISO 34503:2023 defines no unit for particulates size; the specifier states the unit. The value is not tied to a particulate type (see GAP_ANALYSIS.md)."
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:particulatesSizeValue
     range: decimal
   ParticulatesPollution:
     description: Presence of smoke or pollution particulates.
     comments:
-      - "ISO 34503:2023, 10.3"
+      - "ISO 34503:2023, 10.3 a)"
     aliases:
       - "Smoke and pollution"
     notes:
@@ -2303,7 +2513,7 @@ slots:
   ParticulatesVolcanic:
     description: Presence of volcanic ash particulates.
     comments:
-      - "ISO 34503:2023, 10.3"
+      - "ISO 34503:2023, 10.3 a)"
     aliases:
       - "Volcanic ash"
     notes:
@@ -2315,7 +2525,7 @@ slots:
   ParticulatesWater:
     description: Presence of non-precipitating water droplets or ice crystals.
     comments:
-      - "ISO 34503:2023, 10.3"
+      - "ISO 34503:2023, 10.3 a)"
     aliases:
       - "Non-precipitating water droplets or ice crystals (i.e. mist/fog)"
     notes:
@@ -2327,13 +2537,22 @@ slots:
   particulatesWaterValue:
     description: Meteorological optical range in metres.
     comments:
-      - "ISO 34503:2023, 10.3"
+      - "ISO 34503:2023, 10.3 (meteorological optical range)"
     notes:
       - "v1 description: \"Meteorological Optical Range (MOR) (m)\" (PAS 1883:2020, Section 5.3.2.b)."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:particulatesWaterValue
     range: decimal
+  ParticulatesWaterSpray:
+    description: Presence of water spray particulates.
+    comments:
+      - "ISO 34503:2023, 10.3 a)"
+      - "ISO 34504:2024, 4.4.6.2 e)"
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:ParticulatesWaterSpray
+    range: boolean
   SubjectVehicleSpeed:
     description: Presence of a specified subject vehicle speed.
     comments:
@@ -2349,7 +2568,7 @@ slots:
   TrafficAgentDensity:
     description: Presence of a specified traffic agent density.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 i)"
     aliases:
       - "Density of agents"
     notes:
@@ -2361,7 +2580,7 @@ slots:
   TrafficAgentType:
     description: Presence of a specified traffic agent type.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 a)"
     aliases:
       - "Agent type"
     notes:
@@ -2373,7 +2592,7 @@ slots:
   TrafficFlowRate:
     description: Presence of a specified traffic flow rate.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 iii)"
     aliases:
       - "Flow rate"
     notes:
@@ -2397,7 +2616,7 @@ slots:
   TrafficVolume:
     description: Presence of a specified traffic volume.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 ii)"
     aliases:
       - "Volume of traffic"
     notes:
@@ -2406,6 +2625,26 @@ slots:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:TrafficVolume
     range: boolean
+  WeatherAmbientAirTemperature:
+    description: Presence of a specified ambient air temperature.
+    comments:
+      - "ISO 34503:2023, 10.2.2"
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:WeatherAmbientAirTemperature
+    range: boolean
+  weatherAmbientAirTemperatureValue:
+    description: Ambient air temperature in degrees Celsius.
+    comments:
+      - "ISO 34503:2023, 10.2.2"
+    notes:
+      - "ISO 34503:2023, 10.2.2 allows °C or °F; this schema uses °C."
+    see_also:
+      - https://www.iso.org/standard/78952.html
+    slot_uri: openlabel_v2:weatherAmbientAirTemperatureValue
+    any_of:
+      - range: decimal
+      - range: QuantitativeValue
   WeatherRain:
     description: Presence of rainfall.
     comments:
@@ -2455,7 +2694,7 @@ slots:
   horizontalCurvesValue:
     description: Curve radius in metres.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 a) 2)"
     notes:
       - "v1 description: \"Curve radius (m)\" (PAS 1883:2020, Section 5.2.3.3)."
     see_also:
@@ -2475,7 +2714,7 @@ slots:
   laneSpecificationDimensionsValue:
     description: Lane width in metres.
     comments:
-      - "ISO 34503:2023, 9.3.4"
+      - "ISO 34503:2023, 9.3.4 a)"
     notes:
       - "v1 description: \"Lane width (m)\" (PAS 1883:2020, Section 5.2.3.4.a)."
     see_also:
@@ -2502,7 +2741,7 @@ slots:
   longitudinalDownSlopeValue:
     description: Downward gradient as a percentage.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 c) 2."
     notes:
       - "v1 description: \"Gradient (%)\" (PAS 1883:2020, Section 5.2.3.3.ii)."
     see_also:
@@ -2524,15 +2763,15 @@ slots:
       - range: QuantitativeValue
 
   trafficAgentDensityValue:
-    description: Traffic agent density in vehicles per kilometre.
+    description: Traffic agent density in agents per kilometre.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 i)"
     notes:
       - "v1 description: \"Density (vehicles/km)\" (PAS 1883:2020, Section 5.4.a.1)."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:trafficAgentDensityValue
-    range: integer
+    range: decimal
     minimum_value: 0
   trafficAgentTypeValue:
     description: Types of traffic agents present.
@@ -2556,9 +2795,9 @@ slots:
     range: TrafficSpecialVehicleEnum
     multivalued: true
   trafficFlowRateValue:
-    description: Traffic flow rate in vehicles per hour.
+    description: Traffic flow rate in agents per hour.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 iii)"
     notes:
       - "v1 description: \"Rate (vehicles/h)\" (PAS 1883:2020, Section 5.4.a.3)."
     see_also:
@@ -2567,11 +2806,13 @@ slots:
     range: integer
     minimum_value: 0
   trafficVolumeValue:
-    description: Traffic volume in vehicle kilometres.
+    description: >-
+      Number of traffic agents passing a reference point during a specified
+      period of time; the period is stated by the specifier.
     comments:
-      - "ISO 34503:2023, 11.1"
+      - "ISO 34503:2023, 11.1 ii)"
     notes:
-      - "v1 description: \"Volume (vehicle km)\" (PAS 1883:2020, Section 5.4.a.2)."
+      - "v1 description: \"Volume (vehicle km)\" (PAS 1883:2020, Section 5.4.a.2). ISO 34503:2023, 11.1 defines volume as the number of agents passing a reference point for a specified period of time."
     see_also:
       - https://www.iso.org/standard/78952.html
     slot_uri: openlabel_v2:trafficVolumeValue
@@ -2653,7 +2894,7 @@ enums:
     comments:
       - "BSI Flex 1891 v1.0:2025-01, 5.2"
     notes:
-      - "Replaces BehaviourCommunicationEnum. Former values map as: CommunicationHorn, CommunicationHeadlightFlash, CommunicationSignalHazard → ExternalWarningSignalling; CommunicationSignalLeft, CommunicationSignalRight, CommunicationSignalSlowing, CommunicationWave → ExternalIntentSignalling; CommunicationSignalEmergency → ExternalEmergencySignalling."
+      - "Replaces BehaviourCommunicationEnum. Former values map as (not lossless, see GAP_ANALYSIS.md): CommunicationHorn, CommunicationHeadlightFlash, CommunicationSignalHazard → ExternalWarningSignalling; CommunicationSignalLeft, CommunicationSignalRight, CommunicationSignalSlowing, CommunicationWave → ExternalIntentSignalling; CommunicationSignalEmergency → ExternalEmergencySignalling."
     permissible_values:
       ExternalSignalling:
         description: External signalling; indicates the actor's state or intent to other actors in its vicinity.
@@ -2734,9 +2975,13 @@ enums:
         meaning: openlabel_v2:EdgeBurningMaterials
       EdgeLineMarkers:
         description: Line markers.
+        comments:
+          - "ISO 34503:2023, 9.3.6 a)"
         meaning: openlabel_v2:EdgeLineMarkers
       EdgeNone:
         description: None.
+        comments:
+          - "ISO 34503:2023, 9.3.6 f)"
         meaning: openlabel_v2:EdgeNone
       EdgeSheerDrop:
         description: Sheer drop.
@@ -2745,21 +2990,33 @@ enums:
         meaning: openlabel_v2:EdgeSheerDrop
       EdgeShoulder:
         description: Shoulder.
+        comments:
+          - "ISO 34503:2023, 9.3.6 b)"
         meaning: openlabel_v2:EdgeShoulder
       EdgeShoulderGrass:
         description: Shoulder (grass).
+        comments:
+          - "ISO 34503:2023, 9.3.6 b) 2)"
         meaning: openlabel_v2:EdgeShoulderGrass
       EdgeShoulderPavedOrGravel:
         description: Shoulder (paved or gravel).
+        comments:
+          - "ISO 34503:2023, 9.3.6 b) 1)"
         meaning: openlabel_v2:EdgeShoulderPavedOrGravel
       EdgeSnowbanks:
         description: Snowbanks.
+        comments:
+          - "ISO 34503:2023, 9.3.6 c)"
         meaning: openlabel_v2:EdgeSnowbanks
       EdgeSolidBarriers:
         description: Solid barriers (e.g. grating, rails, curb, cones).
+        comments:
+          - "ISO 34503:2023, 9.3.6 d)"
         meaning: openlabel_v2:EdgeSolidBarriers
       EdgeTemporaryLineMarkers:
         description: Temporary line markers.
+        comments:
+          - "ISO 34503:2023, 9.3.6 e)"
         meaning: openlabel_v2:EdgeTemporaryLineMarkers
       EdgeWaterOnRoadside:
         description: Water on the roadside.
@@ -2773,7 +3030,7 @@ enums:
   GeometryTransverseEnum:
     description: Types of transverse geometry.
     comments:
-      - "ISO 34503:2023, 9.3.3"
+      - "ISO 34503:2023, 9.3.3 b)"
     aliases:
       - "Transverse plane"
     notes:
@@ -2781,21 +3038,33 @@ enums:
     permissible_values:
       TransverseBarriers:
         description: Barriers on edges.
+        comments:
+          - "ISO 34503:2023, 9.3.3 b) ii)"
         meaning: openlabel_v2:TransverseBarriers
       TransverseDivided:
         description: Divided.
+        comments:
+          - "ISO 34503:2023, 9.3.3 b) i)"
         meaning: openlabel_v2:TransverseDivided
       TransverseLanesTogether:
         description: Types of lanes together.
+        comments:
+          - "ISO 34503:2023, 9.3.3 b) v)"
         meaning: openlabel_v2:TransverseLanesTogether
       TransversePavements:
         description: Pavements.
+        comments:
+          - "ISO 34503:2023, 9.3.3 b) i)"
         meaning: openlabel_v2:TransversePavements
       TransverseSuperelevationBanking:
         description: Superelevation / banking.
+        comments:
+          - "ISO 34503:2023, 9.3.3 b) vi)"
         meaning: openlabel_v2:TransverseSuperelevationBanking
       TransverseUndivided:
         description: Undivided.
+        comments:
+          - "ISO 34503:2023, 9.3.3 b) i)"
         meaning: openlabel_v2:TransverseUndivided
 
   # ---------------------------------------------------------------------------
@@ -2805,20 +3074,28 @@ enums:
     description: Types of lane marking.
     comments:
       - "ISO 34503:2023, 9.3.4 b)"
-    aliases:
-      - "Lane marking"
     permissible_values:
       BlurredLaneMarking:
         description: Blurred lane marking.
+        comments:
+          - "ISO 34503:2023, 9.3.4 b)"
         meaning: openlabel_v2:BlurredLaneMarking
       ClearLaneMarking:
         description: Clear lane marking.
+        comments:
+          - "ISO 34503:2023, 9.3.4 b)"
         meaning: openlabel_v2:ClearLaneMarking
-      LaneMarkingNoLine:
+      NoLaneMarking:
         description: No lane marking.
-        meaning: openlabel_v2:LaneMarkingNoLine
+        comments:
+          - "ISO 34503:2023, 9.3.4 b)"
+        aliases:
+          - "LaneMarkingNoLine"
+        meaning: openlabel_v2:NoLaneMarking
       TemporaryLaneMarking:
         description: Temporary lane marking.
+        comments:
+          - "ISO 34503:2023, 9.3.4 b)"
         meaning: openlabel_v2:TemporaryLaneMarking
 
   # ---------------------------------------------------------------------------
@@ -2827,7 +3104,7 @@ enums:
   LaneSpecificationTravelDirectionEnum:
     description: Directions of travel.
     comments:
-      - "ISO 34503:2023, 9.3.4"
+      - "ISO 34503:2023, 9.3.4 d)"
     aliases:
       - "Direction of travel"
     notes:
@@ -2835,9 +3112,13 @@ enums:
     permissible_values:
       TravelDirectionLeft:
         description: Left.
+        comments:
+          - "ISO 34503:2023, 9.3.4 d)"
         meaning: openlabel_v2:TravelDirectionLeft
       TravelDirectionRight:
         description: Right.
+        comments:
+          - "ISO 34503:2023, 9.3.4 d)"
         meaning: openlabel_v2:TravelDirectionRight
 
   # ---------------------------------------------------------------------------
@@ -2846,7 +3127,7 @@ enums:
   LaneSpecificationTypeEnum:
     description: Types of lanes.
     comments:
-      - "ISO 34503:2023, 9.3.4"
+      - "ISO 34503:2023, 9.3.4 c)"
     aliases:
       - "Lane type"
     notes:
@@ -2854,21 +3135,38 @@ enums:
     permissible_values:
       LaneTypeBus:
         description: Bus lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
         meaning: openlabel_v2:LaneTypeBus
       LaneTypeCycle:
         description: Cycle lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
         meaning: openlabel_v2:LaneTypeCycle
       LaneTypeEmergency:
         description: Emergency lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
         meaning: openlabel_v2:LaneTypeEmergency
       LaneTypeSpecial:
         description: Special purpose lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
         meaning: openlabel_v2:LaneTypeSpecial
+      LaneTypeShared:
+        description: Shared lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
+        meaning: openlabel_v2:LaneTypeShared
       LaneTypeTraffic:
         description: Traffic lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
         meaning: openlabel_v2:LaneTypeTraffic
       LaneTypeTram:
         description: Tram lane.
+        comments:
+          - "ISO 34503:2023, 9.3.4 c)"
         meaning: openlabel_v2:LaneTypeTram
 
   # ---------------------------------------------------------------------------
@@ -2877,7 +3175,7 @@ enums:
   SignsInformationEnum:
     description: Types of information signs.
     comments:
-      - "ISO 34503:2023, 9.3.5"
+      - "ISO 34503:2023, 9.3.5 a)"
     aliases:
       - "Information signs"
     notes:
@@ -2885,21 +3183,33 @@ enums:
     permissible_values:
       InformationSignsUniform:
         description: Uniform messaging.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging)"
         meaning: openlabel_v2:InformationSignsUniform
       InformationSignsUniformFullTime:
         description: Uniform full-time.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging, full-time)"
         meaning: openlabel_v2:InformationSignsUniformFullTime
       InformationSignsUniformTemporary:
         description: Uniform temporary.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging, temporary)"
         meaning: openlabel_v2:InformationSignsUniformTemporary
       InformationSignsVariable:
         description: Variable messaging.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging)"
         meaning: openlabel_v2:InformationSignsVariable
       InformationSignsVariableFullTime:
         description: Variable full-time.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging, full-time)"
         meaning: openlabel_v2:InformationSignsVariableFullTime
       InformationSignsVariableTemporary:
         description: Variable temporary.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging, temporary)"
         meaning: openlabel_v2:InformationSignsVariableTemporary
 
   # ---------------------------------------------------------------------------
@@ -2908,7 +3218,7 @@ enums:
   SignsRegulatoryEnum:
     description: Types of regulatory signs.
     comments:
-      - "ISO 34503:2023, 9.3.5"
+      - "ISO 34503:2023, 9.3.5 a)"
     aliases:
       - "Regulatory signs"
     notes:
@@ -2916,21 +3226,33 @@ enums:
     permissible_values:
       RegulatorySignsUniform:
         description: Uniform messaging.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging)"
         meaning: openlabel_v2:RegulatorySignsUniform
       RegulatorySignsUniformFullTime:
         description: Uniform full-time.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging, full-time)"
         meaning: openlabel_v2:RegulatorySignsUniformFullTime
       RegulatorySignsUniformTemporary:
         description: Uniform temporary.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging, temporary)"
         meaning: openlabel_v2:RegulatorySignsUniformTemporary
       RegulatorySignsVariable:
         description: Variable messaging.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging)"
         meaning: openlabel_v2:RegulatorySignsVariable
       RegulatorySignsVariableFullTime:
         description: Variable full-time.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging, full-time)"
         meaning: openlabel_v2:RegulatorySignsVariableFullTime
       RegulatorySignsVariableTemporary:
         description: Variable temporary.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging, temporary)"
         meaning: openlabel_v2:RegulatorySignsVariableTemporary
 
   # ---------------------------------------------------------------------------
@@ -2939,7 +3261,7 @@ enums:
   SignsWarningEnum:
     description: Types of warning signs.
     comments:
-      - "ISO 34503:2023, 9.3.5"
+      - "ISO 34503:2023, 9.3.5 a)"
     aliases:
       - "Warning signs"
     notes:
@@ -2947,21 +3269,33 @@ enums:
     permissible_values:
       WarningSignsUniform:
         description: Uniform messaging.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging)"
         meaning: openlabel_v2:WarningSignsUniform
       WarningSignsUniformFullTime:
         description: Uniform full-time.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging, full-time)"
         meaning: openlabel_v2:WarningSignsUniformFullTime
       WarningSignsUniformTemporary:
         description: Uniform temporary.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (uniform messaging, temporary)"
         meaning: openlabel_v2:WarningSignsUniformTemporary
       WarningSignsVariable:
         description: Variable messaging.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging)"
         meaning: openlabel_v2:WarningSignsVariable
       WarningSignsVariableFullTime:
         description: Variable full-time.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging, full-time)"
         meaning: openlabel_v2:WarningSignsVariableFullTime
       WarningSignsVariableTemporary:
         description: Variable temporary.
+        comments:
+          - "ISO 34503:2023, 9.3.5 a) (variable messaging, temporary)"
         meaning: openlabel_v2:WarningSignsVariableTemporary
 
   # ---------------------------------------------------------------------------
@@ -2971,14 +3305,16 @@ enums:
     description: Sign features.
     comments:
       - "ISO 34503:2023, 9.3.5 b)"
-    aliases:
-      - "Sign feature"
     permissible_values:
       FixedSigns:
         description: Fixed signs.
+        comments:
+          - "ISO 34503:2023, 9.3.5 b)"
         meaning: openlabel_v2:FixedSigns
       MovableSigns:
         description: Movable signs.
+        comments:
+          - "ISO 34503:2023, 9.3.5 b)"
         meaning: openlabel_v2:MovableSigns
 
   # ---------------------------------------------------------------------------
@@ -2987,7 +3323,7 @@ enums:
   DrivableAreaSurfaceConditionEnum:
     description: Types of drivable area surface conditions.
     comments:
-      - "ISO 34503:2023, 9.3.7"
+      - "ISO 34503:2023, 9.3.7 c)"
     aliases:
       - "Road surface condition"
     notes:
@@ -2995,61 +3331,78 @@ enums:
     permissible_values:
       SurfaceConditionContamination:
         description: Surface contamination.
+        comments:
+          - "ISO 34503:2023, 9.3.7 c) 6)"
         meaning: openlabel_v2:SurfaceConditionContamination
-      ContaminationLava:
+      SurfaceConditionContaminationLava:
         description: Lava/burning liquid.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 surface contamination)"
-        meaning: openlabel_v2:ContaminationLava
-      ContaminationSandSilt:
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 6) surface contamination)"
+        aliases:
+          - "ContaminationLava"
+        meaning: openlabel_v2:SurfaceConditionContaminationLava
+      SurfaceConditionContaminationSandSilt:
         description: Sand/silt.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 surface contamination)"
-        meaning: openlabel_v2:ContaminationSandSilt
-      ContaminationSettledAsh:
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 6) surface contamination)"
+        aliases:
+          - "ContaminationSandSilt"
+        meaning: openlabel_v2:SurfaceConditionContaminationSandSilt
+      SurfaceConditionContaminationSettledAsh:
         description: Settled ash.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 surface contamination)"
-        meaning: openlabel_v2:ContaminationSettledAsh
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 6) surface contamination)"
+        aliases:
+          - "ContaminationSettledAsh"
+        meaning: openlabel_v2:SurfaceConditionContaminationSettledAsh
       SurfaceConditionFlooded:
         description: Flooded roadways.
+        comments:
+          - "ISO 34503:2023, 9.3.7 c) 2)"
         meaning: openlabel_v2:SurfaceConditionFlooded
-      FloodedFlowingWater:
+      SurfaceConditionFloodedFlowingWater:
         description: Flowing water.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 flooded)"
-        meaning: openlabel_v2:FloodedFlowingWater
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 2) flooded)"
+        aliases:
+          - "FloodedFlowingWater"
+        meaning: openlabel_v2:SurfaceConditionFloodedFlowingWater
       SurfaceConditionIcy:
         description: Icy.
+        comments:
+          - "ISO 34503:2023, 9.3.7 c) 1)"
         meaning: openlabel_v2:SurfaceConditionIcy
       SurfaceConditionIcyBlack:
         description: Black ice.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 icy)"
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 1) icy)"
         meaning: openlabel_v2:SurfaceConditionIcyBlack
       SurfaceConditionIcyPacked:
         description: Packed snow/ice.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 icy)"
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 1) icy)"
         meaning: openlabel_v2:SurfaceConditionIcyPacked
-      SurfaceConditionMirage:
-        description: Mirage effect on the drivable area surface.
-        notes:
-          - "PAS 1883:2020 legacy value; not listed in ISO 34503:2023."
-        meaning: openlabel_v2:SurfaceConditionMirage
       SurfaceConditionSnow:
         description: Snow on drivable area.
+        comments:
+          - "ISO 34503:2023, 9.3.7 c) 4)"
         meaning: openlabel_v2:SurfaceConditionSnow
       SurfaceConditionStandingWater:
         description: Standing water.
+        comments:
+          - "ISO 34503:2023, 9.3.7 c) 3)"
         meaning: openlabel_v2:SurfaceConditionStandingWater
-      StandingWaterStill:
+      SurfaceConditionStandingWaterStill:
         description: Still water.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 standing water)"
-        meaning: openlabel_v2:StandingWaterStill
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 c) 3) standing water)"
+        aliases:
+          - "StandingWaterStill"
+        meaning: openlabel_v2:SurfaceConditionStandingWaterStill
       SurfaceConditionWet:
         description: Wet road.
+        comments:
+          - "ISO 34503:2023, 9.3.7 c) 5)"
         meaning: openlabel_v2:SurfaceConditionWet
 
   # ---------------------------------------------------------------------------
@@ -3058,7 +3411,7 @@ enums:
   DrivableAreaSurfaceFeatureEnum:
     description: Types of drivable area surface features.
     comments:
-      - "ISO 34503:2023, 9.3.7"
+      - "ISO 34503:2023, 9.3.7 b)"
     aliases:
       - "Road surface feature"
     notes:
@@ -3066,36 +3419,56 @@ enums:
     permissible_values:
       SurfaceFeatureCrack:
         description: Cracks.
+        comments:
+          - "ISO 34503:2023, 9.3.7 b)"
         meaning: openlabel_v2:SurfaceFeatureCrack
-      SurfaceFeatureCut:
+      SurfaceFeatureCutRoadSurface:
         description: Cut road surface.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7)"
-        meaning: openlabel_v2:SurfaceFeatureCut
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 b))"
+        aliases:
+          - "SurfaceFeatureCut"
+        meaning: openlabel_v2:SurfaceFeatureCutRoadSurface
       SurfaceFeatureEarthquake:
         description: Earthquake induced road dislocation.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7)"
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 b))"
         meaning: openlabel_v2:SurfaceFeatureEarthquake
       SurfaceFeatureEarthquakeHorizontal:
         description: Earthquake induced horizontal road dislocation.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7)"
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 b))"
         meaning: openlabel_v2:SurfaceFeatureEarthquakeHorizontal
       SurfaceFeatureEarthquakeVertical:
         description: Earthquake induced vertical road dislocation.
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7)"
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 9.3.7 b))"
         meaning: openlabel_v2:SurfaceFeatureEarthquakeVertical
       SurfaceFeaturePothole:
         description: Potholes.
+        comments:
+          - "ISO 34503:2023, 9.3.7 b)"
         meaning: openlabel_v2:SurfaceFeaturePothole
       SurfaceFeatureRut:
         description: Ruts.
+        comments:
+          - "ISO 34503:2023, 9.3.7 b)"
         meaning: openlabel_v2:SurfaceFeatureRut
       SurfaceFeatureSwell:
         description: Swells.
+        comments:
+          - "ISO 34503:2023, 9.3.7 b)"
         meaning: openlabel_v2:SurfaceFeatureSwell
+      SurfaceFeatureArtificial:
+        description: Artificial surface features (e.g. speed bumps and intentional speed reduction obstacles).
+        comments:
+          - "ISO 34503:2023, 9.3.7 b)"
+        meaning: openlabel_v2:SurfaceFeatureArtificial
+      SurfaceFeatureSpeedBump:
+        description: Speed bump.
+        comments:
+          - "ISO 34503:2023, 9.3.7 b)"
+        meaning: openlabel_v2:SurfaceFeatureSpeedBump
 
   # ---------------------------------------------------------------------------
   # Drivable Area Surface Type
@@ -3108,26 +3481,59 @@ enums:
       - "Road surface type"
     notes:
       - "v1 label: \"Road surface type\" (PAS 1883:2020, Section 5.2.3.7.a). ISO 34503:2023 uses the term \"drivable area surface type\"."
-      - "The PAS 1883:2020 values SurfaceTypeLoose, SurfaceTypeSegmented and SurfaceTypeUniform were removed; ISO 34503:2023 lists the surface materials below instead."
+      - "The ISO 34503:2023 surface materials are listed together with the ISO 34504:2024, 4.4.5.7 surface types loose, segmented and uniform, which group them (see the notes of SurfaceTypeLoose, SurfaceTypeSegmented and SurfaceTypeUniform)."
     permissible_values:
       SurfaceTypeAsphalt:
         description: Asphalt.
+        comments:
+          - "ISO 34503:2023, 9.3.7 a)"
         meaning: openlabel_v2:SurfaceTypeAsphalt
       SurfaceTypeCementConcrete:
         description: Cement concrete.
+        comments:
+          - "ISO 34503:2023, 9.3.7 a)"
         meaning: openlabel_v2:SurfaceTypeCementConcrete
       SurfaceTypeCobblestone:
         description: Cobblestone.
+        comments:
+          - "ISO 34503:2023, 9.3.7 a)"
         meaning: openlabel_v2:SurfaceTypeCobblestone
       SurfaceTypeGraniteSetts:
         description: Granite setts.
+        comments:
+          - "ISO 34503:2023, 9.3.7 a)"
         meaning: openlabel_v2:SurfaceTypeGraniteSetts
       SurfaceTypeGravel:
         description: Gravel.
+        comments:
+          - "ISO 34503:2023, 9.3.7 a)"
         meaning: openlabel_v2:SurfaceTypeGravel
       SurfaceTypePavers:
         description: Pavers.
+        comments:
+          - "ISO 34503:2023, 9.3.7 a)"
         meaning: openlabel_v2:SurfaceTypePavers
+      SurfaceTypeLoose:
+        description: Loose surface (e.g. gravel).
+        comments:
+          - "ISO 34504:2024, 4.4.5.7"
+        notes:
+          - "Parent of SurfaceTypeGravel."
+        meaning: openlabel_v2:SurfaceTypeLoose
+      SurfaceTypeSegmented:
+        description: Segmented surface (e.g. cobblestones, granite setts).
+        comments:
+          - "ISO 34504:2024, 4.4.5.7"
+        notes:
+          - "Parent of SurfaceTypeCobblestone, SurfaceTypeGraniteSetts and SurfaceTypePavers."
+        meaning: openlabel_v2:SurfaceTypeSegmented
+      SurfaceTypeUniform:
+        description: Uniform surface (e.g. asphalt).
+        comments:
+          - "ISO 34504:2024, 4.4.5.7"
+        notes:
+          - "Parent of SurfaceTypeAsphalt and SurfaceTypeCementConcrete."
+        meaning: openlabel_v2:SurfaceTypeUniform
 
   # ---------------------------------------------------------------------------
   # Drivable Area Type (Road Types)
@@ -3144,76 +3550,156 @@ enums:
     permissible_values:
       RoadTypeDistributor:
         description: Distributor roads.
+        comments:
+          - "ISO 34503:2023, 9.3.2 d)"
         meaning: openlabel_v2:RoadTypeDistributor
-      DistributorRoadsManaged:
+      RoadTypeDistributorManaged:
         description: Distributor roads with active traffic management.
-        meaning: openlabel_v2:DistributorRoadsManaged
-      DistributorRoadsUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 d) 1)"
+        aliases:
+          - "DistributorRoadsManaged"
+        meaning: openlabel_v2:RoadTypeDistributorManaged
+      RoadTypeDistributorUnmanaged:
         description: Distributor roads without active traffic management.
-        meaning: openlabel_v2:DistributorRoadsUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 d) 2)"
+        aliases:
+          - "DistributorRoadsUnmanaged"
+        meaning: openlabel_v2:RoadTypeDistributorUnmanaged
       RoadTypeMinor:
         description: Minor or local roads.
+        comments:
+          - "ISO 34503:2023, 9.3.2 e)"
         meaning: openlabel_v2:RoadTypeMinor
-      MinorRoadsManaged:
+      RoadTypeMinorManaged:
         description: Minor or local roads with active traffic management.
-        meaning: openlabel_v2:MinorRoadsManaged
-      MinorRoadsUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 e) 1)"
+        aliases:
+          - "MinorRoadsManaged"
+        meaning: openlabel_v2:RoadTypeMinorManaged
+      RoadTypeMinorUnmanaged:
         description: Minor or local roads without active traffic management.
-        meaning: openlabel_v2:MinorRoadsUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 e) 2)"
+        aliases:
+          - "MinorRoadsUnmanaged"
+        meaning: openlabel_v2:RoadTypeMinorUnmanaged
       RoadTypeMotorway:
         description: Motorways.
+        comments:
+          - "ISO 34503:2023, 9.3.2 a)"
         meaning: openlabel_v2:RoadTypeMotorway
-      MotorwayManaged:
+      RoadTypeMotorwayManaged:
         description: Motorways with active traffic management (smart motorways).
-        meaning: openlabel_v2:MotorwayManaged
-      MotorwayUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 a) 1)"
+        aliases:
+          - "MotorwayManaged"
+        meaning: openlabel_v2:RoadTypeMotorwayManaged
+      RoadTypeMotorwayUnmanaged:
         description: Motorways without active traffic management.
-        meaning: openlabel_v2:MotorwayUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 a) 2)"
+        aliases:
+          - "MotorwayUnmanaged"
+        meaning: openlabel_v2:RoadTypeMotorwayUnmanaged
       RoadTypeParking:
         description: Parking space.
+        comments:
+          - "ISO 34503:2023, 9.3.2 g)"
         meaning: openlabel_v2:RoadTypeParking
-      ParkingManaged:
+      RoadTypeParkingManaged:
         description: Parking space with active traffic management.
-        meaning: openlabel_v2:ParkingManaged
-      ParkingUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 g) 1)"
+        aliases:
+          - "ParkingManaged"
+        meaning: openlabel_v2:RoadTypeParkingManaged
+      RoadTypeParkingUnmanaged:
         description: Parking space without active traffic management.
-        meaning: openlabel_v2:ParkingUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 g) 2)"
+        aliases:
+          - "ParkingUnmanaged"
+        meaning: openlabel_v2:RoadTypeParkingUnmanaged
       RoadTypePrimary:
         description: Primary roads.
+        comments:
+          - "ISO 34503:2023, 9.3.2 b)"
         meaning: openlabel_v2:RoadTypePrimary
-      PrimaryRoadsManaged:
+      RoadTypePrimaryManaged:
         description: Primary roads with active traffic management.
-        meaning: openlabel_v2:PrimaryRoadsManaged
-      PrimaryRoadsUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 b) 1)"
+        aliases:
+          - "PrimaryRoadsManaged"
+        meaning: openlabel_v2:RoadTypePrimaryManaged
+      RoadTypePrimaryUnmanaged:
         description: Primary roads without active traffic management.
-        meaning: openlabel_v2:PrimaryRoadsUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 b) 2)"
+        aliases:
+          - "PrimaryRoadsUnmanaged"
+        meaning: openlabel_v2:RoadTypePrimaryUnmanaged
       RoadTypeRadial:
         description: Radial roads.
+        comments:
+          - "ISO 34503:2023, 9.3.2 c)"
         meaning: openlabel_v2:RoadTypeRadial
-      RadialRoadsManaged:
+      RoadTypeRadialManaged:
         description: Radial roads with active traffic management.
-        meaning: openlabel_v2:RadialRoadsManaged
-      RadialRoadsUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 c) 1)"
+        aliases:
+          - "RadialRoadsManaged"
+        meaning: openlabel_v2:RoadTypeRadialManaged
+      RoadTypeRadialUnmanaged:
         description: Radial roads without active traffic management.
-        meaning: openlabel_v2:RadialRoadsUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 c) 2)"
+        aliases:
+          - "RadialRoadsUnmanaged"
+        meaning: openlabel_v2:RoadTypeRadialUnmanaged
       RoadTypeShared:
         description: Shared space.
+        comments:
+          - "ISO 34503:2023, 9.3.2 h)"
         meaning: openlabel_v2:RoadTypeShared
-      SharedSpaceManaged:
+      RoadTypeSharedManaged:
         description: Shared space with active traffic management.
-        meaning: openlabel_v2:SharedSpaceManaged
-      SharedSpaceUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 h) 1)"
+        aliases:
+          - "SharedSpaceManaged"
+        meaning: openlabel_v2:RoadTypeSharedManaged
+      RoadTypeSharedUnmanaged:
         description: Shared space without active traffic management.
-        meaning: openlabel_v2:SharedSpaceUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 h) 2)"
+        aliases:
+          - "SharedSpaceUnmanaged"
+        meaning: openlabel_v2:RoadTypeSharedUnmanaged
       RoadTypeSlip:
         description: Slip roads.
+        comments:
+          - "ISO 34503:2023, 9.3.2 f)"
         meaning: openlabel_v2:RoadTypeSlip
-      SlipRoadsManaged:
+      RoadTypeSlipManaged:
         description: Slip roads with active traffic management.
-        meaning: openlabel_v2:SlipRoadsManaged
-      SlipRoadsUnmanaged:
+        comments:
+          - "ISO 34503:2023, 9.3.2 f) 1)"
+        aliases:
+          - "SlipRoadsManaged"
+        meaning: openlabel_v2:RoadTypeSlipManaged
+      RoadTypeSlipUnmanaged:
         description: Slip roads without active traffic management.
-        meaning: openlabel_v2:SlipRoadsUnmanaged
+        comments:
+          - "ISO 34503:2023, 9.3.2 f) 2)"
+        aliases:
+          - "SlipRoadsUnmanaged"
+        meaning: openlabel_v2:RoadTypeSlipUnmanaged
 
   # ---------------------------------------------------------------------------
   # Scenery Fixed Structure
@@ -3229,15 +3715,23 @@ enums:
     permissible_values:
       FixedStructureBuilding:
         description: Buildings.
+        comments:
+          - "ISO 34503:2023, 9.5 a)"
         meaning: openlabel_v2:FixedStructureBuilding
       FixedStructureStreetFurniture:
         description: Street furniture (e.g. bollards).
+        comments:
+          - "ISO 34503:2023, 9.5 c)"
         meaning: openlabel_v2:FixedStructureStreetFurniture
       FixedStructureStreetlight:
         description: Street lights.
+        comments:
+          - "ISO 34503:2023, 9.5 b)"
         meaning: openlabel_v2:FixedStructureStreetlight
       FixedStructureVegetation:
         description: Vegetation.
+        comments:
+          - "ISO 34503:2023, 9.5 d)"
         meaning: openlabel_v2:FixedStructureVegetation
 
   # ---------------------------------------------------------------------------
@@ -3255,52 +3749,88 @@ enums:
     permissible_values:
       IntersectionCrossroad:
         description: Crossroads.
+        comments:
+          - "ISO 34503:2023, 9.4.3 c)"
         meaning: openlabel_v2:IntersectionCrossroad
       CrossroadSignalised:
         description: Signalised crossroads.
+        comments:
+          - "ISO 34503:2023, 9.4.3 c) (signalised)"
         meaning: openlabel_v2:CrossroadSignalised
       CrossroadNonSignalised:
         description: Non-signalised crossroads.
+        comments:
+          - "ISO 34503:2023, 9.4.3 c) (non-signalised)"
         meaning: openlabel_v2:CrossroadNonSignalised
-      IntersectionGradeSeperated:
+      IntersectionGradeSeparated:
         description: Grade separated.
+        comments:
+          - "ISO 34503:2023, 9.4.3 e)"
         aliases:
-          - "GradeSeparated"
+          - "IntersectionGradeSeperated"
         notes:
-          - "IRI preserves v1 misspelling 'Seperated' (correct: 'Separated') to maintain backward compatibility. Alias provides correct spelling for discoverability."
-        meaning: openlabel_v2:IntersectionGradeSeperated
-      GradeSignalised:
+          - "Renamed from the misspelled v1 identifier IntersectionGradeSeperated."
+        meaning: openlabel_v2:IntersectionGradeSeparated
+      GradeSeparatedSignalised:
         description: Signalised grade separated junction.
-        meaning: openlabel_v2:GradeSignalised
-      GradeNonSignalised:
+        comments:
+          - "ISO 34503:2023, 9.4.3 e) (signalised)"
+        aliases:
+          - "GradeSignalised"
+        meaning: openlabel_v2:GradeSeparatedSignalised
+      GradeSeparatedNonSignalised:
         description: Non-signalised grade separated junction.
-        meaning: openlabel_v2:GradeNonSignalised
+        comments:
+          - "ISO 34503:2023, 9.4.3 e) (non-signalised)"
+        aliases:
+          - "GradeNonSignalised"
+        meaning: openlabel_v2:GradeSeparatedNonSignalised
       IntersectionStaggered:
         description: Staggered.
+        comments:
+          - "ISO 34503:2023, 9.4.3 d)"
         meaning: openlabel_v2:IntersectionStaggered
       StaggeredSignalised:
         description: Signalised staggered junction.
+        comments:
+          - "ISO 34503:2023, 9.4.3 d) (signalised)"
         meaning: openlabel_v2:StaggeredSignalised
       StaggeredNonSignalised:
         description: Non-signalised staggered junction.
+        comments:
+          - "ISO 34503:2023, 9.4.3 d) (non-signalised)"
         meaning: openlabel_v2:StaggeredNonSignalised
       IntersectionTJunction:
         description: T-Junctions.
+        comments:
+          - "ISO 34503:2023, 9.4.3 a)"
         meaning: openlabel_v2:IntersectionTJunction
       TJunctionSignalised:
         description: Signalised T-junction.
+        comments:
+          - "ISO 34503:2023, 9.4.3 a) (signalised)"
         meaning: openlabel_v2:TJunctionSignalised
-      TTJunctionsNonSignalised:
+      TJunctionNonSignalised:
         description: Non-signalised T-junction.
-        meaning: openlabel_v2:TTJunctionsNonSignalised
+        comments:
+          - "ISO 34503:2023, 9.4.3 a) (non-signalised)"
+        aliases:
+          - "TTJunctionsNonSignalised"
+        meaning: openlabel_v2:TJunctionNonSignalised
       IntersectionYJunction:
         description: Y-Junction.
+        comments:
+          - "ISO 34503:2023, 9.4.3 b)"
         meaning: openlabel_v2:IntersectionYJunction
       YJunctionSignalised:
         description: Signalised Y-junction.
+        comments:
+          - "ISO 34503:2023, 9.4.3 b) (signalised)"
         meaning: openlabel_v2:YJunctionSignalised
       YJunctionNonSignalised:
         description: Non-signalised Y-junction.
+        comments:
+          - "ISO 34503:2023, 9.4.3 b) (non-signalised)"
         meaning: openlabel_v2:YJunctionNonSignalised
 
   # ---------------------------------------------------------------------------
@@ -3314,62 +3844,194 @@ enums:
       - "Roundabout"
     notes:
       - "v1 label: \"Roundabout\" (PAS 1883:2020, Section 5.2.4)."
-      - "Each roundabout size is further classified into signalised or non-signalised (ISO 34503:2023, 9.4.2 1) and 2))."
+      - "Each roundabout size is further classified into signalised or non-signalised (ISO 34503:2023, 9.4.2 1) and 2)); non-signalised is further classified into with or without yielding traffic (9.4.2 2) i) and ii))."
     permissible_values:
       RoundaboutCompact:
         description: Compact roundabout.
+        comments:
+          - "ISO 34503:2023, 9.4.2 b)"
         meaning: openlabel_v2:RoundaboutCompact
-      RoundaboutCompactNosignal:
+      RoundaboutCompactNonSignalised:
         description: Compact non-signalised.
-        meaning: openlabel_v2:RoundaboutCompactNosignal
-      RoundaboutCompactSignal:
+        comments:
+          - "ISO 34503:2023, 9.4.2 b) 2)"
+        aliases:
+          - "RoundaboutCompactNosignal"
+        meaning: openlabel_v2:RoundaboutCompactNonSignalised
+      RoundaboutCompactNonSignalisedWithYielding:
+        description: Compact non-signalised roundabout with yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 b) 2) i)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, modern roundabout)"
+        meaning: openlabel_v2:RoundaboutCompactNonSignalisedWithYielding
+      RoundaboutCompactNonSignalisedWithoutYielding:
+        description: Compact non-signalised roundabout without yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 b) 2) ii)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, nonconforming traffic circle)"
+        meaning: openlabel_v2:RoundaboutCompactNonSignalisedWithoutYielding
+      RoundaboutCompactSignalised:
         description: Compact signalised.
-        meaning: openlabel_v2:RoundaboutCompactSignal
+        comments:
+          - "ISO 34503:2023, 9.4.2 b) 1)"
+        aliases:
+          - "RoundaboutCompactSignal"
+        meaning: openlabel_v2:RoundaboutCompactSignalised
       RoundaboutDouble:
         description: Double roundabout.
+        comments:
+          - "ISO 34503:2023, 9.4.2 e)"
         meaning: openlabel_v2:RoundaboutDouble
-      RoundaboutDoubleNosignal:
+      RoundaboutDoubleNonSignalised:
         description: Double non-signalised.
-        meaning: openlabel_v2:RoundaboutDoubleNosignal
-      RoundaboutDoubleSignal:
+        comments:
+          - "ISO 34503:2023, 9.4.2 e) 2)"
+        aliases:
+          - "RoundaboutDoubleNosignal"
+        meaning: openlabel_v2:RoundaboutDoubleNonSignalised
+      RoundaboutDoubleNonSignalisedWithYielding:
+        description: Double non-signalised roundabout with yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 e) 2) i)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, modern roundabout)"
+        meaning: openlabel_v2:RoundaboutDoubleNonSignalisedWithYielding
+      RoundaboutDoubleNonSignalisedWithoutYielding:
+        description: Double non-signalised roundabout without yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 e) 2) ii)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, nonconforming traffic circle)"
+        meaning: openlabel_v2:RoundaboutDoubleNonSignalisedWithoutYielding
+      RoundaboutDoubleSignalised:
         description: Double signalised.
-        meaning: openlabel_v2:RoundaboutDoubleSignal
+        comments:
+          - "ISO 34503:2023, 9.4.2 e) 1)"
+        aliases:
+          - "RoundaboutDoubleSignal"
+        meaning: openlabel_v2:RoundaboutDoubleSignalised
       RoundaboutLarge:
         description: Large roundabout.
+        comments:
+          - "ISO 34503:2023, 9.4.2 d)"
         meaning: openlabel_v2:RoundaboutLarge
-      RoundaboutLargeNosignal:
+      RoundaboutLargeNonSignalised:
         description: Large non-signalised.
-        meaning: openlabel_v2:RoundaboutLargeNosignal
-      RoundaboutLargeSignal:
+        comments:
+          - "ISO 34503:2023, 9.4.2 d) 2)"
+        aliases:
+          - "RoundaboutLargeNosignal"
+        meaning: openlabel_v2:RoundaboutLargeNonSignalised
+      RoundaboutLargeNonSignalisedWithYielding:
+        description: Large non-signalised roundabout with yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 d) 2) i)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, modern roundabout)"
+        meaning: openlabel_v2:RoundaboutLargeNonSignalisedWithYielding
+      RoundaboutLargeNonSignalisedWithoutYielding:
+        description: Large non-signalised roundabout without yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 d) 2) ii)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, nonconforming traffic circle)"
+        meaning: openlabel_v2:RoundaboutLargeNonSignalisedWithoutYielding
+      RoundaboutLargeSignalised:
         description: Large signalised.
-        meaning: openlabel_v2:RoundaboutLargeSignal
+        comments:
+          - "ISO 34503:2023, 9.4.2 d) 1)"
+        aliases:
+          - "RoundaboutLargeSignal"
+        meaning: openlabel_v2:RoundaboutLargeSignalised
       RoundaboutMini:
         description: Mini roundabout.
+        comments:
+          - "ISO 34503:2023, 9.4.2 a)"
         meaning: openlabel_v2:RoundaboutMini
-      RoundaboutMiniNosignal:
+      RoundaboutMiniNonSignalised:
         description: Mini non-signalised.
-        meaning: openlabel_v2:RoundaboutMiniNosignal
-      RoundaboutMiniSignal:
+        comments:
+          - "ISO 34503:2023, 9.4.2 a) 2)"
+        aliases:
+          - "RoundaboutMiniNosignal"
+        meaning: openlabel_v2:RoundaboutMiniNonSignalised
+      RoundaboutMiniNonSignalisedWithYielding:
+        description: Mini non-signalised roundabout with yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 a) 2) i)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, modern roundabout)"
+        meaning: openlabel_v2:RoundaboutMiniNonSignalisedWithYielding
+      RoundaboutMiniNonSignalisedWithoutYielding:
+        description: Mini non-signalised roundabout without yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 a) 2) ii)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, nonconforming traffic circle)"
+        meaning: openlabel_v2:RoundaboutMiniNonSignalisedWithoutYielding
+      RoundaboutMiniSignalised:
         description: Mini signalised.
-        meaning: openlabel_v2:RoundaboutMiniSignal
+        comments:
+          - "ISO 34503:2023, 9.4.2 a) 1)"
+        aliases:
+          - "RoundaboutMiniSignal"
+        meaning: openlabel_v2:RoundaboutMiniSignalised
       RoundaboutMultiple:
         description: Multiple roundabout complex.
+        comments:
+          - "ISO 34503:2023, 9.4.2 f)"
         meaning: openlabel_v2:RoundaboutMultiple
-      MultipleSignalised:
+      RoundaboutMultipleSignalised:
         description: Multiple signalised.
-        meaning: openlabel_v2:MultipleSignalised
-      MultipleNonSignalised:
+        comments:
+          - "ISO 34503:2023, 9.4.2 f) 1)"
+        aliases:
+          - "MultipleSignalised"
+        meaning: openlabel_v2:RoundaboutMultipleSignalised
+      RoundaboutMultipleNonSignalised:
         description: Multiple non-signalised.
-        meaning: openlabel_v2:MultipleNonSignalised
+        comments:
+          - "ISO 34503:2023, 9.4.2 f) 2)"
+        aliases:
+          - "MultipleNonSignalised"
+        meaning: openlabel_v2:RoundaboutMultipleNonSignalised
+      RoundaboutMultipleNonSignalisedWithYielding:
+        description: Multiple non-signalised roundabout with yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 f) 2) i)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, modern roundabout)"
+        meaning: openlabel_v2:RoundaboutMultipleNonSignalisedWithYielding
+      RoundaboutMultipleNonSignalisedWithoutYielding:
+        description: Multiple non-signalised roundabout without yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 f) 2) ii)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, nonconforming traffic circle)"
+        meaning: openlabel_v2:RoundaboutMultipleNonSignalisedWithoutYielding
       RoundaboutNormal:
         description: Normal roundabout.
+        comments:
+          - "ISO 34503:2023, 9.4.2 c)"
         meaning: openlabel_v2:RoundaboutNormal
-      RoundaboutNormalNosignal:
+      RoundaboutNormalNonSignalised:
         description: Normal non-signalised.
-        meaning: openlabel_v2:RoundaboutNormalNosignal
-      RoundaboutNormalSignal:
+        comments:
+          - "ISO 34503:2023, 9.4.2 c) 2)"
+        aliases:
+          - "RoundaboutNormalNosignal"
+        meaning: openlabel_v2:RoundaboutNormalNonSignalised
+      RoundaboutNormalNonSignalisedWithYielding:
+        description: Normal non-signalised roundabout with yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 c) 2) i)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, modern roundabout)"
+        meaning: openlabel_v2:RoundaboutNormalNonSignalisedWithYielding
+      RoundaboutNormalNonSignalisedWithoutYielding:
+        description: Normal non-signalised roundabout without yielding traffic.
+        comments:
+          - "ISO 34503:2023, 9.4.2 c) 2) ii)"
+          - "ISO 34504:2024, 4.4.5.8 (non-signalized, nonconforming traffic circle)"
+        meaning: openlabel_v2:RoundaboutNormalNonSignalisedWithoutYielding
+      RoundaboutNormalSignalised:
         description: Normal signalised.
-        meaning: openlabel_v2:RoundaboutNormalSignal
+        comments:
+          - "ISO 34503:2023, 9.4.2 c) 1)"
+        aliases:
+          - "RoundaboutNormalSignal"
+        meaning: openlabel_v2:RoundaboutNormalSignalised
 
   # ---------------------------------------------------------------------------
   # Scenery Special Structure
@@ -3377,7 +4039,7 @@ enums:
   ScenerySpecialStructureEnum:
     description: Types of special structures.
     comments:
-      - "ISO 34503:2023, 9.6"
+      - "ISO 34503:2023, 9.6 a)"
     aliases:
       - "Special structures"
     notes:
@@ -3385,21 +4047,33 @@ enums:
     permissible_values:
       SpecialStructureAutoAccess:
         description: Automatic access control.
+        comments:
+          - "ISO 34503:2023, 9.6 a)"
         meaning: openlabel_v2:SpecialStructureAutoAccess
       SpecialStructureBridge:
         description: Bridges.
+        comments:
+          - "ISO 34503:2023, 9.6 a)"
         meaning: openlabel_v2:SpecialStructureBridge
       SpecialStructurePedestrianCrossing:
         description: Pedestrian crossings.
+        comments:
+          - "ISO 34503:2023, 9.6 a)"
         meaning: openlabel_v2:SpecialStructurePedestrianCrossing
       SpecialStructureRailCrossing:
         description: Rail crossings.
+        comments:
+          - "ISO 34503:2023, 9.6 a)"
         meaning: openlabel_v2:SpecialStructureRailCrossing
       SpecialStructureTollPlaza:
         description: Toll plaza.
+        comments:
+          - "ISO 34503:2023, 9.6 a)"
         meaning: openlabel_v2:SpecialStructureTollPlaza
       SpecialStructureTunnel:
         description: Tunnels.
+        comments:
+          - "ISO 34503:2023, 9.6 a)"
         meaning: openlabel_v2:SpecialStructureTunnel
 
   # ---------------------------------------------------------------------------
@@ -3409,14 +4083,16 @@ enums:
     description: Ways a special structure is used.
     comments:
       - "ISO 34503:2023, 9.6 c)"
-    aliases:
-      - "Usage"
     permissible_values:
       SpecialStructuresUsageDrivingOn:
         description: Driving on.
+        comments:
+          - "ISO 34503:2023, 9.6 c)"
         meaning: openlabel_v2:SpecialStructuresUsageDrivingOn
       SpecialStructuresUsageDrivingUnder:
         description: Driving under.
+        comments:
+          - "ISO 34503:2023, 9.6 c)"
         meaning: openlabel_v2:SpecialStructuresUsageDrivingUnder
 
   # ---------------------------------------------------------------------------
@@ -3433,15 +4109,23 @@ enums:
     permissible_values:
       TemporaryStructureConstructionDetour:
         description: Construction site detours.
+        comments:
+          - "ISO 34503:2023, 9.7 a)"
         meaning: openlabel_v2:TemporaryStructureConstructionDetour
       TemporaryStructureRefuseCollection:
         description: Refuse collection.
+        comments:
+          - "ISO 34503:2023, 9.7 b)"
         meaning: openlabel_v2:TemporaryStructureRefuseCollection
       TemporaryStructureRoadSignage:
         description: Road signage.
+        comments:
+          - "ISO 34503:2023, 9.7 d)"
         meaning: openlabel_v2:TemporaryStructureRoadSignage
       TemporaryStructureRoadWorks:
         description: Road works.
+        comments:
+          - "ISO 34503:2023, 9.7 c)"
         meaning: openlabel_v2:TemporaryStructureRoadWorks
 
   # ---------------------------------------------------------------------------
@@ -3450,60 +4134,104 @@ enums:
   SceneryZoneEnum:
     description: Types of zones.
     comments:
-      - "ISO 34503:2023, 9.2"
+      - "ISO 34503:2023, 9.2 a), b) and c)"
     aliases:
       - "Zones"
     notes:
       - "v1 label: \"Zones\" (PAS 1883:2020, Section 5.2.1.a)."
-      - "Internal hierarchy: FixedZone (ZoneSchool, EnviromentalZone, IndustrialZone, ParkingLot, FreightDistributionCentre); DynamicZone (ZoneTrafficManagement, ZoneMobileWork, ZonePort); ZoneInterference (ZoneUrbanCanyon, ZoneOverheadWires, ZoneDenseFoliage)."
+      - "ISO 34503:2023, 9.2 structure: a) geo-fenced areas (ZoneGeoFenced); b) zone type: 1) ZoneFixed (ZoneSchool, ZoneEnvironmental, ZoneIndustrial, ZoneParkingLot), 2) ZoneDynamic (ZoneTrafficManagement, ZoneMobileWork), 3) ZoneInterference (ZoneUrbanCanyon, ZoneOverheadWires, ZoneDenseFoliage), 4) ZonePort, 5) ZoneFreightDistributionCentre; c) regions or states (ZoneRegion)."
     permissible_values:
       ZoneGeoFenced:
         description: GeoFenced areas.
+        comments:
+          - "ISO 34503:2023, 9.2 a)"
         meaning: openlabel_v2:ZoneGeoFenced
       ZoneRegion:
         description: Regions or states.
+        comments:
+          - "ISO 34503:2023, 9.2 c)"
         meaning: openlabel_v2:ZoneRegion
-      FixedZone:
+      ZoneFixed:
         description: Fixed zone.
-        meaning: openlabel_v2:FixedZone
+        comments:
+          - "ISO 34503:2023, 9.2 b) 1)"
+        aliases:
+          - "FixedZone"
+        meaning: openlabel_v2:ZoneFixed
       ZoneSchool:
         description: School zones.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 1)"
         meaning: openlabel_v2:ZoneSchool
-      EnviromentalZone:
+      ZoneEnvironmental:
         description: Environmental zone.
-        meaning: openlabel_v2:EnviromentalZone
-      IndustrialZone:
+        comments:
+          - "ISO 34503:2023, 9.2 b) 1)"
+        aliases:
+          - "EnviromentalZone"
+        meaning: openlabel_v2:ZoneEnvironmental
+      ZoneIndustrial:
         description: Industrial zone.
-        meaning: openlabel_v2:IndustrialZone
-      ParkingLot:
+        comments:
+          - "ISO 34503:2023, 9.2 b) 1)"
+        aliases:
+          - "IndustrialZone"
+        meaning: openlabel_v2:ZoneIndustrial
+      ZoneParkingLot:
         description: Parking lot.
-        meaning: openlabel_v2:ParkingLot
-      FreightDistributionCentre:
+        comments:
+          - "ISO 34503:2023, 9.2 b) 1)"
+        aliases:
+          - "ParkingLot"
+        meaning: openlabel_v2:ZoneParkingLot
+      ZoneFreightDistributionCentre:
         description: Freight distribution centre.
-        meaning: openlabel_v2:FreightDistributionCentre
-      DynamicZone:
+        comments:
+          - "ISO 34503:2023, 9.2 b) 5)"
+        aliases:
+          - "FreightDistributionCentre"
+        meaning: openlabel_v2:ZoneFreightDistributionCentre
+      ZoneDynamic:
         description: Dynamic zone.
-        meaning: openlabel_v2:DynamicZone
+        comments:
+          - "ISO 34503:2023, 9.2 b) 2)"
+        aliases:
+          - "DynamicZone"
+        meaning: openlabel_v2:ZoneDynamic
       ZoneTrafficManagement:
         description: Traffic management zones.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 2)"
         meaning: openlabel_v2:ZoneTrafficManagement
       ZoneMobileWork:
         description: Mobile work zone.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 2)"
         meaning: openlabel_v2:ZoneMobileWork
       ZonePort:
         description: Port zone.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 4)"
         meaning: openlabel_v2:ZonePort
       ZoneInterference:
         description: Interference zones.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 3)"
         meaning: openlabel_v2:ZoneInterference
       ZoneUrbanCanyon:
         description: Urban canyon.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 3)"
         meaning: openlabel_v2:ZoneUrbanCanyon
       ZoneOverheadWires:
         description: Overhead wires.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 3)"
         meaning: openlabel_v2:ZoneOverheadWires
       ZoneDenseFoliage:
         description: Dense foliage.
+        comments:
+          - "ISO 34503:2023, 9.2 b) 3)"
         meaning: openlabel_v2:ZoneDenseFoliage
 
   # ---------------------------------------------------------------------------
@@ -3517,59 +4245,98 @@ enums:
       - "Communication"
     notes:
       - "v1 label: \"Communication\" (PAS 1883:2020, Section 5.3.4.a)."
-      - "Internal hierarchy: CommunicationType (CommunicationTypeFleetManagement, CommunicationTypeTrafficManagement, CommunicationTypeV2X (CommunicationV2i, CommunicationV2v, CommunicationV2N, CommunicationV2P)); CommunicationTechnology (Cellular, DSRC, ITS-G5, Satellite, Sidelink PC5, WLAN); CommunicationDownlink and CommunicationUplink (Latency, Throughput)."
+      - "ISO 34503:2023, 10.5 a) structure: 1) type (CommunicationTypeFleetManagement, CommunicationTypeTrafficManagement, CommunicationTypeV2X with CommunicationV2I, CommunicationV2V, CommunicationV2N, CommunicationV2P); 2) technology (cellular, DSRC, ITS-G5, satellite, Sidelink PC5, WLAN); 3) downlink and 4) uplink (latency, throughput)."
+      - "In this flat list the link between a type and its technology is lost when several values are combined, and latency/throughput carry no value; a nested structure is a follow-up (see GAP_ANALYSIS.md)."
       - "The former combined values V2iCellular, V2iSatellite, V2iWifi, V2vCellular, V2vSatellite and V2vWifi were removed; combine a type value with a technology value instead."
     permissible_values:
       CommunicationTypeFleetManagement:
         description: Fleet management.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1)"
         meaning: openlabel_v2:CommunicationTypeFleetManagement
       CommunicationTypeTrafficManagement:
         description: Traffic management.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1)"
         meaning: openlabel_v2:CommunicationTypeTrafficManagement
       CommunicationTypeV2X:
         description: Vehicle to everything communication (V2X).
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1)"
         meaning: openlabel_v2:CommunicationTypeV2X
-      CommunicationV2i:
+      CommunicationV2I:
         description: Vehicle to infrastructure communication (V2I).
-        meaning: openlabel_v2:CommunicationV2i
-      CommunicationV2v:
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1) (V2X)"
+        aliases:
+          - "CommunicationV2i"
+        meaning: openlabel_v2:CommunicationV2I
+      CommunicationV2V:
         description: Vehicle to vehicle communication (V2V).
-        meaning: openlabel_v2:CommunicationV2v
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1) (V2X)"
+        aliases:
+          - "CommunicationV2v"
+        meaning: openlabel_v2:CommunicationV2V
       CommunicationV2N:
         description: Vehicle to network communication (V2N).
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1) (V2X)"
         meaning: openlabel_v2:CommunicationV2N
       CommunicationV2P:
         description: Vehicle to pedestrian communication (V2P).
+        comments:
+          - "ISO 34503:2023, 10.5 a) 1) (V2X)"
         meaning: openlabel_v2:CommunicationV2P
       CommunicationTechnologyCellular:
         description: Cellular (e.g. 2G, 2.5G, 3G, 4G, 5G).
+        comments:
+          - "ISO 34503:2023, 10.5 a) 2)"
         meaning: openlabel_v2:CommunicationTechnologyCellular
       CommunicationTechnologyDSRC:
         description: Dedicated short-range communications (DSRC).
+        comments:
+          - "ISO 34503:2023, 10.5 a) 2)"
         meaning: openlabel_v2:CommunicationTechnologyDSRC
       CommunicationTechnologyITSG5:
         description: Intelligent transport systems (ITS-G5).
+        comments:
+          - "ISO 34503:2023, 10.5 a) 2)"
         meaning: openlabel_v2:CommunicationTechnologyITSG5
       CommunicationTechnologySatellite:
         description: Satellite.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 2)"
         meaning: openlabel_v2:CommunicationTechnologySatellite
       CommunicationTechnologySidelinkPC5:
         description: Sidelink PC5.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 2)"
         meaning: openlabel_v2:CommunicationTechnologySidelinkPC5
       CommunicationTechnologyWLAN:
         description: WLAN.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 2)"
         meaning: openlabel_v2:CommunicationTechnologyWLAN
       CommunicationDownlinkLatency:
         description: Downlink latency.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 3)"
         meaning: openlabel_v2:CommunicationDownlinkLatency
       CommunicationDownlinkThroughput:
         description: Downlink throughput.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 3)"
         meaning: openlabel_v2:CommunicationDownlinkThroughput
       CommunicationUplinkLatency:
         description: Uplink latency.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 4)"
         meaning: openlabel_v2:CommunicationUplinkLatency
       CommunicationUplinkThroughput:
         description: Uplink throughput.
+        comments:
+          - "ISO 34503:2023, 10.5 a) 4)"
         meaning: openlabel_v2:CommunicationUplinkThroughput
 
   # ---------------------------------------------------------------------------
@@ -3583,38 +4350,60 @@ enums:
       - "Positioning"
     notes:
       - "v1 label: \"Positioning\" (PAS 1883:2020, Section 5.3.4.b)."
-      - "Internal hierarchy: PositioningSatellite (Galileo, GLONASS, GPS, RTK, BeiDou); PositioningLocal (NavIC, QZSS, IRNSS)."
+      - "ISO 34503:2023, 10.5 b) structure: 1) PositioningSatellite (Galileo, GLONASS, GPS, RTK, BeiDou); 2) PositioningLocal (NavIC, QZSS, IRNSS)."
     permissible_values:
       PositioningSatellite:
         description: Satellite based global positioning.
+        comments:
+          - "ISO 34503:2023, 10.5 b) 1)"
         meaning: openlabel_v2:PositioningSatellite
       PositioningGalileo:
         description: Galileo.
+        comments:
+          - "ISO 34503:2023, 10.5 b) 1) i)"
         meaning: openlabel_v2:PositioningGalileo
       PositioningGlonass:
         description: GLObal NAvigation Satellite System (GLONASS).
+        comments:
+          - "ISO 34503:2023, 10.5 b) 1) ii)"
         meaning: openlabel_v2:PositioningGlonass
       PositioningGps:
         description: Global Positioning System (GPS).
+        comments:
+          - "ISO 34503:2023, 10.5 b) 1) iii)"
         meaning: openlabel_v2:PositioningGps
       PositioningSatelliteRTK:
         description: Real-time kinematic positioning (RTK).
+        comments:
+          - "ISO 34503:2023, 10.5 b) 1) iv)"
         meaning: openlabel_v2:PositioningSatelliteRTK
       PositioningSatelliteBeiDou:
         description: BeiDou.
+        comments:
+          - "ISO 34503:2023, 10.5 b) 1) v)"
         meaning: openlabel_v2:PositioningSatelliteBeiDou
       PositioningLocal:
         description: Local positioning.
+        comments:
+          - "ISO 34503:2023, 10.5 b) 2)"
         meaning: openlabel_v2:PositioningLocal
       PositioningLocalNavIC:
         description: NavIC.
+        comments:
+          - "ISO 34503:2023, 10.5 b) 2) i)"
         meaning: openlabel_v2:PositioningLocalNavIC
       PositioningLocalQZSS:
         description: Quasi-Zenith Satellite System (QZSS).
+        comments:
+          - "ISO 34503:2023, 10.5 b) 2) ii)"
         meaning: openlabel_v2:PositioningLocalQZSS
-      PositioningLocalIRINSS:
+      PositioningLocalIRNSS:
         description: Indian Regional Navigation Satellite System (IRNSS).
-        meaning: openlabel_v2:PositioningLocalIRINSS
+        comments:
+          - "ISO 34503:2023, 10.5 b) 2) iii)"
+        aliases:
+          - "PositioningLocalIRINSS"
+        meaning: openlabel_v2:PositioningLocalIRNSS
 
   # ---------------------------------------------------------------------------
   # Connectivity RTK Correction
@@ -3623,17 +4412,21 @@ enums:
     description: Types of RTK correction services.
     comments:
       - "ISO 34503:2023, 10.5 c)"
-    aliases:
-      - "RTK correction"
     permissible_values:
       ConnectivityRTKCorrectionCountrySpecific:
         description: Country specific.
+        comments:
+          - "ISO 34503:2023, 10.5 c) 1)"
         meaning: openlabel_v2:ConnectivityRTKCorrectionCountrySpecific
       ConnectivityRTKCorrectionGlobalSpecific:
         description: Global specific (NovAtel satellite).
+        comments:
+          - "ISO 34503:2023, 10.5 c) 3)"
         meaning: openlabel_v2:ConnectivityRTKCorrectionGlobalSpecific
       ConnectivityRTKCorrectionSiteSpecific:
         description: Site specific.
+        comments:
+          - "ISO 34503:2023, 10.5 c) 2)"
         meaning: openlabel_v2:ConnectivityRTKCorrectionSiteSpecific
 
   # ---------------------------------------------------------------------------
@@ -3650,15 +4443,23 @@ enums:
     permissible_values:
       SunPositionBehind:
         description: Sun behind.
+        comments:
+          - "ISO 34503:2023, 10.4 a) 1)"
         meaning: openlabel_v2:SunPositionBehind
       SunPositionFront:
         description: Sun in front.
+        comments:
+          - "ISO 34503:2023, 10.4 a) 1)"
         meaning: openlabel_v2:SunPositionFront
       SunPositionLeft:
         description: Sun on the left.
+        comments:
+          - "ISO 34503:2023, 10.4 a) 1)"
         meaning: openlabel_v2:SunPositionLeft
       SunPositionRight:
         description: Sun on the right.
+        comments:
+          - "ISO 34503:2023, 10.4 a) 1)"
         meaning: openlabel_v2:SunPositionRight
 
   # ---------------------------------------------------------------------------
@@ -3675,13 +4476,21 @@ enums:
     permissible_values:
       ArtificialStreetLighting:
         description: Streetlights.
+        comments:
+          - "ISO 34503:2023, 10.4 b)"
         meaning: openlabel_v2:ArtificialStreetLighting
       ArtificialVehicleLighting:
         description: Oncoming vehicle lights.
+        comments:
+          - "ISO 34503:2023, 10.4 b)"
         meaning: openlabel_v2:ArtificialVehicleLighting
-      ArtificialVehicleIndorLights:
+      ArtificialIndoorLights:
         description: Indoor lights (e.g. parking facilities).
-        meaning: openlabel_v2:ArtificialVehicleIndorLights
+        comments:
+          - "ISO 34503:2023, 10.4 b)"
+        aliases:
+          - "ArtificialVehicleIndorLights"
+        meaning: openlabel_v2:ArtificialIndoorLights
 
   # ---------------------------------------------------------------------------
   # Illumination Natural
@@ -3693,17 +4502,29 @@ enums:
     aliases:
       - "Natural illumination"
     notes:
-      - "Replaces IlluminationLowLightEnum. The former value LowLightAmbient is covered by IlluminationLowLight."
+      - "Replaces IlluminationLowLightEnum. The former value LowLightAmbient is covered by IlluminationLowAmbient; the former value LowLightNight is now IlluminationNightTime."
     permissible_values:
-      IlluminationDay:
+      IlluminationDaytime:
         description: Daytime (ambient illuminance greater than 2 000 lx).
-        meaning: openlabel_v2:IlluminationDay
-      LowLightNight:
+        comments:
+          - "ISO 34503:2023, 10.4 a) 1)"
+        aliases:
+          - "IlluminationDay"
+        meaning: openlabel_v2:IlluminationDaytime
+      IlluminationNightTime:
         description: Night time (ambient illuminance less than 1 lx).
-        meaning: openlabel_v2:LowLightNight
-      IlluminationLowLight:
+        comments:
+          - "ISO 34503:2023, 10.4 a) 2)"
+        aliases:
+          - "LowLightNight"
+        meaning: openlabel_v2:IlluminationNightTime
+      IlluminationLowAmbient:
         description: Low-ambient lighting condition (between daytime and night time).
-        meaning: openlabel_v2:IlluminationLowLight
+        comments:
+          - "ISO 34503:2023, 10.4 a) 3)"
+        aliases:
+          - "IlluminationLowLight"
+        meaning: openlabel_v2:IlluminationLowAmbient
 
   # ---------------------------------------------------------------------------
   # Rain Type
@@ -3719,12 +4540,18 @@ enums:
     permissible_values:
       RainTypeConvective:
         description: Convective.
+        comments:
+          - "ISO 34503:2023, 10.2.4 2)"
         meaning: openlabel_v2:RainTypeConvective
       RainTypeDynamic:
         description: Dynamic.
+        comments:
+          - "ISO 34503:2023, 10.2.4 1)"
         meaning: openlabel_v2:RainTypeDynamic
       RainTypeOrographic:
         description: Orographic.
+        comments:
+          - "ISO 34503:2023, 10.2.4 3)"
         meaning: openlabel_v2:RainTypeOrographic
 
   # ---------------------------------------------------------------------------
@@ -3733,36 +4560,55 @@ enums:
   EnvironmentParticulatesEnum:
     description: Types of particulates.
     comments:
-      - "ISO 34503:2023, 10.3"
+      - "ISO 34503:2023, 10.3 a)"
     aliases:
       - "Particulates (obscuration by nonPrecipitating water droplets and other particulates)"
     notes:
       - "v1 label: \"Particulates (obscuration by nonPrecipitating water droplets and other particulates)\" (PAS 1883:2020, Section 5.3.2)."
       - "The PAS 1883:2020 value ParticulatesMarine was removed (not in ISO 34503:2023)."
+      - "Particulates are also modelled as boolean flags (ParticulatesSand, ...); removing this duplication is a follow-up."
     permissible_values:
       ParticulatesBlowingDebris:
         description: Blowing debris.
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
         meaning: openlabel_v2:ParticulatesBlowingDebris
       ParticulatesDust:
         description: Dust.
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
         meaning: openlabel_v2:ParticulatesDust
       ParticulatesInsectSwarms:
         description: Insect swarms (e.g. periodic emergence of locusts).
         comments:
-          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 10.3)"
+          - "PAS 1883:2025, 5.4 (extends ISO 34503:2023, 10.3 a))"
         meaning: openlabel_v2:ParticulatesInsectSwarms
       ParticulatesPollution:
         description: Smoke and pollution.
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
         meaning: openlabel_v2:ParticulatesPollution
       ParticulatesSand:
         description: Sand.
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
         meaning: openlabel_v2:ParticulatesSand
       ParticulatesVolcanic:
         description: Volcanic ash.
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
         meaning: openlabel_v2:ParticulatesVolcanic
       ParticulatesWater:
         description: Non-precipitating water droplets or ice crystals (i.e. mist/fog).
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
         meaning: openlabel_v2:ParticulatesWater
+      ParticulatesWaterSpray:
+        description: Water spray.
+        comments:
+          - "ISO 34503:2023, 10.3 a)"
+          - "ISO 34504:2024, 4.4.6.2 e)"
+        meaning: openlabel_v2:ParticulatesWaterSpray
 
   # ---------------------------------------------------------------------------
   # Traffic Agent Type
@@ -3771,13 +4617,13 @@ enums:
     description: Types of traffic agents.
     comments:
       - "ISO 34503:2023, 11.1 a)"
-    aliases:
-      - "Agent type"
     notes:
-      - "Motor vehicle and vulnerable road user sub-types are PAS 1883:2025 extensions (5.1 and 5.2). Internal hierarchy: TrafficAgentTypeVehicle (VehicleAgricultural, VehicleBus, VehicleCar, VehicleConstruction, VehicleEmergency, VehicleTram, VehicleTruck, VehicleVan); TrafficAgentTypeHuman (HumanCyclist, HumanMotorcycle, HumanTransporter, HumanStroller, VehicleWheelchair, HumanPedestrian, HumanEscooter)."
+      - "Motor vehicle and vulnerable road user sub-types are PAS 1883:2025 extensions (5.1 and 5.2). Structure: TrafficAgentTypeVehicle (VehicleAgricultural, VehicleBus, VehicleCar, VehicleConstruction, VehicleEmergency, VehicleTram, VehicleTruck, VehicleVan); TrafficAgentTypeVulnerableRoadUser (HumanCyclist, HumanMotorcycle, HumanPersonalTransporter, HumanStroller, HumanWheelchair, HumanPedestrian, HumanEscooter)."
     permissible_values:
       TrafficAgentTypeVehicle:
         description: Motor vehicle.
+        comments:
+          - "ISO 34503:2023, 11.1 a) 1)"
         meaning: openlabel_v2:TrafficAgentTypeVehicle
       VehicleAgricultural:
         description: Agricultural vehicle.
@@ -3803,6 +4649,8 @@ enums:
         description: Emergency vehicle.
         comments:
           - "PAS 1883:2025, 5.1"
+        notes:
+          - "Overlaps with the ISO 34503:2023, 11.1 b) special vehicles ambulance, police vehicle and fire engine (trafficSpecialVehicleValue). VehicleEmergency states that emergency vehicles are among the agent types; trafficSpecialVehicleValue states which kinds of special vehicles are present."
         meaning: openlabel_v2:VehicleEmergency
       VehicleTram:
         description: Tram train.
@@ -3819,12 +4667,20 @@ enums:
         comments:
           - "PAS 1883:2025, 5.1"
         meaning: openlabel_v2:VehicleVan
-      TrafficAgentTypeNonMotor:
+      TrafficAgentTypeNonMotorVehicle:
         description: Non-motor vehicle.
-        meaning: openlabel_v2:TrafficAgentTypeNonMotor
-      TrafficAgentTypeHuman:
+        comments:
+          - "ISO 34503:2023, 11.1 a) 2)"
+        aliases:
+          - "TrafficAgentTypeNonMotor"
+        meaning: openlabel_v2:TrafficAgentTypeNonMotorVehicle
+      TrafficAgentTypeVulnerableRoadUser:
         description: Vulnerable road users.
-        meaning: openlabel_v2:TrafficAgentTypeHuman
+        comments:
+          - "ISO 34503:2023, 11.1 a) 3)"
+        aliases:
+          - "TrafficAgentTypeHuman"
+        meaning: openlabel_v2:TrafficAgentTypeVulnerableRoadUser
       HumanCyclist:
         description: Bicycle (equipment and its rider).
         comments:
@@ -3835,21 +4691,25 @@ enums:
         comments:
           - "PAS 1883:2025, 5.2"
         meaning: openlabel_v2:HumanMotorcycle
-      HumanTransporter:
+      HumanPersonalTransporter:
         description: Personal transporter (equipment and its rider).
         comments:
           - "PAS 1883:2025, 5.2"
-        meaning: openlabel_v2:HumanTransporter
+        aliases:
+          - "HumanTransporter"
+        meaning: openlabel_v2:HumanPersonalTransporter
       HumanStroller:
         description: Stroller (equipment and the person pushing it).
         comments:
           - "PAS 1883:2025, 5.2"
         meaning: openlabel_v2:HumanStroller
-      VehicleWheelchair:
+      HumanWheelchair:
         description: Wheelchair (equipment and its user).
         comments:
           - "PAS 1883:2025, 5.2"
-        meaning: openlabel_v2:VehicleWheelchair
+        aliases:
+          - "VehicleWheelchair"
+        meaning: openlabel_v2:HumanWheelchair
       HumanPedestrian:
         description: Pedestrian.
         comments:
@@ -3862,10 +4722,16 @@ enums:
         meaning: openlabel_v2:HumanEscooter
       TrafficAgentTypeAnimal:
         description: Animals.
+        comments:
+          - "ISO 34503:2023, 11.1 a) 4)"
         meaning: openlabel_v2:TrafficAgentTypeAnimal
-      HumanAnimalRider:
+      TrafficAgentTypeHorseRider:
         description: Horse riders.
-        meaning: openlabel_v2:HumanAnimalRider
+        comments:
+          - "ISO 34503:2023, 11.1 a) 5)"
+        aliases:
+          - "HumanAnimalRider"
+        meaning: openlabel_v2:TrafficAgentTypeHorseRider
 
   # ---------------------------------------------------------------------------
   # Traffic Special Vehicle
@@ -3874,21 +4740,39 @@ enums:
     description: Types of special vehicles.
     comments:
       - "ISO 34503:2023, 11.1 b)"
-    aliases:
-      - "Presence of special vehicles"
     permissible_values:
-      TrafficSpecialVehicleAmbulance:
+      TrafficAgentSpecialVehicleAmbulance:
         description: Ambulance.
-        meaning: openlabel_v2:TrafficSpecialVehicleAmbulance
-      TrafficSpecialVehiclePolice:
+        comments:
+          - "ISO 34503:2023, 11.1 b) 1)"
+        aliases:
+          - "TrafficSpecialVehicleAmbulance"
+        meaning: openlabel_v2:TrafficAgentSpecialVehicleAmbulance
+      TrafficAgentSpecialVehiclePolice:
         description: Police vehicle.
-        meaning: openlabel_v2:TrafficSpecialVehiclePolice
-      TrafficSpecialVehicleWork:
+        comments:
+          - "ISO 34503:2023, 11.1 b) 2)"
+        aliases:
+          - "TrafficSpecialVehiclePolice"
+        meaning: openlabel_v2:TrafficAgentSpecialVehiclePolice
+      TrafficAgentSpecialVehicleWorkVehicle:
         description: Work vehicle.
-        meaning: openlabel_v2:TrafficSpecialVehicleWork
-      TrafficSpecialVehicleTrafficManagement:
+        comments:
+          - "ISO 34503:2023, 11.1 b) 3)"
+        aliases:
+          - "TrafficSpecialVehicleWork"
+        meaning: openlabel_v2:TrafficAgentSpecialVehicleWorkVehicle
+      TrafficAgentSpecialVehicleTrafficManagement:
         description: Traffic management vehicle.
-        meaning: openlabel_v2:TrafficSpecialVehicleTrafficManagement
-      TrafficSpecialVehicleFireEngine:
+        comments:
+          - "ISO 34503:2023, 11.1 b) 4)"
+        aliases:
+          - "TrafficSpecialVehicleTrafficManagement"
+        meaning: openlabel_v2:TrafficAgentSpecialVehicleTrafficManagement
+      TrafficAgentSpecialVehicleFireEngine:
         description: Fire engine/appliance vehicle.
-        meaning: openlabel_v2:TrafficSpecialVehicleFireEngine
+        comments:
+          - "ISO 34503:2023, 11.1 b) 5)"
+        aliases:
+          - "TrafficSpecialVehicleFireEngine"
+        meaning: openlabel_v2:TrafficAgentSpecialVehicleFireEngine

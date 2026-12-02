@@ -77,22 +77,6 @@
          "@id": "DaySunPosition",
          "@type": "@vocab"
       },
-      "DimensionHeight": {
-         "@id": "DimensionHeight",
-         "@type": "xsd:decimal"
-      },
-      "DimensionLength": {
-         "@id": "DimensionLength",
-         "@type": "xsd:decimal"
-      },
-      "DimensionShoulderWidth": {
-         "@id": "DimensionShoulderWidth",
-         "@type": "xsd:decimal"
-      },
-      "DimensionWidth": {
-         "@id": "DimensionWidth",
-         "@type": "xsd:decimal"
-      },
       "DrivableAreaEdge": {
          "@context": {
             "@vocab": "https://w3id.org/ascs-ev/envited-x/openlabel/v2/",
@@ -102,6 +86,10 @@
          },
          "@id": "DrivableAreaEdge",
          "@type": "@vocab"
+      },
+      "DrivableAreaSpeedLimit": {
+         "@id": "DrivableAreaSpeedLimit",
+         "@type": "xsd:boolean"
       },
       "DrivableAreaSurfaceCondition": {
          "@context": {
@@ -285,10 +273,6 @@
          "@id": "MotionAccelerateTrafficAgent",
          "@type": "xsd:boolean"
       },
-      "MotionCross": {
-         "@id": "MotionCross",
-         "@type": "xsd:boolean"
-      },
       "MotionCutAcross": {
          "@id": "MotionCutAcross",
          "@type": "xsd:boolean"
@@ -321,8 +305,24 @@
          "@id": "MotionLaneChangeRight",
          "@type": "xsd:boolean"
       },
+      "MotionNonVehicleCross": {
+         "@id": "MotionNonVehicleCross",
+         "@type": "xsd:boolean"
+      },
       "MotionNonVehicleJog": {
          "@id": "MotionNonVehicleJog",
+         "@type": "xsd:boolean"
+      },
+      "MotionNonVehicleJump": {
+         "@id": "MotionNonVehicleJump",
+         "@type": "xsd:boolean"
+      },
+      "MotionNonVehicleRun": {
+         "@id": "MotionNonVehicleRun",
+         "@type": "xsd:boolean"
+      },
+      "MotionNonVehicleSlide": {
+         "@id": "MotionNonVehicleSlide",
          "@type": "xsd:boolean"
       },
       "MotionNonVehicleTurnLeft": {
@@ -335,6 +335,10 @@
       },
       "MotionNonVehicleWait": {
          "@id": "MotionNonVehicleWait",
+         "@type": "xsd:boolean"
+      },
+      "MotionNonVehicleWalk": {
+         "@id": "MotionNonVehicleWalk",
          "@type": "xsd:boolean"
       },
       "MotionOvertake": {
@@ -353,14 +357,6 @@
          "@id": "MotionReverse",
          "@type": "xsd:boolean"
       },
-      "MotionRun": {
-         "@id": "MotionRun",
-         "@type": "xsd:boolean"
-      },
-      "MotionSlide": {
-         "@id": "MotionSlide",
-         "@type": "xsd:boolean"
-      },
       "MotionStop": {
          "@id": "MotionStop",
          "@type": "xsd:boolean"
@@ -369,16 +365,36 @@
          "@id": "MotionTurnLeft",
          "@type": "xsd:boolean"
       },
+      "MotionTurnLeftNonSignalised": {
+         "@id": "MotionTurnLeftNonSignalised",
+         "@type": "xsd:boolean"
+      },
+      "MotionTurnLeftSignalised": {
+         "@id": "MotionTurnLeftSignalised",
+         "@type": "xsd:boolean"
+      },
+      "MotionTurnLeftUnprotected": {
+         "@id": "MotionTurnLeftUnprotected",
+         "@type": "xsd:boolean"
+      },
       "MotionTurnRight": {
          "@id": "MotionTurnRight",
          "@type": "xsd:boolean"
       },
-      "MotionUTurn": {
-         "@id": "MotionUTurn",
+      "MotionTurnRightNonSignalised": {
+         "@id": "MotionTurnRightNonSignalised",
          "@type": "xsd:boolean"
       },
-      "MotionWalk": {
-         "@id": "MotionWalk",
+      "MotionTurnRightSignalised": {
+         "@id": "MotionTurnRightSignalised",
+         "@type": "xsd:boolean"
+      },
+      "MotionTurnRightUnprotected": {
+         "@id": "MotionTurnRightUnprotected",
+         "@type": "xsd:boolean"
+      },
+      "MotionTurnabout": {
+         "@id": "MotionTurnabout",
          "@type": "xsd:boolean"
       },
       "MotionYield": {
@@ -411,7 +427,7 @@
       },
       "ParticulatesIntensity": {
          "@id": "ParticulatesIntensity",
-         "@type": "xsd:decimal"
+         "@type": "xsd:boolean"
       },
       "ParticulatesPollution": {
          "@id": "ParticulatesPollution",
@@ -423,7 +439,7 @@
       },
       "ParticulatesSize": {
          "@id": "ParticulatesSize",
-         "@type": "xsd:decimal"
+         "@type": "xsd:boolean"
       },
       "ParticulatesVolcanic": {
          "@id": "ParticulatesVolcanic",
@@ -431,6 +447,10 @@
       },
       "ParticulatesWater": {
          "@id": "ParticulatesWater",
+         "@type": "xsd:boolean"
+      },
+      "ParticulatesWaterSpray": {
+         "@id": "ParticulatesWaterSpray",
          "@type": "xsd:boolean"
       },
       "QuantitativeValue": {
@@ -555,10 +575,6 @@
          "@id": "SpecialStructuresUsage",
          "@type": "@vocab"
       },
-      "SpeedLimit": {
-         "@id": "SpeedLimit",
-         "@type": "xsd:decimal"
-      },
       "SubjectVehicleSpeed": {
          "@id": "SubjectVehicleSpeed",
          "@type": "xsd:boolean"
@@ -586,6 +602,10 @@
          "@id": "TrafficVolume",
          "@type": "xsd:boolean"
       },
+      "WeatherAmbientAirTemperature": {
+         "@id": "WeatherAmbientAirTemperature",
+         "@type": "xsd:boolean"
+      },
       "WeatherRain": {
          "@id": "WeatherRain",
          "@type": "xsd:boolean"
@@ -600,6 +620,10 @@
       },
       "daySunElevationValue": {
          "@id": "daySunElevationValue",
+         "@type": "xsd:decimal"
+      },
+      "drivableAreaSpeedLimitValue": {
+         "@id": "drivableAreaSpeedLimitValue",
          "@type": "xsd:decimal"
       },
       "hasLowerBound": {
@@ -629,6 +653,13 @@
       "laneSpecificationLaneCountValue": {
          "@id": "laneSpecificationLaneCountValue",
          "@type": "xsd:integer"
+      },
+      "laneSpecificationSpeedLimitValue": {
+         "@id": "laneSpecificationSpeedLimitValue",
+         "@type": "xsd:decimal"
+      },
+      "laneSpecificationUsageValue": {
+         "@id": "laneSpecificationUsageValue"
       },
       "licenseURI": {
          "@id": "licenseURI"
@@ -674,6 +705,14 @@
       "ownerURL": {
          "@id": "ownerURL"
       },
+      "particulatesIntensityValue": {
+         "@id": "particulatesIntensityValue",
+         "@type": "xsd:decimal"
+      },
+      "particulatesSizeValue": {
+         "@id": "particulatesSizeValue",
+         "@type": "xsd:decimal"
+      },
       "particulatesWaterValue": {
          "@id": "particulatesWaterValue",
          "@type": "xsd:decimal"
@@ -706,13 +745,29 @@
       "scenarioVisualisationURL": {
          "@id": "scenarioVisualisationURL"
       },
+      "specialStructuresDimensionHeightValue": {
+         "@id": "specialStructuresDimensionHeightValue",
+         "@type": "xsd:decimal"
+      },
+      "specialStructuresDimensionLengthValue": {
+         "@id": "specialStructuresDimensionLengthValue",
+         "@type": "xsd:decimal"
+      },
+      "specialStructuresDimensionShoulderWidthValue": {
+         "@id": "specialStructuresDimensionShoulderWidthValue",
+         "@type": "xsd:decimal"
+      },
+      "specialStructuresDimensionWidthValue": {
+         "@id": "specialStructuresDimensionWidthValue",
+         "@type": "xsd:decimal"
+      },
       "subjectVehicleSpeedValue": {
          "@id": "subjectVehicleSpeedValue",
          "@type": "xsd:integer"
       },
       "trafficAgentDensityValue": {
          "@id": "trafficAgentDensityValue",
-         "@type": "xsd:integer"
+         "@type": "xsd:decimal"
       },
       "trafficAgentTypeValue": {
          "@context": {
@@ -741,6 +796,10 @@
       "trafficVolumeValue": {
          "@id": "trafficVolumeValue",
          "@type": "xsd:integer"
+      },
+      "weatherAmbientAirTemperatureValue": {
+         "@id": "weatherAmbientAirTemperatureValue",
+         "@type": "xsd:decimal"
       },
       "weatherRainValue": {
          "@id": "weatherRainValue",
