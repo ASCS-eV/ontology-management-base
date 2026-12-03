@@ -18,7 +18,8 @@ Module purpose:
       - every slot of the administration tag class,
       - every boolean flag and enum-valued category slot,
       - every enum value,
-    and never a value property. The model marks value properties itself: they are
+    and never a value property or a class that a value property takes as its
+    range (QuantitativeValue). The model marks value properties itself: they are
     the slots whose presence a rule ties to their flag ("if xValue is provided,
     X must be true").
 
@@ -75,6 +76,11 @@ def tag_types(sv: SchemaView) -> dict[str, str]:
     enums = sv.all_enums()
     own_prefix = f"{sv.schema.default_prefix}:"
     value_slots = _value_slots(sv)
+    value_classes = {
+        expr.range
+        for name in value_slots
+        for expr in [sv.get_slot(name), *(sv.get_slot(name).any_of or [])]
+    }
     enum_values = {pv for e in enums.values() for pv in e.permissible_values}
 
     out: dict[str, str] = {}
@@ -84,6 +90,8 @@ def tag_types(sv: SchemaView) -> dict[str, str]:
         out.setdefault(name, description)
 
     for name in sorted(sv.all_classes()):
+        if name in value_classes:
+            continue
         if str(sv.get_uri(name, expand=False)).startswith(own_prefix):
             add(name, "Tag class (hierarchy node)")
     for name in sorted(sv.get_class(ADMIN_CLASS).slots):

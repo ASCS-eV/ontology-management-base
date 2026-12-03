@@ -1,5 +1,4 @@
 @prefix openlabel_tagging: <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/> .
-@prefix cmns-q: <https://www.omg.org/spec/Commons/Quantities/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -18,24 +17,6 @@ skos:editorialNote a owl:AnnotationProperty .
 skos:exactMatch a owl:AnnotationProperty .
 skos:inScheme a owl:AnnotationProperty .
 skos:note a owl:AnnotationProperty .
-schema:QuantitativeValue a owl:Class ;
-	rdfs:label "QuantitativeValue"@en ;
-	rdfs:subClassOf _:b02a47caf96a4 , _:b10689d800306 , _:b132f35292908 , _:b2905363ce769 , _:b3d9f5d37c80e , _:b3e337baece83 , _:b4746f1ef70c7 , _:b80cb5f4d4cd6 , _:bd3e91755fec8 , _:bd75585bd5c07 , _:bef2387df78a0 , _:bfb1552c30131 ;
-	skos:definition "A point value or interval for quantitative measurements. Requires minValue and maxValue."@en ;
-	skos:exactMatch openlabel_tagging:QuantitativeValue ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
-schema:maxValue a owl:DatatypeProperty ;
-	rdfs:domain schema:QuantitativeValue ;
-	rdfs:label "maxValue"@en ;
-	rdfs:range xsd:decimal ;
-	skos:definition "Maximum value of the range."@en ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
-schema:minValue a owl:DatatypeProperty ;
-	rdfs:domain schema:QuantitativeValue ;
-	rdfs:label "minValue"@en ;
-	rdfs:range xsd:decimal ;
-	skos:definition "Minimum value of the range."@en ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
 openlabel_tagging:AdminTag a owl:Class , owl:ObjectProperty ;
 	rdfs:label "AdminTag"@en ;
 	rdfs:range openlabel_tagging:AdminTag ;
@@ -993,6 +974,12 @@ openlabel_tagging:PositioningGps a owl:Class ;
 	rdfs:label "PositioningGps"@en ;
 	rdfs:subClassOf openlabel_tagging:ConnectivityPositioningEnum ;
 	skos:definition "Global Positioning System (GPS)."@en .
+openlabel_tagging:QuantitativeValue a owl:Class ;
+	rdfs:label "QuantitativeValue"@en ;
+	rdfs:subClassOf _:b17a60a1906be , _:b6f27d33c7705 , _:b7211a3a88951 , _:b7bcb8dd5c35a , _:b900eecac95a2 , _:bb6288ffd58bc ;
+	skos:definition "A point value or interval for quantitative measurements. Requires minValue and maxValue."@en ;
+	skos:exactMatch schema:QuantitativeValue , openlabel_tagging:QuantitativeValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
 openlabel_tagging:RainType a owl:ObjectProperty ;
 	rdfs:label "RainType"@en ;
 	rdfs:range openlabel_tagging:RainTypeEnum ;
@@ -1715,7 +1702,7 @@ openlabel_tagging:laneSpecificationDimensionsValue a owl:DatatypeProperty ;
 	skos:note "ISO 34503:2023, 9.3.4"@en .
 openlabel_tagging:laneSpecificationLaneCountValue a owl:DatatypeProperty ;
 	rdfs:label "laneSpecificationLaneCountValue"@en ;
-	rdfs:range _:b0cdb2edbdb10 ;
+	rdfs:range _:b08ea17683e5f ;
 	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
 	skos:definition "Number of lanes."@en ;
 	skos:editorialNote "v1 description: \"Number of lanes (unit)\" (PAS 1883:2020, Section 5.2.3.4.d)."@en ;
@@ -1742,6 +1729,20 @@ openlabel_tagging:longitudinalUpSlopeValue a owl:DatatypeProperty ;
 	skos:editorialNote "v1 description: \"Gradient (%)\" (PAS 1883:2020, Section 5.2.3.3.i)."@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
 	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:maxValue a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:QuantitativeValue ;
+	rdfs:label "maxValue"@en ;
+	rdfs:range xsd:decimal ;
+	skos:definition "Maximum value of the range."@en ;
+	skos:exactMatch schema:maxValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:minValue a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:QuantitativeValue ;
+	rdfs:label "minValue"@en ;
+	rdfs:range xsd:decimal ;
+	skos:definition "Minimum value of the range."@en ;
+	skos:exactMatch schema:minValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
 openlabel_tagging:motionAccelerateValue a owl:DatatypeProperty ;
 	rdfs:label "motionAccelerateValue"@en ;
 	rdfs:range _:bf980fe1697f5 ;
@@ -1833,7 +1834,7 @@ openlabel_tagging:scenarioVisualisationURL a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
 openlabel_tagging:subjectVehicleSpeedValue a owl:DatatypeProperty ;
 	rdfs:label "subjectVehicleSpeedValue"@en ;
-	rdfs:range _:bee494adf426d ;
+	rdfs:range _:bee9f396db591 ;
 	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
 	skos:definition "Subject vehicle speed in kilometres per hour."@en ;
 	skos:editorialNote "v1 description: \"Speed (km/h)\" (PAS 1883:2020, Section 5.4.b)."@en ;
@@ -1902,16 +1903,6 @@ openlabel_tagging:weatherWindValue a owl:DatatypeProperty ;
 	rdfs:label "openlabel-tagging"@en ;
 	skos:definition "Ontology for scenario tagging based on the ASAM OpenLABEL standard and ISO 34503:2023 Operational Design Domain taxonomy."@en .
 linkml:permissible_values a owl:AnnotationProperty .
-cmns-q:hasLowerBound a owl:DatatypeProperty ;
-	rdfs:label "hasLowerBound"@en ;
-	rdfs:range xsd:decimal ;
-	skos:definition "Lower bound inferred via RDFS from schema:minValue being a subPropertyOf cmns-q:hasLowerBound in schema.org OWL."@en ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
-cmns-q:hasUpperBound a owl:DatatypeProperty ;
-	rdfs:label "hasUpperBound"@en ;
-	rdfs:range xsd:decimal ;
-	skos:definition "Upper bound inferred via RDFS from schema:maxValue being a subPropertyOf cmns-q:hasUpperBound in schema.org OWL."@en ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
 _:b001b9dc33aa6 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:WeatherWind .
@@ -1940,9 +1931,6 @@ _:b0271a473390c a rdfs:Datatype ;
 	owl:withRestrictions _:b89ff103e9fa1 .
 _:b027b268c20f9 rdf:first openlabel_tagging:V2iWifi ;
 	rdf:rest _:b2c8bb917b3a5 .
-_:b02a47caf96a4 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty schema:minValue .
 _:b02a8e59211e9 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:scenarioCreatedDate .
@@ -1984,11 +1972,10 @@ _:b07fea322ecd9 rdf:first openlabel_tagging:RoundaboutNormal ;
 _:b082f92a3696d a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:LongitudinalLevelPlane .
-_:b08610dd4adaf rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_6 .
 _:b08d39da8f0a5 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:trafficAgentDensityValue .
+_:b08ea17683e5f owl:unionOf _:b3e9adb95f504 .
 _:b08f455498228 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:trafficAgentDensityValue .
@@ -1998,12 +1985,8 @@ _:b090aac09e6ed a owl:Restriction ;
 _:b09b2f41332d6 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:TrafficAgentType .
-_:b0a7b3e48079e rdf:first _:b8ff8f713a8cd ;
-	rdf:rest _:b6969aa14973a .
 _:b0abbc1a63dcd rdf:first openlabel_tagging:FixedStructureStreetFurniture ;
 	rdf:rest _:b0cefe2f3d4b0 .
-_:b0aefcbd8b391 a rdfs:Datatype ;
-	owl:intersectionOf _:b48181d3cc270_3 .
 _:b0b19e67a025f a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:DrivableAreaEdge .
@@ -2022,10 +2005,11 @@ _:b0be70fc66de5 a owl:Restriction ;
 _:b0c1c6283ba33 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:hasTag .
+_:b0c762ae843ea rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_6 .
 _:b0ccbfd584645 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:longitudinalDownSlopeValue .
-_:b0cdb2edbdb10 owl:unionOf _:b0a7b3e48079e .
 _:b0cefe2f3d4b0 rdf:first openlabel_tagging:FixedStructureStreetlight ;
 	rdf:rest _:be51e12fac861 .
 _:b0d4b085c3d2c a owl:Restriction ;
@@ -2061,8 +2045,6 @@ _:b0e6c820466c2 a owl:Restriction ;
 _:b0e71a259fa42 a owl:Restriction ;
 	owl:allValuesFrom _:b990c221e331c ;
 	owl:onProperty openlabel_tagging:laneSpecificationDimensionsValue .
-_:b0f1fb37a1e7b rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
 _:b0f267c878a30 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:TrafficSpecialVehicle .
@@ -2078,9 +2060,6 @@ _:b0fefc0952bc0 a owl:Restriction ;
 _:b100c25a9e83a a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:DrivableAreaSurfaceFeature .
-_:b10689d800306 a owl:Restriction ;
-	owl:allValuesFrom xsd:decimal ;
-	owl:onProperty schema:minValue .
 _:b10af4cf41427 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty openlabel_tagging:ParticulatesWater .
@@ -2110,9 +2089,6 @@ _:b121dc4a531d3 a owl:Restriction ;
 _:b124fc5139b10 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:ConnectivityCommunication .
-_:b132f35292908 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty cmns-q:hasLowerBound .
 _:b13de45790625 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:ParticulatesMarine .
@@ -2154,6 +2130,9 @@ _:b173917833af3 a owl:Restriction ;
 _:b178455b32037 a owl:Restriction ;
 	owl:allValuesFrom openlabel_tagging:SignsRegulatoryEnum ;
 	owl:onProperty openlabel_tagging:SignsRegulatory .
+_:b17a60a1906be a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:minValue .
 _:b17dbb22e7280 a owl:Restriction ;
 	owl:allValuesFrom _:bcca5a06c07bc ;
 	owl:onProperty openlabel_tagging:motionDriveValue .
@@ -2240,6 +2219,7 @@ _:b1e2923c02777 a owl:Restriction ;
 _:b1e53f67c83ae a owl:Restriction ;
 	owl:allValuesFrom _:bcac32413454e ;
 	owl:onProperty openlabel_tagging:motionDecelerateValue .
+_:b1e76a35b7bb0 owl:unionOf _:b2feeb08e322d .
 _:b1ea1867bcf0d a owl:Restriction ;
 	owl:onProperty openlabel_tagging:WeatherRain ;
 	owl:someValuesFrom _:ba1135a9de217 .
@@ -2275,6 +2255,7 @@ _:b21ab5342f16f a owl:Restriction ;
 _:b21b349078b8d a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:trafficFlowRateValue .
+_:b21dd449bb861 owl:unionOf _:bfa0d89f2f43c .
 _:b21fa62354008 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:WeatherRain .
@@ -2363,9 +2344,6 @@ _:b283735d134f0 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:trafficAgentTypeValue .
 _:b28e282d5d33e rdfs:subClassOf _:b378e109ae823 ;
 	owl:intersectionOf _:bf5c77209030d .
-_:b2905363ce769 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty schema:minValue .
 _:b294d88186644 rdfs:subClassOf _:bac76d242946f ;
 	owl:intersectionOf _:bb47570ee385f .
 _:b29b384ce63f5 a owl:Restriction ;
@@ -2374,7 +2352,7 @@ _:b29b384ce63f5 a owl:Restriction ;
 _:b29cfb7d86fda a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:ScenerySpecialStructure .
-_:b29d3fcdca0bf rdf:first _:bed447026b00c_4 ;
+_:b29d3fcdca0bf rdf:first _:bed447026b00c_2 ;
 	rdf:rest rdf:nil .
 _:b2ab4f2f8ef17 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -2384,7 +2362,7 @@ _:b2ac4456fe156 rdf:first openlabel_tagging:ParticulatesPollution ;
 _:b2ac7fd723a59 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:RainType .
-_:b2b32e805c871 rdf:first _:bee1af771dbb1_7 ;
+_:b2b32e805c871 rdf:first _:bee1af771dbb1_8 ;
 	rdf:rest rdf:nil .
 _:b2b4103205d5f a owl:Restriction ;
 	owl:maxCardinality 0 ;
@@ -2421,7 +2399,7 @@ _:b2db3fac314f7 a owl:Restriction ;
 _:b2dc2727658ef a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:WeatherSnow .
-_:b2de9b63d0d3a rdf:first _:bee1af771dbb1_17 ;
+_:b2de9b63d0d3a rdf:first _:bee1af771dbb1_18 ;
 	rdf:rest rdf:nil .
 _:b2dec80ff63ca a owl:Restriction ;
 	owl:maxCardinality 0 ;
@@ -2443,7 +2421,7 @@ _:b2ea7318dc5fa a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:b73fe311f7fd3 .
 _:b2ef0d8b03454 a owl:Restriction ;
-	owl:allValuesFrom _:b492ff070e90b ;
+	owl:allValuesFrom _:b1e76a35b7bb0 ;
 	owl:onProperty openlabel_tagging:laneSpecificationLaneCountValue .
 _:b2ef8c5d17b0f a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -2454,6 +2432,14 @@ _:b2f0f6e41c3ad a owl:Restriction ;
 _:b2f9230d4dd7a a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:SceneryZone .
+_:b2fd055fb1d52 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b2fd055fb1d52_1 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b2feeb08e322d rdf:first _:bcb4125f5d84c_1 ;
+	rdf:rest _:b2fd055fb1d52_1 .
+_:b30837d60d394 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
 _:b308bd49c73d4 rdf:first openlabel_tagging:TransverseBarriers ;
 	rdf:rest _:b80e3434b2d62 .
 _:b308de7b9d8f7 a owl:Restriction ;
@@ -2468,7 +2454,7 @@ _:b30e0dea9f9c9 a owl:Restriction ;
 _:b30f25f10e45a rdf:first openlabel_tagging:InformationSignsVariableTemporary ;
 	rdf:rest _:b499ceaf3fbd9 .
 _:b311d13473af3 rdf:first openlabel_tagging:HumanCyclist ;
-	rdf:rest _:b58406e477228_1 .
+	rdf:rest _:b58406e477228 .
 _:b31a461233a82 rdf:first openlabel_tagging:RoundaboutLarge ;
 	rdf:rest _:b8afbf327b952 .
 _:b31dab841c7fb a owl:Restriction ;
@@ -2489,10 +2475,6 @@ _:b325a184cac21 a owl:Restriction ;
 _:b32c074bcfb66 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:ConnectivityCommunication .
-_:b32c925d92a31 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b32c925d92a31_1 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
 _:b3399d47c2012 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:SceneryTemporaryStructure .
@@ -2526,7 +2508,7 @@ _:b348e28c3bf07 a owl:Restriction ;
 _:b34cd61ac82ef a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:SignsInformation .
-_:b34d7c6d76fa8 owl:unionOf _:bdc0d27be2367 .
+_:b34d7c6d76fa8 owl:unionOf _:b0c762ae843ea .
 _:b34fc63f3dbe3 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:LaneSpecificationTravelDirection .
@@ -2534,11 +2516,11 @@ _:b3503b503488b rdf:first _:bed447026b00c ;
 	rdf:rest rdf:nil .
 _:b3503b503488b_1 rdf:first _:b758862792a51 ;
 	rdf:rest rdf:nil .
-_:b3503b503488b_2 rdf:first _:bed447026b00c_3 ;
+_:b3503b503488b_2 rdf:first _:bed447026b00c_1 ;
 	rdf:rest rdf:nil .
 _:b3503b503488b_3 rdf:first _:b758862792a51_1 ;
 	rdf:rest rdf:nil .
-_:b3503b503488b_4 rdf:first _:bed447026b00c_5 ;
+_:b3503b503488b_4 rdf:first _:bed447026b00c_4 ;
 	rdf:rest rdf:nil .
 _:b3503b503488b_5 rdf:first _:bed447026b00c_6 ;
 	rdf:rest rdf:nil .
@@ -2549,8 +2531,6 @@ _:b3515c3a778ec rdf:first openlabel_tagging:WarningSignsUniformFullTime ;
 _:b3596780bfb36 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:MotionCutOut .
-_:b36173acaf00e rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_7 .
 _:b36289aa5500b rdf:first openlabel_tagging:SpecialStructureAutoAccess ;
 	rdf:rest _:b656d3bdfb2b9 .
 _:b363d00de38bd a owl:Restriction ;
@@ -2629,22 +2609,18 @@ _:b3d853d33096f a owl:Restriction ;
 _:b3d867ebd8f84 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty openlabel_tagging:TrafficVolume .
-_:b3d9f5d37c80e a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty cmns-q:hasLowerBound .
 _:b3dcc52c43014 rdf:first openlabel_tagging:InformationSignsVariable ;
 	rdf:rest rdf:nil .
 _:b3e09daa27d3d a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:ownerURL .
-_:b3e337baece83 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty schema:maxValue .
 _:b3e693503444c a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:horizontalCurvesValue .
 _:b3e917024089a rdf:first openlabel_tagging:SurfaceTypeUniform ;
 	rdf:rest rdf:nil .
+_:b3e9adb95f504 rdf:first _:b59562b5c32f8 ;
+	rdf:rest _:b692aafae7274 .
 _:b3ea5724c2d20 a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:SceneryTemporaryStructure .
@@ -2731,29 +2707,11 @@ _:b4525a4bb5fcb rdf:first openlabel_tagging:HumanAnimalRider ;
 _:b458ffc4fe808 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:TrafficFlowRate .
-_:b45b358f874b2 rdf:first _:bee1af771dbb1_13 ;
+_:b45b358f874b2 rdf:first _:bee1af771dbb1_11 ;
 	rdf:rest rdf:nil .
 _:b45cac98d294f rdf:first openlabel_tagging:PositioningGlonass ;
 	rdf:rest _:b9f51195b86d3 .
-_:b45e2ce933367 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_1 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_2 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_3 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_4 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_5 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_6 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_7 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b45e2ce933367_8 rdf:first schema:QuantitativeValue ;
-	rdf:rest rdf:nil .
-_:b4616d25fdff3 rdf:first _:bee1af771dbb1_1 ;
+_:b4616d25fdff3 rdf:first _:bee1af771dbb1_7 ;
 	rdf:rest rdf:nil .
 _:b47181e350285 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
@@ -2761,9 +2719,6 @@ _:b47181e350285 a owl:Restriction ;
 _:b4729ba834c97 a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:ParticulatesWater .
-_:b4746f1ef70c7 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty cmns-q:hasUpperBound .
 _:b47c4008f6402 rdf:first openlabel_tagging:Odd ;
 	rdf:rest rdf:nil .
 _:b47f425dae8db a owl:Restriction ;
@@ -2783,16 +2738,15 @@ _:b48181d3cc270 rdf:first xsd:integer ;
 _:b48181d3cc270_1 rdf:first xsd:integer ;
 	rdf:rest _:b3503b503488b_1 .
 _:b48181d3cc270_2 rdf:first xsd:integer ;
-	rdf:rest _:b3503b503488b_3 .
+	rdf:rest _:b3503b503488b_2 .
 _:b48181d3cc270_3 rdf:first xsd:integer ;
-	rdf:rest _:b3503b503488b_6 .
+	rdf:rest _:b3503b503488b_3 .
 _:b48da779ec808 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:trafficAgentTypeValue .
 _:b48e9eb140905 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:particulatesWaterValue .
-_:b492ff070e90b owl:unionOf _:b933d434dcd04 .
 _:b4957dc0b8f7c a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:weatherRainValue .
@@ -2807,16 +2761,6 @@ _:b49ea149c940a a owl:Restriction ;
 _:b49f8a8f4754a a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:HorizontalStraights .
-_:b49fda0f3c939 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367 .
-_:b49fda0f3c939_1 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_1 .
-_:b49fda0f3c939_2 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_2 .
-_:b49fda0f3c939_3 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_3 .
-_:b49fda0f3c939_4 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_4 .
 _:b4a7be582d92d a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:LaneSpecificationMarking .
@@ -2954,7 +2898,7 @@ _:b5712285f6aab a owl:Restriction ;
 _:b57139ed96b09 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:WeatherRain .
-_:b575f53ba39cd rdf:first _:bee1af771dbb1_3 ;
+_:b575f53ba39cd rdf:first _:bee1af771dbb1_1 ;
 	rdf:rest rdf:nil .
 _:b5782efe5ea18 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -2986,6 +2930,8 @@ _:b5908e90a6361 a owl:Restriction ;
 _:b593dab31d458 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:DaySunElevation .
+_:b59562b5c32f8 a rdfs:Datatype ;
+	owl:intersectionOf _:b48181d3cc270_3 .
 _:b59daad629a91 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:SubjectVehicleSpeed .
@@ -3014,7 +2960,7 @@ _:b5b84241dab56 a owl:Restriction ;
 _:b5bcdad47a534 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:DrivableAreaSurfaceFeature .
-_:b5c0c3d998048 owl:unionOf _:b49fda0f3c939_1 .
+_:b5c0c3d998048 owl:unionOf _:b6f966a84199f_2 .
 _:b5c2234f3e162 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:DaySunPosition .
@@ -3070,7 +3016,7 @@ _:b61ae5f8dedf6 rdfs:subClassOf _:b8fdba52df3ff ;
 _:b61eb3ce95278 a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:weatherSnowValue .
-_:b627b012ed016 rdf:first _:bee1af771dbb1 ;
+_:b627b012ed016 rdf:first _:bee1af771dbb1_14 ;
 	rdf:rest rdf:nil .
 _:b62b6c5313d41 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
@@ -3109,6 +3055,24 @@ _:b65a3d2c439c0 a owl:Restriction ;
 _:b664375f2eb57 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:licenseURI .
+_:b6651a48611e7 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_1 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_2 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_3 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_4 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_5 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_6 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_7 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
+_:b6651a48611e7_8 rdf:first openlabel_tagging:QuantitativeValue ;
+	rdf:rest rdf:nil .
 _:b669b83bb29b2 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:TrafficVolume .
@@ -3133,7 +3097,7 @@ _:b68f124ad2dfe a owl:Restriction ;
 _:b690c10f0501e a owl:Restriction ;
 	owl:onProperty openlabel_tagging:laneSpecificationLaneCountValue ;
 	owl:someValuesFrom xsd:string .
-_:b6969aa14973a rdf:first schema:QuantitativeValue ;
+_:b692aafae7274 rdf:first openlabel_tagging:QuantitativeValue ;
 	rdf:rest rdf:nil .
 _:b697edf6482a1 a owl:Restriction ;
 	owl:allValuesFrom _:be7ce9b840347 ;
@@ -3188,6 +3152,19 @@ _:b6e48c7807bf2 a owl:Restriction ;
 _:b6eccd39cd003 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty openlabel_tagging:MotionTurnLeft .
+_:b6f27d33c7705 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty openlabel_tagging:minValue .
+_:b6f966a84199f rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7 .
+_:b6f966a84199f_1 rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_1 .
+_:b6f966a84199f_2 rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_2 .
+_:b6f966a84199f_3 rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_3 .
+_:b6f966a84199f_4 rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_4 .
 _:b6f99bfc66c0a rdf:first openlabel_tagging:RoadTypeParking ;
 	rdf:rest _:bb760c13ff2af .
 _:b6f9efee7a164 a owl:Restriction ;
@@ -3215,6 +3192,9 @@ _:b720061fe78fd a owl:Restriction ;
 _:b72031caf8e99 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:ba56322cc1261 .
+_:b7211a3a88951 a owl:Restriction ;
+	owl:allValuesFrom xsd:decimal ;
+	owl:onProperty openlabel_tagging:maxValue .
 _:b735fe8a1fd15 a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:DrivableAreaSurfaceFeature .
@@ -3225,7 +3205,7 @@ _:b73876b519d45 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:RoadUser .
 _:b73a844717339 rdf:first openlabel_tagging:LowLightAmbient ;
 	rdf:rest _:bfdedae4decb8 .
-_:b73fe311f7fd3 rdf:first _:bee1af771dbb1_2 ;
+_:b73fe311f7fd3 rdf:first _:bee1af771dbb1_5 ;
 	rdf:rest rdf:nil .
 _:b74f6c29164f5 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -3304,9 +3284,7 @@ _:b7a50c4ebf46c a owl:Restriction ;
 _:b7a7543851475 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:scenarioParentReference .
-_:b7a8fc1af788d rdf:first _:b0aefcbd8b391 ;
-	rdf:rest _:b0f1fb37a1e7b .
-_:b7aa772aac3f0 rdf:first _:bee1af771dbb1_8 ;
+_:b7aa772aac3f0 rdf:first _:bee1af771dbb1_16 ;
 	rdf:rest rdf:nil .
 _:b7ab95da7f743 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
@@ -3314,6 +3292,9 @@ _:b7ab95da7f743 a owl:Restriction ;
 _:b7b64fc147ac3 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:HorizontalStraights .
+_:b7bcb8dd5c35a a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:maxValue .
 _:b7be774d98cdb a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:particulatesWaterValue .
@@ -3353,9 +3334,9 @@ _:b7dc0180c94b5 a owl:Restriction ;
 _:b7e88bdedba01 rdf:first openlabel_tagging:RoundaboutDoubleSignal ;
 	rdf:rest _:bd34b2c9dd9c7 .
 _:b7f204031bdb1 rdf:first openlabel_tagging:HumanPassenger ;
-	rdf:rest _:bb1604dc28ad6 .
-_:b7f204031bdb1_1 rdf:first openlabel_tagging:HumanPassenger ;
 	rdf:rest _:b6fb7592e9801 .
+_:b7f204031bdb1_1 rdf:first openlabel_tagging:HumanPassenger ;
+	rdf:rest _:bb1604dc28ad6 .
 _:b7f61d7ebb191 rdf:first openlabel_tagging:InformationSignsUniformFullTime ;
 	rdf:rest _:b4f68976b4ab0 .
 _:b8003ecc50a5f rdf:first openlabel_tagging:VehicleEmergency ;
@@ -3375,9 +3356,6 @@ _:b809dd154d90c a owl:Restriction ;
 	owl:onProperty openlabel_tagging:particulatesWaterValue .
 _:b80c1a34ddcb2 rdf:first openlabel_tagging:V2vWifi ;
 	rdf:rest rdf:nil .
-_:b80cb5f4d4cd6 a owl:Restriction ;
-	owl:allValuesFrom xsd:decimal ;
-	owl:onProperty schema:maxValue .
 _:b80dd07a0c1d9 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:IlluminationArtificial .
@@ -3440,7 +3418,7 @@ _:b8500417b6bba rdf:first openlabel_tagging:Odd ;
 _:b8512eb632dd2 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty openlabel_tagging:WeatherRain .
-_:b85412eb89540 rdf:first _:bee1af771dbb1_14 ;
+_:b85412eb89540 rdf:first _:bee1af771dbb1_4 ;
 	rdf:rest rdf:nil .
 _:b85565da0aa2a a owl:Restriction ;
 	owl:maxCardinality 0 ;
@@ -3456,6 +3434,8 @@ _:b85ce4a897b2e a owl:Restriction ;
 _:b85d0cc74c693 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:trafficVolumeValue ;
 	owl:someValuesFrom xsd:string .
+_:b85d80c3f41e0 rdf:first _:b86e1bae157f6 ;
+	rdf:rest _:b30837d60d394 .
 _:b85dc505054d5 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:SignsWarning .
@@ -3465,6 +3445,8 @@ _:b860861b9ed99 a owl:Restriction ;
 _:b860c0e9f8ea4 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:weatherWindValue .
+_:b86e1bae157f6 a rdfs:Datatype ;
+	owl:intersectionOf _:b48181d3cc270_2 .
 _:b86e87f46a2ce a owl:Restriction ;
 	owl:onProperty openlabel_tagging:daySunElevationValue ;
 	owl:someValuesFrom xsd:string .
@@ -3500,7 +3482,7 @@ _:b894a4d16048c a owl:Restriction ;
 _:b89f578607e30 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:b8ff6065aeb1f .
-_:b89ff103e9fa1 rdf:first _:bee1af771dbb1_6 ;
+_:b89ff103e9fa1 rdf:first _:bee1af771dbb1_12 ;
 	rdf:rest rdf:nil .
 _:b8a09b33c4ac3 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -3540,7 +3522,7 @@ _:b8c3ac9908e44_1 rdf:first _:b6165ccdf2dbd_1 ;
 _:b8c6bfc4b9c2e a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:DaySunElevation .
-_:b8c9e9c16edc8 rdf:first _:bee1af771dbb1_10 ;
+_:b8c9e9c16edc8 rdf:first _:bee1af771dbb1_17 ;
 	rdf:rest rdf:nil .
 _:b8ca5e8968376 a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -3574,16 +3556,19 @@ _:b8fdba52df3ff a owl:Restriction ;
 _:b8ff0d2d932b0 a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:SceneryZone .
-_:b8ff6065aeb1f rdf:first _:bee1af771dbb1_18 ;
+_:b8ff6065aeb1f rdf:first _:bee1af771dbb1_6 ;
 	rdf:rest rdf:nil .
-_:b8ff8f713a8cd a rdfs:Datatype ;
-	owl:intersectionOf _:b48181d3cc270_2 .
+_:b900eecac95a2 a owl:Restriction ;
+	owl:allValuesFrom xsd:decimal ;
+	owl:onProperty openlabel_tagging:minValue .
 _:b90ac146d51d8 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:GeometryTransverse .
 _:b90ad2d299782 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:DrivableAreaEdge .
+_:b90f9813eef6f rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_8 .
 _:b9116c6824f64 a rdfs:Datatype ;
 	owl:intersectionOf _:bd096f4a97e81 .
 _:b915563afd9fa a owl:Restriction ;
@@ -3610,13 +3595,11 @@ _:b92ca87b7e67d a rdfs:Datatype ;
 	owl:intersectionOf _:b781fd746c037 .
 _:b930da8f93f33 rdf:first openlabel_tagging:IntersectionCrossroad ;
 	rdf:rest _:b450e60c45db8 .
-_:b9320eddd0e9e rdf:first _:bee1af771dbb1_12 ;
+_:b9320eddd0e9e rdf:first _:bee1af771dbb1_15 ;
 	rdf:rest rdf:nil .
 _:b9331f4f07ac3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:TrafficAgentDensity .
-_:b933d434dcd04 rdf:first _:bac0a0a887a51_1 ;
-	rdf:rest _:b32c925d92a31_1 .
 _:b934da85edc03 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:LaneSpecificationDimensions .
@@ -3665,13 +3648,13 @@ _:b9512240e5331 a owl:Restriction ;
 _:b951d3e2c6b42 rdf:first openlabel_tagging:TransverseUndivided ;
 	rdf:rest rdf:nil .
 _:b9561240d69da rdf:first openlabel_tagging:HumanCyclist ;
-	rdf:rest _:b58406e477228 .
+	rdf:rest _:b58406e477228_1 .
 _:b963127819aca a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:b7aa772aac3f0 .
 _:b9639e1105857 rdf:first openlabel_tagging:Odd ;
 	rdf:rest rdf:nil .
-_:b963ba65f63cc rdf:first _:bed447026b00c_1 ;
+_:b963ba65f63cc rdf:first _:bed447026b00c_5 ;
 	rdf:rest rdf:nil .
 _:b9645c0655248 a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -3709,13 +3692,13 @@ _:b98d8a03cd2a6 a owl:Restriction ;
 _:b98e9c1f93ee6 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:ParticulatesDust .
-_:b990c221e331c owl:unionOf _:b49fda0f3c939_4 .
+_:b990c221e331c owl:unionOf _:b6f966a84199f .
 _:b9943143b54d3 rdf:first openlabel_tagging:V2iCellular ;
 	rdf:rest _:bd05a6bfb61c5 .
 _:b9962f4a1bcc0 rdf:first _:b8a7b21d4cd67 ;
 	rdf:rest _:bffefd8b63b96 .
 _:b999e6939fcd1 a owl:Restriction ;
-	owl:allValuesFrom _:bdb302e7aecff ;
+	owl:allValuesFrom _:b21dd449bb861 ;
 	owl:onProperty openlabel_tagging:subjectVehicleSpeedValue .
 _:b99ba42390c18 a owl:Restriction ;
 	owl:maxCardinality 0 ;
@@ -3848,7 +3831,7 @@ _:ba433b92d0bde rdf:first openlabel_tagging:Odd ;
 _:ba4ae954ec4d3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:longitudinalUpSlopeValue .
-_:ba56322cc1261 rdf:first _:bee1af771dbb1_11 ;
+_:ba56322cc1261 rdf:first _:bee1af771dbb1_2 ;
 	rdf:rest rdf:nil .
 _:ba57b098100d5 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -3902,7 +3885,7 @@ _:ba84b884f4842 a owl:Restriction ;
 _:ba851c36c16dd a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty openlabel_tagging:LongitudinalLevelPlane .
-_:ba85e9ce72fdc rdf:first _:bee1af771dbb1_9 ;
+_:ba85e9ce72fdc rdf:first _:bee1af771dbb1_13 ;
 	rdf:rest rdf:nil .
 _:ba89e04bb979c a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -3918,11 +3901,13 @@ _:ba90470f1a1bf rdfs:subClassOf _:b8f40552e828e ;
 _:ba9176618abba a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:weatherSnowValue .
-_:ba99b913e984e rdf:first _:bee1af771dbb1_4 ;
+_:ba99b913e984e rdf:first _:bee1af771dbb1 ;
 	rdf:rest rdf:nil .
 _:baa0f6813628c a owl:Restriction ;
 	owl:onProperty openlabel_tagging:HorizontalCurves ;
 	owl:someValuesFrom _:b963127819aca .
+_:baa95220753dd rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_5 .
 _:baa9b4b5e1340 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:DaySunElevation .
@@ -3940,10 +3925,6 @@ _:babd785bc9e45 a owl:Restriction ;
 _:bac09d8717b76 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:MotionLaneChangeLeft .
-_:bac0a0a887a51 a rdfs:Datatype ;
-	owl:intersectionOf _:b48181d3cc270 .
-_:bac0a0a887a51_1 a rdfs:Datatype ;
-	owl:intersectionOf _:b48181d3cc270_1 .
 _:bac4ceaff0146 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_tagging:IlluminationCloudiness .
@@ -4047,6 +4028,9 @@ _:bb59571210f1d a owl:Restriction ;
 _:bb6184da2e07a a owl:Restriction ;
 	owl:onProperty openlabel_tagging:DrivableAreaEdge ;
 	owl:someValuesFrom xsd:string .
+_:bb6288ffd58bc a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty openlabel_tagging:maxValue .
 _:bb69d223872f6 a rdfs:Datatype ;
 	owl:intersectionOf _:badeb04f70357 .
 _:bb6d15935d25d a owl:Restriction ;
@@ -4106,7 +4090,7 @@ _:bbb9af7595e39 a owl:Restriction ;
 _:bbbc244141a6e a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:JunctionIntersection .
-_:bbc2c7bdeb34d owl:unionOf _:b08610dd4adaf .
+_:bbc2c7bdeb34d owl:unionOf _:bd2791f6d84dc .
 _:bbc3b96aa4c73 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:LaneSpecificationTravelDirection .
@@ -4228,11 +4212,7 @@ _:bc5437502fd9d a owl:Restriction ;
 	owl:onProperty openlabel_tagging:MotionTurnRight .
 _:bc55994ab4d47 rdf:first openlabel_tagging:IntersectionStaggered ;
 	rdf:rest _:be7f9c8bee221 .
-_:bc587c5b392c8 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_5 .
-_:bc5b28f2ac4d9 rdf:first _:bac0a0a887a51 ;
-	rdf:rest _:b32c925d92a31 .
-_:bc5ba034c1723 rdf:first _:bee1af771dbb1_16 ;
+_:bc5ba034c1723 rdf:first _:bee1af771dbb1_9 ;
 	rdf:rest rdf:nil .
 _:bc5d90fe62ba1 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:MotionDrive ;
@@ -4300,7 +4280,11 @@ _:bc9a52469fe4c a owl:Restriction ;
 _:bc9e1a0e9ddd1 a owl:Restriction ;
 	owl:allValuesFrom openlabel_tagging:IlluminationLowLightEnum ;
 	owl:onProperty openlabel_tagging:IlluminationLowLight .
-_:bcac32413454e owl:unionOf _:b49fda0f3c939_2 .
+_:bcac32413454e owl:unionOf _:b6f966a84199f_1 .
+_:bcb4125f5d84c a rdfs:Datatype ;
+	owl:intersectionOf _:b48181d3cc270 .
+_:bcb4125f5d84c_1 a rdfs:Datatype ;
+	owl:intersectionOf _:b48181d3cc270_1 .
 _:bcb4ba77c6f82 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:ParticulatesWater .
@@ -4313,7 +4297,7 @@ _:bcb6552f9f3b6 a owl:Restriction ;
 _:bcc8b77a5c310 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:ParticulatesPollution .
-_:bcca5a06c07bc owl:unionOf _:b49fda0f3c939_3 .
+_:bcca5a06c07bc owl:unionOf _:b6f966a84199f_4 .
 _:bcca686338e50 a owl:Restriction ;
 	owl:allValuesFrom xsd:dateTime ;
 	owl:onProperty openlabel_tagging:scenarioCreatedDate .
@@ -4383,6 +4367,8 @@ _:bd1100f45f792 a owl:Restriction ;
 _:bd138b88c3ab9 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:IlluminationCloudiness ;
 	owl:someValuesFrom _:b72031caf8e99 .
+_:bd2791f6d84dc rdf:first xsd:decimal ;
+	rdf:rest _:b6651a48611e7_7 .
 _:bd2afceda4ede a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:ParticulatesDust .
@@ -4411,9 +4397,6 @@ _:bd3b42e80942b a owl:Restriction ;
 _:bd3d65732f2f2 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:DrivableAreaType .
-_:bd3e91755fec8 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty cmns-q:hasUpperBound .
 _:bd3f0433b6d15 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:DrivableAreaType .
@@ -4456,9 +4439,6 @@ _:bd6d8013fd5a5 a owl:Restriction ;
 _:bd7054f67eb86 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel_tagging:illuminationCloudinessValue .
-_:bd75585bd5c07 a owl:Restriction ;
-	owl:allValuesFrom xsd:decimal ;
-	owl:onProperty cmns-q:hasLowerBound .
 _:bd76714c21498 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:MotionAccelerate ;
 	owl:someValuesFrom _:bed2bcb15f793 .
@@ -4532,15 +4512,12 @@ _:bdaf7333eef35 a owl:Restriction ;
 _:bdb2436b3ca1f a owl:Restriction ;
 	owl:allValuesFrom openlabel_tagging:IlluminationArtificialEnum ;
 	owl:onProperty openlabel_tagging:IlluminationArtificial .
-_:bdb302e7aecff owl:unionOf _:bc5b28f2ac4d9 .
 _:bdbbe16a3fab0 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:laneSpecificationDimensionsValue .
 _:bdbc5a4d7ee38 a owl:Restriction ;
 	owl:allValuesFrom openlabel_tagging:LaneSpecificationTypeEnum ;
 	owl:onProperty openlabel_tagging:LaneSpecificationType .
-_:bdc0d27be2367 rdf:first xsd:decimal ;
-	rdf:rest _:b45e2ce933367_8 .
 _:bdc529bc60016 a owl:Restriction ;
 	owl:allValuesFrom openlabel_tagging:GeometryTransverseEnum ;
 	owl:onProperty openlabel_tagging:GeometryTransverse .
@@ -4637,7 +4614,7 @@ _:be486bfea73fb a owl:Restriction ;
 _:be4a90dad34c0 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:LaneSpecificationLaneCount .
-_:be4cf4a7d23b4 rdf:first _:bed447026b00c_2 ;
+_:be4cf4a7d23b4 rdf:first _:bed447026b00c_3 ;
 	rdf:rest rdf:nil .
 _:be51e12fac861 rdf:first openlabel_tagging:FixedStructureVegetation ;
 	rdf:rest rdf:nil .
@@ -4648,7 +4625,7 @@ _:be5e9e0e7788a a owl:Restriction ;
 	owl:onProperty openlabel_tagging:scenarioUniqueReference .
 _:be60316204af6 rdf:first openlabel_tagging:FixedStructureBuilding ;
 	rdf:rest _:b0abbc1a63dcd .
-_:be6296a8dc25d owl:unionOf _:b49fda0f3c939 .
+_:be6296a8dc25d owl:unionOf _:b6f966a84199f_3 .
 _:be664b9bd43d7 a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:DaySunPosition .
@@ -4755,16 +4732,13 @@ _:bee1e3819cfd7 rdf:first openlabel_tagging:EdgeShoulderGrass ;
 _:bee26317d3882 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:TrafficSpecialVehicle .
-_:bee494adf426d owl:unionOf _:b7a8fc1af788d .
-_:bee5cec94ae87 rdf:first _:bee1af771dbb1_15 ;
+_:bee5cec94ae87 rdf:first _:bee1af771dbb1_3 ;
 	rdf:rest rdf:nil .
 _:bee93cd6888b6 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:DrivableAreaSurfaceFeature .
-_:beee3699042fc owl:unionOf _:bc587c5b392c8 .
-_:bef2387df78a0 a owl:Restriction ;
-	owl:allValuesFrom xsd:decimal ;
-	owl:onProperty cmns-q:hasUpperBound .
+_:bee9f396db591 owl:unionOf _:b85d80c3f41e0 .
+_:beee3699042fc owl:unionOf _:baa95220753dd .
 _:bef6ad173c739 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty openlabel_tagging:MotionTurn .
@@ -4856,7 +4830,7 @@ _:bf79d510042fc a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:laneSpecificationLaneCountValue .
 _:bf7a3737dd730 rdf:first xsd:integer ;
-	rdf:rest _:b3503b503488b_2 .
+	rdf:rest _:b3503b503488b_6 .
 _:bf86f1041c44b a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:LongitudinalUpSlope .
@@ -4866,7 +4840,7 @@ _:bf947e11924bd a owl:Restriction ;
 _:bf97a7dabcce0 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:trafficAgentDensityValue .
-_:bf980fe1697f5 owl:unionOf _:b36173acaf00e .
+_:bf980fe1697f5 owl:unionOf _:b90f9813eef6f .
 _:bf991ba88eb3f a owl:Restriction ;
 	owl:maxCardinality 0 ;
 	owl:onProperty openlabel_tagging:LongitudinalDownSlope .
@@ -4878,6 +4852,8 @@ _:bf9b7e48bc730 a owl:Restriction ;
 _:bf9de21247480 a owl:Restriction ;
 	owl:onProperty openlabel_tagging:illuminationCloudinessValue ;
 	owl:someValuesFrom xsd:string .
+_:bfa0d89f2f43c rdf:first _:bcb4125f5d84c ;
+	rdf:rest _:b2fd055fb1d52 .
 _:bfa4c2eea29dc a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_tagging:trafficVolumeValue .
@@ -4889,9 +4865,6 @@ _:bfac34d1709c0 a owl:Restriction ;
 _:bfaf9d8d19562 a owl:Restriction ;
 	owl:allValuesFrom openlabel_tagging:ConnectivityPositioningEnum ;
 	owl:onProperty openlabel_tagging:ConnectivityPositioning .
-_:bfb1552c30131 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty schema:maxValue .
 _:bfb333c5fc56d rdf:first _:ba10e813dc220 ;
 	rdf:rest _:bdf543b63aaf6 .
 _:bfb5d69ff3d54 rdf:first openlabel_tagging:LaneTypeEmergency ;
@@ -4899,7 +4872,7 @@ _:bfb5d69ff3d54 rdf:first openlabel_tagging:LaneTypeEmergency ;
 _:bfb86cbe01eb2 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_tagging:laneSpecificationLaneCountValue .
-_:bfba27b77362e rdf:first _:bee1af771dbb1_5 ;
+_:bfba27b77362e rdf:first _:bee1af771dbb1_10 ;
 	rdf:rest rdf:nil .
 _:bfba53884df45 a owl:Restriction ;
 	owl:maxCardinality 0 ;

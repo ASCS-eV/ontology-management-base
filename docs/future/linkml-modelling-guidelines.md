@@ -105,6 +105,25 @@ slots:
     range: string
 ```
 
+Do not attach your constraints to an external IRI. A `class_uri` that points
+at a shared class makes your closed SHACL shape judge every domain's
+instances of that class. A `domain:` on a slot whose `slot_uri` is external
+emits an `rdfs:domain` that types every domain's uses of that property. Both
+make valid data from other domains fail when it is validated together with
+yours (issue #138). When a class or slot needs its own constraints, give it
+your own IRI and link the external term with `exact_mappings`:
+
+```yaml
+classes:
+  QuantitativeValue:
+    class_uri: openlabel_tagging:QuantitativeValue
+    exact_mappings:
+      - sdo:QuantitativeValue
+```
+
+`tests/integration/test_cross_domain_shapes.py` fails when shapes from two
+domains target the same class.
+
 ---
 
 ## Rule 5 — Enum URI: Use `enum_uri` Only for External Value Sets

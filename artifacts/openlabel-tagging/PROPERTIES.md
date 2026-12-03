@@ -138,7 +138,7 @@ _Class diagram omitted for size (205 classes). See class hierarchy and definitio
       - DrivableAreaSigns (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSigns)
       - DrivableAreaSurface (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurface)
     - SceneryJunction (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryJunction)
-- QuantitativeValue (https://schema.org/QuantitativeValue)
+- QuantitativeValue (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/QuantitativeValue)
 - RainTypeEnum (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeEnum)
   - RainTypeConvective (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeConvective)
   - RainTypeDynamic (https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeDynamic)
@@ -328,7 +328,7 @@ _Class diagram omitted for size (205 classes). See class hierarchy and definitio
 |PositioningGalileo|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGalileo||ConnectivityPositioningEnum|
 |PositioningGlonass|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGlonass||ConnectivityPositioningEnum|
 |PositioningGps|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGps||ConnectivityPositioningEnum|
-|QuantitativeValue|https://schema.org/QuantitativeValue|||
+|QuantitativeValue|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/QuantitativeValue|||
 |RainTypeConvective|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeConvective||RainTypeEnum|
 |RainTypeDynamic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeDynamic||RainTypeEnum|
 |RainTypeEnum|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeEnum|||
@@ -442,18 +442,14 @@ _Class diagram omitted for size (205 classes). See class hierarchy and definitio
 
 ## Prefixes
 
-- cmns-q: <https://www.omg.org/spec/Commons/Quantities/>
 - openlabel_tagging: <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/>
 - rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 - rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-- schema: <https://schema.org/>
 - sh: <http://www.w3.org/ns/shacl#>
 - xsd: <http://www.w3.org/2001/XMLSchema#>
 
 ### SHACL Properties
 
-#### cmns-q:hasLowerBound {: #prop-https---www-omg-org-spec-commons-quantities-haslowerbound .property-anchor }
-#### cmns-q:hasUpperBound {: #prop-https---www-omg-org-spec-commons-quantities-hasupperbound .property-anchor }
 #### openlabel_tagging:AdminTag {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-admintag .property-anchor }
 #### openlabel_tagging:Behaviour {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-behaviour .property-anchor }
 #### openlabel_tagging:BehaviourCommunication {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-behaviourcommunication .property-anchor }
@@ -492,6 +488,8 @@ _Class diagram omitted for size (205 classes). See class hierarchy and definitio
 #### openlabel_tagging:LongitudinalLevelPlane {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-longitudinallevelplane .property-anchor }
 #### openlabel_tagging:LongitudinalUpSlope {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-longitudinalupslope .property-anchor }
 #### openlabel_tagging:longitudinalUpSlopeValue {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-longitudinalupslopevalue .property-anchor }
+#### openlabel_tagging:maxValue {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-maxvalue .property-anchor }
+#### openlabel_tagging:minValue {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-minvalue .property-anchor }
 #### openlabel_tagging:MotionAccelerate {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-motionaccelerate .property-anchor }
 #### openlabel_tagging:motionAccelerateValue {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-motionacceleratevalue .property-anchor }
 #### openlabel_tagging:MotionAway {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-motionaway .property-anchor }
@@ -563,15 +561,9 @@ _Class diagram omitted for size (205 classes). See class hierarchy and definitio
 #### openlabel_tagging:weatherSnowValue {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-weathersnowvalue .property-anchor }
 #### openlabel_tagging:WeatherWind {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-weatherwind .property-anchor }
 #### openlabel_tagging:weatherWindValue {: #prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-weatherwindvalue .property-anchor }
-#### schema:maxValue {: #prop-https---schema-org-maxvalue .property-anchor }
-#### schema:minValue {: #prop-https---schema-org-minvalue .property-anchor }
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
-|QuantitativeValue|cmns-q|<a id="prop-https---www-omg-org-spec-commons-quantities-hasupperbound"></a>hasUpperBound||1|Upper bound inferred via RDFS from schema:maxValue being a subPropertyOf cmns-q:hasUpperBound in schema.org OWL.|<http://www.w3.org/2001/XMLSchema#decimal>|openlabel-tagging.shacl.ttl|
-|QuantitativeValue|schema|<a id="prop-https---schema-org-minvalue"></a>minValue|1|1|Minimum value of the range.|<http://www.w3.org/2001/XMLSchema#decimal>|openlabel-tagging.shacl.ttl|
-|QuantitativeValue|schema|<a id="prop-https---schema-org-maxvalue"></a>maxValue|1|1|Maximum value of the range.|<http://www.w3.org/2001/XMLSchema#decimal>|openlabel-tagging.shacl.ttl|
-|QuantitativeValue|cmns-q|<a id="prop-https---www-omg-org-spec-commons-quantities-haslowerbound"></a>hasLowerBound||1|Lower bound inferred via RDFS from schema:minValue being a subPropertyOf cmns-q:hasLowerBound in schema.org OWL.|<http://www.w3.org/2001/XMLSchema#decimal>|openlabel-tagging.shacl.ttl|
 |AdminTag|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-scenarioparentreference"></a>scenarioParentReference||1|Universally unique identifier (UUID) which identifies the scenario which this one has been derived from.|<http://www.w3.org/2001/XMLSchema#string>|openlabel-tagging.shacl.ttl|
 |AdminTag|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-scenariodescription"></a>scenarioDescription||1|A description of the scenario.|<http://www.w3.org/2001/XMLSchema#string>|openlabel-tagging.shacl.ttl|
 |AdminTag|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-ownerurl"></a>ownerURL||1|The URL of the legal entity who owns the rights to the scenario.|<http://www.w3.org/2001/XMLSchema#string>|openlabel-tagging.shacl.ttl|
@@ -1657,6 +1649,8 @@ _Class diagram omitted for size (205 classes). See class hierarchy and definitio
 |OddScenery|openlabel_tagging|ScenerySpecialStructure||1|Type of special structure present in the scenery.||openlabel-tagging.shacl.ttl|
 |OddScenery|openlabel_tagging|IlluminationCloudiness||0|Presence of cloudiness.|<http://www.w3.org/2001/XMLSchema#boolean>|openlabel-tagging.shacl.ttl|
 |OddScenery|openlabel_tagging|LaneSpecificationTravelDirection||1|Direction of travel.||openlabel-tagging.shacl.ttl|
+|QuantitativeValue|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-minvalue"></a>minValue|1|1|Minimum value of the range.|<http://www.w3.org/2001/XMLSchema#decimal>|openlabel-tagging.shacl.ttl|
+|QuantitativeValue|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-maxvalue"></a>maxValue|1|1|Maximum value of the range.|<http://www.w3.org/2001/XMLSchema#decimal>|openlabel-tagging.shacl.ttl|
 |RoadUser|openlabel_tagging|motionDriveValue||1|Speed (km/h).||openlabel-tagging.shacl.ttl|
 |RoadUser|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-roaduseranimal"></a>RoadUserAnimal||1|Animal road user flag.|<http://www.w3.org/2001/XMLSchema#boolean>|openlabel-tagging.shacl.ttl|
 |RoadUser|openlabel_tagging|<a id="prop-https---w3id-org-ascs-ev-envited-x-openlabel-v1-1-0-alpha-roaduservehicle"></a>RoadUserVehicle||1|Vehicle type.||openlabel-tagging.shacl.ttl|
