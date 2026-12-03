@@ -72,6 +72,22 @@ def test_load_turtle_files(temp_dir: Path):
     assert len(g) == 1
 
 
+@pytest.mark.parametrize("store", ["oxigraph", "default"])
+def test_load_turtle_files_binds_the_files_prefixes(temp_dir: Path, store: str):
+    ttl_file = temp_dir / "data.ttl"
+    ttl_file.write_text(
+        "@prefix ex: <http://example.org/ns#> .\n"
+        "@prefix : <http://example.org/default#> .\n"
+        "ex:a ex:p :o .\n"
+    )
+
+    g = graph_loader.load_turtle_files([ttl_file], temp_dir, store=store)
+
+    namespaces = set(g.namespaces())
+    assert ("ex", URIRef("http://example.org/ns#")) in namespaces
+    assert ("", URIRef("http://example.org/default#")) in namespaces
+
+
 def test_load_turtle_files_missing_file_raises_file_not_found(temp_dir: Path):
     missing_file = temp_dir / "missing.ttl"
 
