@@ -72,6 +72,7 @@ import argparse
 import json
 import re
 import sys
+from collections import deque
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.error import HTTPError
@@ -270,6 +271,11 @@ def load_turtle_files(
     """
     Load Turtle files into a graph.
 
+    With the Oxigraph store the files are parsed by Oxigraph's native Turtle
+    parser, which is several times faster than rdflib's. Each file's prefixes
+    are bound in name order; rdflib binds them in declaration order, which
+    only differs when one file maps a namespace to two prefixes.
+
     Args:
         files: List of Turtle file paths to load
         root_dir: Repository root directory for path normalization
@@ -291,12 +297,31 @@ def load_turtle_files(
             raise FileNotFoundError(f"Turtle file not found: {rel_path}")
 
         try:
-            graph.parse(str(ttl_file), format="turtle")
+            if store == "oxigraph":
+                _load_turtle_natively(graph, ttl_file)
+            else:
+                graph.parse(str(ttl_file), format="turtle")
         except Exception as e:
             logger.error("Failed to load %s: %s", rel_path, e)
             raise RuntimeError(f"Failed to load {rel_path}: {e}") from e
 
     return graph
+
+
+def _load_turtle_natively(graph: Graph, ttl_file: Path) -> None:
+    import pyoxigraph
+
+    base = ttl_file.absolute().as_uri()
+    graph.parse(str(ttl_file), format="ox-turtle", publicID=base)
+
+    # The ox-turtle plugin binds none of the file's prefixes, and pySHACL
+    # renders shape nodes through them, so read them in a second pass.
+    parser = pyoxigraph.parse(
+        path=ttl_file, format=pyoxigraph.RdfFormat.TURTLE, base_iri=base
+    )
+    deque(parser, maxlen=0)
+    for prefix, namespace in sorted(parser.prefixes.items()):
+        graph.bind(prefix, namespace)
 
 
 def load_jsonld_with_context(file_path: Path) -> Tuple[Graph, Dict[str, str]]:
