@@ -1,33 +1,10 @@
-# ASAM OpenLABEL Scenario Tagging File Format Schema
-# =============================================================================
-#
-# This LinkML schema models the STRUCTURAL format of ASAM OpenLABEL v1.0.0
-# scenario tagging JSON files. It generates a JSON Schema that validates the
-# file format (structure, keys, required fields) AND the tag vocabulary
-# (valid tag.type values derived from the openlabel-tagging ontology).
-#
-# Architecture:
-#   openlabel-tagging.yaml         -> Semantic model (OWL, SHACL, JSON-LD context)
-#   openlabel-tagging-schema.yaml  -> Structural model (JSON Schema for v1 format)
-#   tag-types.yaml                 -> TagTypeEnum, generated from the semantic model
-#
-# TagTypeEnum bridges both: scripts/sync_tag_type_enum.py derives every valid
-# tag.type value from the semantic model into tag-types.yaml, which this schema
-# imports (the pre-commit hook regenerates it before the artifacts).
-#
-# Usage (with the flags in jsonschema.genopts):
-#   just generate-domain openlabel-tagging
-#
-# =============================================================================
-
 id: https://w3id.org/ascs-ev/envited-x/openlabel/schema/v1
 name: openlabel-tagging-schema
 title: ASAM OpenLABEL Scenario Tagging File Format Schema
 description: >-
   Structural schema for the scenario tagging profile of ASAM OpenLABEL v1.0.0
   (spec section 8). Fully models the tagging sections (openlabel root, metadata,
-  ontologies, tags, tag_data, resources) and constrains tag.type values to the
-  openlabel-tagging ontology vocabulary. The labelling sections (objects, frames,
+  ontologies, tags, tag_data, resources). The labelling sections (objects, frames,
   actions, ...) are accepted but deliberately left unvalidated, so that a file
   combining tags with labelling data still validates (spec 8.1.1). A valid result
   from this schema therefore does not mean the whole document was checked: every
@@ -46,16 +23,8 @@ default_prefix: openlabel_schema
 
 imports:
   - linkml:types
-  - tag-types
 
-# =============================================================================
-# Classes
-# =============================================================================
 classes:
-
-  # ---------------------------------------------------------------------------
-  # Root wrapper: {"openlabel": {...}}
-  # ---------------------------------------------------------------------------
   OpenLabelFile:
     tree_root: true
     description: >-
@@ -66,9 +35,6 @@ classes:
         required: true
         description: The OpenLABEL root object containing all annotation data.
 
-  # ---------------------------------------------------------------------------
-  # OpenLabel container (scenario tagging subset)
-  # ---------------------------------------------------------------------------
   OpenLabel:
     description: >-
       The OpenLABEL root JSON object. This profile fully validates the scenario
@@ -107,16 +73,6 @@ classes:
         description: >-
           External resources keyed by UID, each a string such as a file name or
           URL. A tag's resource_uid refers to elements of these resources.
-
-      # -- Labelling sections: accepted, deliberately not validated here -------
-      # These are the remaining 9 properties of ASAM's "openlabel" object.
-      # ASAM declares openlabel with "additionalProperties": false, so this
-      # profile must enumerate them to stay a refinement rather than a
-      # restriction: omitting them would reject a conformant file that carries
-      # tags alongside labelling data (spec 8.1.1). They are ranged on the Unchecked
-      # family because validating them is the job of a full labelling profile, not of
-      # a tagging profile. A validator SHOULD report their presence so that
-      # "valid" is never mistaken for "fully checked".
       objects:
         range: UncheckedUidEntry
         multivalued: true
@@ -163,16 +119,10 @@ classes:
         description: Labelling section, outside this profile's scope.
       frame_intervals:
         range: UncheckedSection
-        # Must be multivalued: ASAM types frame_intervals as an array, and
-        # linkml:Any generates type [null, boolean, object, number, string]
-        # with "array" absent, so a single-valued Any slot would reject it.
         multivalued: true
         inlined_as_list: true
         description: Labelling section, outside this profile's scope.
 
-  # ---------------------------------------------------------------------------
-  # UncheckedSection - unconstrained passthrough
-  # ---------------------------------------------------------------------------
   UncheckedSection:
     extra_slots:
       allowed: true
@@ -234,17 +184,10 @@ classes:
           Frame number. Constrains the dict keys of `frames`, rendered as
           JSON Schema propertyNames.
 
-  # ---------------------------------------------------------------------------
-  # Metadata
-  # ---------------------------------------------------------------------------
   Metadata:
     description: >-
       Metadata about the annotation file. The schema_version is mandatory.
-    # ASAM's JSON Schema declares metadata with "additionalProperties": true: it
-    # is the file format's designated extension point, and real producers put
-    # toolchain metadata (ScenarioId, OpenXAvailability, Entities, ...) next to
-    # the ASAM-defined keys. Closing it would reject those producers' files, so
-    # unlike the data entries (num, vec, text, boolean), metadata stays open.
+    # ASAM's JSON Schema declares metadata with "additionalProperties": true.
     extra_slots:
       allowed: true
     attributes:
@@ -272,9 +215,6 @@ classes:
         range: string
         description: Version of the annotation file.
 
-  # ---------------------------------------------------------------------------
-  # OntologyEntry
-  # ---------------------------------------------------------------------------
   OntologyEntry:
     description: >-
       An ontology reference. Specifies the URI of the ontology and optional
@@ -305,17 +245,11 @@ classes:
         description: >-
           Whether boundary_list specifies inclusion or exclusion of tags.
 
-  # ---------------------------------------------------------------------------
-  # TagEntry
-  # ---------------------------------------------------------------------------
   TagEntry:
     description: >-
       A single tag in an ASAM OpenLABEL file. References a tag type from an
       ontology and optionally includes tag_data with values.
-    # ASAM declares tag with "additionalProperties": true (spec 8.2.1), so a tag
-    # may carry producer-specific keys alongside type/ontology_uid/resource_uid/
-    # tag_data. Real files use that to put the tagged value next to the type
-    # (e.g. "motionDriveValue": 60), so closing this rejects conformant files.
+    # ASAM declares tag with "additionalProperties": true (spec 8.5).
     extra_slots:
       allowed: true
     attributes:
@@ -329,18 +263,19 @@ classes:
           constrains the dict keys in the tags object (ASAM: numeric UID or UUID),
           rendered as JSON Schema propertyNames.
       type:
-        range: TagTypeEnum
+        range: string
         required: true
         description: >-
-          The type of tag, referencing a class or property name from the
-          ontology. Constrained to valid values from the openlabel-tagging vocabulary.
+          The type of tag: the name of a class or administration property in
+          the ontology that ontology_uid references, which may be an extension
+          of ASAM's (spec 8.2.3, 8.8.2).
       ontology_uid:
         range: string
         required: true
         description: >-
           UID of the ontology (from the ontologies section) where this tag
           type is defined. Required per the normative property table for the
-          tag class (spec 8, Table 26: ontology_uid, Required = true). ASAM's
+          tag class (spec 8.5, Table 26: ontology_uid, Required = true). ASAM's
           own JSON Schema lists only "type" in "required", contradicting that
           table; this profile follows the normative text. All spec examples and
           all conformant files we have seen include ontology_uid, and keeping
@@ -361,9 +296,6 @@ classes:
           Optional data associated with this tag (values, ranges, text).
           ASAM models tag_data as oneOf[object, string]; both forms are allowed.
 
-  # ---------------------------------------------------------------------------
-  # TagData - generic data container (spec 8.7)
-  # ---------------------------------------------------------------------------
   TagData:
     description: >-
       Generic data associated with a tag. Contains arrays of typed values
@@ -391,12 +323,14 @@ classes:
         inlined_as_list: true
         description: List of vector (array) values describing this tag.
 
-  # ---------------------------------------------------------------------------
-  # Generic data types (boolean, num, text, vec) - spec 8.7.1-8.7.4
-  # ---------------------------------------------------------------------------
+  # BooleanVal, NumVal, TextVal and VecVal are open, as their normative property
+  # tables say ("Additional properties: true", spec Tables 27-30) and the 8.7.2
+  # example shows with custom_prop1.
   BooleanVal:
     description: >-
       A boolean value entry in tag_data or attributes (spec 8.7.1).
+    extra_slots:
+      allowed: true
     attributes:
       name:
         range: string
@@ -408,6 +342,9 @@ classes:
       type:
         range: ValueOnlyTypeEnum
         description: How the value shall be interpreted (ASAM allows only "value").
+      coordinate_system:
+        range: string
+        description: Name of the coordinate system this data is expressed in.
       attributes:
         range: Attributes
         description: Nested attributes for this data entry.
@@ -415,6 +352,8 @@ classes:
   NumVal:
     description: >-
       A numeric value entry in tag_data or attributes (spec 8.7.2).
+    extra_slots:
+      allowed: true
     attributes:
       name:
         range: string
@@ -431,6 +370,9 @@ classes:
         range: NumTypeEnum
         description: >-
           How the number shall be interpreted: value, minimum, or maximum.
+      coordinate_system:
+        range: string
+        description: Name of the coordinate system this data is expressed in.
       attributes:
         range: Attributes
         description: Nested attributes for this data entry.
@@ -438,6 +380,8 @@ classes:
   TextVal:
     description: >-
       A text value entry in tag_data or attributes (spec 8.7.3).
+    extra_slots:
+      allowed: true
     attributes:
       name:
         range: string
@@ -449,6 +393,9 @@ classes:
       type:
         range: ValueOnlyTypeEnum
         description: How the text shall be interpreted (ASAM allows only "value").
+      coordinate_system:
+        range: string
+        description: Name of the coordinate system this data is expressed in.
       attributes:
         range: Attributes
         description: Nested attributes for this data entry.
@@ -457,6 +404,8 @@ classes:
     description: >-
       A vector (array) value entry in tag_data or attributes (spec 8.7.4).
       Used for ranges, sets, and multi-valued data.
+    extra_slots:
+      allowed: true
     attributes:
       name:
         range: string
@@ -474,13 +423,13 @@ classes:
         range: VecTypeEnum
         description: >-
           How the vector shall be interpreted: range or values (ASAM vec.type).
+      coordinate_system:
+        range: string
+        description: Name of the coordinate system this data is expressed in.
       attributes:
         range: Attributes
         description: Nested attributes for this data entry.
 
-  # ---------------------------------------------------------------------------
-  # Attributes - recursive nested data container
-  # ---------------------------------------------------------------------------
   Attributes:
     description: >-
       Nested attributes for any data entry. Same structure as tag_data.
@@ -506,9 +455,6 @@ classes:
         inlined_as_list: true
         description: Nested vector attributes.
 
-  # ---------------------------------------------------------------------------
-  # ResourceUid - external resource references
-  # ---------------------------------------------------------------------------
   ResourceEntry:
     description: >-
       An external resource used by this annotation (ASAM resources): a map keyed
@@ -541,11 +487,7 @@ classes:
         required: true
         description: Identifier of the element in the external resource.
 
-# =============================================================================
-# Enums
-# =============================================================================
 enums:
-
   BoundaryModeEnum:
     description: >-
       Mode for interpreting the ontology tagging boundary (spec 8.2.2).

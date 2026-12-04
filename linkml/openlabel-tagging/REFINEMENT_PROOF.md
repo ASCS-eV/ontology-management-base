@@ -16,37 +16,32 @@ Property-based corpus generated with Python 3.12, hypothesis 6.170.15, hypothesi
 
 | Reference def | LinkML def | Aspect | Class | Detail | Justification |
 |---|---|---|---|---|---|
-| `boolean` | `BooleanVal` | additionalProperties | **REFINEMENT** | L closes the object (A is open) | Intended strengthening (Delta): L validates what A leaves open. |
 | `metadata` | `Metadata` | members only L constrains | **REFINEMENT** | A leaves ['tagged_file'] open; L constrains them | Intended strengthening (Delta): L validates what A leaves open. |
-| `num` | `NumVal` | additionalProperties | **REFINEMENT** | L closes the object (A is open) | Intended strengthening (Delta): L validates what A leaves open. |
 | `ontologies` | `OntologyEntry__identifier_optional` | additionalProperties | **REFINEMENT** | L closes the object (A is open) | Intended strengthening (Delta): L validates what A leaves open. |
 | `ontologies` | `OntologyEntry__identifier_optional` | boundary_mode (enum) | **REFINEMENT** | A: unconstrained -> L: enum of 2 | Intended strengthening (Delta): L validates what A leaves open. |
 | `ontologies` | `OntologyEntry__identifier_optional` | members only L constrains | **REFINEMENT** | A leaves ['uid'] open; L constrains them | Intended strengthening (Delta): L validates what A leaves open. |
 | `tag` | `TagEntry__identifier_optional` | required | **REFINEMENT** | L additionally requires ['ontology_uid'] | Spec §8.5, Table 26 marks ontology_uid as required (ASAM's JSON Schema does not), and every spec example includes it. Disclosed stricter case. |
-| `tag` | `TagEntry__identifier_optional` | type (enum) | **REFINEMENT** | A: unconstrained -> L: enum of 256 | A leaves tag.type an unconstrained string; L pins it to the ASAM scenario-tagging vocabulary (TagTypeEnum: the 243 tag classes and the 13 administration tag properties). Pure strengthening. |
 | `tag` | `TagEntry__identifier_optional` | members only L constrains | **REFINEMENT** | A leaves ['uid'] open; L constrains them | Intended strengthening (Delta): L validates what A leaves open. |
-| `text` | `TextVal` | additionalProperties | **REFINEMENT** | L closes the object (A is open) | Intended strengthening (Delta): L validates what A leaves open. |
-| `vec` | `VecVal` | additionalProperties | **REFINEMENT** | L closes the object (A is open) | Intended strengthening (Delta): L validates what A leaves open. |
 
 _34 OUT_OF_SCOPE definitions omitted from the table (listed in §1)._
 
 ## 3. Differential oracle
 
-Corpus: 5 seed(s), 1567 mutation(s) of them, 150 instances generated from L and 150 from A|τ by `hypothesis-jsonschema`.
+Corpus: 8 seed(s), 2070 mutation(s) of them, 150 instances generated from L and 150 from A|τ by `hypothesis-jsonschema`.
 
 ### 3a. Soundness corpus (L-grammar + mutations → must be A-valid)
 
-- corpus size: **1722**
-- AGREE (both accept): 352
-- AGREE (both reject): 977
-- LINKML-STRICTER (A accept / L reject): 74 — expected (Δ refinements)
-- disclosed looser (A reject / L accept, declared benign): 319 [null_optional=62, simple_dict_object_form=14, unchecked_section=274]
+- corpus size: **2228**
+- AGREE (both accept): 487
+- AGREE (both reject): 1361
+- LINKML-STRICTER (A accept / L reject): 67 — expected (Δ refinements)
+- disclosed looser (A reject / L accept, declared benign): 313 [null_optional=58, simple_dict_object_form=10, unchecked_section=275]
 - **UNDISCLOSED LINKML-LOOSER (A reject / L accept): ✅ empty**
 
 ### 3b. Completeness corpus (A|τ-valid → measure L strictness)
 
-- corpus size: **155**
-- AGREE (both accept): 116
+- corpus size: **158**
+- AGREE (both accept): 119
 - AGREE (both reject): 0
 - LINKML-STRICTER (A accept / L reject): 39 — expected (Δ refinements)
 - disclosed looser (A reject / L accept, declared benign): 0 [none]
@@ -58,15 +53,15 @@ Every declared location must be needed by at least one instance; the instance co
 
 | Category | Allowed at | Instances | Why |
 |---|---|---|---|
-| `null_optional` | `openlabel.actions.*` | 19 | DISCLOSED, bounded LinkML GENERATOR DEFECT (not a model error): gen-json-schema adds a {"type": "null"} alternative to inlined-dict values whose range has no required slot, without consulting --no-include-null, which jsonschema.genopts passes. Only the labelling passthrough entries have such a range. The fix belongs in the generator; once it is fixed this declaration is no longer needed, and the gate then fails until it is removed. |
-| `null_optional` | `openlabel.contexts.*` | 14 | 〃 |
-| `null_optional` | `openlabel.events.*` | 8 | 〃 |
-| `null_optional` | `openlabel.frames.*` | 9 | 〃 |
-| `null_optional` | `openlabel.objects.*` | 19 | 〃 |
-| `null_optional` | `openlabel.relations.*` | 10 | 〃 |
-| `simple_dict_object_form` | `openlabel.tags.*.resource_uid.*` | 10 | DISCLOSED, bounded LinkML expressivity limit: tag.resource_uid and resources are ASAM id->string maps (the patternProperties value is a bare string). LinkML models each as an inlined simple-dict (an identifier plus one required value slot), which ALWAYS also accepts the object form of the value, not just the bare string. Keys and the string form are validated identically. An inlined simple-dict cannot be restricted to scalar-only values. |
-| `simple_dict_object_form` | `openlabel.resources.*` | 9 | 〃 |
-| `unchecked_section` | `$ref` into `#/$defs/Unchecked*` | 274 | By design, not a defect: the labelling sections are accepted without being validated, because spec 8.1.1 lets tagging and labelling data share a file and ASAM closes the openlabel object. L types them with the Unchecked* definitions, and content below that point is not something L claims to check. Not covered here, because L still checks them: the keys wherever ASAM constrains them (the UID-keyed sections and frames; ASAM leaves streams and coordinate_systems keys open), and the object type of each entry of the UID-keyed sections and frames (apart from the null branch declared as null_optional). The entries of streams and coordinate_systems are content of their UncheckedSection, so they are not type-checked. |
+| `null_optional` | `openlabel.actions.*` | 8 | DISCLOSED, bounded LinkML GENERATOR DEFECT (not a model error): gen-json-schema adds a {"type": "null"} alternative to inlined-dict values whose range has no required slot, without consulting --no-include-null, which jsonschema.genopts passes. Only the labelling passthrough entries have such a range. The fix belongs in the generator; once it is fixed this declaration is no longer needed, and the gate then fails until it is removed. |
+| `null_optional` | `openlabel.contexts.*` | 12 | 〃 |
+| `null_optional` | `openlabel.events.*` | 20 | 〃 |
+| `null_optional` | `openlabel.frames.*` | 6 | 〃 |
+| `null_optional` | `openlabel.objects.*` | 12 | 〃 |
+| `null_optional` | `openlabel.relations.*` | 6 | 〃 |
+| `simple_dict_object_form` | `openlabel.tags.*.resource_uid.*` | 2 | DISCLOSED, bounded LinkML expressivity limit: tag.resource_uid and resources are ASAM id->string maps (the patternProperties value is a bare string). LinkML models each as an inlined simple-dict (an identifier plus one required value slot), which ALWAYS also accepts the object form of the value, not just the bare string. Keys and the string form are validated identically. An inlined simple-dict cannot be restricted to scalar-only values. |
+| `simple_dict_object_form` | `openlabel.resources.*` | 10 | 〃 |
+| `unchecked_section` | `$ref` into `#/$defs/Unchecked*` | 275 | By design, not a defect: the labelling sections are accepted without being validated, because spec 8.1.1 lets tagging and labelling data share a file and ASAM closes the openlabel object. L types them with the Unchecked* definitions, and content below that point is not something L claims to check. Not covered here, because L still checks them: the keys wherever ASAM constrains them (the UID-keyed sections and frames; ASAM leaves streams and coordinate_systems keys open), and the object type of each entry of the UID-keyed sections and frames (apart from the null branch declared as null_optional). The entries of streams and coordinate_systems are content of their UncheckedSection, so they are not type-checked. |
 
 ## 5. Result
 
