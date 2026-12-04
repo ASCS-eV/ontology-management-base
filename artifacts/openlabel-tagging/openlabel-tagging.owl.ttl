@@ -1,0 +1,2288 @@
+@prefix openlabel_tagging: <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/> .
+@prefix asam_openlabel: <https://openlabel.asam.net/V1-0-0/ontologies/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix schema: <https://schema.org/> .
+dcterms:license a owl:AnnotationProperty .
+dcterms:title a owl:AnnotationProperty .
+pav:version a owl:AnnotationProperty .
+skos:altLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:editorialNote a owl:AnnotationProperty .
+skos:exactMatch a owl:AnnotationProperty .
+skos:inScheme a owl:AnnotationProperty .
+skos:note a owl:AnnotationProperty .
+openlabel_tagging:AdminTag a owl:Class ;
+	rdfs:label "AdminTag"@en ;
+	rdfs:subClassOf openlabel_tagging:Tag ;
+	skos:definition "The base tag to use when extending the Administration tags with new classes."@en ;
+	skos:exactMatch asam_openlabel:AdminTag , openlabel_tagging:AdminTag ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ArtificialStreetLighting a owl:Class ;
+	rdfs:label "ArtificialStreetLighting"@en ;
+	rdfs:subClassOf openlabel_tagging:IlluminationArtificial ;
+	skos:definition "Streetlights."@en ;
+	skos:exactMatch asam_openlabel:ArtificialStreetLighting , openlabel_tagging:ArtificialStreetLighting ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ArtificialVehicleLighting a owl:Class ;
+	rdfs:label "ArtificialVehicleLighting"@en ;
+	rdfs:subClassOf openlabel_tagging:IlluminationArtificial ;
+	skos:definition "Oncoming vehicle lights."@en ;
+	skos:exactMatch asam_openlabel:ArtificialVehicleLighting , openlabel_tagging:ArtificialVehicleLighting ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:Behaviour a owl:Class ;
+	rdfs:label "Behaviour"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78953.html> ;
+	rdfs:subClassOf openlabel_tagging:Tag ;
+	skos:definition "An activity performed by a road user."@en ;
+	skos:editorialNote "v1 had no normative reference; was attributed solely to ASAM OpenLABEL. ISO 34504 Section 4.4.4 defines the same action taxonomy (accelerating, decelerating, lane change, etc.) as tags for dynamic entities. ISO 34501 Term 2.15 formally defines 'action/activity' as 'single purposeful act or behaviour executed by any actor'."@en ;
+	skos:exactMatch asam_openlabel:Behaviour , openlabel_tagging:Behaviour ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4 (Tags for a dynamic entity — longitudinal, lateral, and mixed actions); ISO 34501:2022, Term 2.15 (action/activity)"@en .
+openlabel_tagging:BehaviourCommunication a owl:Class ;
+	rdfs:label "BehaviourCommunication"@en ;
+	rdfs:subClassOf openlabel_tagging:Behaviour ;
+	skos:definition "Communication type of road user behaviour."@en ;
+	skos:editorialNote "Communication signals (horn, headlight flash, indicators) are not explicitly covered by ISO 34504 action tags. Retained from ASAM OpenLABEL as scenario-relevant communication modality."@en , "Communication signals are not covered by ISO 34504 action tags. These are ASAM OpenLABEL-specific extensions for scenario description fidelity."@en ;
+	skos:exactMatch asam_openlabel:BehaviourCommunication , openlabel_tagging:BehaviourCommunication ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.1"@en .
+openlabel_tagging:BehaviourMotion a owl:Class ;
+	rdfs:label "BehaviourMotion"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78953.html> ;
+	rdfs:subClassOf openlabel_tagging:Behaviour ;
+	skos:altLabel "Motion"@en ;
+	skos:definition "An activity in which the road user changes position, velocity or direction."@en ;
+	skos:editorialNote "v1 label: \"Motion\"; v1 had no normative reference and was attributed solely to ASAM OpenLABEL. ISO 34504:2023 Section 4.4.4 defines the same motion/action taxonomy."@en ;
+	skos:exactMatch asam_openlabel:BehaviourMotion , openlabel_tagging:BehaviourMotion ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4 (Tags for a dynamic entity — longitudinal, lateral, and mixed actions)"@en .
+openlabel_tagging:CommunicationHeadlightFlash a owl:Class ;
+	rdfs:label "CommunicationHeadlightFlash"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Flash headlight."@en ;
+	skos:exactMatch asam_openlabel:CommunicationHeadlightFlash , openlabel_tagging:CommunicationHeadlightFlash ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationHorn a owl:Class ;
+	rdfs:label "CommunicationHorn"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Sound horn."@en ;
+	skos:exactMatch asam_openlabel:CommunicationHorn , openlabel_tagging:CommunicationHorn ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationSignalEmergency a owl:Class ;
+	rdfs:label "CommunicationSignalEmergency"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Signal emergency."@en ;
+	skos:exactMatch asam_openlabel:CommunicationSignalEmergency , openlabel_tagging:CommunicationSignalEmergency ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationSignalHazard a owl:Class ;
+	rdfs:label "CommunicationSignalHazard"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Signal hazard."@en ;
+	skos:exactMatch asam_openlabel:CommunicationSignalHazard , openlabel_tagging:CommunicationSignalHazard ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationSignalLeft a owl:Class ;
+	rdfs:label "CommunicationSignalLeft"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Signal left."@en ;
+	skos:exactMatch asam_openlabel:CommunicationSignalLeft , openlabel_tagging:CommunicationSignalLeft ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationSignalRight a owl:Class ;
+	rdfs:label "CommunicationSignalRight"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Signal right."@en ;
+	skos:exactMatch asam_openlabel:CommunicationSignalRight , openlabel_tagging:CommunicationSignalRight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationSignalSlowing a owl:Class ;
+	rdfs:label "CommunicationSignalSlowing"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Signal slowing."@en ;
+	skos:exactMatch asam_openlabel:CommunicationSignalSlowing , openlabel_tagging:CommunicationSignalSlowing ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationV2i a owl:Class ;
+	rdfs:label "CommunicationV2i"@en ;
+	rdfs:subClassOf openlabel_tagging:ConnectivityCommunication ;
+	skos:definition "Vehicle to infrastructure communication (V2I)."@en ;
+	skos:exactMatch asam_openlabel:CommunicationV2i , openlabel_tagging:CommunicationV2i ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationV2v a owl:Class ;
+	rdfs:label "CommunicationV2v"@en ;
+	rdfs:subClassOf openlabel_tagging:ConnectivityCommunication ;
+	skos:definition "Vehicle to vehicle communication (V2V)."@en ;
+	skos:exactMatch asam_openlabel:CommunicationV2v , openlabel_tagging:CommunicationV2v ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:CommunicationWave a owl:Class ;
+	rdfs:label "CommunicationWave"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourCommunication ;
+	skos:definition "Wave."@en ;
+	skos:exactMatch asam_openlabel:CommunicationWave , openlabel_tagging:CommunicationWave ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ConnectivityCommunication a owl:Class ;
+	rdfs:label "ConnectivityCommunication"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentConnectivity ;
+	skos:altLabel "Communication"@en ;
+	skos:definition "Type of communication connectivity."@en ;
+	skos:editorialNote "v1 label: \"Communication\" (PAS 1883:2020, Section 5.3.4.a)."@en ;
+	skos:exactMatch asam_openlabel:ConnectivityCommunication , openlabel_tagging:ConnectivityCommunication ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.5 a)"@en .
+openlabel_tagging:ConnectivityPositioning a owl:Class ;
+	rdfs:label "ConnectivityPositioning"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentConnectivity ;
+	skos:altLabel "Positioning"@en ;
+	skos:definition "Type of positioning system."@en ;
+	skos:editorialNote "v1 label: \"Positioning\" (PAS 1883:2020, Section 5.3.4.b)."@en ;
+	skos:exactMatch asam_openlabel:ConnectivityPositioning , openlabel_tagging:ConnectivityPositioning ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.5 b)"@en .
+openlabel_tagging:DaySunElevation a owl:Class ;
+	rdfs:label "DaySunElevation"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:IlluminationDay , _:b5ce34c5c9549 ;
+	skos:altLabel "Elevation of the sun above the horizon"@en ;
+	skos:definition "Presence of a specified sun elevation above the horizon."@en ;
+	skos:editorialNote "v1 label: \"Elevation of the sun above the horizon\" (PAS 1883:2020, Section 5.3.3.a.1)."@en ;
+	skos:exactMatch asam_openlabel:DaySunElevation , openlabel_tagging:DaySunElevation ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 d)"@en .
+openlabel_tagging:DaySunPosition a owl:Class ;
+	rdfs:label "DaySunPosition"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:IlluminationDay ;
+	skos:altLabel "Position of the sun"@en ;
+	skos:definition "Position of the sun relative to the direction of travel."@en ;
+	skos:editorialNote "v1 label: \"Position of the sun\" (PAS 1883:2020, Section 5.3.3.a.2)."@en ;
+	skos:exactMatch asam_openlabel:DaySunPosition , openlabel_tagging:DaySunPosition ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 a) 1)"@en .
+openlabel_tagging:DrivableAreaEdge a owl:Class ;
+	rdfs:label "DrivableAreaEdge"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:SceneryDrivableArea ;
+	skos:altLabel "Drivable area edge"@en ;
+	skos:definition "Type of drivable area edge."@en ;
+	skos:editorialNote "v1 label: \"Drivable area edge\" (PAS 1883:2020, Section 5.2.3.1.e)."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaEdge , openlabel_tagging:DrivableAreaEdge ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.6"@en .
+openlabel_tagging:DrivableAreaGeometry a owl:Class ;
+	rdfs:label "DrivableAreaGeometry"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryDrivableArea ;
+	skos:altLabel "Drivable area geometry"@en ;
+	skos:definition "Drivable area geometry."@en ;
+	skos:editorialNote "v1 label: \"Drivable area geometry\" (PAS 1883:2020, Section 5.2.3.3)."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaGeometry , openlabel_tagging:DrivableAreaGeometry ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:DrivableAreaLaneSpecification a owl:Class ;
+	rdfs:label "DrivableAreaLaneSpecification"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryDrivableArea ;
+	skos:altLabel "Drivable area lane specification"@en ;
+	skos:definition "Drivable area lane specification."@en ;
+	skos:editorialNote "v1 label: \"Drivable area lane specification\" (PAS 1883:2020, Section 5.2.3.1.c)."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaLaneSpecification , openlabel_tagging:DrivableAreaLaneSpecification ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:DrivableAreaSigns a owl:Class ;
+	rdfs:label "DrivableAreaSigns"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryDrivableArea ;
+	skos:altLabel "Drivable area signs"@en ;
+	skos:definition "Drivable area signs."@en ;
+	skos:editorialNote "v1 label: \"Drivable area signs\" (PAS 1883:2020, Section 5.2.3.1.d)."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaSigns , openlabel_tagging:DrivableAreaSigns ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.5"@en .
+openlabel_tagging:DrivableAreaSurface a owl:Class ;
+	rdfs:label "DrivableAreaSurface"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryDrivableArea ;
+	skos:altLabel "Drivable area surface"@en ;
+	skos:definition "Drivable area surface."@en ;
+	skos:editorialNote "v1 label: \"Drivable area surface\" (PAS 1883:2020, Section 5.2.3.1.f)."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaSurface , openlabel_tagging:DrivableAreaSurface ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.7"@en .
+openlabel_tagging:DrivableAreaSurfaceCondition a owl:Class ;
+	rdfs:label "DrivableAreaSurfaceCondition"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurface ;
+	skos:altLabel "Road surface condition"@en ;
+	skos:definition "Type of drivable area surface condition."@en ;
+	skos:editorialNote "v1 label: \"Road surface condition\" (PAS 1883:2020, Section 5.2.3.7.c). ISO 34503:2023 uses the term \"drivable area surface condition\"."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaSurfaceCondition , openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.7"@en .
+openlabel_tagging:DrivableAreaSurfaceFeature a owl:Class ;
+	rdfs:label "DrivableAreaSurfaceFeature"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurface ;
+	skos:altLabel "Road surface feature"@en ;
+	skos:definition "Type of drivable area surface feature."@en ;
+	skos:editorialNote "v1 label: \"Road surface feature\" (PAS 1883:2020, Section 5.2.3.7.b). ISO 34503:2023 uses the term \"drivable area surface feature\"."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaSurfaceFeature , openlabel_tagging:DrivableAreaSurfaceFeature ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.7"@en .
+openlabel_tagging:DrivableAreaSurfaceType a owl:Class ;
+	rdfs:label "DrivableAreaSurfaceType"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurface ;
+	skos:altLabel "Road surface type"@en ;
+	skos:definition "Type of drivable area surface."@en ;
+	skos:editorialNote "v1 label: \"Road surface type\" (PAS 1883:2020, Section 5.2.3.7.a). ISO 34503:2023 uses the term \"drivable area surface type\"."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaSurfaceType , openlabel_tagging:DrivableAreaSurfaceType ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.7"@en .
+openlabel_tagging:DrivableAreaType a owl:Class ;
+	rdfs:label "DrivableAreaType"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:SceneryDrivableArea ;
+	skos:altLabel "Drivable area type"@en ;
+	skos:definition "Type of drivable area."@en ;
+	skos:editorialNote "v1 label: \"Drivable area type\" (PAS 1883:2020, Section 5.2.3.2)."@en ;
+	skos:exactMatch asam_openlabel:DrivableAreaType , openlabel_tagging:DrivableAreaType ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.2"@en .
+openlabel_tagging:DynamicElementsSubjectVehicle a owl:Class ;
+	rdfs:label "DynamicElementsSubjectVehicle"@en ;
+	rdfs:subClassOf openlabel_tagging:OddDynamicElements ;
+	skos:altLabel "Subject vehicle"@en ;
+	skos:definition "Subject vehicle dynamic element."@en ;
+	skos:editorialNote "v1 label: \"Subject vehicle\" (PAS 1883:2020, Section 5.4.b)."@en ;
+	skos:exactMatch asam_openlabel:DynamicElementsSubjectVehicle , openlabel_tagging:DynamicElementsSubjectVehicle ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.2"@en .
+openlabel_tagging:DynamicElementsTraffic a owl:Class ;
+	rdfs:label "DynamicElementsTraffic"@en ;
+	rdfs:subClassOf openlabel_tagging:OddDynamicElements ;
+	skos:altLabel "Traffic"@en ;
+	skos:definition "Traffic dynamic elements."@en ;
+	skos:editorialNote "v1 label: \"Traffic\" (PAS 1883:2020, Section 5.4.a)."@en ;
+	skos:exactMatch asam_openlabel:DynamicElementsTraffic , openlabel_tagging:DynamicElementsTraffic ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:EdgeLineMarkers a owl:Class ;
+	rdfs:label "EdgeLineMarkers"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaEdge ;
+	skos:definition "Line markers."@en ;
+	skos:exactMatch asam_openlabel:EdgeLineMarkers , openlabel_tagging:EdgeLineMarkers ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:EdgeNone a owl:Class ;
+	rdfs:label "EdgeNone"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaEdge ;
+	skos:definition "None."@en ;
+	skos:exactMatch asam_openlabel:EdgeNone , openlabel_tagging:EdgeNone ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:EdgeShoulderGrass a owl:Class ;
+	rdfs:label "EdgeShoulderGrass"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaEdge ;
+	skos:definition "Shoulder (grass)."@en ;
+	skos:exactMatch asam_openlabel:EdgeShoulderGrass , openlabel_tagging:EdgeShoulderGrass ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:EdgeShoulderPavedOrGravel a owl:Class ;
+	rdfs:label "EdgeShoulderPavedOrGravel"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaEdge ;
+	skos:definition "Shoulder (paved or gravel)."@en ;
+	skos:exactMatch asam_openlabel:EdgeShoulderPavedOrGravel , openlabel_tagging:EdgeShoulderPavedOrGravel ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:EdgeSolidBarriers a owl:Class ;
+	rdfs:label "EdgeSolidBarriers"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaEdge ;
+	skos:definition "Solid barriers (e.g. grating, rails, curb, cones)."@en ;
+	skos:exactMatch asam_openlabel:EdgeSolidBarriers , openlabel_tagging:EdgeSolidBarriers ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:EdgeTemporaryLineMarkers a owl:Class ;
+	rdfs:label "EdgeTemporaryLineMarkers"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaEdge ;
+	skos:definition "Temporary line markers."@en ;
+	skos:exactMatch asam_openlabel:EdgeTemporaryLineMarkers , openlabel_tagging:EdgeTemporaryLineMarkers ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:EnvironmentConnectivity a owl:Class ;
+	rdfs:label "EnvironmentConnectivity"@en ;
+	rdfs:subClassOf openlabel_tagging:OddEnvironment ;
+	skos:altLabel "Connectivity"@en ;
+	skos:definition "Connectivity conditions."@en ;
+	skos:editorialNote "v1 label: \"Connectivity\" (PAS 1883:2020, Section 5.3.4)."@en ;
+	skos:exactMatch asam_openlabel:EnvironmentConnectivity , openlabel_tagging:EnvironmentConnectivity ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.5"@en .
+openlabel_tagging:EnvironmentIllumination a owl:Class ;
+	rdfs:label "EnvironmentIllumination"@en ;
+	rdfs:subClassOf openlabel_tagging:OddEnvironment ;
+	skos:altLabel "Illumination"@en ;
+	skos:definition "Illumination conditions."@en ;
+	skos:editorialNote "v1 label: \"Illumination\" (PAS 1883:2020, Section 5.3.3)."@en ;
+	skos:exactMatch asam_openlabel:EnvironmentIllumination , openlabel_tagging:EnvironmentIllumination ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4"@en .
+openlabel_tagging:EnvironmentParticulates a owl:Class ;
+	rdfs:label "EnvironmentParticulates"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:OddEnvironment ;
+	skos:altLabel "Particulates (obscuration by nonPrecipitating water droplets and other particulates)"@en ;
+	skos:definition "Type of particulates present in the environment."@en ;
+	skos:editorialNote "v1 label: \"Particulates (obscuration by nonPrecipitating water droplets and other particulates)\" (PAS 1883:2020, Section 5.3.2)."@en ;
+	skos:exactMatch asam_openlabel:EnvironmentParticulates , openlabel_tagging:EnvironmentParticulates ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:EnvironmentWeather a owl:Class ;
+	rdfs:label "EnvironmentWeather"@en ;
+	rdfs:subClassOf openlabel_tagging:OddEnvironment ;
+	skos:altLabel "Weather"@en ;
+	skos:definition "Weather conditions."@en ;
+	skos:editorialNote "v1 label: \"Weather\" (PAS 1883:2020, Section 5.3.1)."@en ;
+	skos:exactMatch asam_openlabel:EnvironmentWeather , openlabel_tagging:EnvironmentWeather ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2"@en .
+openlabel_tagging:FixedStructureBuilding a owl:Class ;
+	rdfs:label "FixedStructureBuilding"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryFixedStructure ;
+	skos:definition "Buildings."@en ;
+	skos:exactMatch asam_openlabel:FixedStructureBuilding , openlabel_tagging:FixedStructureBuilding ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:FixedStructureStreetFurniture a owl:Class ;
+	rdfs:label "FixedStructureStreetFurniture"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryFixedStructure ;
+	skos:definition "Street furniture (e.g. bollards)."@en ;
+	skos:exactMatch asam_openlabel:FixedStructureStreetFurniture , openlabel_tagging:FixedStructureStreetFurniture ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:FixedStructureStreetlight a owl:Class ;
+	rdfs:label "FixedStructureStreetlight"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryFixedStructure ;
+	skos:definition "Street lights."@en ;
+	skos:exactMatch asam_openlabel:FixedStructureStreetlight , openlabel_tagging:FixedStructureStreetlight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:FixedStructureVegetation a owl:Class ;
+	rdfs:label "FixedStructureVegetation"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryFixedStructure ;
+	skos:definition "Vegetation."@en ;
+	skos:exactMatch asam_openlabel:FixedStructureVegetation , openlabel_tagging:FixedStructureVegetation ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:GeometryHorizontal a owl:Class ;
+	rdfs:label "GeometryHorizontal"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaGeometry ;
+	skos:altLabel "Horizontal plane"@en ;
+	skos:definition "Horizontal plane geometry of the drivable area."@en ;
+	skos:editorialNote "v1 label: \"Horizontal plane\" (PAS 1883:2020, Section 5.2.3.3.a)."@en ;
+	skos:exactMatch asam_openlabel:GeometryHorizontal , openlabel_tagging:GeometryHorizontal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:GeometryLongitudinal a owl:Class ;
+	rdfs:label "GeometryLongitudinal"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaGeometry ;
+	skos:altLabel "Longitudinal plane"@en ;
+	skos:definition "Longitudinal plane geometry of the drivable area."@en ;
+	skos:editorialNote "v1 label: \"Longitudinal plane\" (PAS 1883:2020, Section 5.2.3.3.c)."@en ;
+	skos:exactMatch asam_openlabel:GeometryLongitudinal , openlabel_tagging:GeometryLongitudinal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:GeometryTransverse a owl:Class ;
+	rdfs:label "GeometryTransverse"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaGeometry ;
+	skos:altLabel "Transverse plane"@en ;
+	skos:definition "Type of transverse geometry."@en ;
+	skos:editorialNote "v1 label: \"Transverse plane\" (PAS 1883:2020, Section 5.2.3.3.b)."@en ;
+	skos:exactMatch asam_openlabel:GeometryTransverse , openlabel_tagging:GeometryTransverse ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:HorizontalCurves a owl:Class ;
+	rdfs:label "HorizontalCurves"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:GeometryHorizontal , _:bb3e0b605ff76 ;
+	skos:altLabel "Curves"@en ;
+	skos:definition "Presence of curved roadway geometry."@en ;
+	skos:editorialNote "v1 label: \"Curves\" (PAS 1883:2020, Section 5.2.3.3)."@en ;
+	skos:exactMatch asam_openlabel:HorizontalCurves , openlabel_tagging:HorizontalCurves ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:HorizontalStraights a owl:Class ;
+	rdfs:label "HorizontalStraights"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:GeometryHorizontal ;
+	skos:altLabel "Straight lines"@en ;
+	skos:definition "Presence of straight roadway geometry."@en ;
+	skos:editorialNote "v1 label: \"Straight lines\" (PAS 1883:2020, Section 5.2.3.3)."@en ;
+	skos:exactMatch asam_openlabel:HorizontalStraights , openlabel_tagging:HorizontalStraights ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:HumanAnimalRider a owl:Class ;
+	rdfs:label "HumanAnimalRider"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Animal rider (e.g. horse rider)."@en ;
+	skos:exactMatch asam_openlabel:HumanAnimalRider , openlabel_tagging:HumanAnimalRider ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:HumanCyclist a owl:Class ;
+	rdfs:label "HumanCyclist"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Cyclist."@en ;
+	skos:exactMatch asam_openlabel:HumanCyclist , openlabel_tagging:HumanCyclist ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:HumanDriver a owl:Class ;
+	rdfs:label "HumanDriver"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Driver."@en ;
+	skos:exactMatch asam_openlabel:HumanDriver , openlabel_tagging:HumanDriver ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:HumanMotorcyclist a owl:Class ;
+	rdfs:label "HumanMotorcyclist"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Motorcyclist."@en ;
+	skos:exactMatch asam_openlabel:HumanMotorcyclist , openlabel_tagging:HumanMotorcyclist ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:HumanPassenger a owl:Class ;
+	rdfs:label "HumanPassenger"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Passenger."@en ;
+	skos:exactMatch asam_openlabel:HumanPassenger , openlabel_tagging:HumanPassenger ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:HumanPedestrian a owl:Class ;
+	rdfs:label "HumanPedestrian"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Pedestrian."@en ;
+	skos:exactMatch asam_openlabel:HumanPedestrian , openlabel_tagging:HumanPedestrian ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:HumanWheelchairUser a owl:Class ;
+	rdfs:label "HumanWheelchairUser"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserHuman ;
+	skos:definition "Wheelchair user."@en ;
+	skos:exactMatch asam_openlabel:HumanWheelchairUser , openlabel_tagging:HumanWheelchairUser ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:IlluminationArtificial a owl:Class ;
+	rdfs:label "IlluminationArtificial"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentIllumination ;
+	skos:altLabel "Artificial illumination"@en ;
+	skos:definition "Type of artificial illumination."@en ;
+	skos:editorialNote "v1 label: \"Artificial illumination\" (PAS 1883:2020, Section 5.3.3.d)."@en ;
+	skos:exactMatch asam_openlabel:IlluminationArtificial , openlabel_tagging:IlluminationArtificial ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 b)"@en .
+openlabel_tagging:IlluminationCloudiness a owl:Class ;
+	rdfs:label "IlluminationCloudiness"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentIllumination , _:be7854e5d298b ;
+	skos:altLabel "Cloudiness"@en ;
+	skos:definition "Presence of cloudiness."@en ;
+	skos:editorialNote "v1 label: \"Cloudiness\" (PAS 1883:2020, Section 5.3.3.c)."@en ;
+	skos:exactMatch asam_openlabel:IlluminationCloudiness , openlabel_tagging:IlluminationCloudiness ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 c)"@en .
+openlabel_tagging:IlluminationDay a owl:Class ;
+	rdfs:label "IlluminationDay"@en ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentIllumination ;
+	skos:altLabel "Day"@en ;
+	skos:definition "Daytime illumination."@en ;
+	skos:editorialNote "v1 label: \"Day\" (PAS 1883:2020, Section 5.3.3.a)."@en ;
+	skos:exactMatch asam_openlabel:IlluminationDay , openlabel_tagging:IlluminationDay ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4"@en .
+openlabel_tagging:IlluminationLowLight a owl:Class ;
+	rdfs:label "IlluminationLowLight"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentIllumination ;
+	skos:altLabel "Night or lowAmbient lighting condition"@en ;
+	skos:definition "Type of low-light condition."@en ;
+	skos:editorialNote "v1 label: \"Night or lowAmbient lighting condition\" (PAS 1883:2020, Section 5.3.3.b)."@en ;
+	skos:exactMatch asam_openlabel:IlluminationLowLight , openlabel_tagging:IlluminationLowLight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 a) 2)"@en .
+openlabel_tagging:InformationSignsUniform a owl:Class ;
+	rdfs:label "InformationSignsUniform"@en ;
+	rdfs:subClassOf openlabel_tagging:SignsInformation ;
+	skos:definition "Uniform (full-time/temporary unspecified)."@en ;
+	skos:exactMatch asam_openlabel:InformationSignsUniform , openlabel_tagging:InformationSignsUniform ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:InformationSignsUniformFullTime a owl:Class ;
+	rdfs:label "InformationSignsUniformFullTime"@en ;
+	rdfs:subClassOf openlabel_tagging:InformationSignsUniform ;
+	skos:definition "Uniform full-time."@en ;
+	skos:exactMatch asam_openlabel:InformationSignsUniformFullTime , openlabel_tagging:InformationSignsUniformFullTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:InformationSignsUniformTemporary a owl:Class ;
+	rdfs:label "InformationSignsUniformTemporary"@en ;
+	rdfs:subClassOf openlabel_tagging:InformationSignsUniform ;
+	skos:definition "Uniform temporary."@en ;
+	skos:exactMatch asam_openlabel:InformationSignsUniformTemporary , openlabel_tagging:InformationSignsUniformTemporary ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:InformationSignsVariable a owl:Class ;
+	rdfs:label "InformationSignsVariable"@en ;
+	rdfs:subClassOf openlabel_tagging:SignsInformation ;
+	skos:definition "Variable (full-time/temporary unspecified)."@en ;
+	skos:exactMatch asam_openlabel:InformationSignsVariable , openlabel_tagging:InformationSignsVariable ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:InformationSignsVariableFullTime a owl:Class ;
+	rdfs:label "InformationSignsVariableFullTime"@en ;
+	rdfs:subClassOf openlabel_tagging:InformationSignsVariable ;
+	skos:definition "Variable full-time."@en ;
+	skos:exactMatch asam_openlabel:InformationSignsVariableFullTime , openlabel_tagging:InformationSignsVariableFullTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:InformationSignsVariableTemporary a owl:Class ;
+	rdfs:label "InformationSignsVariableTemporary"@en ;
+	rdfs:subClassOf openlabel_tagging:InformationSignsVariable ;
+	skos:definition "Variable temporary."@en ;
+	skos:exactMatch asam_openlabel:InformationSignsVariableTemporary , openlabel_tagging:InformationSignsVariableTemporary ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:IntersectionCrossroad a owl:Class ;
+	rdfs:label "IntersectionCrossroad"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionIntersection ;
+	skos:definition "Crossroads."@en ;
+	skos:exactMatch asam_openlabel:IntersectionCrossroad , openlabel_tagging:IntersectionCrossroad ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:IntersectionGradeSeperated a owl:Class ;
+	rdfs:label "IntersectionGradeSeperated"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionIntersection ;
+	skos:altLabel "GradeSeparated"@en ;
+	skos:definition "Grade separated."@en ;
+	skos:editorialNote "IRI preserves v1 misspelling 'Seperated' (correct: 'Separated') to maintain backward compatibility. Alias provides correct spelling for discoverability."@en ;
+	skos:exactMatch asam_openlabel:IntersectionGradeSeperated , openlabel_tagging:IntersectionGradeSeperated ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:IntersectionStaggered a owl:Class ;
+	rdfs:label "IntersectionStaggered"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionIntersection ;
+	skos:definition "Staggered."@en ;
+	skos:exactMatch asam_openlabel:IntersectionStaggered , openlabel_tagging:IntersectionStaggered ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:IntersectionTJunction a owl:Class ;
+	rdfs:label "IntersectionTJunction"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionIntersection ;
+	skos:definition "T-Junctions."@en ;
+	skos:exactMatch asam_openlabel:IntersectionTJunction , openlabel_tagging:IntersectionTJunction ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:IntersectionYJunction a owl:Class ;
+	rdfs:label "IntersectionYJunction"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionIntersection ;
+	skos:definition "Y-Junction."@en ;
+	skos:exactMatch asam_openlabel:IntersectionYJunction , openlabel_tagging:IntersectionYJunction ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:JunctionIntersection a owl:Class ;
+	rdfs:label "JunctionIntersection"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:SceneryJunction ;
+	skos:altLabel "Intersection"@en ;
+	skos:definition "Type of intersection."@en ;
+	skos:editorialNote "v1 label: \"Intersection\" (PAS 1883:2020, Section 5.2.4)."@en ;
+	skos:exactMatch asam_openlabel:JunctionIntersection , openlabel_tagging:JunctionIntersection ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.4.3"@en .
+openlabel_tagging:JunctionRoundabout a owl:Class ;
+	rdfs:label "JunctionRoundabout"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:SceneryJunction ;
+	skos:altLabel "Roundabout"@en ;
+	skos:definition "Type of roundabout."@en ;
+	skos:editorialNote "v1 label: \"Roundabout\" (PAS 1883:2020, Section 5.2.4)."@en ;
+	skos:exactMatch asam_openlabel:JunctionRoundabout , openlabel_tagging:JunctionRoundabout ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.4.2"@en .
+openlabel_tagging:LaneSpecificationDimensions a owl:Class ;
+	rdfs:label "LaneSpecificationDimensions"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaLaneSpecification , _:b5c80df237587 ;
+	skos:altLabel "Lane dimensions"@en ;
+	skos:definition "Presence of specified lane dimensions."@en ;
+	skos:editorialNote "v1 label: \"Lane dimensions\" (PAS 1883:2020, Section 5.2.3.4.a)."@en ;
+	skos:exactMatch asam_openlabel:LaneSpecificationDimensions , openlabel_tagging:LaneSpecificationDimensions ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:LaneSpecificationLaneCount a owl:Class ;
+	rdfs:label "LaneSpecificationLaneCount"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaLaneSpecification , _:bf4875f655cdb ;
+	skos:altLabel "Number of lanes"@en ;
+	skos:definition "Presence of a specified lane count."@en ;
+	skos:editorialNote "v1 label: \"Number of lanes\" (PAS 1883:2020, Section 5.2.3.4.d)."@en ;
+	skos:exactMatch asam_openlabel:LaneSpecificationLaneCount , openlabel_tagging:LaneSpecificationLaneCount ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:LaneSpecificationMarking a owl:Class ;
+	rdfs:label "LaneSpecificationMarking"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaLaneSpecification ;
+	skos:altLabel "Lane marking"@en ;
+	skos:definition "Presence of lane markings."@en ;
+	skos:editorialNote "v1 label: \"Lane marking\" (PAS 1883:2020, Section 5.2.3.4.b)."@en ;
+	skos:exactMatch asam_openlabel:LaneSpecificationMarking , openlabel_tagging:LaneSpecificationMarking ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:LaneSpecificationTravelDirection a owl:Class ;
+	rdfs:label "LaneSpecificationTravelDirection"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaLaneSpecification ;
+	skos:altLabel "Direction of travel"@en ;
+	skos:definition "Direction of travel."@en ;
+	skos:editorialNote "v1 label: \"Direction of travel\" (PAS 1883:2020, Section 5.2.3.4.e)."@en ;
+	skos:exactMatch asam_openlabel:LaneSpecificationTravelDirection , openlabel_tagging:LaneSpecificationTravelDirection ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:LaneSpecificationType a owl:Class ;
+	rdfs:label "LaneSpecificationType"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaLaneSpecification ;
+	skos:altLabel "Lane type"@en ;
+	skos:definition "Type of lane."@en ;
+	skos:editorialNote "v1 label: \"Lane type\" (PAS 1883:2020, Section 5.2.3.4.c)."@en ;
+	skos:exactMatch asam_openlabel:LaneSpecificationType , openlabel_tagging:LaneSpecificationType ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:LaneTypeBus a owl:Class ;
+	rdfs:label "LaneTypeBus"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationType ;
+	skos:definition "Bus lane."@en ;
+	skos:exactMatch asam_openlabel:LaneTypeBus , openlabel_tagging:LaneTypeBus ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LaneTypeCycle a owl:Class ;
+	rdfs:label "LaneTypeCycle"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationType ;
+	skos:definition "Cycle lane."@en ;
+	skos:exactMatch asam_openlabel:LaneTypeCycle , openlabel_tagging:LaneTypeCycle ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LaneTypeEmergency a owl:Class ;
+	rdfs:label "LaneTypeEmergency"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationType ;
+	skos:definition "Emergency lane."@en ;
+	skos:exactMatch asam_openlabel:LaneTypeEmergency , openlabel_tagging:LaneTypeEmergency ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LaneTypeSpecial a owl:Class ;
+	rdfs:label "LaneTypeSpecial"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationType ;
+	skos:definition "Special purpose lane."@en ;
+	skos:exactMatch asam_openlabel:LaneTypeSpecial , openlabel_tagging:LaneTypeSpecial ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LaneTypeTraffic a owl:Class ;
+	rdfs:label "LaneTypeTraffic"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationType ;
+	skos:definition "Traffic lane."@en ;
+	skos:exactMatch asam_openlabel:LaneTypeTraffic , openlabel_tagging:LaneTypeTraffic ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LaneTypeTram a owl:Class ;
+	rdfs:label "LaneTypeTram"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationType ;
+	skos:definition "Tram lane."@en ;
+	skos:exactMatch asam_openlabel:LaneTypeTram , openlabel_tagging:LaneTypeTram ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LongitudinalDownSlope a owl:Class ;
+	rdfs:label "LongitudinalDownSlope"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:GeometryLongitudinal , _:bf0002531ffea ;
+	skos:altLabel "Dow-slope (negativeGradient)"@en ;
+	skos:definition "Presence of a downhill gradient."@en ;
+	skos:editorialNote "v1 label: \"Dow-slope (negativeGradient)\" (PAS 1883:2020, Section 5.2.3.3.ii). Note: v1 label contained typo 'Dow-slope' (should be 'Down-slope'); alias preserves original exactly."@en ;
+	skos:exactMatch asam_openlabel:LongitudinalDownSlope , openlabel_tagging:LongitudinalDownSlope ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:LongitudinalLevelPlane a owl:Class ;
+	rdfs:label "LongitudinalLevelPlane"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:GeometryLongitudinal ;
+	skos:altLabel "Level plane"@en ;
+	skos:definition "Presence of a level longitudinal plane."@en ;
+	skos:editorialNote "v1 label: \"Level plane\" (PAS 1883:2020, Section 5.2.3.3.iii)."@en ;
+	skos:exactMatch asam_openlabel:LongitudinalLevelPlane , openlabel_tagging:LongitudinalLevelPlane ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:LongitudinalUpSlope a owl:Class ;
+	rdfs:label "LongitudinalUpSlope"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:GeometryLongitudinal , _:b0bddf81dbd3e ;
+	skos:altLabel "Up-slope (positive gradient)"@en ;
+	skos:definition "Presence of an uphill gradient."@en ;
+	skos:editorialNote "v1 label: \"Up-slope (positive gradient)\" (PAS 1883:2020, Section 5.2.3.3.i)."@en ;
+	skos:exactMatch asam_openlabel:LongitudinalUpSlope , openlabel_tagging:LongitudinalUpSlope ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:LowLightAmbient a owl:Class ;
+	rdfs:label "LowLightAmbient"@en ;
+	rdfs:subClassOf openlabel_tagging:IlluminationLowLight ;
+	skos:definition "Low ambient lighting."@en ;
+	skos:exactMatch asam_openlabel:LowLightAmbient , openlabel_tagging:LowLightAmbient ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:LowLightNight a owl:Class ;
+	rdfs:label "LowLightNight"@en ;
+	rdfs:subClassOf openlabel_tagging:IlluminationLowLight ;
+	skos:definition "Night."@en ;
+	skos:exactMatch asam_openlabel:LowLightNight , openlabel_tagging:LowLightNight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:MotionAccelerate a owl:Class ;
+	rdfs:label "MotionAccelerate"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion , _:b00f513623493 ;
+	skos:definition "An activity where the road user increases their velocity."@en ;
+	skos:exactMatch asam_openlabel:MotionAccelerate , openlabel_tagging:MotionAccelerate ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating)"@en .
+openlabel_tagging:MotionAway a owl:Class ;
+	rdfs:label "MotionAway"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the road user is further away from the object by the end."@en ;
+	skos:editorialNote "ISO 34504, 4.4.4.5 defines static longitudinal position tags (in front, beside, behind) and relative speed tags (faster, slower, similar). 'Moving away' is an ASAM OpenLABEL extension describing dynamic position change — derivable from combining ISO 34504 position + speed tags but not directly defined."@en ;
+	skos:exactMatch asam_openlabel:MotionAway , openlabel_tagging:MotionAway ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.1"@en .
+openlabel_tagging:MotionCross a owl:Class ;
+	rdfs:label "MotionCross"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the trajectory of the road user crosses the trajectory of the object."@en ;
+	skos:editorialNote "ISO 34504 models 'crossing' as a direction state tag (4.4.4.5), not as a lateral action. ASAM OpenLABEL treats it as an activity for scenario tagging. The semantic intent aligns with ISO 34504's 'crossing' direction tag."@en ;
+	skos:exactMatch asam_openlabel:MotionCross , openlabel_tagging:MotionCross ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.5 (State or initial state — direction: crossing)"@en .
+openlabel_tagging:MotionCutIn a owl:Class ;
+	rdfs:label "MotionCutIn"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the subject vehicle ends up directly in front of the object vehicle."@en ;
+	skos:exactMatch asam_openlabel:MotionCutIn , openlabel_tagging:MotionCutIn ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"@en .
+openlabel_tagging:MotionCutOut a owl:Class ;
+	rdfs:label "MotionCutOut"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the object vehicle suddenly moves out of the lane."@en ;
+	skos:exactMatch asam_openlabel:MotionCutOut , openlabel_tagging:MotionCutOut ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"@en .
+openlabel_tagging:MotionDecelerate a owl:Class ;
+	rdfs:label "MotionDecelerate"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion , _:be17db3beaada ;
+	skos:definition "An activity where the road user decreases their velocity."@en ;
+	skos:exactMatch asam_openlabel:MotionDecelerate , openlabel_tagging:MotionDecelerate ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — decelerating)"@en .
+openlabel_tagging:MotionDrive a owl:Class ;
+	rdfs:label "MotionDrive"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion , _:b3f0f431ccf50 ;
+	skos:definition "An activity where the subject vehicle is moving in the direction it is facing."@en ;
+	skos:exactMatch asam_openlabel:MotionDrive , openlabel_tagging:MotionDrive ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — driving forward)"@en .
+openlabel_tagging:MotionLaneChangeLeft a owl:Class ;
+	rdfs:label "MotionLaneChangeLeft"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the subject vehicle is in a lane left of the original."@en ;
+	skos:exactMatch asam_openlabel:MotionLaneChangeLeft , openlabel_tagging:MotionLaneChangeLeft ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane, left)"@en .
+openlabel_tagging:MotionLaneChangeRight a owl:Class ;
+	rdfs:label "MotionLaneChangeRight"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the subject vehicle is in a lane right of the original."@en ;
+	skos:exactMatch asam_openlabel:MotionLaneChangeRight , openlabel_tagging:MotionLaneChangeRight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane, right)"@en .
+openlabel_tagging:MotionOvertake a owl:Class ;
+	rdfs:label "MotionOvertake"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the subject starts behind and ends up in front by changing lanes."@en ;
+	skos:editorialNote "Overtake is a composite action combining longitudinal and lateral motion. ISO 34504 models this as a combination of 'changing lane' tags."@en ;
+	skos:exactMatch asam_openlabel:MotionOvertake , openlabel_tagging:MotionOvertake ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — changing lane)"@en .
+openlabel_tagging:MotionReverse a owl:Class ;
+	rdfs:label "MotionReverse"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the subject vehicle is moving in the opposite direction to which it is facing."@en ;
+	skos:exactMatch asam_openlabel:MotionReverse , openlabel_tagging:MotionReverse ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — reversing)"@en .
+openlabel_tagging:MotionRun a owl:Class ;
+	rdfs:label "MotionRun"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "Locomotion mode where at a specific point no foot touches the ground."@en ;
+	skos:editorialNote "Pedestrian locomotion mode not explicitly tagged in ISO 34504; retained from ASAM OpenLABEL for pedestrian scenario fidelity."@en ;
+	skos:exactMatch asam_openlabel:MotionRun , openlabel_tagging:MotionRun ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.1"@en .
+openlabel_tagging:MotionSlide a owl:Class ;
+	rdfs:label "MotionSlide"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where a pedestrian is slipping/sliding on the road."@en ;
+	skos:editorialNote "Not covered by ISO 34504 action tags; retained from ASAM OpenLABEL for pedestrian scenario fidelity."@en ;
+	skos:exactMatch asam_openlabel:MotionSlide , openlabel_tagging:MotionSlide ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.1"@en .
+openlabel_tagging:MotionStop a owl:Class ;
+	rdfs:label "MotionStop"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the road user is stationary."@en ;
+	skos:exactMatch asam_openlabel:MotionStop , openlabel_tagging:MotionStop ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — standing still)"@en .
+openlabel_tagging:MotionTowards a owl:Class ;
+	rdfs:label "MotionTowards"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the road user is closer to the object by the end."@en ;
+	skos:editorialNote "ISO 34504, 4.4.4.5 defines static longitudinal position tags (in front, beside, behind) and relative speed tags (faster, slower, similar). 'Moving towards' is an ASAM OpenLABEL extension describing dynamic position change — derivable from combining ISO 34504 position + speed tags but not directly defined."@en ;
+	skos:exactMatch asam_openlabel:MotionTowards , openlabel_tagging:MotionTowards ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.1"@en .
+openlabel_tagging:MotionTurn a owl:Class ;
+	rdfs:label "MotionTurn"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "An activity where the road user changes their heading."@en ;
+	skos:exactMatch asam_openlabel:MotionTurn , openlabel_tagging:MotionTurn ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — turning)"@en .
+openlabel_tagging:MotionTurnLeft a owl:Class ;
+	rdfs:label "MotionTurnLeft"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "Subject exits the intersection on a road to the left of the original."@en ;
+	skos:exactMatch asam_openlabel:MotionTurnLeft , openlabel_tagging:MotionTurnLeft ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — turning, left)"@en .
+openlabel_tagging:MotionTurnRight a owl:Class ;
+	rdfs:label "MotionTurnRight"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "Subject exits the intersection on a road to the right of the original."@en ;
+	skos:exactMatch asam_openlabel:MotionTurnRight , openlabel_tagging:MotionTurnRight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — turning, right)"@en .
+openlabel_tagging:MotionUTurn a owl:Class ;
+	rdfs:label "MotionUTurn"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "Subject performs a turn resulting in heading in the opposite direction."@en ;
+	skos:exactMatch asam_openlabel:MotionUTurn , openlabel_tagging:MotionUTurn ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.3 (Lateral action — turning, left U-turn / right U-turn)"@en .
+openlabel_tagging:MotionWalk a owl:Class ;
+	rdfs:label "MotionWalk"@en ;
+	rdfs:subClassOf openlabel_tagging:BehaviourMotion ;
+	skos:definition "Locomotion mode where at least one foot is always on the ground."@en ;
+	skos:editorialNote "Pedestrian locomotion mode not explicitly tagged in ISO 34504; retained from ASAM OpenLABEL for pedestrian scenario fidelity."@en ;
+	skos:exactMatch asam_openlabel:MotionWalk , openlabel_tagging:MotionWalk ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.1"@en .
+openlabel_tagging:MotorwayManaged a owl:Class ;
+	rdfs:label "MotorwayManaged"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadTypeMotorway ;
+	skos:definition "Managed motorways."@en ;
+	skos:exactMatch asam_openlabel:MotorwayManaged , openlabel_tagging:MotorwayManaged ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:MotorwayUnmanaged a owl:Class ;
+	rdfs:label "MotorwayUnmanaged"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadTypeMotorway ;
+	skos:definition "Unmanaged motorways."@en ;
+	skos:exactMatch asam_openlabel:MotorwayUnmanaged , openlabel_tagging:MotorwayUnmanaged ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:Odd a owl:Class ;
+	rdfs:label "Odd"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:Tag ;
+	skos:altLabel "ODD"@en ;
+	skos:definition "Operational design domain."@en ;
+	skos:editorialNote "v1 label: \"ODD\"."@en ;
+	skos:exactMatch asam_openlabel:Odd , openlabel_tagging:Odd ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, Clauses 8–11"@en .
+openlabel_tagging:OddDynamicElements a owl:Class ;
+	rdfs:label "OddDynamicElements"@en ;
+	rdfs:subClassOf openlabel_tagging:Odd ;
+	skos:altLabel "Dynamic elements"@en ;
+	skos:definition "Dynamic elements subset of the operational design domain."@en ;
+	skos:editorialNote "v1 label: \"Dynamic elements\" (PAS 1883:2020, Section 5.1.c)."@en ;
+	skos:exactMatch asam_openlabel:OddDynamicElements , openlabel_tagging:OddDynamicElements ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, Clause 11"@en .
+openlabel_tagging:OddEnvironment a owl:Class ;
+	rdfs:label "OddEnvironment"@en ;
+	rdfs:subClassOf openlabel_tagging:Odd ;
+	skos:altLabel "Environmental Conditions"@en ;
+	skos:definition "Environment-related subset of the operational design domain."@en ;
+	skos:editorialNote "v1 label: \"Environmental Conditions\" (PAS 1883:2020, Section 5.1.b)."@en ;
+	skos:exactMatch asam_openlabel:OddEnvironment , openlabel_tagging:OddEnvironment ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, Clause 10"@en .
+openlabel_tagging:OddScenery a owl:Class ;
+	rdfs:label "OddScenery"@en ;
+	rdfs:subClassOf openlabel_tagging:Odd ;
+	skos:altLabel "Scenery"@en ;
+	skos:definition "Scenery-related subset of the operational design domain."@en ;
+	skos:editorialNote "v1 label: \"Scenery\" (PAS 1883:2020, Section 5.1.a)."@en ;
+	skos:exactMatch asam_openlabel:OddScenery , openlabel_tagging:OddScenery ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, Clause 9"@en .
+openlabel_tagging:ParticulatesDust a owl:Class ;
+	rdfs:label "ParticulatesDust"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentParticulates ;
+	skos:altLabel "Sand and dust"@en ;
+	skos:definition "Presence of sand or dust particulates."@en ;
+	skos:editorialNote "v1 label: \"Sand and dust\" (PAS 1883:2020, Section 5.3.2.c)."@en ;
+	skos:exactMatch asam_openlabel:ParticulatesDust , openlabel_tagging:ParticulatesDust ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:ParticulatesMarine a owl:Class ;
+	rdfs:label "ParticulatesMarine"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentParticulates ;
+	skos:altLabel "Marine (coastal areas only)"@en ;
+	skos:definition "Presence of marine spray in coastal areas."@en ;
+	skos:editorialNote "v1 label: \"Marine (coastal areas only)\" (PAS 1883:2020, Section 5.3.2.a). PAS 1883:2020 legacy value; ISO 34503:2023 uses \"water spray\" instead."@en ;
+	skos:exactMatch asam_openlabel:ParticulatesMarine , openlabel_tagging:ParticulatesMarine ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:ParticulatesPollution a owl:Class ;
+	rdfs:label "ParticulatesPollution"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentParticulates ;
+	skos:altLabel "Smoke and pollution"@en ;
+	skos:definition "Presence of smoke or pollution particulates."@en ;
+	skos:editorialNote "v1 label: \"Smoke and pollution\" (PAS 1883:2020, Section 5.3.2.d)."@en ;
+	skos:exactMatch asam_openlabel:ParticulatesPollution , openlabel_tagging:ParticulatesPollution ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:ParticulatesVolcanic a owl:Class ;
+	rdfs:label "ParticulatesVolcanic"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentParticulates ;
+	skos:altLabel "Volcanic ash"@en ;
+	skos:definition "Presence of volcanic ash particulates."@en ;
+	skos:editorialNote "v1 label: \"Volcanic ash\" (PAS 1883:2020, Section 5.3.2.e)."@en ;
+	skos:exactMatch asam_openlabel:ParticulatesVolcanic , openlabel_tagging:ParticulatesVolcanic ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:ParticulatesWater a owl:Class ;
+	rdfs:label "ParticulatesWater"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentParticulates , _:b95df5db2a2d0 ;
+	skos:altLabel "Non-precipitating water droplets or ice crystals (i.e. mist/fog)"@en ;
+	skos:definition "Presence of non-precipitating water droplets or ice crystals."@en ;
+	skos:editorialNote "v1 label: \"Non-precipitating water droplets or ice crystals (i.e. mist/fog)\" (PAS 1883:2020, Section 5.3.2.b)."@en ;
+	skos:exactMatch asam_openlabel:ParticulatesWater , openlabel_tagging:ParticulatesWater ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:PositioningGalileo a owl:Class ;
+	rdfs:label "PositioningGalileo"@en ;
+	rdfs:subClassOf openlabel_tagging:ConnectivityPositioning ;
+	skos:definition "Galileo."@en ;
+	skos:exactMatch asam_openlabel:PositioningGalileo , openlabel_tagging:PositioningGalileo ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:PositioningGlonass a owl:Class ;
+	rdfs:label "PositioningGlonass"@en ;
+	rdfs:subClassOf openlabel_tagging:ConnectivityPositioning ;
+	skos:definition "GLObal NAvigation Satellite System (GLONASS)."@en ;
+	skos:exactMatch asam_openlabel:PositioningGlonass , openlabel_tagging:PositioningGlonass ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:PositioningGps a owl:Class ;
+	rdfs:label "PositioningGps"@en ;
+	rdfs:subClassOf openlabel_tagging:ConnectivityPositioning ;
+	skos:definition "Global Positioning System (GPS)."@en ;
+	skos:exactMatch asam_openlabel:PositioningGps , openlabel_tagging:PositioningGps ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:QuantitativeValue a owl:Class ;
+	rdfs:label "QuantitativeValue"@en ;
+	rdfs:subClassOf _:b17a60a1906be , _:b7211a3a88951 , _:b7258e2103de0 , _:b7bcb8dd5c35a , _:b8c8fddb6b394 , _:b900eecac95a2 , _:bd73f19f74fd3 ;
+	skos:definition "A closed or one-sided interval for a quantitative tag value. At least one of minValue and maxValue is required."@en ;
+	skos:exactMatch schema:QuantitativeValue , openlabel_tagging:QuantitativeValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ASAM OpenLABEL V1.0.0, 8.2.5"@en .
+openlabel_tagging:RainType a owl:Class ;
+	rdfs:label "RainType"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:WeatherRain ;
+	skos:altLabel "Rainfall type"@en ;
+	skos:definition "Type of rainfall."@en ;
+	skos:editorialNote "v1 label: \"Rainfall type\" (PAS 1883:2020, Section 5.3.1.2)."@en ;
+	skos:exactMatch asam_openlabel:RainType , openlabel_tagging:RainType ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.4"@en .
+openlabel_tagging:RainTypeConvective a owl:Class ;
+	rdfs:label "RainTypeConvective"@en ;
+	rdfs:subClassOf openlabel_tagging:RainType ;
+	skos:definition "Convective."@en ;
+	skos:exactMatch asam_openlabel:RainTypeConvective , openlabel_tagging:RainTypeConvective ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RainTypeDynamic a owl:Class ;
+	rdfs:label "RainTypeDynamic"@en ;
+	rdfs:subClassOf openlabel_tagging:RainType ;
+	skos:definition "Dynamic."@en ;
+	skos:exactMatch asam_openlabel:RainTypeDynamic , openlabel_tagging:RainTypeDynamic ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RainTypeOrographic a owl:Class ;
+	rdfs:label "RainTypeOrographic"@en ;
+	rdfs:subClassOf openlabel_tagging:RainType ;
+	skos:definition "Orographic."@en ;
+	skos:exactMatch asam_openlabel:RainTypeOrographic , openlabel_tagging:RainTypeOrographic ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RegulatorySignsUniform a owl:Class ;
+	rdfs:label "RegulatorySignsUniform"@en ;
+	rdfs:subClassOf openlabel_tagging:SignsRegulatory ;
+	skos:definition "Uniform (full-time/temporary unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RegulatorySignsUniform , openlabel_tagging:RegulatorySignsUniform ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RegulatorySignsUniformFullTime a owl:Class ;
+	rdfs:label "RegulatorySignsUniformFullTime"@en ;
+	rdfs:subClassOf openlabel_tagging:RegulatorySignsUniform ;
+	skos:definition "Uniform full-time."@en ;
+	skos:exactMatch asam_openlabel:RegulatorySignsUniformFullTime , openlabel_tagging:RegulatorySignsUniformFullTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RegulatorySignsUniformTemporary a owl:Class ;
+	rdfs:label "RegulatorySignsUniformTemporary"@en ;
+	rdfs:subClassOf openlabel_tagging:RegulatorySignsUniform ;
+	skos:definition "Uniform temporary."@en ;
+	skos:exactMatch asam_openlabel:RegulatorySignsUniformTemporary , openlabel_tagging:RegulatorySignsUniformTemporary ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RegulatorySignsVariable a owl:Class ;
+	rdfs:label "RegulatorySignsVariable"@en ;
+	rdfs:subClassOf openlabel_tagging:SignsRegulatory ;
+	skos:definition "Variable (full-time/temporary unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RegulatorySignsVariable , openlabel_tagging:RegulatorySignsVariable ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RegulatorySignsVariableFullTime a owl:Class ;
+	rdfs:label "RegulatorySignsVariableFullTime"@en ;
+	rdfs:subClassOf openlabel_tagging:RegulatorySignsVariable ;
+	skos:definition "Variable full-time."@en ;
+	skos:exactMatch asam_openlabel:RegulatorySignsVariableFullTime , openlabel_tagging:RegulatorySignsVariableFullTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RegulatorySignsVariableTemporary a owl:Class ;
+	rdfs:label "RegulatorySignsVariableTemporary"@en ;
+	rdfs:subClassOf openlabel_tagging:RegulatorySignsVariable ;
+	skos:definition "Variable temporary."@en ;
+	skos:exactMatch asam_openlabel:RegulatorySignsVariableTemporary , openlabel_tagging:RegulatorySignsVariableTemporary ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeDistributor a owl:Class ;
+	rdfs:label "RoadTypeDistributor"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Distributor roads."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeDistributor , openlabel_tagging:RoadTypeDistributor ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeMinor a owl:Class ;
+	rdfs:label "RoadTypeMinor"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Minor roads."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeMinor , openlabel_tagging:RoadTypeMinor ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeMotorway a owl:Class ;
+	rdfs:label "RoadTypeMotorway"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Motorways."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeMotorway , openlabel_tagging:RoadTypeMotorway ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeParking a owl:Class ;
+	rdfs:label "RoadTypeParking"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Parking."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeParking , openlabel_tagging:RoadTypeParking ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeRadial a owl:Class ;
+	rdfs:label "RoadTypeRadial"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Radial roads."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeRadial , openlabel_tagging:RoadTypeRadial ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeShared a owl:Class ;
+	rdfs:label "RoadTypeShared"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Shared space."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeShared , openlabel_tagging:RoadTypeShared ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadTypeSlip a owl:Class ;
+	rdfs:label "RoadTypeSlip"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaType ;
+	skos:definition "Slip roads."@en ;
+	skos:exactMatch asam_openlabel:RoadTypeSlip , openlabel_tagging:RoadTypeSlip ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoadUser a owl:Class ;
+	rdfs:label "RoadUser"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> , <https://www.iso.org/standard/78953.html> ;
+	rdfs:subClassOf openlabel_tagging:Tag ;
+	skos:definition "A road user participating in the scenario."@en ;
+	skos:editorialNote "ISO 34503 Section 11.1 references dynamic elements including traffic agents. ISO 34504 Section 4.4.4.1 provides the detailed road user type taxonomy (vehicle, pedestrian, cyclist, animal, inanimate obstacle) with sub-tags. ISO 34501 Term 2.16 defines 'actor' as 'traffic participant with the capability to act and react'."@en ;
+	skos:exactMatch asam_openlabel:RoadUser , openlabel_tagging:RoadUser ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1; ISO 34504:2023, 4.4.4.1 (Road user type)"@en .
+openlabel_tagging:RoadUserAnimal a owl:Class ;
+	rdfs:label "RoadUserAnimal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUser ;
+	skos:definition "Animal road user."@en ;
+	skos:exactMatch asam_openlabel:RoadUserAnimal , openlabel_tagging:RoadUserAnimal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.1 (Road user type — animal)"@en .
+openlabel_tagging:RoadUserHuman a owl:Class ;
+	rdfs:label "RoadUserHuman"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUser ;
+	skos:definition "Human road user type."@en ;
+	skos:editorialNote "ISO 34504 lists pedestrian sub-tags: child, adult, person with disabilities, hearing-impaired, visually-impaired, road-works crew, person pushing stroller, person in wheelchair, etc. Cyclist sub-tags: bicyclist, e-Bike user, skater, motorcycle, moped/scooter. ASAM OpenLABEL uses role-based categories."@en ;
+	skos:exactMatch asam_openlabel:RoadUserHuman , openlabel_tagging:RoadUserHuman ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.1 (Road user type — pedestrian, cyclist)"@en , "ISO 34504:2023, 4.4.4.1 (Road user type — pedestrian/cyclist sub-tags)"@en .
+openlabel_tagging:RoadUserVehicle a owl:Class ;
+	rdfs:label "RoadUserVehicle"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUser ;
+	skos:definition "Vehicle type."@en ;
+	skos:editorialNote "ISO 34504 lists: passenger car, bus, school bus, truck, tram, goods vehicle, dangerous goods vehicle, long/large vehicle, agricultural vehicle, fire truck, ambulance, police vehicle, rescue vehicle, crane/NRMM, disabled vehicle, etc. ASAM OpenLABEL uses a simplified aggregation."@en ;
+	skos:exactMatch asam_openlabel:RoadUserVehicle , openlabel_tagging:RoadUserVehicle ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.1 (Road user type — vehicle sub-tags)"@en , "ISO 34504:2023, 4.4.4.1 (Road user type — vehicle)"@en .
+openlabel_tagging:RoundaboutCompact a owl:Class ;
+	rdfs:label "RoundaboutCompact"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionRoundabout ;
+	skos:definition "Compact (signalisation unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutCompact , openlabel_tagging:RoundaboutCompact ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutCompactNosignal a owl:Class ;
+	rdfs:label "RoundaboutCompactNosignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutCompact ;
+	skos:definition "Compact non-signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutCompactNosignal , openlabel_tagging:RoundaboutCompactNosignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutCompactSignal a owl:Class ;
+	rdfs:label "RoundaboutCompactSignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutCompact ;
+	skos:definition "Compact signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutCompactSignal , openlabel_tagging:RoundaboutCompactSignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutDouble a owl:Class ;
+	rdfs:label "RoundaboutDouble"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionRoundabout ;
+	skos:definition "Double (signalisation unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutDouble , openlabel_tagging:RoundaboutDouble ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutDoubleNosignal a owl:Class ;
+	rdfs:label "RoundaboutDoubleNosignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutDouble ;
+	skos:definition "Double non-signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutDoubleNosignal , openlabel_tagging:RoundaboutDoubleNosignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutDoubleSignal a owl:Class ;
+	rdfs:label "RoundaboutDoubleSignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutDouble ;
+	skos:definition "Double signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutDoubleSignal , openlabel_tagging:RoundaboutDoubleSignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutLarge a owl:Class ;
+	rdfs:label "RoundaboutLarge"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionRoundabout ;
+	skos:definition "Large (signalisation unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutLarge , openlabel_tagging:RoundaboutLarge ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutLargeNosignal a owl:Class ;
+	rdfs:label "RoundaboutLargeNosignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutLarge ;
+	skos:definition "Large non-signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutLargeNosignal , openlabel_tagging:RoundaboutLargeNosignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutLargeSignal a owl:Class ;
+	rdfs:label "RoundaboutLargeSignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutLarge ;
+	skos:definition "Large signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutLargeSignal , openlabel_tagging:RoundaboutLargeSignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutMini a owl:Class ;
+	rdfs:label "RoundaboutMini"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionRoundabout ;
+	skos:definition "Mini (signalisation unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutMini , openlabel_tagging:RoundaboutMini ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutMiniNosignal a owl:Class ;
+	rdfs:label "RoundaboutMiniNosignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutMini ;
+	skos:definition "Mini non-signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutMiniNosignal , openlabel_tagging:RoundaboutMiniNosignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutMiniSignal a owl:Class ;
+	rdfs:label "RoundaboutMiniSignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutMini ;
+	skos:definition "Mini signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutMiniSignal , openlabel_tagging:RoundaboutMiniSignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutNormal a owl:Class ;
+	rdfs:label "RoundaboutNormal"@en ;
+	rdfs:subClassOf openlabel_tagging:JunctionRoundabout ;
+	skos:definition "Normal (signalisation unspecified)."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutNormal , openlabel_tagging:RoundaboutNormal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutNormalNosignal a owl:Class ;
+	rdfs:label "RoundaboutNormalNosignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutNormal ;
+	skos:definition "Normal non-signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutNormalNosignal , openlabel_tagging:RoundaboutNormalNosignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:RoundaboutNormalSignal a owl:Class ;
+	rdfs:label "RoundaboutNormalSignal"@en ;
+	rdfs:subClassOf openlabel_tagging:RoundaboutNormal ;
+	skos:definition "Normal signalised."@en ;
+	skos:exactMatch asam_openlabel:RoundaboutNormalSignal , openlabel_tagging:RoundaboutNormalSignal ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:Scenario a owl:Class ;
+	rdfs:label "Scenario"@en ;
+	rdfs:subClassOf _:b019596ebdfcf , _:b0c1c6283ba33 , _:b0c811e7fd8bc , _:b17b9aeda1293 , _:b18d2bc339905 , _:b191d4121e715 , _:b29c8ef816ed4 , _:b2a04ac491924 , _:b2d6d94135c20 , _:b38c240888561 , _:b38cf12d76ef0 , _:b401bbb5e1d68 , _:b4fcecb256cbf , _:b50b087f39056 , _:b51fa0d012bf2 , _:b51fb270b12e2 , _:b5400af875e2c , _:b54645f31d17b , _:b5805b4f1b942 , _:b583d88bad99b , _:b58a326debaf7 , _:b66391f7ed4c8 , _:b6c77e8ab22ec , _:b6e94f76bdfa8 , _:b7a6eb82acca3 , _:b7ccbf315ded0 , _:b87e4b79aeac1 , _:b8b3dee24f0f4 , _:b92e966521482 , _:bab2540f98412 , _:bafa6a3f51df5 , _:bc347b29f6049 , _:bc4d73fc676b2 , _:bc8a4cf1b320c , _:bc9877fd55923 , _:bd93620a2bb1f , _:bdd1fc91db844 , _:bf4668566f08e , _:bf51e2ade7709 , _:bf5a758eca05f , _:bfd121005d832 ;
+	skos:definition "A scenario that can be tagged with OpenLABEL tags."@en ;
+	skos:exactMatch asam_openlabel:Scenario , openlabel_tagging:Scenario ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SceneryDrivableArea a owl:Class ;
+	rdfs:label "SceneryDrivableArea"@en ;
+	rdfs:subClassOf openlabel_tagging:OddScenery ;
+	skos:altLabel "Drivable area"@en ;
+	skos:definition "Drivable area of the scenery."@en ;
+	skos:editorialNote "v1 label: \"Drivable area\" (PAS 1883:2020, Section 5.2.1.b)."@en ;
+	skos:exactMatch asam_openlabel:SceneryDrivableArea , openlabel_tagging:SceneryDrivableArea ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3"@en .
+openlabel_tagging:SceneryFixedStructure a owl:Class ;
+	rdfs:label "SceneryFixedStructure"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:OddScenery ;
+	skos:altLabel "Fixed road structures"@en ;
+	skos:definition "Type of basic road structure present in the scenery."@en ;
+	skos:editorialNote "v1 label: \"Fixed road structures\" (PAS 1883:2020, Section 5.2.1.e). ISO 34503:2023 renamed this category to \"basic road structures\"."@en ;
+	skos:exactMatch asam_openlabel:SceneryFixedStructure , openlabel_tagging:SceneryFixedStructure ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.5"@en .
+openlabel_tagging:SceneryJunction a owl:Class ;
+	rdfs:label "SceneryJunction"@en ;
+	rdfs:subClassOf openlabel_tagging:OddScenery ;
+	skos:altLabel "Junctions"@en ;
+	skos:definition "Junctions present in the scenery."@en ;
+	skos:editorialNote "v1 label: \"Junctions\" (PAS 1883:2020, Section 5.2.1.c)."@en ;
+	skos:exactMatch asam_openlabel:SceneryJunction , openlabel_tagging:SceneryJunction ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.4"@en .
+openlabel_tagging:ScenerySpecialStructure a owl:Class ;
+	rdfs:label "ScenerySpecialStructure"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:OddScenery ;
+	skos:altLabel "Special structures"@en ;
+	skos:definition "Type of special structure present in the scenery."@en ;
+	skos:editorialNote "v1 label: \"Special structures\" (PAS 1883:2020, Section 5.2.1.d)."@en ;
+	skos:exactMatch asam_openlabel:ScenerySpecialStructure , openlabel_tagging:ScenerySpecialStructure ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.6"@en .
+openlabel_tagging:SceneryTemporaryStructure a owl:Class ;
+	rdfs:label "SceneryTemporaryStructure"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:OddScenery ;
+	skos:altLabel "Temporary road structures"@en ;
+	skos:definition "Type of temporary drivable area structure present in the scenery."@en ;
+	skos:editorialNote "v1 label: \"Temporary road structures\" (PAS 1883:2020, Section 5.2.1.f). ISO 34503:2023 renamed this category to \"temporary drivable area structures\"."@en ;
+	skos:exactMatch asam_openlabel:SceneryTemporaryStructure , openlabel_tagging:SceneryTemporaryStructure ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.7"@en .
+openlabel_tagging:SceneryZone a owl:Class ;
+	rdfs:label "SceneryZone"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:OddScenery ;
+	skos:altLabel "Zones"@en ;
+	skos:definition "Type of zone."@en ;
+	skos:editorialNote "v1 label: \"Zones\" (PAS 1883:2020, Section 5.2.1.a)."@en ;
+	skos:exactMatch asam_openlabel:SceneryZone , openlabel_tagging:SceneryZone ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.2"@en .
+openlabel_tagging:SignsInformation a owl:Class ;
+	rdfs:label "SignsInformation"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSigns ;
+	skos:altLabel "Information signs"@en ;
+	skos:definition "Type of information sign."@en ;
+	skos:editorialNote "v1 label: \"Information signs\" (PAS 1883:2020, Section 5.2.3.5.a)."@en ;
+	skos:exactMatch asam_openlabel:SignsInformation , openlabel_tagging:SignsInformation ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.5"@en .
+openlabel_tagging:SignsRegulatory a owl:Class ;
+	rdfs:label "SignsRegulatory"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSigns ;
+	skos:altLabel "Regulatory signs"@en ;
+	skos:definition "Type of regulatory sign."@en ;
+	skos:editorialNote "v1 label: \"Regulatory signs\" (PAS 1883:2020, Section 5.2.3.5.b)."@en ;
+	skos:exactMatch asam_openlabel:SignsRegulatory , openlabel_tagging:SignsRegulatory ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.5"@en .
+openlabel_tagging:SignsWarning a owl:Class ;
+	rdfs:label "SignsWarning"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSigns ;
+	skos:altLabel "Warning signs"@en ;
+	skos:definition "Type of warning sign."@en ;
+	skos:editorialNote "v1 label: \"Warning signs\" (PAS 1883:2020, Section 5.2.3.5.c)."@en ;
+	skos:exactMatch asam_openlabel:SignsWarning , openlabel_tagging:SignsWarning ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.5"@en .
+openlabel_tagging:SpecialStructureAutoAccess a owl:Class ;
+	rdfs:label "SpecialStructureAutoAccess"@en ;
+	rdfs:subClassOf openlabel_tagging:ScenerySpecialStructure ;
+	skos:definition "Automatic access control."@en ;
+	skos:exactMatch asam_openlabel:SpecialStructureAutoAccess , openlabel_tagging:SpecialStructureAutoAccess ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SpecialStructureBridge a owl:Class ;
+	rdfs:label "SpecialStructureBridge"@en ;
+	rdfs:subClassOf openlabel_tagging:ScenerySpecialStructure ;
+	skos:definition "Bridges."@en ;
+	skos:exactMatch asam_openlabel:SpecialStructureBridge , openlabel_tagging:SpecialStructureBridge ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SpecialStructurePedestrianCrossing a owl:Class ;
+	rdfs:label "SpecialStructurePedestrianCrossing"@en ;
+	rdfs:subClassOf openlabel_tagging:ScenerySpecialStructure ;
+	skos:definition "Pedestrian crossings."@en ;
+	skos:exactMatch asam_openlabel:SpecialStructurePedestrianCrossing , openlabel_tagging:SpecialStructurePedestrianCrossing ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SpecialStructureRailCrossing a owl:Class ;
+	rdfs:label "SpecialStructureRailCrossing"@en ;
+	rdfs:subClassOf openlabel_tagging:ScenerySpecialStructure ;
+	skos:definition "Rail crossings."@en ;
+	skos:exactMatch asam_openlabel:SpecialStructureRailCrossing , openlabel_tagging:SpecialStructureRailCrossing ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SpecialStructureTollPlaza a owl:Class ;
+	rdfs:label "SpecialStructureTollPlaza"@en ;
+	rdfs:subClassOf openlabel_tagging:ScenerySpecialStructure ;
+	skos:definition "Toll plaza."@en ;
+	skos:exactMatch asam_openlabel:SpecialStructureTollPlaza , openlabel_tagging:SpecialStructureTollPlaza ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SpecialStructureTunnel a owl:Class ;
+	rdfs:label "SpecialStructureTunnel"@en ;
+	rdfs:subClassOf openlabel_tagging:ScenerySpecialStructure ;
+	skos:definition "Tunnels."@en ;
+	skos:exactMatch asam_openlabel:SpecialStructureTunnel , openlabel_tagging:SpecialStructureTunnel ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SubjectVehicleSpeed a owl:Class ;
+	rdfs:label "SubjectVehicleSpeed"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DynamicElementsSubjectVehicle , _:bdc327e35ca62 ;
+	skos:altLabel "Speed"@en ;
+	skos:definition "Presence of a specified subject vehicle speed."@en ;
+	skos:editorialNote "v1 label: \"Speed\" (PAS 1883:2020, Section 5.4.b)."@en ;
+	skos:exactMatch asam_openlabel:SubjectVehicleSpeed , openlabel_tagging:SubjectVehicleSpeed ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.2"@en .
+openlabel_tagging:SunPositionBehind a owl:Class ;
+	rdfs:label "SunPositionBehind"@en ;
+	rdfs:subClassOf openlabel_tagging:DaySunPosition ;
+	skos:definition "Sun behind."@en ;
+	skos:exactMatch asam_openlabel:SunPositionBehind , openlabel_tagging:SunPositionBehind ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SunPositionFront a owl:Class ;
+	rdfs:label "SunPositionFront"@en ;
+	rdfs:subClassOf openlabel_tagging:DaySunPosition ;
+	skos:definition "Sun in front."@en ;
+	skos:exactMatch asam_openlabel:SunPositionFront , openlabel_tagging:SunPositionFront ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SunPositionLeft a owl:Class ;
+	rdfs:label "SunPositionLeft"@en ;
+	rdfs:subClassOf openlabel_tagging:DaySunPosition ;
+	skos:definition "Sun on the left."@en ;
+	skos:exactMatch asam_openlabel:SunPositionLeft , openlabel_tagging:SunPositionLeft ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SunPositionRight a owl:Class ;
+	rdfs:label "SunPositionRight"@en ;
+	rdfs:subClassOf openlabel_tagging:DaySunPosition ;
+	skos:definition "Sun on the right."@en ;
+	skos:exactMatch asam_openlabel:SunPositionRight , openlabel_tagging:SunPositionRight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionContamination a owl:Class ;
+	rdfs:label "SurfaceConditionContamination"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Surface contamination."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionContamination , openlabel_tagging:SurfaceConditionContamination ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionFlooded a owl:Class ;
+	rdfs:label "SurfaceConditionFlooded"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Flooded roadways."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionFlooded , openlabel_tagging:SurfaceConditionFlooded ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionIcy a owl:Class ;
+	rdfs:label "SurfaceConditionIcy"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Icy."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionIcy , openlabel_tagging:SurfaceConditionIcy ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionMirage a owl:Class ;
+	rdfs:label "SurfaceConditionMirage"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Mirage effect on the drivable area surface."@en ;
+	skos:editorialNote "PAS 1883:2020 legacy value; not listed in ISO 34503:2023."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionMirage , openlabel_tagging:SurfaceConditionMirage ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionSnow a owl:Class ;
+	rdfs:label "SurfaceConditionSnow"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Snow on drivable area."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionSnow , openlabel_tagging:SurfaceConditionSnow ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionStandingWater a owl:Class ;
+	rdfs:label "SurfaceConditionStandingWater"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Standing water."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionStandingWater , openlabel_tagging:SurfaceConditionStandingWater ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceConditionWet a owl:Class ;
+	rdfs:label "SurfaceConditionWet"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceCondition ;
+	skos:definition "Wet road."@en ;
+	skos:exactMatch asam_openlabel:SurfaceConditionWet , openlabel_tagging:SurfaceConditionWet ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceFeatureCrack a owl:Class ;
+	rdfs:label "SurfaceFeatureCrack"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceFeature ;
+	skos:definition "Cracks."@en ;
+	skos:exactMatch asam_openlabel:SurfaceFeatureCrack , openlabel_tagging:SurfaceFeatureCrack ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceFeaturePothole a owl:Class ;
+	rdfs:label "SurfaceFeaturePothole"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceFeature ;
+	skos:definition "Potholes."@en ;
+	skos:exactMatch asam_openlabel:SurfaceFeaturePothole , openlabel_tagging:SurfaceFeaturePothole ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceFeatureRut a owl:Class ;
+	rdfs:label "SurfaceFeatureRut"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceFeature ;
+	skos:definition "Ruts."@en ;
+	skos:exactMatch asam_openlabel:SurfaceFeatureRut , openlabel_tagging:SurfaceFeatureRut ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceFeatureSwell a owl:Class ;
+	rdfs:label "SurfaceFeatureSwell"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceFeature ;
+	skos:definition "Swells."@en ;
+	skos:exactMatch asam_openlabel:SurfaceFeatureSwell , openlabel_tagging:SurfaceFeatureSwell ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceTypeLoose a owl:Class ;
+	rdfs:label "SurfaceTypeLoose"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceType ;
+	skos:definition "Loose (e.g. gravel, earth, sand)."@en ;
+	skos:exactMatch asam_openlabel:SurfaceTypeLoose , openlabel_tagging:SurfaceTypeLoose ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceTypeSegmented a owl:Class ;
+	rdfs:label "SurfaceTypeSegmented"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceType ;
+	skos:definition "Segmented (e.g. concrete slabs, granite setts, cobblestones)."@en ;
+	skos:exactMatch asam_openlabel:SurfaceTypeSegmented , openlabel_tagging:SurfaceTypeSegmented ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:SurfaceTypeUniform a owl:Class ;
+	rdfs:label "SurfaceTypeUniform"@en ;
+	rdfs:subClassOf openlabel_tagging:DrivableAreaSurfaceType ;
+	skos:definition "Uniform (e.g. asphalt)."@en ;
+	skos:exactMatch asam_openlabel:SurfaceTypeUniform , openlabel_tagging:SurfaceTypeUniform ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:Tag a owl:Class ;
+	rdfs:label "Tag"@en ;
+	rdfs:subClassOf _:bed3c6c6e1c5d ;
+	owl:disjointUnionOf _:b9373787dbd73 ;
+	skos:definition "The base tag."@en ;
+	skos:editorialNote "Every tag belongs to exactly one category, as every class has one parent in the ASAM OpenLABEL class tree. The rule also rejects a hasTag or trafficAgentTypeValue node whose only types come from RDFS range inference."@en ;
+	skos:exactMatch asam_openlabel:Tag , openlabel_tagging:Tag ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TemporaryStructureConstructionDetour a owl:Class ;
+	rdfs:label "TemporaryStructureConstructionDetour"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryTemporaryStructure ;
+	skos:definition "Construction site detours."@en ;
+	skos:exactMatch asam_openlabel:TemporaryStructureConstructionDetour , openlabel_tagging:TemporaryStructureConstructionDetour ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TemporaryStructureRefuseCollection a owl:Class ;
+	rdfs:label "TemporaryStructureRefuseCollection"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryTemporaryStructure ;
+	skos:definition "Refuse collection."@en ;
+	skos:exactMatch asam_openlabel:TemporaryStructureRefuseCollection , openlabel_tagging:TemporaryStructureRefuseCollection ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TemporaryStructureRoadSignage a owl:Class ;
+	rdfs:label "TemporaryStructureRoadSignage"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryTemporaryStructure ;
+	skos:definition "Road signage."@en ;
+	skos:exactMatch asam_openlabel:TemporaryStructureRoadSignage , openlabel_tagging:TemporaryStructureRoadSignage ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TemporaryStructureRoadWorks a owl:Class ;
+	rdfs:label "TemporaryStructureRoadWorks"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryTemporaryStructure ;
+	skos:definition "Road works."@en ;
+	skos:exactMatch asam_openlabel:TemporaryStructureRoadWorks , openlabel_tagging:TemporaryStructureRoadWorks ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TrafficAgentDensity a owl:Class ;
+	rdfs:label "TrafficAgentDensity"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DynamicElementsTraffic , _:bc7cd9db1088c ;
+	skos:altLabel "Density of agents"@en ;
+	skos:definition "Presence of a specified traffic agent density."@en ;
+	skos:editorialNote "v1 label: \"Density of agents\" (PAS 1883:2020, Section 5.4.a.1)."@en ;
+	skos:exactMatch asam_openlabel:TrafficAgentDensity , openlabel_tagging:TrafficAgentDensity ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:TrafficAgentType a owl:Class ;
+	rdfs:label "TrafficAgentType"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DynamicElementsTraffic , _:b4733cb3f3c4d , _:bfa19962988ee ;
+	skos:altLabel "Agent type"@en ;
+	skos:definition "Presence of a specified traffic agent type."@en ;
+	skos:editorialNote "v1 label: \"Agent type\" (PAS 1883:2020, Section 5.4.a.4)."@en ;
+	skos:exactMatch asam_openlabel:TrafficAgentType , openlabel_tagging:TrafficAgentType ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:TrafficFlowRate a owl:Class ;
+	rdfs:label "TrafficFlowRate"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DynamicElementsTraffic , _:b59cc73e05864 ;
+	skos:altLabel "Flow rate"@en ;
+	skos:definition "Presence of a specified traffic flow rate."@en ;
+	skos:editorialNote "v1 label: \"Flow rate\" (PAS 1883:2020, Section 5.4.a.3)."@en ;
+	skos:exactMatch asam_openlabel:TrafficFlowRate , openlabel_tagging:TrafficFlowRate ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:TrafficSpecialVehicle a owl:Class ;
+	rdfs:label "TrafficSpecialVehicle"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DynamicElementsTraffic ;
+	skos:altLabel "Presence of special vehicles (e.g. ambulances or police vehicles)."@en ;
+	skos:definition "Presence of special vehicles."@en ;
+	skos:editorialNote "v1 label: \"Presence of special vehicles (e.g. ambulances or police vehicles).\" (PAS 1883:2020, Section 5.4.a.5)."@en ;
+	skos:exactMatch asam_openlabel:TrafficSpecialVehicle , openlabel_tagging:TrafficSpecialVehicle ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:TrafficVolume a owl:Class ;
+	rdfs:label "TrafficVolume"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:DynamicElementsTraffic , _:b2077fe6d8fd4 ;
+	skos:altLabel "Volume of traffic"@en ;
+	skos:definition "Presence of a specified traffic volume."@en ;
+	skos:editorialNote "v1 label: \"Volume of traffic\" (PAS 1883:2020, Section 5.4.a.2)."@en ;
+	skos:exactMatch asam_openlabel:TrafficVolume , openlabel_tagging:TrafficVolume ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:TransverseBarriers a owl:Class ;
+	rdfs:label "TransverseBarriers"@en ;
+	rdfs:subClassOf openlabel_tagging:GeometryTransverse ;
+	skos:definition "Barriers on edges."@en ;
+	skos:exactMatch asam_openlabel:TransverseBarriers , openlabel_tagging:TransverseBarriers ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TransverseDivided a owl:Class ;
+	rdfs:label "TransverseDivided"@en ;
+	rdfs:subClassOf openlabel_tagging:GeometryTransverse ;
+	skos:definition "Divided."@en ;
+	skos:exactMatch asam_openlabel:TransverseDivided , openlabel_tagging:TransverseDivided ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TransverseLanesTogether a owl:Class ;
+	rdfs:label "TransverseLanesTogether"@en ;
+	rdfs:subClassOf openlabel_tagging:GeometryTransverse ;
+	skos:definition "Types of lanes together."@en ;
+	skos:exactMatch asam_openlabel:TransverseLanesTogether , openlabel_tagging:TransverseLanesTogether ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TransversePavements a owl:Class ;
+	rdfs:label "TransversePavements"@en ;
+	rdfs:subClassOf openlabel_tagging:GeometryTransverse ;
+	skos:definition "Pavements."@en ;
+	skos:exactMatch asam_openlabel:TransversePavements , openlabel_tagging:TransversePavements ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TransverseUndivided a owl:Class ;
+	rdfs:label "TransverseUndivided"@en ;
+	rdfs:subClassOf openlabel_tagging:GeometryTransverse ;
+	skos:definition "Undivided."@en ;
+	skos:exactMatch asam_openlabel:TransverseUndivided , openlabel_tagging:TransverseUndivided ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TravelDirectionLeft a owl:Class ;
+	rdfs:label "TravelDirectionLeft"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationTravelDirection ;
+	skos:definition "Left."@en ;
+	skos:exactMatch asam_openlabel:TravelDirectionLeft , openlabel_tagging:TravelDirectionLeft ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:TravelDirectionRight a owl:Class ;
+	rdfs:label "TravelDirectionRight"@en ;
+	rdfs:subClassOf openlabel_tagging:LaneSpecificationTravelDirection ;
+	skos:definition "Right."@en ;
+	skos:exactMatch asam_openlabel:TravelDirectionRight , openlabel_tagging:TravelDirectionRight ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:V2iCellular a owl:Class ;
+	rdfs:label "V2iCellular"@en ;
+	rdfs:subClassOf openlabel_tagging:CommunicationV2i ;
+	skos:definition "V2I via cellular network."@en ;
+	skos:exactMatch asam_openlabel:V2iCellular , openlabel_tagging:V2iCellular ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:V2iSatellite a owl:Class ;
+	rdfs:label "V2iSatellite"@en ;
+	rdfs:subClassOf openlabel_tagging:CommunicationV2i ;
+	skos:definition "V2I via satellite."@en ;
+	skos:exactMatch asam_openlabel:V2iSatellite , openlabel_tagging:V2iSatellite ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:V2iWifi a owl:Class ;
+	rdfs:label "V2iWifi"@en ;
+	rdfs:subClassOf openlabel_tagging:CommunicationV2i ;
+	skos:definition "V2I via WiFi."@en ;
+	skos:exactMatch asam_openlabel:V2iWifi , openlabel_tagging:V2iWifi ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:V2vCellular a owl:Class ;
+	rdfs:label "V2vCellular"@en ;
+	rdfs:subClassOf openlabel_tagging:CommunicationV2v ;
+	skos:definition "V2V via cellular network."@en ;
+	skos:exactMatch asam_openlabel:V2vCellular , openlabel_tagging:V2vCellular ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:V2vSatellite a owl:Class ;
+	rdfs:label "V2vSatellite"@en ;
+	rdfs:subClassOf openlabel_tagging:CommunicationV2v ;
+	skos:definition "V2V via satellite."@en ;
+	skos:exactMatch asam_openlabel:V2vSatellite , openlabel_tagging:V2vSatellite ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:V2vWifi a owl:Class ;
+	rdfs:label "V2vWifi"@en ;
+	rdfs:subClassOf openlabel_tagging:CommunicationV2v ;
+	skos:definition "V2V via WiFi."@en ;
+	skos:exactMatch asam_openlabel:V2vWifi , openlabel_tagging:V2vWifi ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleAgricultural a owl:Class ;
+	rdfs:label "VehicleAgricultural"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Agricultural vehicle."@en ;
+	skos:exactMatch asam_openlabel:VehicleAgricultural , openlabel_tagging:VehicleAgricultural ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleBus a owl:Class ;
+	rdfs:label "VehicleBus"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Bus."@en ;
+	skos:exactMatch asam_openlabel:VehicleBus , openlabel_tagging:VehicleBus ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleCar a owl:Class ;
+	rdfs:label "VehicleCar"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Car."@en ;
+	skos:exactMatch asam_openlabel:VehicleCar , openlabel_tagging:VehicleCar ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleConstruction a owl:Class ;
+	rdfs:label "VehicleConstruction"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Construction vehicle."@en ;
+	skos:exactMatch asam_openlabel:VehicleConstruction , openlabel_tagging:VehicleConstruction ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleCycle a owl:Class ;
+	rdfs:label "VehicleCycle"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Cycle."@en ;
+	skos:exactMatch asam_openlabel:VehicleCycle , openlabel_tagging:VehicleCycle ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleEmergency a owl:Class ;
+	rdfs:label "VehicleEmergency"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Emergency vehicle."@en ;
+	skos:exactMatch asam_openlabel:VehicleEmergency , openlabel_tagging:VehicleEmergency ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleMotorcycle a owl:Class ;
+	rdfs:label "VehicleMotorcycle"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Motorcycle."@en ;
+	skos:exactMatch asam_openlabel:VehicleMotorcycle , openlabel_tagging:VehicleMotorcycle ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleTrailer a owl:Class ;
+	rdfs:label "VehicleTrailer"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Trailer."@en ;
+	skos:exactMatch asam_openlabel:VehicleTrailer , openlabel_tagging:VehicleTrailer ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleTruck a owl:Class ;
+	rdfs:label "VehicleTruck"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Truck."@en ;
+	skos:exactMatch asam_openlabel:VehicleTruck , openlabel_tagging:VehicleTruck ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleVan a owl:Class ;
+	rdfs:label "VehicleVan"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Van."@en ;
+	skos:exactMatch asam_openlabel:VehicleVan , openlabel_tagging:VehicleVan ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:VehicleWheelchair a owl:Class ;
+	rdfs:label "VehicleWheelchair"@en ;
+	rdfs:subClassOf openlabel_tagging:RoadUserVehicle ;
+	skos:definition "Wheelchair."@en ;
+	skos:exactMatch asam_openlabel:VehicleWheelchair , openlabel_tagging:VehicleWheelchair ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WarningSignsUniform a owl:Class ;
+	rdfs:label "WarningSignsUniform"@en ;
+	rdfs:subClassOf openlabel_tagging:SignsWarning ;
+	skos:definition "Uniform."@en ;
+	skos:exactMatch asam_openlabel:WarningSignsUniform , openlabel_tagging:WarningSignsUniform ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WarningSignsUniformFullTime a owl:Class ;
+	rdfs:label "WarningSignsUniformFullTime"@en ;
+	rdfs:subClassOf openlabel_tagging:WarningSignsUniform ;
+	skos:definition "Uniform full-time."@en ;
+	skos:exactMatch asam_openlabel:WarningSignsUniformFullTime , openlabel_tagging:WarningSignsUniformFullTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WarningSignsUniformTemporary a owl:Class ;
+	rdfs:label "WarningSignsUniformTemporary"@en ;
+	rdfs:subClassOf openlabel_tagging:WarningSignsUniform ;
+	skos:definition "Uniform temporary."@en ;
+	skos:exactMatch asam_openlabel:WarningSignsUniformTemporary , openlabel_tagging:WarningSignsUniformTemporary ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WarningSignsVariable a owl:Class ;
+	rdfs:label "WarningSignsVariable"@en ;
+	rdfs:subClassOf openlabel_tagging:SignsWarning ;
+	skos:definition "Variable (full-time/temporary unspecified)."@en ;
+	skos:exactMatch asam_openlabel:WarningSignsVariable , openlabel_tagging:WarningSignsVariable ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WarningSignsVariableFullTime a owl:Class ;
+	rdfs:label "WarningSignsVariableFullTime"@en ;
+	rdfs:subClassOf openlabel_tagging:WarningSignsVariable ;
+	skos:definition "Variable full-time."@en ;
+	skos:exactMatch asam_openlabel:WarningSignsVariableFullTime , openlabel_tagging:WarningSignsVariableFullTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WarningSignsVariableTemporary a owl:Class ;
+	rdfs:label "WarningSignsVariableTemporary"@en ;
+	rdfs:subClassOf openlabel_tagging:WarningSignsVariable ;
+	skos:definition "Variable temporary."@en ;
+	skos:exactMatch asam_openlabel:WarningSignsVariableTemporary , openlabel_tagging:WarningSignsVariableTemporary ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:WeatherRain a owl:Class ;
+	rdfs:label "WeatherRain"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentWeather , _:b9b253df20e9d ;
+	skos:altLabel "Rainfall"@en ;
+	skos:definition "Presence of rainfall."@en ;
+	skos:editorialNote "v1 label: \"Rainfall\" (PAS 1883:2020, Section 5.3.1.2)."@en ;
+	skos:exactMatch asam_openlabel:WeatherRain , openlabel_tagging:WeatherRain ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.4"@en .
+openlabel_tagging:WeatherSnow a owl:Class ;
+	rdfs:label "WeatherSnow"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentWeather , _:bcd08048420cf ;
+	skos:altLabel "Snowfall"@en ;
+	skos:definition "Presence of snowfall."@en ;
+	skos:editorialNote "v1 label: \"Snowfall\" (PAS 1883:2020, Section 5.3.1.3)."@en ;
+	skos:exactMatch asam_openlabel:WeatherSnow , openlabel_tagging:WeatherSnow ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.5"@en .
+openlabel_tagging:WeatherWind a owl:Class ;
+	rdfs:label "WeatherWind"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	rdfs:subClassOf openlabel_tagging:EnvironmentWeather , _:b96ba19b6e331 ;
+	skos:altLabel "Wind"@en ;
+	skos:definition "Presence of wind."@en ;
+	skos:editorialNote "v1 label: \"Wind\" (PAS 1883:2020, Section 5.3.1.1)."@en ;
+	skos:exactMatch asam_openlabel:WeatherWind , openlabel_tagging:WeatherWind ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.3"@en .
+openlabel_tagging:ZoneGeoFenced a owl:Class ;
+	rdfs:label "ZoneGeoFenced"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryZone ;
+	skos:definition "GeoFenced areas."@en ;
+	skos:exactMatch asam_openlabel:ZoneGeoFenced , openlabel_tagging:ZoneGeoFenced ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ZoneInterference a owl:Class ;
+	rdfs:label "ZoneInterference"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryZone ;
+	skos:definition "Interference zones."@en ;
+	skos:exactMatch asam_openlabel:ZoneInterference , openlabel_tagging:ZoneInterference ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ZoneRegion a owl:Class ;
+	rdfs:label "ZoneRegion"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryZone ;
+	skos:definition "Regions or states."@en ;
+	skos:exactMatch asam_openlabel:ZoneRegion , openlabel_tagging:ZoneRegion ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ZoneSchool a owl:Class ;
+	rdfs:label "ZoneSchool"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryZone ;
+	skos:definition "School zones."@en ;
+	skos:exactMatch asam_openlabel:ZoneSchool , openlabel_tagging:ZoneSchool ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ZoneTrafficManagement a owl:Class ;
+	rdfs:label "ZoneTrafficManagement"@en ;
+	rdfs:subClassOf openlabel_tagging:SceneryZone ;
+	skos:definition "Traffic management zones."@en ;
+	skos:exactMatch asam_openlabel:ZoneTrafficManagement , openlabel_tagging:ZoneTrafficManagement ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:daySunElevationValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:DaySunElevation ;
+	rdfs:label "daySunElevationValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Sun elevation in degrees."@en ;
+	skos:editorialNote "v1 description: \"Sun elevation (degrees)\" (PAS 1883:2020, Section 5.3.3.a.1)."@en ;
+	skos:exactMatch asam_openlabel:daySunElevationValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 d)"@en .
+openlabel_tagging:hasTag a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "hasTag"@en ;
+	rdfs:range openlabel_tagging:Tag ;
+	skos:definition "A tag associated with a scenario."@en ;
+	skos:exactMatch asam_openlabel:hasTag ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:horizontalCurvesValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:HorizontalCurves ;
+	rdfs:label "horizontalCurvesValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Curve radius in metres."@en ;
+	skos:editorialNote "v1 description: \"Curve radius (m)\" (PAS 1883:2020, Section 5.2.3.3)."@en ;
+	skos:exactMatch asam_openlabel:horizontalCurvesValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:illuminationCloudinessValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:IlluminationCloudiness ;
+	rdfs:label "illuminationCloudinessValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Cloud cover in okta."@en ;
+	skos:editorialNote "v1 description: \"Cloud cover (okta)\" (PAS 1883:2020, Section 5.3.3.c)."@en ;
+	skos:exactMatch asam_openlabel:illuminationCloudinessValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.4 c)"@en .
+openlabel_tagging:laneSpecificationDimensionsValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:LaneSpecificationDimensions ;
+	rdfs:label "laneSpecificationDimensionsValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Lane width in metres."@en ;
+	skos:editorialNote "v1 description: \"Lane width (m)\" (PAS 1883:2020, Section 5.2.3.4.a)."@en ;
+	skos:exactMatch asam_openlabel:laneSpecificationDimensionsValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:laneSpecificationLaneCountValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:LaneSpecificationLaneCount ;
+	rdfs:label "laneSpecificationLaneCountValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Number of lanes."@en ;
+	skos:editorialNote "v1 description: \"Number of lanes (unit)\" (PAS 1883:2020, Section 5.2.3.4.d)."@en ;
+	skos:exactMatch asam_openlabel:laneSpecificationLaneCountValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.4"@en .
+openlabel_tagging:licenseURI a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "licenseURI"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "The type of license which governs usage of the scenario."@en ;
+	skos:exactMatch asam_openlabel:licenseURI ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:longitudinalDownSlopeValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:LongitudinalDownSlope ;
+	rdfs:label "longitudinalDownSlopeValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Downward gradient as a percentage."@en ;
+	skos:editorialNote "v1 description: \"Gradient (%)\" (PAS 1883:2020, Section 5.2.3.3.ii)."@en ;
+	skos:exactMatch asam_openlabel:longitudinalDownSlopeValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:longitudinalUpSlopeValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:LongitudinalUpSlope ;
+	rdfs:label "longitudinalUpSlopeValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Upward gradient as a percentage."@en ;
+	skos:editorialNote "v1 description: \"Gradient (%)\" (PAS 1883:2020, Section 5.2.3.3.i)."@en ;
+	skos:exactMatch asam_openlabel:longitudinalUpSlopeValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 9.3.3"@en .
+openlabel_tagging:maxValue a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:QuantitativeValue ;
+	rdfs:label "maxValue"@en ;
+	rdfs:range xsd:decimal ;
+	skos:definition "Maximum value of the range."@en ;
+	skos:exactMatch schema:maxValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:minValue a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:QuantitativeValue ;
+	rdfs:label "minValue"@en ;
+	rdfs:range xsd:decimal ;
+	skos:definition "Minimum value of the range."@en ;
+	skos:exactMatch schema:minValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:motionAccelerateValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:MotionAccelerate ;
+	rdfs:label "motionAccelerateValue"@en ;
+	skos:definition "Rate of acceleration (ms⁻²)."@en ;
+	skos:editorialNote "ISO 34504 Note 2 to Section 4.4.2 acknowledges that stakeholders can specify quantification of tags (e.g. acceleration rate)."@en ;
+	skos:exactMatch asam_openlabel:motionAccelerateValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — accelerating, quantification)"@en .
+openlabel_tagging:motionDecelerateValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:MotionDecelerate ;
+	rdfs:label "motionDecelerateValue"@en ;
+	skos:definition "Rate of deceleration (ms⁻²)."@en ;
+	skos:editorialNote "ISO 34504 Note 2 to Section 4.4.2 acknowledges that stakeholders can specify quantification of tags (e.g. deceleration rate)."@en ;
+	skos:exactMatch asam_openlabel:motionDecelerateValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.2 (Longitudinal action — decelerating, quantification)"@en .
+openlabel_tagging:motionDriveValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:MotionDrive ;
+	rdfs:label "motionDriveValue"@en ;
+	skos:definition "Speed (km/h)."@en ;
+	skos:editorialNote "ISO 34504 Section 4.4.4.5 lists 'relative speed' as a state tag for dynamic entities."@en ;
+	skos:exactMatch asam_openlabel:motionDriveValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34504:2023, 4.4.4.5 (State or initial state — relative speed)"@en .
+openlabel_tagging:ownerEmail a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "ownerEmail"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "The email address of the legal entity who owns the rights to the scenario."@en ;
+	skos:exactMatch asam_openlabel:ownerEmail ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ownerName a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "ownerName"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "The name of the legal entity who owns the rights to the scenario."@en ;
+	skos:exactMatch asam_openlabel:ownerName ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:ownerURL a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "ownerURL"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "The URL of the legal entity who owns the rights to the scenario."@en ;
+	skos:exactMatch asam_openlabel:ownerURL ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:particulatesWaterValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:ParticulatesWater ;
+	rdfs:label "particulatesWaterValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Meteorological optical range in metres."@en ;
+	skos:editorialNote "v1 description: \"Meteorological Optical Range (MOR) (m)\" (PAS 1883:2020, Section 5.3.2.b)."@en ;
+	skos:exactMatch asam_openlabel:particulatesWaterValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.3"@en .
+openlabel_tagging:scenarioCreatedDate a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioCreatedDate"@en ;
+	rdfs:range xsd:dateTime ;
+	skos:definition "The date that the scenario was created/published."@en ;
+	skos:exactMatch asam_openlabel:scenarioCreatedDate ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioDefinition a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioDefinition"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "SDL definition of the scenario."@en ;
+	skos:exactMatch asam_openlabel:scenarioDefinition ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioDefinitionLanguageURI a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioDefinitionLanguageURI"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "URI of SDL language used for the definition of the scenario."@en ;
+	skos:exactMatch asam_openlabel:scenarioDefinitionLanguageURI ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioDescription a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioDescription"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "A description of the scenario."@en ;
+	skos:exactMatch asam_openlabel:scenarioDescription ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioName a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioName"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "The name of the scenario."@en ;
+	skos:exactMatch asam_openlabel:scenarioName ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioParentReference a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioParentReference"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "Universally unique identifier (UUID) which identifies the scenario which this one has been derived from."@en ;
+	skos:exactMatch asam_openlabel:scenarioParentReference ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioUniqueReference a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioUniqueReference"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "Universally unique identifier (UUID) assigned to the scenario which allows the scenario to be identified."@en ;
+	skos:exactMatch asam_openlabel:scenarioUniqueReference ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioVersion a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioVersion"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "The version number of the scenario."@en ;
+	skos:exactMatch asam_openlabel:scenarioVersion ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:scenarioVisualisationURL a owl:DatatypeProperty ;
+	rdfs:domain openlabel_tagging:Scenario ;
+	rdfs:label "scenarioVisualisationURL"@en ;
+	rdfs:range xsd:string ;
+	skos:definition "Relative or absolute URL of a static image or animation of the scenario to allow users to easily see what the scenario represents."@en ;
+	skos:exactMatch asam_openlabel:scenarioVisualisationURL ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+openlabel_tagging:subjectVehicleSpeedValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:SubjectVehicleSpeed ;
+	rdfs:label "subjectVehicleSpeedValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Subject vehicle speed in kilometres per hour."@en ;
+	skos:editorialNote "v1 description: \"Speed (km/h)\" (PAS 1883:2020, Section 5.4.b)."@en ;
+	skos:exactMatch asam_openlabel:subjectVehicleSpeedValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.2"@en .
+openlabel_tagging:trafficAgentDensityValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:TrafficAgentDensity ;
+	rdfs:label "trafficAgentDensityValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Traffic agent density in vehicles per kilometre."@en ;
+	skos:editorialNote "v1 description: \"Density (vehicles/km)\" (PAS 1883:2020, Section 5.4.a.1)."@en ;
+	skos:exactMatch asam_openlabel:trafficAgentDensityValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:trafficAgentTypeValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:TrafficAgentType ;
+	rdfs:label "trafficAgentTypeValue"@en ;
+	rdfs:range openlabel_tagging:RoadUser ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Types of traffic agents present."@en ;
+	skos:editorialNote "v1 description: \"Agent type\" (PAS 1883:2020, Section 5.4.a.4)."@en ;
+	skos:exactMatch asam_openlabel:trafficAgentTypeValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:trafficFlowRateValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:TrafficFlowRate ;
+	rdfs:label "trafficFlowRateValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Traffic flow rate in vehicles per hour."@en ;
+	skos:editorialNote "v1 description: \"Rate (vehicles/h)\" (PAS 1883:2020, Section 5.4.a.3)."@en ;
+	skos:exactMatch asam_openlabel:trafficFlowRateValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:trafficVolumeValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:TrafficVolume ;
+	rdfs:label "trafficVolumeValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Traffic volume in vehicle kilometres."@en ;
+	skos:editorialNote "v1 description: \"Volume (vehicle km)\" (PAS 1883:2020, Section 5.4.a.2)."@en ;
+	skos:exactMatch asam_openlabel:trafficVolumeValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 11.1"@en .
+openlabel_tagging:weatherRainValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:WeatherRain ;
+	rdfs:label "weatherRainValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Rainfall intensity in millimetres per hour."@en ;
+	skos:editorialNote "v1 description: \"Rainfall intensity (mm/h)\" (PAS 1883:2020, Section 5.3.1.2)."@en ;
+	skos:exactMatch asam_openlabel:weatherRainValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.4"@en .
+openlabel_tagging:weatherSnowValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:WeatherSnow ;
+	rdfs:label "weatherSnowValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Visibility in kilometres."@en ;
+	skos:editorialNote "v1 description: \"Visibility (km)\" (PAS 1883:2020, Section 5.3.1.3)."@en ;
+	skos:exactMatch asam_openlabel:weatherSnowValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.5"@en .
+openlabel_tagging:weatherWindValue a owl:ObjectProperty ;
+	rdfs:domain openlabel_tagging:WeatherWind ;
+	rdfs:label "weatherWindValue"@en ;
+	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
+	skos:definition "Wind speed in metres per second."@en ;
+	skos:editorialNote "v1 description: \"Wind speed (m/s)\" (PAS 1883:2020, Section 5.3.1.1)."@en ;
+	skos:exactMatch asam_openlabel:weatherWindValue ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
+	skos:note "ISO 34503:2023, 10.2.3"@en .
+<https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> dcterms:license "https://www.eclipse.org/legal/epl-2.0/"@en ;
+	dcterms:title "ASAM OpenLABEL Scenario Tagging Ontology"@en ;
+	pav:version "1.1.0-alpha"@en ;
+	a owl:Ontology ;
+	rdfs:label "openlabel-tagging"@en ;
+	skos:definition "Ontology for scenario tagging based on the ASAM OpenLABEL standard and ISO 34503:2023 Operational Design Domain taxonomy."@en .
+_:b00f513623493 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:motionAccelerateValue .
+_:b019596ebdfcf a owl:Restriction ;
+	owl:allValuesFrom openlabel_tagging:Tag ;
+	owl:onProperty openlabel_tagging:hasTag .
+_:b0bddf81dbd3e a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:longitudinalUpSlopeValue .
+_:b0c1c6283ba33 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:hasTag .
+_:b0c811e7fd8bc a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioName .
+_:b17a60a1906be a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:minValue .
+_:b17b9aeda1293 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioDescription .
+_:b18d2bc339905 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioVersion .
+_:b191d4121e715 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioParentReference .
+_:b2077fe6d8fd4 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:trafficVolumeValue .
+_:b29c8ef816ed4 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty openlabel_tagging:scenarioCreatedDate .
+_:b2a04ac491924 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioUniqueReference .
+_:b2d6d94135c20 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioVisualisationURL .
+_:b38c240888561 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:ownerName .
+_:b38cf12d76ef0 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioDefinitionLanguageURI .
+_:b3f0f431ccf50 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:motionDriveValue .
+_:b401bbb5e1d68 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:licenseURI .
+_:b4029d07dce78 rdf:first openlabel_tagging:AdminTag ;
+	rdf:rest _:b8497bd6e3bfc .
+_:b4733cb3f3c4d a owl:Restriction ;
+	owl:allValuesFrom openlabel_tagging:RoadUser ;
+	owl:onProperty openlabel_tagging:trafficAgentTypeValue .
+_:b491a92d860ac a owl:Restriction ;
+	owl:allValuesFrom xsd:decimal ;
+	owl:onProperty openlabel_tagging:maxValue .
+_:b4fcecb256cbf a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:ownerURL .
+_:b50b087f39056 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioDescription .
+_:b51fa0d012bf2 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioDefinition .
+_:b51fb270b12e2 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:licenseURI .
+_:b52d18985cf76 a owl:Restriction ;
+	owl:allValuesFrom xsd:decimal ;
+	owl:onProperty openlabel_tagging:minValue .
+_:b5400af875e2c a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioCreatedDate .
+_:b54645f31d17b a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:licenseURI .
+_:b5805b4f1b942 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioDefinitionLanguageURI .
+_:b583d88bad99b a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioDefinition .
+_:b58a326debaf7 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioDefinition .
+_:b59cc73e05864 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:trafficFlowRateValue .
+_:b5c80df237587 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:laneSpecificationDimensionsValue .
+_:b5ce34c5c9549 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:daySunElevationValue .
+_:b66391f7ed4c8 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:ownerURL .
+_:b6c77e8ab22ec a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioName .
+_:b6e94f76bdfa8 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioParentReference .
+_:b7106b2bed823 rdf:first _:b491a92d860ac ;
+	rdf:rest rdf:nil .
+_:b7211a3a88951 a owl:Restriction ;
+	owl:allValuesFrom xsd:decimal ;
+	owl:onProperty openlabel_tagging:maxValue .
+_:b7258e2103de0 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:maxValue .
+_:b7a6eb82acca3 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:ownerEmail .
+_:b7bcb8dd5c35a a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:maxValue .
+_:b7ccbf315ded0 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioUniqueReference .
+_:b8497bd6e3bfc rdf:first openlabel_tagging:Behaviour ;
+	rdf:rest _:bfc76b2d5a475 .
+_:b87e4b79aeac1 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioDescription .
+_:b8b3dee24f0f4 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioName .
+_:b8c8fddb6b394 owl:unionOf _:be245a294e14a .
+_:b900eecac95a2 a owl:Restriction ;
+	owl:allValuesFrom xsd:decimal ;
+	owl:onProperty openlabel_tagging:minValue .
+_:b92e966521482 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:ownerName .
+_:b95df5db2a2d0 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:particulatesWaterValue .
+_:b96ba19b6e331 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:weatherWindValue .
+_:b9b253df20e9d a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:weatherRainValue .
+_:bab2540f98412 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioParentReference .
+_:bafa6a3f51df5 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioDefinitionLanguageURI .
+_:bb3e0b605ff76 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:horizontalCurvesValue .
+_:bc347b29f6049 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioCreatedDate .
+_:bc4d73fc676b2 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:scenarioUniqueReference .
+_:bc7cd9db1088c a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:trafficAgentDensityValue .
+_:bc8a4cf1b320c a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:ownerEmail .
+_:bc9877fd55923 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioVisualisationURL .
+_:bcd08048420cf a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:weatherSnowValue .
+_:bd73f19f74fd3 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:minValue .
+_:bd93620a2bb1f a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioVersion .
+_:bdc327e35ca62 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:subjectVehicleSpeedValue .
+_:bdd1fc91db844 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:scenarioVersion .
+_:be17db3beaada a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:motionDecelerateValue .
+_:be245a294e14a rdf:first _:b52d18985cf76 ;
+	rdf:rest _:b7106b2bed823 .
+_:be7854e5d298b a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:illuminationCloudinessValue .
+_:bed3c6c6e1c5d owl:unionOf _:b4029d07dce78 .
+_:bf0002531ffea a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:longitudinalDownSlopeValue .
+_:bf27ac824ab29 rdf:first openlabel_tagging:RoadUser ;
+	rdf:rest rdf:nil .
+_:bf4668566f08e a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:ownerURL .
+_:bf4875f655cdb a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:laneSpecificationLaneCountValue .
+_:bf51e2ade7709 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:scenarioVisualisationURL .
+_:bf5a758eca05f a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty openlabel_tagging:ownerEmail .
+_:bfa19962988ee a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty openlabel_tagging:trafficAgentTypeValue .
+_:bfc76b2d5a475 rdf:first openlabel_tagging:Odd ;
+	rdf:rest _:bf27ac824ab29 .
+_:bfd121005d832 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty openlabel_tagging:ownerName .

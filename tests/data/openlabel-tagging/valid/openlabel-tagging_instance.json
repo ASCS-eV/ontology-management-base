@@ -1,0 +1,106 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/",
+   "@id": "did:web:test.openlabel-tagging.net:Scenario:highway_cut_in_rain",
+   "@type": "Scenario",
+   "licenseURI": "https://creativecommons.org/licenses/by/4.0/",
+   "ownerEmail": "contact@example.org",
+   "ownerName": "Example Org",
+   "ownerURL": "https://www.example.org",
+   "scenarioCreatedDate": "2024-01-15T10:00:00",
+   "scenarioDefinition": "Scenario Definition Content",
+   "scenarioDefinitionLanguageURI": "https://www.asam.net/standards/detail/openscenario/",
+   "scenarioDescription": "Highway cut-in in light rain on a wet road.",
+   "scenarioName": "highway_cut_in_rain",
+   "scenarioParentReference": "550e8400-e29b-41d4-a716-446655440000",
+   "scenarioUniqueReference": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+   "scenarioVersion": "1.0.0",
+   "scenarioVisualisationURL": "https://example.org/vis/highway_cut_in_rain.webp",
+   "hasTag": [
+      {
+         "@type": "MotorwayManaged"
+      },
+      {
+         "@type": "RoundaboutNormal"
+      },
+      {
+         "@type": "RainTypeDynamic",
+         "weatherRainValue": [
+            1.2
+         ]
+      },
+      {
+         "@type": "WeatherWind",
+         "weatherWindValue": [
+            {
+               "maxValue": 10.0
+            }
+         ]
+      },
+      {
+         "@type": "SurfaceConditionWet"
+      },
+      {
+         "@type": "SurfaceConditionIcy"
+      },
+      {
+         "@type": "LaneSpecificationLaneCount",
+         "laneSpecificationLaneCountValue": [
+            2,
+            3
+         ]
+      },
+      {
+         "@type": "HorizontalCurves",
+         "horizontalCurvesValue": [
+            {
+               "minValue": 3.4,
+               "maxValue": 3.7
+            },
+            {
+               "minValue": 3.9,
+               "maxValue": 4.1
+            }
+         ]
+      },
+      {
+         "@type": "SubjectVehicleSpeed",
+         "subjectVehicleSpeedValue": [
+            {
+               "minValue": 80,
+               "maxValue": 120
+            }
+         ]
+      },
+      {
+         "@type": "TrafficAgentType",
+         "trafficAgentTypeValue": [
+            {
+               "@type": "HumanCyclist"
+            },
+            {
+               "@type": "VehicleCar"
+            }
+         ]
+      },
+      {
+         "@type": "HumanDriver"
+      },
+      {
+         "@type": "HumanPedestrian"
+      },
+      {
+         "@type": "MotionCutIn"
+      },
+      {
+         "@type": "MotionDrive",
+         "motionDriveValue": [
+            {
+               "minValue": 30.0
+            }
+         ]
+      },
+      {
+         "@type": "ParticulatesDust"
+      }
+   ]
+}
