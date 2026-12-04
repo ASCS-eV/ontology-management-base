@@ -3,30 +3,24 @@
 ## Overview
 
 This directory holds the LinkML sources for the ASAM OpenLABEL **scenario tagging
-profile**. Two hand-written schemas and one generated schema describe it:
+profile**. Two hand-written schemas describe it:
 
 | Schema | Purpose | Generates |
 |--------|---------|-----------|
-| `openlabel-tagging.yaml` | Semantic model (tag vocabulary) | OWL ontology, SHACL shapes, JSON-LD context |
+| `openlabel-tagging.yaml` | Semantic model (ASAM's tagging ontology) | OWL ontology, SHACL shapes, JSON-LD context |
 | `openlabel-tagging-schema.yaml` | Structural model (file format) | JSON Schema for ASAM OpenLABEL v1.0.0 files |
-| `tag-types.yaml` | `TagTypeEnum`, **generated** from the semantic model | imported by the structural model |
 
 ## Architecture
 
 ```
 openlabel-tagging.yaml (semantic model)
-├── tag hierarchy classes, boolean flags, value slots, enums, presence rules
+├── Scenario (hasTag, administration properties), the ASAM tag classes and class
+│   tree, the value property of each value tag, QuantitativeValue
 └── generates
     ├── openlabel-tagging.owl.ttl        (OWL 2 ontology)
     ├── openlabel-tagging.shacl.ttl      (SHACL shapes)
     └── openlabel-tagging.context.jsonld (JSON-LD context with type coercion)
-          │
-          │  scripts/sync_tag_type_enum.py
-          ▼
-tag-types.yaml (generated)
-└── TagTypeEnum: every valid tag.type value
-          │  imported by
-          ▼
+
 openlabel-tagging-schema.yaml (structural model)
 ├── OpenLabelFile, OpenLabel, Metadata, OntologyEntry, TagEntry, TagData,
 │   BooleanVal, NumVal, TextVal, VecVal, Attributes, ResourceUid, ResourceEntry
@@ -35,31 +29,26 @@ openlabel-tagging-schema.yaml (structural model)
     └── openlabel-tagging.schema.json    (JSON Schema)
 ```
 
-## How the two models connect
+## How the two models relate
 
-The **semantic model** defines what tags exist and their validation rules. The
-**structural model** defines how tags are serialised in an ASAM OpenLABEL JSON file.
+The **semantic model** is ASAM's scenario tagging ontology in the form of spec
+8.8.4: a `Scenario` links to its tags with `hasTag`, each tag is an instance of an
+ASAM tag class, administration tags are properties of the `Scenario`, and a value
+tag carries its values in the property ASAM defines for its class. It keeps ASAM's
+243 classes, class tree and 33 properties under ASAM's local names, with
+`exact_mappings` to ASAM's IRIs, and adds only `QuantitativeValue` for intervals.
+`tests/unit/test_openlabel_schema.py::TestOntologyFaithfulness` checks the published
+OWL and SHACL against the pinned ASAM ontology.
 
-`TagTypeEnum` connects them. It lists every valid `tag.type`, which is, as in
-ASAM OpenLABEL v1.0.0:
-
-- every tag class (the classes in the model's own namespace),
-- every administration tag (the slots of `AdminTag`),
-- every boolean flag and enum-valued category slot,
-- every enum value,
-
-and never a value property. The model marks value properties itself: they are the
-slots a presence rule ties to their flag ("if `weatherWindValue` is provided,
-`WeatherWind` must be true"). The result is exactly ASAM's vocabulary — its 243 tag
-classes plus its 13 administration properties — and
-`tests/unit/test_openlabel_schema.py::TestVocabularyFaithfulness` asserts that set
-equality against the pinned ASAM ontology.
-
-`scripts/sync_tag_type_enum.py` writes the enum, whole, to `tag-types.yaml`; the
-pre-commit hook runs it before generation. A script is needed because LinkML has no
-construct for this: an enum cannot take its values from another schema's class and
-slot names, and `gen-json-schema` does not materialise enum expressions
-(`include`, `inherits`, `reachable_from`).
+The **structural model** describes how tags are serialised in an ASAM OpenLABEL JSON
+file. The two do not depend on each other. As in ASAM, `tag.type` is any string: a
+file may take tags from its own ontology extension (spec 8.2.3, 8.8.2), and a file
+that references any ontology, even a broken one, can still be valid OpenLABEL JSON.
+Whether a tag names a class of its ontology is a question for that ontology, asked
+on the tags in RDF form (see [Two validation paths](#two-validation-paths)).
+An ODD boundary (an ontology's `boundary_list` with `include` or `exclude`) lives
+only in the structural model. The ontology describes what a scenario is tagged with;
+under the open-world assumption it cannot state what an ODD excludes.
 
 ## Scope
 
@@ -155,8 +144,8 @@ prover's own mechanics are unit-tested on synthetic schemas in
 
 **Curated (spec examples).** The canonical chapter-8 examples are cross-validated
 against both schemas by `tests/unit/test_openlabel_schema.py::TestFunctionalEquivalence`
-(`SPEC_EXAMPLES` accept in both, `SHARED_INVALID` reject in both, `LINKML_STRICTER`
-accept in ASAM and reject here):
+(`SPEC_EXAMPLES` and every file in `proof_seeds/` accept in both, `SHARED_INVALID`
+reject in both, `LINKML_STRICTER` accept in ASAM and reject here):
 
 | Test case | ASAM schema | Profile | Verdict |
 |-----------|-------------|---------|---------|
@@ -166,10 +155,12 @@ accept in ASAM and reject here):
 | Valid: numeric tag_data (§8.2.4) | ✅ ACCEPT | ✅ ACCEPT | Equivalent |
 | Valid: `tag_data` as string | ✅ ACCEPT | ✅ ACCEPT | Equivalent |
 | Valid: ontology entry as string (§8.2.1) | ✅ ACCEPT | ✅ ACCEPT | Equivalent |
+| Valid: tag from an ontology extension, `ToucanCrossing` (§8.2.3) | ✅ ACCEPT | ✅ ACCEPT | Equivalent |
+| Valid: administration tag from an extension, `projectReference` (§8.8.2) | ✅ ACCEPT | ✅ ACCEPT | Equivalent |
+| Valid: `num` with `coordinate_system` and custom properties (§8.7.2) | ✅ ACCEPT | ✅ ACCEPT | Equivalent |
 | Invalid: missing metadata | ❌ REJECT | ❌ REJECT | Equivalent |
 | Invalid: missing tag.type | ❌ REJECT | ❌ REJECT | Equivalent |
 | Invalid: num.val wrong type | ❌ REJECT | ❌ REJECT | Equivalent |
-| Invalid: **unknown tag.type** | ✅ ACCEPT | ❌ REJECT | **Profile stricter** |
 | Invalid: **wrong boundary_mode** | ✅ ACCEPT | ❌ REJECT | **Profile stricter** |
 | Invalid: **missing `tag.ontology_uid`** | ✅ ACCEPT | ❌ REJECT | **Profile stricter** |
 
@@ -177,19 +168,20 @@ accept in ASAM and reject here):
 
 | Aspect | ASAM JSON Schema | Profile |
 |--------|------------------|---------|
-| `tag.type` | any string | `TagTypeEnum` (the ASAM tag vocabulary) |
 | `ontologies.*.boundary_mode` | any string | `include` or `exclude` (spec 8.2.2) |
 | `tag.ontology_uid` | optional | required |
-| `boolean`, `num`, `text`, `vec` entries and object-form ontology entries | open (`additionalProperties: true`) | closed |
+| object-form ontology entries | open (`additionalProperties: true`) | closed |
 | `metadata.tagged_file` | not declared, so any value | string |
 | a `uid` member inside a tag or ontology entry | any value (the objects are open) | must match the UID pattern |
 | `tag.resource_uid` keys | any key | numeric UID or UUID |
 | `frame_intervals` items | not checked (ASAM's schema says `item` for `items`) | objects |
 | `metadata`, `tag` | open | open: ASAM's designated extension points |
 
-`tag_data` is closed in both. Where ASAM's value is a plain string (`resources`,
-`tag.resource_uid`), the profile is looser instead: see `simple_dict_object_form`
-above.
+`tag_data` is closed in both. The `boolean`, `num`, `text` and `vec` entries are open
+in both, as spec Tables 27–30 say ("Additional properties: true"), and both declare
+their optional `coordinate_system`. Where ASAM's value is a plain string
+(`resources`, `tag.resource_uid`), the profile is looser instead: see
+`simple_dict_object_form` above.
 
 Both schemas pin `metadata.schema_version` to `1.0.0` and constrain `num.type`,
 `vec.type`, `text.type` and `boolean.type` to the same values; both require
@@ -206,22 +198,20 @@ the `val` of every data entry.
 
 | Layer | Artifact | What it validates |
 |-------|----------|-------------------|
-| Structure and vocabulary | JSON Schema (structural model) | An ASAM OpenLABEL file: keys, types, required fields, valid `tag.type` values |
-| Semantics | SHACL (semantic model) | The ontology's JSON-LD representation of tags: enum values, cardinality, presence rules |
-| Reasoning | OWL (semantic model) | Class consistency, property ranges |
+| Structure | JSON Schema (structural model) | An ASAM OpenLABEL file: keys, types, required fields |
+| Semantics | SHACL (semantic model) | Tags as RDF: each an instance of an ASAM tag class, each value on the class ASAM defines it for, with ASAM's datatype or a `QuantitativeValue` interval |
+| Reasoning | OWL (semantic model) | The class tree (a `RainTypeDynamic` is a `WeatherRain`), property domains and ranges |
 
 The two paths take different inputs. An ASAM OpenLABEL file is plain JSON, not
 JSON-LD: it carries no `@context` or `@type`, contributes no RDF, and is validated by
-the JSON Schema. SHACL validates the ontology's own JSON-LD shape, as in
+the JSON Schema. SHACL validates tags in the ontology's own JSON-LD form, as in
 `tests/data/openlabel-tagging/`; adding a `@context` to an ASAM file does not turn it
-into that shape.
+into that form, and translating an ASAM file's tags into it is not part of this
+profile.
 
 ## Usage
 
 ```bash
-# Regenerate TagTypeEnum after changing the semantic model (pre-commit does this)
-python scripts/sync_tag_type_enum.py
-
 # Generate OWL, SHACL, context and JSON Schema (flags from jsonschema.genopts)
 just generate-domain openlabel-tagging
 
@@ -242,6 +232,11 @@ print('Valid!')
 ## Identifiers
 
 The semantic model's IRI is `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha`.
+The classes keep ASAM's local names but not ASAM's namespace
+(`https://openlabel.asam.net/V1-0-0/ontologies/`): OMB's `openlabel` domain already
+publishes that namespace, and OMB routes a type IRI to its domain by namespace prefix
+(`RegistryResolver.resolve_type_to_domain`), so a shared namespace would make that
+route ambiguous. `exact_mappings` carry the link to ASAM's IRIs.
 Its version segment uses the SemVer form, so resolving it needs w3id rules for
 `ascs-ev/envited-x` that accept SemVer segments as well as `v{major}`. OMB's own IRI
 handling accepts both (`omb.core.iri_utils.VERSION_SEGMENT`).
@@ -255,16 +250,14 @@ not an ontology IRI, and the schema is not registered in the artifact catalog.
 
 ```
 linkml/openlabel-tagging/
-├── openlabel-tagging.yaml          ← Semantic model (vocabulary + constraints)
+├── openlabel-tagging.yaml          ← Semantic model (ASAM's tagging ontology)
 ├── openlabel-tagging-schema.yaml   ← Structural model (file format)
-├── tag-types.yaml                  ← TagTypeEnum, generated from the semantic model
 ├── jsonschema.genopts              ← gen-json-schema flags for this domain
 ├── proof_spec.yaml                 ← Refinement-proof spec (scope, Δ, Λ, justifications)
 ├── proof_seeds/                    ← Seeds: the chapter-8 examples and a tagging file with every labelling section
 ├── REFINEMENT_PROOF.md             ← Generated refinement proof
 └── SCHEMA_MODELING.md              ← This file
 
-scripts/sync_tag_type_enum.py         ← Generates tag-types.yaml
 scripts/schema_refinement_prover.py   ← The prover (independent of OpenLABEL)
 tests/unit/test_schema_refinement.py  ← Proof gate
 tests/unit/test_schema_refinement_prover.py ← Prover unit tests
