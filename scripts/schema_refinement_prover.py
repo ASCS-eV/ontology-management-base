@@ -26,8 +26,8 @@ Three pillars, all programmatic:
     1. Scope projection   -- decidable. $ref reachability from declared entry
                              points partitions reference defs into in/out of scope.
     2. Structural gaps    -- decidable. Walk both schemas, emit one classified row
-                             per (def, aspect): EQUIVALENT / REFINEMENT /
-                             OUT_OF_SCOPE / LOOSER / UNMAPPED.
+                             per (def, aspect): REFINEMENT / OUT_OF_SCOPE /
+                             LOOSER / UNMAPPED.
     3. Differential oracle -- empirical. Generate an instance corpus (mutation +
                              property-based via hypothesis-jsonschema), validate
                              against both schemas, bucket the verdict pairs.
@@ -47,10 +47,11 @@ import platform
 import re
 import subprocess
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
-from pathlib import Path
 from importlib.metadata import version
+from pathlib import Path
 from typing import Any, Iterable
 
 import jsonschema
@@ -68,7 +69,6 @@ logger = get_logger(__name__)
 # =============================================================================
 
 # Gap classifications.
-EQUIVALENT = "EQUIVALENT"
 REFINEMENT = "REFINEMENT"  # L stricter than A (intended, in Delta)
 OUT_OF_SCOPE = "OUT_OF_SCOPE"  # A def deliberately not modelled
 LOOSER = "LOOSER"  # L accepts more than A -- a soundness concern
@@ -91,13 +91,12 @@ class Buckets:
 
     agree_accept: int = 0
     agree_reject: int = 0
-    linkml_stricter: list[dict] = field(default_factory=list)  # A accept / L reject
-    linkml_looser: list[dict] = field(
-        default_factory=list
-    )  # A reject / L accept, UNDISCLOSED (BUG)
-    disclosed_looser: list[dict] = field(
-        default_factory=list
-    )  # A reject / L accept, declared/benign
+    # A accepts, L rejects.
+    linkml_stricter: list[dict] = field(default_factory=list)
+    # A rejects, L accepts, and no declaration covers it: a soundness counterexample.
+    linkml_looser: list[dict] = field(default_factory=list)
+    # A rejects, L accepts, covered by a declared relaxation.
+    disclosed_looser: list[dict] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
     @property
@@ -110,21 +109,17 @@ class Buckets:
             + len(self.disclosed_looser)
         )
 
-    def looseness_breakdown(self) -> dict[str, int]:
+    def looseness_breakdown(self) -> Counter[str]:
         """Instances per declared category."""
-        counts: dict[str, int] = {}
-        for s in self.disclosed_looser:
-            for c in {d.split(" @ ", 1)[0] for d in s["declarations"]}:
-                counts[c] = counts.get(c, 0) + 1
-        return counts
+        return Counter(
+            category
+            for s in self.disclosed_looser
+            for category in {d.split(" @ ", 1)[0] for d in s["declarations"]}
+        )
 
-    def declaration_hits(self) -> dict[str, int]:
+    def declaration_hits(self) -> Counter[str]:
         """Instances per declaration ("category @ where")."""
-        counts: dict[str, int] = {}
-        for s in self.disclosed_looser:
-            for d in s["declarations"]:
-                counts[d] = counts.get(d, 0) + 1
-        return counts
+        return Counter(d for s in self.disclosed_looser for d in s["declarations"])
 
 
 @dataclass
@@ -171,10 +166,7 @@ class ProofReport:
         """True when the differential oracle validated no instances at all.
 
         An empty corpus makes every "no counterexample found" statement true by
-        default, so the soundness gate would pass without having tested
-        anything. That is indistinguishable from a real proof in the report but
-        carries none of the evidence, so it must never be reported as PROVEN.
-        A seed glob that matches nothing is rejected before this point."""
+        default, so such a run must never be reported as PROVEN."""
         return self.soundness.total == 0
 
     @property
@@ -183,9 +175,8 @@ class ProofReport:
         definition left unmodelled. Disclosed, justified relaxations (declared
         in the spec's allow_looseness) do not break the relation.
 
-        Requires a non-empty differential corpus: a gate that examined zero
-        instances has not proven anything. An instance the oracle could not
-        validate is likewise evidence missing, not evidence of agreement."""
+        An empty corpus, or an instance the oracle could not validate, is
+        missing evidence, not evidence of agreement."""
         return (
             not self.vacuous
             and not self.oracle_errors
@@ -222,9 +213,7 @@ class ProofReport:
 
 def _defs_key(schema: dict) -> str:
     """Return whichever definitions container the schema uses."""
-    if "definitions" in schema:
-        return "definitions"
-    return "$defs"
+    return "definitions" if "definitions" in schema else "$defs"
 
 
 class _Refs:
@@ -352,7 +341,6 @@ def build_projected_schema(schema: dict, keep_paths: list[str] | None) -> dict:
     proj = copy.deepcopy(schema)
     dk = _defs_key(proj)
 
-    # Build a trie of kept property paths.
     trie: dict = {}
     for path in keep_paths:
         cur = trie
@@ -402,7 +390,7 @@ def _ref_closure(schema: dict, roots: list[Any], refs: _Refs) -> set[str]:
     while frontier:
         nxt: set[str] = set()
         for d in frontier:
-            _collect_refs(defs.get(d, {}), nxt, refs)
+            _collect_refs(defs[d], nxt, refs)
         nxt -= reach
         reach |= nxt
         frontier = nxt
@@ -470,13 +458,18 @@ def match_definitions(
     ldk = _defs_key(linkml)
     rdk = _defs_key(ref)
     linkml_defs = linkml.get(ldk, {})
+    missing = sorted(set(explicit_map.values()) - linkml_defs.keys())
+    if missing:
+        raise ValueError(
+            f"def_map names LinkML definitions that do not exist: {missing}"
+        )
     mapping: dict[str, str | None] = {}
 
     for rd in sorted(in_scope):
         if rd in explicit_map:
             mapping[rd] = explicit_map[rd]
             continue
-        rprops = _prop_names(ref, ref.get(rdk, {}).get(rd, {}))
+        rprops = _prop_names(ref, ref[rdk][rd])
         best, best_score = None, 0.0
         for ld, ldef in linkml_defs.items():
             lprops = _prop_names(linkml, ldef)
@@ -790,7 +783,7 @@ def structural_gaps(
         )
 
     for rd in sorted(in_scope):
-        ld = mapping.get(rd)
+        ld = mapping[rd]
         if ld is None:
             unmapped.append(rd)
             rows.append(
@@ -805,15 +798,14 @@ def structural_gaps(
             )
             continue
 
-        rdef = _object_view(ref, ref.get(rdk, {}).get(rd, {}))
-        ldef = _object_view(linkml, linkml.get(ldk, {}).get(ld, {}))
+        rdef = _object_view(ref, ref[rdk][rd])
+        ldef = _object_view(linkml, linkml[ldk][ld])
         if not _is_object_schema(rdef) or not _is_object_schema(ldef):
             # Nothing object-shaped to compare, e.g. A's value is a plain string
             # where L models an inlined simple dict. The oracle covers that
             # case, under its location-bound declaration.
             continue
 
-        # required-field refinement
         rreq, lreq = set(rdef.get("required", [])), set(ldef.get("required", []))
         added = lreq - rreq
         dropped = rreq - lreq
@@ -840,7 +832,6 @@ def structural_gaps(
                 )
             )
 
-        # closed-object refinement
         r_add = rdef.get("additionalProperties", True)
         l_add = ldef.get("additionalProperties", True)
         if r_add is not False and l_add is False:
@@ -854,7 +845,6 @@ def structural_gaps(
                     justifier(rd, "closed", REFINEMENT),
                 )
             )
-        # per-property enum + null-permissiveness refinements
         rprops = rdef.get("properties", {})
         lprops = ldef.get("properties", {})
         null_props: list[str] = []
@@ -962,12 +952,12 @@ def mutation_corpus(seeds: list[Any]) -> list[tuple[str, Any]]:
     At every location of every seed -- object members and array items alike --
     drop it, swap it for each value in ``_SWAPS`` (containers included, so a
     section entry also becomes null, a scalar or an empty container), and inject
-    an unexpected member into each object. Every object member is also re-keyed: the same,
-    well-formed value under a key no schema allows, which is the only way a key
-    constraint (``propertyNames``, ``patternProperties``) is tested on its own.
-    Locations are carried as tuples of keys and indices, never as parsed
-    strings, so a dict key such as ``"0"`` (every OpenLABEL UID) stays a key and
-    the mutations reach the tag data."""
+    an unexpected member into each object. Every object member is also
+    re-keyed: the same, well-formed value under a key no schema allows, which is
+    the only way a key constraint (``propertyNames``, ``patternProperties``) is
+    tested on its own. Locations are carried as tuples of keys and indices,
+    never as parsed strings, so a dict key such as ``"0"`` (every OpenLABEL UID)
+    stays a key and the mutations reach the tag data."""
     out: list[tuple[str, Any]] = []
     for si, seed in enumerate(seeds):
         name = f"seed{si}"
@@ -976,9 +966,10 @@ def mutation_corpus(seeds: list[Any]) -> list[tuple[str, Any]]:
             label = _label(location)
             if location:
                 out.append((f"{name}:drop:{label}", _mutated(seed, location, _drop)))
-            if location and isinstance(location[-1], str):
-                out.append((f"{name}:rekey:{label}", _mutated(seed, location, _rekey)))
-            if location:
+                if isinstance(location[-1], str):
+                    out.append(
+                        (f"{name}:rekey:{label}", _mutated(seed, location, _rekey))
+                    )
                 for swap in _SWAPS:
                     if type(swap) is type(value) and swap == value:
                         continue  # identical to the seed (True == 1, so compare types)
@@ -1212,7 +1203,6 @@ def prove(spec: dict, root: Path) -> ProofReport:
     ref_v = make_validator(ref)
     linkml_v = make_validator(linkml)
 
-    # corpus
     seeds: list[Any] = []
     for g in spec.get("seeds", []):
         matched = sorted(root.glob(g))
@@ -1222,8 +1212,9 @@ def prove(spec: dict, root: Path) -> ProofReport:
         for p in matched:
             seeds.append(json.loads(p.read_text(encoding="utf-8")))
 
-    n_sound = int(spec.get("hypothesis", {}).get("soundness", 0))
-    n_compl = int(spec.get("hypothesis", {}).get("completeness", 0))
+    budget = spec.get("hypothesis", {})
+    n_sound = int(budget.get("soundness", 0))
+    n_compl = int(budget.get("completeness", 0))
     # Optional properties to drop for property-based GENERATION only, to break
     # recursive $ref cycles that hypothesis-jsonschema cannot expand. Pruned
     # subtrees are optional, so generated instances stay valid against the full
@@ -1272,7 +1263,7 @@ def prove(spec: dict, root: Path) -> ProofReport:
 def report_markdown(
     r: ProofReport,
     allowed: dict[str, Relaxation],
-    justifications: dict[str, str] | None = None,
+    justifications: dict[str, str],
 ) -> str:
     L: list[str] = []
     L.append(f"# Refinement Proof — `{r.name}`\n")
@@ -1305,15 +1296,15 @@ def report_markdown(
     L.append("## 2. Structural correspondence (gap table)\n")
     L.append("| Reference def | LinkML def | Aspect | Class | Detail | Justification |")
     L.append("|---|---|---|---|---|---|")
-    order = {REFINEMENT: 0, LOOSER: 1, UNMAPPED: 2, EQUIVALENT: 3, OUT_OF_SCOPE: 4}
-    for g in sorted(r.gaps, key=lambda x: (order.get(x.classification, 9), x.ref_def)):
-        if g.classification == OUT_OF_SCOPE:
-            continue  # summarised above; keep the table focused on in-scope deltas
+    order = {REFINEMENT: 0, LOOSER: 1, UNMAPPED: 2}
+    # OUT_OF_SCOPE rows are summarised in §1; the table shows in-scope deltas.
+    in_scope_gaps = [g for g in r.gaps if g.classification != OUT_OF_SCOPE]
+    for g in sorted(in_scope_gaps, key=lambda x: (order[x.classification], x.ref_def)):
         L.append(
             f"| `{g.ref_def}` | `{g.linkml_def}` | {g.aspect} | **{g.classification}** "
             f"| {g.detail} | {g.justification} |"
         )
-    n_oos = sum(1 for g in r.gaps if g.classification == OUT_OF_SCOPE)
+    n_oos = len(r.gaps) - len(in_scope_gaps)
     L.append(
         f"\n_{n_oos} OUT_OF_SCOPE definitions omitted from the table (listed in §1)._\n"
     )
@@ -1340,7 +1331,7 @@ def report_markdown(
         )
         L.append(f"- **UNDISCLOSED LINKML-LOOSER (A reject / L accept): {flag}**")
         for s in b.linkml_looser[:10]:
-            L.append(f"    - `{s['case']}` — {s.get('why', '')}")
+            L.append(f"    - `{s['case']}` — {s['why']}")
         if b.errors:
             L.append(f"- ❌ instances the oracle could not validate: {len(b.errors)}")
         L.append("")
@@ -1369,16 +1360,13 @@ def report_markdown(
         )
         L.append("| Category | Allowed at | Instances | Why |")
         L.append("|---|---|---|---|")
-        hits: dict[str, int] = {}
-        for b in (r.soundness, r.completeness):
-            for k, v in b.declaration_hits().items():
-                hits[k] = hits.get(k, 0) + v
+        hits = r.soundness.declaration_hits() + r.completeness.declaration_hits()
         for category, rule in sorted(allowed.items()):
-            why = (justifications or {}).get(category, "")
+            why = justifications.get(category, "")
             for declaration in rule.declarations:
                 where = declaration.split(" @ ", 1)[1]
                 shown = f"`$ref` into `{where}*`" if rule.marker else f"`{where}`"
-                n = hits.get(declaration, 0)
+                n = hits[declaration]
                 L.append(f"| `{category}` | {shown} | {n if n else '❌ 0'} | {why} |")
                 why = "〃"
         L.append("")

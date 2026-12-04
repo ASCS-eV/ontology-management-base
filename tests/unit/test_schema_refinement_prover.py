@@ -113,9 +113,6 @@ def _classify(instance: dict, allow_looseness: dict) -> set[str] | None:
     return prover.categorize_looseness(_errors(instance), allowed, LINKML, refs)
 
 
-# -- relaxation declarations --------------------------------------------------
-
-
 def test_parse_relaxations_absent_is_strict() -> None:
     assert prover.parse_relaxations(None) == {}
     assert prover.parse_relaxations({}) == {}
@@ -134,9 +131,6 @@ def test_parse_relaxations_absent_is_strict() -> None:
 def test_parse_relaxations_rejects_unbounded_or_unknown(cfg) -> None:
     with pytest.raises(ValueError):
         prover.parse_relaxations(cfg)
-
-
-# -- classification ----------------------------------------------------------
 
 
 def test_classify_null_only_where_declared() -> None:
@@ -165,9 +159,6 @@ def test_classify_unchecked_does_not_cover_keys() -> None:
     assert _classify({"root": {"extra": {"x": {"kind": 1}}}}, UNCHECKED) is None
 
 
-# -- references and scope ----------------------------------------------------
-
-
 def test_refs_reject_a_pointer_into_a_definition() -> None:
     refs = prover._Refs(REFERENCE)
     assert refs.def_name("#/definitions/item") == "item"
@@ -187,9 +178,6 @@ def test_project_scope_rejects_an_unresolved_path() -> None:
         prover.project_scope(REFERENCE, ["root.nope"])
 
 
-# -- corpus ------------------------------------------------------------------
-
-
 def test_mutation_corpus_reaches_uid_keyed_members() -> None:
     names = [name for name, _ in prover.mutation_corpus([SEED])]
     under_uid = [n for n in names if "['items']['0']" in n]
@@ -207,9 +195,6 @@ def test_mutation_corpus_rekey_keeps_the_value() -> None:
 def test_hypothesis_corpus_fails_on_a_short_corpus() -> None:
     with pytest.raises(RuntimeError):
         prover.hypothesis_corpus({"const": 1}, 5)
-
-
-# -- reporting ---------------------------------------------------------------
 
 
 def test_justification_matches_whole_segments() -> None:
@@ -250,9 +235,6 @@ def test_report_oracle_errors_break_soundness() -> None:
     assert not _report(soundness=prover.Buckets(agree_accept=1, errors=["x"])).sound
 
 
-# -- end to end on the synthetic pair -----------------------------------------
-
-
 def _write_pair(tmp_path: Path, linkml: dict, allow: dict) -> dict:
     (tmp_path / "ref.json").write_text(json.dumps(REFERENCE))
     (tmp_path / "l.json").write_text(json.dumps(linkml))
@@ -286,9 +268,6 @@ def test_prove_refutes_a_dropped_key_constraint(tmp_path: Path) -> None:
 def test_reference_and_linkml_fixtures_are_valid_schemas() -> None:
     for schema in (REFERENCE, LINKML):
         jsonschema.validators.validator_for(schema).check_schema(schema)
-
-
-# -- unchecked locations, projection, gap table, corpus ---------------------------
 
 
 def _depth(schema: dict, location: tuple) -> int | None:
@@ -409,6 +388,13 @@ def test_prove_rejects_a_seed_glob_that_matches_nothing(tmp_path: Path) -> None:
     spec["seeds"] = ["typo/*.json"]
     with pytest.raises(ValueError):
         prover.prove(spec, tmp_path)
+
+
+def test_match_definitions_rejects_a_def_map_target_that_does_not_exist() -> None:
+    ref = {"$defs": {"names": {"type": "object"}}}
+    linkml = {"$defs": {"Name": {"type": "object"}}}
+    with pytest.raises(ValueError, match="Nmae"):
+        prover.match_definitions(ref, linkml, {"names"}, {"names": "Nmae"})
 
 
 _GENERATE = """

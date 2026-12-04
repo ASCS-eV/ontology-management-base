@@ -36,7 +36,6 @@ import schema_refinement_prover as prover  # noqa: E402
 # fast lane (`pytest -m 'not slow'`) can skip it without weakening the gate.
 pytestmark = pytest.mark.slow
 
-# Every migration proof spec in the repository is gated.
 PROOF_SPECS = sorted((ROOT_DIR / "linkml").glob("*/proof_spec.yaml"))
 OPENLABEL_SPEC = ROOT_DIR / "linkml" / "openlabel-tagging" / "proof_spec.yaml"
 
@@ -80,7 +79,6 @@ def report(spec_path: Path) -> prover.ProofReport:
 
 
 def test_specs_exist() -> None:
-    """At least the OpenLABEL scenario-tagging profile must declare a proof spec."""
     assert PROOF_SPECS, "no */proof_spec.yaml found under linkml/"
     assert OPENLABEL_SPEC in PROOF_SPECS
 
@@ -102,12 +100,9 @@ class TestRefinementProof:
     def test_completeness_no_undisclosed_looser(
         self, report: prover.ProofReport
     ) -> None:
-        """Completeness corpus (A|τ-valid instances) must never expose undisclosed
-        looseness either."""
         assert not report.completeness.linkml_looser
 
     def test_every_in_scope_def_is_modelled(self, report: prover.ProofReport) -> None:
-        """No in-scope reference definition may be left without a LinkML mapping."""
         assert not report.unmapped, (
             f"{report.name}: in-scope defs with no LinkML counterpart: {report.unmapped}"
         )
@@ -129,8 +124,6 @@ class TestRefinementProof:
         assert not report.unobserved_relaxations
 
     def test_verdict_proven(self, report: prover.ProofReport) -> None:
-        """End-to-end: a proven sound refinement whose declared relaxations are
-        all needed."""
         assert report.passes, f"{report.name}: verdict = {report.verdict()}"
 
     def test_corpus_is_complete(
