@@ -10,7 +10,7 @@ FEATURE SET:
 1. validate_artifact_coherence - Validate SHACL targets match OWL definitions
 2. extract_ontology_classes - Extract class definitions from OWL files
 3. extract_shacl_classes - Extract target classes from SHACL files
-4. get_base_ontology_classes - Load classes from base/imported ontologies
+4. get_base_ontology_class_iris - Load class IRIs from base/imported ontologies
 
 USAGE:
 ======
@@ -35,16 +35,17 @@ DEPENDENCIES:
 
 NOTES:
 ======
-- Case-insensitive class matching (local names converted to lowercase)
-- Base ontologies from imports/ are included in valid class set
+- A domain OWL class matches a SHACL target by lowercase local name
+- A class from an ontology in imports/ matches a SHACL target only by full IRI
 """
 
 import argparse
+import functools
 import sys
 from pathlib import Path
-from typing import Set, Tuple
+from typing import AbstractSet, Set, Tuple
 
-from rdflib import OWL, RDF, RDFS, Graph, Namespace
+from rdflib import OWL, RDF, RDFS, Graph, Namespace, URIRef
 
 from omb.core.iri_utils import get_local_name
 from omb.core.logging import configure_cli_logging, get_logger
@@ -64,6 +65,24 @@ logger = get_logger(__name__)
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
+def extract_class_iris_from_graph(graph: Graph) -> Set[str]:
+    """
+    Extract the IRIs of all OWL and RDFS classes in a graph.
+
+    Args:
+        graph: RDF graph to scan
+
+    Returns:
+        Set of class IRIs
+    """
+    return {
+        str(cls)
+        for class_type in (OWL.Class, RDFS.Class)
+        for cls in graph.subjects(RDF.type, class_type)
+        if isinstance(cls, URIRef)
+    }
+
+
 def extract_classes_from_graph(graph: Graph) -> Set[str]:
     """
     Extract local names of all classes (OWL and RDFS) from a graph.
@@ -74,22 +93,15 @@ def extract_classes_from_graph(graph: Graph) -> Set[str]:
     Returns:
         Set of lowercase class local names
     """
-    classes = {
-        get_local_name(str(cls), lowercase=True)
-        for cls in graph.subjects(RDF.type, OWL.Class)
+    return {
+        get_local_name(iri, lowercase=True)
+        for iri in extract_class_iris_from_graph(graph)
     }
-    classes.update(
-        {
-            get_local_name(str(cls), lowercase=True)
-            for cls in graph.subjects(RDF.type, RDFS.Class)
-        }
-    )
-    return classes
 
 
-def extract_shacl_classes_from_file(shacl_file: str) -> Set[str]:
+def extract_shacl_target_iris_from_file(shacl_file: str) -> Set[str]:
     """
-    Extract SHACL target classes from a single SHACL file.
+    Extract SHACL target class IRIs from a single SHACL file.
 
     Both forms of class-based targeting defined by SHACL Core are collected:
 
@@ -110,15 +122,12 @@ def extract_shacl_classes_from_file(shacl_file: str) -> Set[str]:
         shacl_file: Path to SHACL file
 
     Returns:
-        Set of lowercase target class local names
+        Set of target class IRIs
     """
-    shacl_classes = set()
     shacl_graph = Graph()
     shacl_graph.parse(shacl_file, format="turtle")
 
-    for cls in shacl_graph.objects(None, SH.targetClass):
-        local_name = get_local_name(str(cls), lowercase=True)
-        shacl_classes.add(local_name)
+    target_iris = {str(cls) for cls in shacl_graph.objects(None, SH.targetClass)}
 
     for shape in shacl_graph.subjects(RDF.type, SH.NodeShape):
         if (shape, RDF.type, RDFS.Class) in shacl_graph or (
@@ -126,9 +135,25 @@ def extract_shacl_classes_from_file(shacl_file: str) -> Set[str]:
             RDF.type,
             OWL.Class,
         ) in shacl_graph:
-            shacl_classes.add(get_local_name(str(shape), lowercase=True))
+            target_iris.add(str(shape))
 
-    return shacl_classes
+    return target_iris
+
+
+def extract_shacl_classes_from_file(shacl_file: str) -> Set[str]:
+    """
+    Extract SHACL target classes from a single SHACL file.
+
+    Args:
+        shacl_file: Path to SHACL file
+
+    Returns:
+        Set of lowercase target class local names
+    """
+    return {
+        get_local_name(iri, lowercase=True)
+        for iri in extract_shacl_target_iris_from_file(shacl_file)
+    }
 
 
 def extract_shacl_classes(directory: str) -> Set[str]:
@@ -168,53 +193,47 @@ def extract_ontology_classes(ontology_file: str) -> Set[str]:
     return extract_classes_from_graph(ontology_graph)
 
 
-#: Cache for get_base_ontology_classes, keyed by the exact set of base ontology paths.
-#:
-#: The class set is the same for every domain in a run, but this function is called once per
-#: domain, so without a cache every base ontology is re-parsed 20-odd times. That was tolerable
-#: while the imports were small vocabularies; the ASAM ontologies under imports/ add roughly
-#: 24,000 triples between them, which took a full-repository coherence run from 41 to 68 seconds
-#: of almost entirely repeated work.
-#:
-#: Keyed by the resolved paths rather than by the root directory, so a test that registers
-#: additional imports gets a different key and a fresh read instead of a stale answer. Bounded
-#: by the number of distinct catalog states a process sees, which is small.
-_BASE_ONTOLOGY_CLASSES: dict[tuple[str, ...], Set[str]] = {}
-
-
-def get_base_ontology_classes(resolver: RegistryResolver, root_dir: Path) -> Set[str]:
+def get_base_ontology_class_iris(resolver: RegistryResolver) -> frozenset[str]:
     """
-    Load classes from base ontologies listed in imports/catalog-v001.xml.
+    Load class IRIs from base ontologies listed in imports/catalog-v001.xml.
 
-    Cached per distinct set of base ontology paths; see ``_BASE_ONTOLOGY_CLASSES``.
+    Cached per distinct set of base ontology files.
 
     Args:
         resolver: RegistryResolver instance
-        root_dir: Repository root directory
 
     Returns:
-        Set of lowercase class local names from base ontologies
+        Class IRIs from base ontologies
     """
-    rel_paths = tuple(resolver.get_base_ontology_paths())
-    cached = _BASE_ONTOLOGY_CLASSES.get(rel_paths)
-    if cached is not None:
-        # Copied, so a caller mutating the result cannot corrupt the cache for later domains.
-        return set(cached)
+    return _class_iris_of_ontologies(
+        tuple(resolver.to_absolute(p) for p in resolver.get_base_ontology_paths())
+    )
 
-    base_classes = set()
-    for rel_path in rel_paths:
-        abs_path = resolver.to_absolute(rel_path)
-        if not abs_path.exists():
+
+@functools.cache
+def _class_iris_of_ontologies(ontology_files: tuple[Path, ...]) -> frozenset[str]:
+    class_iris = set()
+    for path in ontology_files:
+        if not path.exists():
             continue
         try:
             g = Graph()
-            g.parse(str(abs_path), format="turtle")
-            base_classes.update(extract_classes_from_graph(g))
+            g.parse(str(path), format="turtle")
+            class_iris.update(extract_class_iris_from_graph(g))
         except Exception as e:
-            logger.warning("Could not parse base ontology %s: %s", abs_path, e)
+            logger.warning("Could not parse base ontology %s: %s", path, e)
+    return frozenset(class_iris)
 
-    _BASE_ONTOLOGY_CLASSES[rel_paths] = base_classes
-    return set(base_classes)
+
+def _is_defined(
+    target_iri: str,
+    domain_local_names: Set[str],
+    imported_class_iris: AbstractSet[str],
+    in_domain_namespace: bool,
+) -> bool:
+    if get_local_name(target_iri, lowercase=True) in domain_local_names:
+        return True
+    return not in_domain_namespace and target_iri in imported_class_iris
 
 
 def validate_artifact_coherence(
@@ -284,26 +303,37 @@ def validate_artifact_coherence(
     # Normalize paths for display (used in summary output)
     ont_display = normalize_path_for_display(ontology_file, root_dir)
 
-    # Load base classes from imports catalog
-    base_classes = get_base_ontology_classes(resolver, root_dir)
+    base_class_iris = get_base_ontology_class_iris(resolver)
 
     # Extract classes from ontology
     ontology_classes = extract_ontology_classes(str(ontology_file))
 
     # Combine local classes with base classes
-    valid_classes = ontology_classes.union(base_classes)
+    valid_classes = ontology_classes.union(
+        get_local_name(iri, lowercase=True) for iri in base_class_iris
+    )
 
     # Extract SHACL target classes
-    shacl_classes = set()
+    shacl_targets = set()
     for shacl_file in shacl_files:
-        shacl_classes.update(extract_shacl_classes_from_file(str(shacl_file)))
+        shacl_targets.update(extract_shacl_target_iris_from_file(str(shacl_file)))
 
-    # Convert all to lowercase for case-insensitive matching
-    valid_classes_lower = {cls.lower() for cls in valid_classes}
-    shacl_classes_lower = {cls.lower() for cls in shacl_classes}
+    undefined_targets = {
+        iri
+        for iri in shacl_targets
+        if not _is_defined(
+            iri,
+            ontology_classes,
+            base_class_iris,
+            in_domain_namespace=resolver.resolve_type_to_domain(iri) == domain,
+        )
+    }
+    shacl_classes_lower = {get_local_name(iri, lowercase=True) for iri in shacl_targets}
 
-    matches = valid_classes_lower & shacl_classes_lower
-    missing_classes = shacl_classes_lower - valid_classes_lower
+    matches = {
+        get_local_name(iri, lowercase=True) for iri in shacl_targets - undefined_targets
+    }
+    missing_classes = {get_local_name(iri, lowercase=True) for iri in undefined_targets}
 
     # Check against pure local classes for "extra" reporting
     local_classes_lower = {cls.lower() for cls in ontology_classes}
@@ -317,7 +347,7 @@ def validate_artifact_coherence(
     summary = format_artifact_coherence_result(
         ont_display,
         len(valid_classes),
-        len(shacl_classes),
+        len(shacl_classes_lower),
         matches,
         real_missing,
         extra_classes,

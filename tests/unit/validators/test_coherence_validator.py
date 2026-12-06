@@ -132,3 +132,69 @@ def test_coherence_known_issues_excluded(temp_dir: Path) -> None:
     assert rc_pass == ReturnCodes.SUCCESS
     assert "Known upstream issue" in msg_pass
     assert "missing" in msg_pass
+
+
+def _write_import(root: Path, class_iri: str) -> None:
+    """Register one imported ontology that defines ``class_iri``."""
+    imports = root / "imports"
+    (imports / "vocab").mkdir(parents=True)
+    (imports / "vocab" / "vocab.owl.ttl").write_text(
+        f"""@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<{class_iri}> a rdfs:Class .
+"""
+    )
+    (imports / "catalog-v001.xml").write_text(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="http://example.org/vocab/" uri="vocab/vocab.owl.ttl"/>
+</catalog>
+"""
+    )
+
+
+def test_validate_artifact_coherence_import_class_with_same_local_name_reports_missing(
+    temp_dir: Path,
+) -> None:
+    """An imported class in another namespace does not stand in for a missing domain class."""
+    _build_coherent_repo(temp_dir, extra_shacl_target="ex:Odd")
+    _write_import(temp_dir, "http://example.org/lookalike/Odd")
+
+    return_code, message = validate_artifact_coherence("demo", root_dir=temp_dir)
+
+    assert return_code == ReturnCodes.COHERENCE_ERROR
+    assert "Missing Classes: 1" in message
+
+
+def test_validate_artifact_coherence_import_of_own_namespace_reports_missing(
+    temp_dir: Path,
+) -> None:
+    _build_coherent_repo(
+        temp_dir, extra_shacl_target="<http://example.org/demo/v1/Odd>"
+    )
+    _write_import(temp_dir, "http://example.org/demo/v1/Odd")
+
+    return_code, message = validate_artifact_coherence("demo", root_dir=temp_dir)
+
+    assert return_code == ReturnCodes.COHERENCE_ERROR
+    assert "Missing Classes: 1" in message
+
+
+def test_validate_artifact_coherence_same_import_layout_reads_own_imports(
+    temp_dir: Path,
+) -> None:
+    """A repository with the same import paths as one checked before gets its own classes."""
+    defines, lacks = temp_dir / "defines", temp_dir / "lacks"
+    for root, imported_class in (
+        (defines, "http://example.org/Odd"),
+        (lacks, "http://example.org/Even"),
+    ):
+        _build_coherent_repo(root, extra_shacl_target="ex:Odd")
+        _write_import(root, imported_class)
+
+    assert (
+        validate_artifact_coherence("demo", root_dir=defines)[0] == ReturnCodes.SUCCESS
+    )
+    assert (
+        validate_artifact_coherence("demo", root_dir=lacks)[0]
+        == ReturnCodes.COHERENCE_ERROR
+    )
