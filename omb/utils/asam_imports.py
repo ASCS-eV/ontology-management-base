@@ -46,27 +46,42 @@ import argparse
 import filecmp
 import shutil
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from omb.core.constants import ASAM_STANDARDS_ROOT, ASAM_SUBMODULE_HINT
+from omb.core.constants import ASAM_STANDARDS_ROOT, ASAM_SUBMODULE_HINT, Extensions
 from omb.core.logging import configure_cli_logging, get_logger
 
 logger = get_logger(__name__)
 
-#: What each derived import directory is built from. The key is the directory under
-#: ``imports/``; it also names the OWL/SHACL files inside it, because
-#: ``file_collector.collect_ontology_bundles`` discovers a bundle only when the ontology is
-#: named after its directory - ``imports/opendrive/opendrive.owl.ttl``.
-ASAM_IMPORTS: Dict[str, Dict[str, str]] = {
-    "opendrive": {
-        "standard": "asam-opendrive",
-        "title": "ASAM OpenDRIVE®",
-    },
-    "openscenario": {
-        "standard": "asam-openscenario-xml",
-        "title": "ASAM OpenSCENARIO® XML",
-    },
+
+@dataclass(frozen=True)
+class AsamImport:
+    """Where one derived import directory comes from in the standards submodule.
+
+    Each path is relative to ``standards/<standard>/`` in the submodule.
+    """
+
+    standard: str
+    ontology: str
+    schema_glob: str
+    shapes: str | None = None
+
+
+ASAM_IMPORTS: Dict[str, AsamImport] = {
+    "opendrive": AsamImport(
+        standard="asam-opendrive",
+        ontology="generated/opendrive.owl.ttl",
+        schema_glob="schema/*.xsd",
+        shapes="generated/opendrive.shacl.ttl",
+    ),
+    "openscenario": AsamImport(
+        standard="asam-openscenario-xml",
+        ontology="generated/openscenario.owl.ttl",
+        schema_glob="schema/*.xsd",
+        shapes="generated/openscenario.shacl.ttl",
+    ),
 }
 
 #: Sub-directory holding the copied normative schemas, inside each import directory.
@@ -80,33 +95,39 @@ def submodule_root(root_dir: Path) -> Path:
 def source_files(root_dir: Path, vocabulary: str) -> List[Tuple[Path, Path]]:
     """Return (source, destination) pairs for one derived import directory.
 
+    The ontology becomes ``imports/<vocabulary>/<vocabulary>.owl.ttl`` and the shapes become
+    ``imports/<vocabulary>/<vocabulary>.shacl.ttl``. Each schema keeps its name under
+    ``imports/<vocabulary>/schema/``.
+
     Raises:
-        FileNotFoundError: if the submodule is not initialised, or a standard in
-            ``ASAM_IMPORTS`` has no generated artifacts. Both are actionable, so neither is
-            silently skipped: a partial sync would look like a successful one.
+        FileNotFoundError: if the submodule is not initialised, or a source file named in
+            ``ASAM_IMPORTS`` does not exist.
     """
     spec = ASAM_IMPORTS[vocabulary]
-    standard = submodule_root(root_dir) / spec["standard"]
+    standard = submodule_root(root_dir) / spec.standard
     if not standard.is_dir():
         raise FileNotFoundError(f"{standard} not found. {ASAM_SUBMODULE_HINT}")
 
     destination = root_dir / "imports" / vocabulary
-    pairs: List[Tuple[Path, Path]] = []
+    renamed = {spec.ontology: f"{vocabulary}{Extensions.OWL}"}
+    if spec.shapes:
+        renamed[spec.shapes] = f"{vocabulary}{Extensions.SHACL}"
 
-    for suffix in ("owl.ttl", "shacl.ttl"):
-        source = standard / "generated" / f"{vocabulary}.{suffix}"
+    pairs: List[Tuple[Path, Path]] = []
+    for path, name in renamed.items():
+        source = standard / path
         if not source.exists():
             raise FileNotFoundError(
                 f"{source} does not exist, so imports/{vocabulary} cannot be derived. "
                 "Generate it in the submodule first: see pipeline/README.md there."
             )
-        pairs.append((source, destination / source.name))
+        pairs.append((source, destination / name))
 
-    schemas = sorted((standard / SCHEMA_SUBDIR).glob("*.xsd"))
+    schemas = sorted(standard.glob(spec.schema_glob))
     if not schemas:
         raise FileNotFoundError(
-            f"no .xsd files under {standard / SCHEMA_SUBDIR}, so the normative schema for "
-            f"{vocabulary} cannot be derived"
+            f"no files match {spec.schema_glob} under {standard}, so the normative schema "
+            f"for {vocabulary} cannot be derived"
         )
     for source in schemas:
         pairs.append((source, destination / SCHEMA_SUBDIR / source.name))
@@ -175,29 +196,29 @@ def _run_tests() -> bool:
             failed += 1
             sys.stderr.write(f"FAIL: {description}\n")
 
+    crlf_schema = b"<xsd:schema/>\r\n"
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
-        for vocabulary, spec in ASAM_IMPORTS.items():
-            standard = submodule_root(root) / spec["standard"]
-            (standard / "generated").mkdir(parents=True)
-            (standard / SCHEMA_SUBDIR).mkdir(parents=True)
-            (standard / "generated" / f"{vocabulary}.owl.ttl").write_text("# owl\n")
-            (standard / "generated" / f"{vocabulary}.shacl.ttl").write_text("# shacl\n")
-            # CRLF on purpose: the check must compare bytes, so a copy that normalised line
-            # endings has to be reported as differing.
-            (standard / SCHEMA_SUBDIR / "Test.xsd").write_bytes(b"<xsd:schema/>\r\n")
+        for spec in ASAM_IMPORTS.values():
+            standard = submodule_root(root) / spec.standard
+            contents = {
+                spec.ontology: b"# owl\n",
+                spec.schema_glob.replace("*", "Test"): crlf_schema,
+            }
+            if spec.shapes:
+                contents[spec.shapes] = b"# shacl\n"
+            for path, content in contents.items():
+                (standard / path).parent.mkdir(parents=True, exist_ok=True)
+                (standard / path).write_bytes(content)
 
         expect(check(root), "an unsynced tree reports differences")
         written = sync(root)
-        expect(
-            len(written) == 3 * len(ASAM_IMPORTS), f"sync wrote {len(written)} files"
-        )
+        expected = sum(2 + (spec.shapes is not None) for spec in ASAM_IMPORTS.values())
+        expect(len(written) == expected, f"sync wrote {len(written)} files")
         expect(check(root) == [], f"a synced tree is clean, got {check(root)}")
 
         schema = root / "imports" / "opendrive" / SCHEMA_SUBDIR / "Test.xsd"
-        expect(
-            schema.read_bytes() == b"<xsd:schema/>\r\n", "CRLF bytes survive the copy"
-        )
+        expect(schema.read_bytes() == crlf_schema, "CRLF bytes survive the copy")
         schema.write_bytes(b"<xsd:schema/>\n")
         expect(
             any("differs" in d for d in check(root)),
