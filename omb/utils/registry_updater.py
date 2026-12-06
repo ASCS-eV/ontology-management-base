@@ -79,6 +79,7 @@ KNOWN_IRIS = {
     "prov.owl.ttl": "http://www.w3.org/ns/prov#",
     "dcat.owl.ttl": "http://www.w3.org/ns/dcat#",
     "schema.owl.ttl": "https://schema.org/",
+    "openlabel.owl.ttl": "https://openlabel.asam.net/V1-0-0/ontologies/",
     "cred.owl.ttl": "https://www.w3.org/2018/credentials#",
 }
 

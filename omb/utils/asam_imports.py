@@ -2,15 +2,14 @@
 """
 Derive ``imports/<vocabulary>/`` from the pinned ``asam-openx-standards`` submodule.
 
-The ASAM standards submodule is the source of truth for ASAM deliverables: it pins the
-normative XML schemas, records their provenance, and generates the OWL/SHACL pair from the
-open UML model (see ``submodules/asam-openx-standards/pipeline/README.md``). What lives under
-``imports/`` is a *derived copy*, present for two reasons the submodule cannot serve:
+The ASAM standards submodule is the source of truth for ASAM deliverables. It pins the
+normative schemas and records their provenance. What lives under ``imports/`` is a *derived
+copy*, present for two reasons the submodule cannot serve:
 
 1. **Catalog resolution.** ``imports/catalog-v001.xml`` maps an ontology IRI to a local file so
    validation resolves offline. The catalog generator computes paths relative to ``imports/``
    and cannot point outside it, so a copy inside the directory is what makes the ASAM
-   namespaces resolvable at all.
+   namespaces resolvable through the imports catalog.
 2. **Availability without the submodule.** A consumer installing this repository as a package,
    or a checkout without ``--recurse-submodules``, still gets the vocabularies.
 
@@ -30,14 +29,6 @@ Usage
 After a sync, regenerate the catalog so the new files are registered::
 
     just registry-update
-
-Line endings
-------------
-The XML schemas are copied as raw bytes, CRLF and all. ASAM's ``schema/README.md`` in the
-submodule publishes the SHA-256 of the deliverables *as shipped*, and rewriting line endings
-would invalidate every one of those checksums - the copy would no longer be the thing ASAM
-published. ``.gitattributes`` marks ``imports/*/schema/**`` as not text and the
-``mixed-line-ending`` hook excludes it, so neither Git nor pre-commit rewrites them.
 """
 
 from __future__ import annotations
@@ -75,6 +66,11 @@ ASAM_IMPORTS: Dict[str, AsamImport] = {
         ontology="generated/opendrive.owl.ttl",
         schema_glob="schema/*.xsd",
         shapes="generated/opendrive.shacl.ttl",
+    ),
+    "openlabel": AsamImport(
+        standard="asam-openlabel",
+        ontology="ontologies/openlabel_ontology_scenario_tags.ttl",
+        schema_glob="schema/*.json",
     ),
     "openscenario": AsamImport(
         standard="asam-openscenario-xml",
@@ -119,7 +115,8 @@ def source_files(root_dir: Path, vocabulary: str) -> List[Tuple[Path, Path]]:
         if not source.exists():
             raise FileNotFoundError(
                 f"{source} does not exist, so imports/{vocabulary} cannot be derived. "
-                "Generate it in the submodule first: see pipeline/README.md there."
+                "Check that the submodule is at its pinned commit and that ASAM_IMPORTS "
+                "names the file."
             )
         pairs.append((source, destination / name))
 
@@ -142,7 +139,6 @@ def sync(root_dir: Path) -> List[Path]:
         for source, destination in source_files(root_dir, vocabulary):
             destination.parent.mkdir(parents=True, exist_ok=True)
             # copyfile, not copy2: the content is what is derived, not the source's mtime.
-            # Bytes are preserved exactly - see "Line endings" in the module docstring.
             shutil.copyfile(source, destination)
             written.append(destination)
     return written

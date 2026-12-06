@@ -76,8 +76,10 @@ repos:
       - id: pretty-format-json
         args: ["--autofix", "--indent", "3", "--no-sort-keys"]
         files: \.(json|jsonld)$
+        # ASAM's schemas are byte-for-byte copies. See .gitattributes.
+        exclude: ^imports/[^/]+/schema/
       - id: mixed-line-ending
         args: ["--fix=lf"]
-        # ASAM's normative schemas are byte-for-byte copies whose published SHA-256 checksums
-        # cover the CRLF they ship with; see .gitattributes and omb/utils/asam_imports.py.
-        exclude: ^imports/[^/]+/schema/
+        # ASAM's schemas and OpenLABEL ontology are byte-for-byte copies. Their published
+        # SHA-256 checksums cover the CRLF they ship with. See .gitattributes.
+        exclude: ^(imports/[^/]+/schema/|imports/openlabel/openlabel\.owl\.ttl$)

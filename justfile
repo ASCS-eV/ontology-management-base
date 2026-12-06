@@ -186,7 +186,7 @@ registry-update tag="":
 
 # ===== Derived ASAM vocabularies =====
 
-# Re-derive imports/opendrive and imports/openscenario from the standards submodule.
+# Re-derive imports/opendrive, imports/openlabel and imports/openscenario from the standards submodule.
 asam-imports:
     {{run}} python -m omb.utils.asam_imports
     @echo "[INFO] Run 'just registry-update' to register any new files"

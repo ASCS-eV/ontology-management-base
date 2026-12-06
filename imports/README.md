@@ -11,15 +11,18 @@ each vocabulary apply. Please refer to the individual license terms.
 
 ## The ASAM vocabularies are derived, not maintained
 
-`imports/opendrive/` and `imports/openscenario/` are the exception to everything above:
-they are not downloaded from a source named in a context, they are **derived from the
-`asam-openx-standards` submodule** and must never be edited in place. Each holds an OWL
-ontology, SHACL shapes and ASAM's normative XML schema, with a README of its own.
+`imports/opendrive/`, `imports/openlabel/` and `imports/openscenario/` are the exception to
+everything above. They are not downloaded from a source named in a context. They are
+**derived from the `asam-openx-standards` submodule** and must never be edited in place. Each
+has a README of its own. OpenDRIVE and OpenSCENARIO each hold an OWL ontology, SHACL shapes
+and ASAM's normative XML schema. OpenLABEL holds ASAM's RDFS ontology and JSON schema. ASAM
+ships no OpenLABEL shapes.
 
 | | Source of truth |
 |---|---|
-| Normative XML schemas | `submodules/asam-openx-standards/standards/*/schema/` |
+| Normative XML and JSON schemas | `submodules/asam-openx-standards/standards/*/schema/` |
 | Generated OWL + SHACL | `submodules/asam-openx-standards/standards/*/generated/` |
+| OpenLABEL ontology | `submodules/asam-openx-standards/standards/asam-openlabel/ontologies/` |
 
 The submodule is where provenance lives — standard, version, deliverable, source URL,
 retrieval date, SHA-256 checksums, ASAM's ownership and redistribution notice — together

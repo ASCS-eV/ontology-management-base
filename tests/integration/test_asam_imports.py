@@ -2,9 +2,10 @@
 """
 Integration tests for the ASAM vocabularies derived into ``imports/``.
 
-``imports/opendrive/`` and ``imports/openscenario/`` are byte-for-byte copies of artifacts
-produced in the ``asam-openx-standards`` submodule (see ``omb/utils/asam_imports.py``). These
-tests cover the three ways that arrangement can silently break:
+``imports/opendrive/``, ``imports/openlabel/`` and ``imports/openscenario/`` are byte-for-byte
+copies of files in the ``asam-openx-standards`` submodule, derived by
+``omb/utils/asam_imports.py``. These tests cover the three ways that arrangement can silently
+break:
 
 1. **Drift** - the copy no longer matches the submodule, because someone edited it by hand or
    bumped the submodule without re-deriving.
@@ -45,13 +46,13 @@ from omb.validators.coherence_validator import (
 ROOT_DIR = Path(__file__).parent.parent.parent.resolve()
 IMPORTS_DIR = ROOT_DIR / "imports"
 
-#: Ontology IRI of each derived vocabulary, as the ASAM UML model declares it. Written out
-#: rather than read from the file so that a change to the IRI is a test failure: the IRI is the
-#: contract between the catalog, the shapes and any instance data referring to these classes.
-ASAM_ONTOLOGY_IRIS = {
+ASAM_CATALOG_IRIS = {
     "opendrive": "http://code.asam.net/simulation/standard/opendrive",
+    "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
     "openscenario": "http://code.asam.net/simulation/standard/openscenario",
 }
+
+ASAM_IMPORTS_WITH_SHAPES = sorted(v for v, spec in ASAM_IMPORTS.items() if spec.shapes)
 
 XS = "{http://www.w3.org/2001/XMLSchema}"
 
@@ -109,11 +110,13 @@ def resolver() -> RegistryResolver:
 
 @pytest.mark.parametrize("vocabulary", sorted(ASAM_IMPORTS))
 def test_asam_import_bundle_is_complete(vocabulary: str):
-    """Each derived directory holds the ontology, the shapes and at least one schema."""
+    """Each derived directory holds the ontology, its shapes if any and at least one schema."""
+    spec = ASAM_IMPORTS[vocabulary]
     directory = IMPORTS_DIR / vocabulary
     assert (directory / f"{vocabulary}.owl.ttl").exists()
-    assert (directory / f"{vocabulary}.shacl.ttl").exists()
-    assert sorted((directory / "schema").glob("*.xsd")), (
+    if spec.shapes:
+        assert (directory / f"{vocabulary}.shacl.ttl").exists()
+    assert sorted((directory / "schema").glob(Path(spec.schema_glob).name)), (
         "no normative schema was derived"
     )
 
@@ -137,14 +140,14 @@ def test_asam_imports_match_the_submodule_byte_for_byte():
 def test_asam_ontology_resolves_through_the_imports_catalog(
     vocabulary: str, resolver: RegistryResolver
 ):
-    """The ontology IRI maps to the derived file, so imports resolve offline."""
-    iri = ASAM_ONTOLOGY_IRIS[vocabulary]
+    """Each catalog IRI maps to the derived file, so imports resolve offline."""
+    iri = ASAM_CATALOG_IRIS[vocabulary]
     paths = resolver.get_base_ontology_paths_for_iris({iri})
     expected = f"imports/{vocabulary}/{vocabulary}.owl.ttl"
     assert expected in paths, f"{iri} does not resolve to {expected}; got {paths}"
 
 
-@pytest.mark.parametrize("vocabulary", sorted(ASAM_IMPORTS))
+@pytest.mark.parametrize("vocabulary", ASAM_IMPORTS_WITH_SHAPES)
 def test_asam_shapes_are_discovered_for_their_namespace(
     vocabulary: str, resolver: RegistryResolver
 ):
@@ -154,13 +157,13 @@ def test_asam_shapes_are_discovered_for_their_namespace(
     shipped them; this asserts the generator now writes the entries it reads, which is what
     makes the ASAM shapes participate in validation at all.
     """
-    iri = ASAM_ONTOLOGY_IRIS[vocabulary]
+    iri = ASAM_CATALOG_IRIS[vocabulary]
     paths = resolver.get_import_shacl_paths_for_iris({f"{iri}#SomeClass"})
     expected = f"imports/{vocabulary}/{vocabulary}.shacl.ttl"
     assert expected in paths, f"shapes for {iri} were not discovered; got {paths}"
 
 
-@pytest.mark.parametrize("vocabulary", sorted(ASAM_IMPORTS))
+@pytest.mark.parametrize("vocabulary", ASAM_IMPORTS_WITH_SHAPES)
 def test_asam_shacl_targets_are_defined_in_the_ontology(vocabulary: str):
     """Every class the shapes target is declared by the ontology they were derived from.
 

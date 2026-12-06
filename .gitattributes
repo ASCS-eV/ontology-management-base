@@ -1,9 +1,9 @@
 * text=auto eol=lf
 
-# ASAM's normative XML schemas, derived from the standards submodule by
-# omb/utils/asam_imports.py. Excluded from end-of-line conversion because the submodule
-# publishes the SHA-256 of each deliverable exactly as ASAM shipped it - several are stored
-# with CRLF, and normalising them would invalidate every published checksum, leaving the copy
-# unverifiable against its source. The submodule's own .gitattributes marks its schema/
-# directories the same way.
+# ASAM's schemas and ASAM's OpenLABEL ontology are byte-for-byte copies of files in the
+# standards submodule, derived by omb/utils/asam_imports.py. Several of them ship with CRLF
+# line endings. The submodule publishes a SHA-256 checksum of each file as ASAM shipped it.
+# Converting line endings would break those checksums. The submodule's own .gitattributes
+# marks these files the same way.
 imports/*/schema/** -text
+imports/openlabel/openlabel.owl.ttl -text
