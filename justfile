@@ -199,6 +199,20 @@ asam-imports-check:
 test-asam-imports:
     {{run}} python -m pytest tests/integration/test_asam_imports.py -q
 
+# Verify that an asam-openx-standards tag points at the commit the submodule is pinned to.
+asam-pin-check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    path=submodules/asam-openx-standards
+    pin=$(git rev-parse ":$path")
+    url=$(git config -f .gitmodules "submodule.$path.url")
+    tags=$(git ls-remote --tags "$url" | awk -v pin="$pin" '$1 == pin { sub(/^refs\/tags\//, "", $2); sub(/\^.*/, "", $2); print $2 }' | paste -sd ' ' -)
+    if [ -z "$tags" ]; then
+        echo "[ERROR] $path is pinned at $pin, and no tag in $url points at that commit. Pin a dated tag, as imports/README.md describes." >&2
+        exit 1
+    fi
+    echo "[OK] $path is pinned at $pin, tagged $tags"
+
 # ===== Cleaning =====
 
 # Remove build artifacts and caches.
