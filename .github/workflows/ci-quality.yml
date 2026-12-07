@@ -231,6 +231,8 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: just
+      - name: Check that a tag points at the pinned ASAM standards commit
+        run: just asam-pin-check
       - name: Check out the pinned ASAM standards
         run: git submodule update --init --recursive --depth 1 submodules/asam-openx-standards
       - name: Check enumerations against their pinned sources

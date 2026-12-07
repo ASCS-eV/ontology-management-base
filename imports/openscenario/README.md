@@ -69,19 +69,46 @@ The generation run is clean in a way OpenDRIVE's is not. The OpenSCENARIO UML mo
 `targetNamespace` tagged values at all, so exactly one schema package resolves and
 `rule-owl-pkg-singleOntologyPerSchema` is satisfied without the 227 errors OpenDRIVE's seven
 identically-tagged sub-packages produce. Its 48 `<<union>>` classes also encode without the
-supertype defects documented for OpenDRIVE. The pipeline therefore tolerates **no** ShapeChange
+supertype defects documented for OpenDRIVE. The OWL stage therefore tolerates **no** ShapeChange
 errors for this standard: any that appear stop the build.
+
+Each `<<union>>` class reaches the shapes as an `sh:or`. Every alternative requires one of the
+class's properties and forbids the others, which matches the XSD's `xs:choice`. In 10 of the 48
+classes, ASAM's model also lists a property that the XSD declares as an XML attribute outside
+the choice. The shapes treat that attribute as one more alternative, so they reject instances
+that ASAM's XSD accepts:
+
+| Class | Attribute counted as an alternative | Valid instances the shapes reject |
+|---|---|---|
+| `Action` | `name` | all |
+| `Color` | `colorType` | all |
+| `Condition` | `conditionEdge`, `delay`, `name` | all |
+| `ControllerDistributionEntry` | `weight` | all |
+| `EntityAction` | `entityRef` | all |
+| `ParameterAction` | `parameterRef` | all |
+| `VariableAction` | `variableRef` | all |
+| `AssignControllerAction` | `activateAnimation`, `activateLateral`, `activateLighting`, `activateLongitudinal` | those that set one |
+| `ObjectController` | `name` | those that set it |
+| `TrafficAction` | `trafficName` | those that set it |
+
+The XSD requires the attribute in the first seven classes, so no valid instance of them
+conforms. The defect is in ASAM's model. Request 10 in the submodule's
+`pipeline/asam-change-requests.md` files it with ASAM and explains why no ShapeChange
+configuration can fix it while the classes stay `<<union>>`. The request counts only plain
+attributes, so it lists seven of these classes. It misses `EntityAction`, `ParameterAction`, and
+`VariableAction`, whose attribute the model holds as an association end.
 
 `scripts/check_xsd_structural_parity.py` in the submodule regenerates an XSD from the same UML
 model and compares it against the normative schema. As with OpenDRIVE, element and attribute
-counts differ: ASAM's schema declares 448 XML attributes and the generated one none. That is a
-loss in the **SCXML export**, which drops the EA XML Schema profile stereotypes the models use to
-say which properties are attributes, rather than a gap in the models themselves — see
-`imports/opendrive/README.md`, where the correspondence is exact and measurable. Enumeration
+counts differ: ASAM's schema declares 448 XML attributes and the generated one none. The model
+export carries the `XSDattribute` stereotype on 448 properties since
+[asam-openx-standards#42](https://github.com/ASCS-eV/asam-openx-standards/pull/42), but the
+generated XSD does not use it yet, so every property still becomes an element. The submodule's
+`pipeline/README.md` explains why, under "What it checks, and what it found". Enumeration
 values remain the invariant the check enforces.
 `tests/integration/test_asam_imports.py` covers what can be checked without a Java toolchain:
-that the copies match the submodule, that both IRIs resolve, and that every class the shapes
-target is defined by the ontology.
+that the copies match the submodule, that both IRIs resolve, that every class the shapes
+target is defined by the ontology, and that the table above is exact.
 
 ## License
 

@@ -70,11 +70,12 @@ exactly, file by file** — the strongest available signal that no enumeration w
 way to OWL, which is the regression the generation pipeline exists to prevent.
 
 Element and attribute counts differ. ASAM's XSD encodes 468 properties as XML attributes and the
-generated one encodes none — but **not** because the model omits that information. The EA model
-carries the `XSDattribute` stereotype on exactly those 468 properties; the SCXML export drops it,
-because it is an EA XML Schema profile stereotype rather than one ShapeChange knows. Recovering it
-is an export/tooling question (`asam-openx-standards#11`), not a modelling change to request from
-ASAM. Until then the two schemas describe the same content in different XML styles.
+generated one encodes none. The model export carries the `XSDattribute` stereotype on 468
+properties since [asam-openx-standards#42](https://github.com/ASCS-eV/asam-openx-standards/pull/42),
+but the generated XSD does not use it yet, so every property still becomes an element. The
+submodule's `pipeline/README.md` explains why, under "What it checks, and what it found". Until
+the generated XSD uses the stereotype, the two schemas describe the same content in different
+XML styles.
 `tests/integration/test_asam_imports.py` covers what can be checked without a Java toolchain:
 that the copies match the submodule, that both IRIs resolve, and that every class the shapes
 target is defined by the ontology.

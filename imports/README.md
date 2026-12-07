@@ -25,10 +25,16 @@ The submodule is where provenance lives — standard, version, deliverable, sour
 retrieval date, SHA-256 checksums, ASAM's ownership and redistribution notice — together
 with the matching specification prose and the pipeline that produced the OWL and SHACL.
 
-Re-derive after bumping the submodule:
+The submodule is pinned to a dated tag of `asam-openx-standards`, such as `2026.12.07`.
+`just asam-pin-check` fails when no tag points at the pinned commit, and CI runs it.
+To bump the submodule, check out a newer tag and re-derive:
 
 ```bash
 git submodule update --init --recursive submodules/asam-openx-standards
+git -C submodules/asam-openx-standards fetch --tags origin
+git -C submodules/asam-openx-standards checkout <tag>
+git add submodules/asam-openx-standards
+just asam-pin-check                       # verify that a tag points at the new pin; CI runs this
 just asam-imports                         # copy from the submodule
 just asam-imports-check                   # verify byte-for-byte; CI runs this
 just registry-update                      # register in catalog-v001.xml

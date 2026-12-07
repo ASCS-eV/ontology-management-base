@@ -20,12 +20,19 @@ locally, where a missing checkout is legitimate, but fail where the sources are 
 ``Pinned Standards Drift`` job, which initialises the submodule and sets
 ``OMB_REQUIRE_PINNED_SOURCES=1``. A drift guard that quietly stops running is worse than none.
 Tests 1 and 4 need no submodule at all: the derived copies are committed.
+
+The last test pins the OpenSCENARIO classes whose shapes reject data that ASAM's XSD accepts,
+which ``imports/openscenario/README.md`` documents.
 """
 
 import os
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
+from pyshacl import validate
+from rdflib import RDF, BNode, Graph, Literal, URIRef
+from rdflib.namespace import SH
 
 from omb.core.constants import ASAM_SUBMODULE_HINT
 from omb.utils.asam_imports import ASAM_IMPORTS, check, submodule_root
@@ -45,6 +52,41 @@ ASAM_ONTOLOGY_IRIS = {
     "opendrive": "http://code.asam.net/simulation/standard/opendrive",
     "openscenario": "http://code.asam.net/simulation/standard/openscenario",
 }
+
+XS = "{http://www.w3.org/2001/XMLSchema}"
+
+#: In each of these ``<<union>>`` classes, ASAM's model also lists a property that the XSD declares
+#: as an attribute outside the choice. The shapes count it as one more alternative, so an instance
+#: that sets it next to a choice element matches no ``sh:or`` alternative. The attributes and the
+#: change request filed with ASAM are in ``imports/openscenario/README.md``.
+OPENSCENARIO_UNIONS_REJECTING_VALID_DATA = {
+    "Action",
+    "AssignControllerAction",
+    "Color",
+    "Condition",
+    "ControllerDistributionEntry",
+    "EntityAction",
+    "ObjectController",
+    "ParameterAction",
+    "TrafficAction",
+    "VariableAction",
+}
+
+
+def _copy_closure(source: Graph, node, target: Graph) -> None:
+    for predicate, value in source.predicate_objects(node):
+        target.add((node, predicate, value))
+        if isinstance(value, BNode):
+            _copy_closure(source, value, target)
+
+
+def _conforms(cls: URIRef, shapes: Graph, properties: list[str]) -> bool:
+    data = Graph()
+    instance = URIRef("urn:test:instance")
+    data.add((instance, RDF.type, cls))
+    for prop in properties:
+        data.add((instance, URIRef(f"{cls}.{prop}"), Literal("x")))
+    return validate(data, shacl_graph=shapes)[0]
 
 
 def _require_submodule() -> None:
@@ -143,4 +185,50 @@ def test_asam_shacl_targets_are_defined_in_the_ontology(vocabulary: str):
     assert not missing, (
         f"{len(missing)} SHACL target class(es) are not defined in {vocabulary}.owl.ttl: "
         + ", ".join(sorted(missing)[:10])
+    )
+
+
+def test_openscenario_union_shapes_reject_valid_data_only_in_the_documented_classes():
+    """Each union's ``sh:or`` accepts data that ASAM's XSD accepts, except in the documented classes.
+
+    The instance sets one choice element and every required XSD attribute that the union also
+    lists, then each optional one in turn. The set is asserted exactly, so the test fails when a
+    submodule bump breaks another class and when ASAM fixes one and the README has to change.
+    """
+    directory = IMPORTS_DIR / "openscenario"
+    shapes = Graph().parse(directory / "openscenario.shacl.ttl", format="turtle")
+    schema = ElementTree.parse(directory / "schema" / "OpenSCENARIO.xsd").getroot()
+    # An xs:group cannot declare attributes.
+    xsd_attributes = {
+        g.get("name"): {} for g in schema.iter(f"{XS}group") if g.get("name")
+    }
+    xsd_attributes |= {
+        t.get("name"): {a.get("name"): a.get("use") for a in t.iter(f"{XS}attribute")}
+        for t in schema.iter(f"{XS}complexType")
+        if t.get("name")
+    }
+
+    rejecting = set()
+    shape = URIRef("urn:test:shape")
+    for cls in set(shapes.subjects(SH["or"], None)):
+        name = cls.fragment
+        union = Graph()
+        union.add((shape, SH.targetClass, cls))
+        for alternatives in shapes.objects(cls, SH["or"]):
+            union.add((shape, SH["or"], alternatives))
+            _copy_closure(shapes, alternatives, union)
+        members = {str(path).rsplit(".", 1)[1] for path in union.objects(None, SH.path)}
+        attributes = {a: use for a, use in xsd_attributes[name].items() if a in members}
+        required = [a for a, use in attributes.items() if use == "required"]
+        smallest = [min(members - attributes.keys()), *required]
+        optional = [
+            [*smallest, a] for a, use in attributes.items() if use != "required"
+        ]
+        if not all(_conforms(cls, union, props) for props in [smallest, *optional]):
+            rejecting.add(name)
+
+    assert rejecting == OPENSCENARIO_UNIONS_REJECTING_VALID_DATA, (
+        f"now rejecting: {sorted(rejecting - OPENSCENARIO_UNIONS_REJECTING_VALID_DATA)}; "
+        f"no longer rejecting: {sorted(OPENSCENARIO_UNIONS_REJECTING_VALID_DATA - rejecting)}. "
+        "Update imports/openscenario/README.md and this set."
     )
