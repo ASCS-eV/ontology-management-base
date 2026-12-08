@@ -38,6 +38,28 @@ SHAPES = f"""@prefix sh: <http://www.w3.org/ns/shacl#> .
 w:Shape a sh:NodeShape; sh:targetClass w:Widget;
 sh:property [sh:path w:serial; sh:minCount 1; sh:message "Serial required"] .
 """
+ROAD_NS = "https://example.org/road/v1/"
+ROAD_CONTEXT = {
+    "@vocab": ROAD_NS,
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "laneCount": {"@type": "xsd:positiveInteger"},
+    "width": {"@type": "xsd:decimal"},
+}
+ROAD_OWL = f"""@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix r: <{ROAD_NS}> .
+r: a owl:Ontology . r:Road a owl:Class .
+r:laneCount a owl:DatatypeProperty; rdfs:domain r:Road; rdfs:range xsd:positiveInteger .
+r:width a owl:DatatypeProperty; rdfs:domain r:Road; rdfs:range xsd:decimal .
+"""
+ROAD_SHAPES = f"""@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix r: <{ROAD_NS}> .
+r:Shape a sh:NodeShape; sh:targetClass r:Road;
+sh:property [sh:path r:laneCount; sh:datatype xsd:positiveInteger; sh:minInclusive 1];
+sh:property [sh:path r:width; sh:datatype xsd:decimal] .
+"""
 
 
 @pytest.fixture
@@ -62,6 +84,31 @@ def write_data(root, name="item", *, valid=True, kind="Widget", identifier=None)
     }
     if valid:
         data["serial"] = "123"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+@pytest.fixture
+def road(tmp_path):
+    artifacts = tmp_path / "artifacts" / "road"
+    artifacts.mkdir(parents=True)
+    (artifacts / "road.owl.ttl").write_text(ROAD_OWL, encoding="utf-8")
+    (artifacts / "road.shacl.ttl").write_text(ROAD_SHAPES, encoding="utf-8")
+    (artifacts / "road.context.jsonld").write_text(
+        json.dumps({"@context": ROAD_CONTEXT}), encoding="utf-8"
+    )
+    return tmp_path
+
+
+def write_road(root, lane_count):
+    path = root / "road.json"
+    data = {
+        "@context": ROAD_CONTEXT,
+        "@id": "https://example.org/road/1",
+        "@type": "Road",
+        "laneCount": lane_count,
+        "width": 3.5,
+    }
     path.write_text(json.dumps(data), encoding="utf-8")
     return path
 
@@ -219,6 +266,34 @@ def test_subclass_target_coverage(consumer, mode, per_resource):
         per_resource=per_resource,
     )
     assert result.conforms, result.report_text
+
+
+@pytest.mark.parametrize("mode", ["none", "rdfs", "owlrl"])
+@pytest.mark.parametrize("per_resource", [False, True])
+def test_typed_json_numbers_conform_to_sh_datatype(road, mode, per_resource):
+    result = validate_data(
+        [write_road(road, 2)],
+        artifacts=[road / "artifacts"],
+        inference_mode=mode,
+        per_resource=per_resource,
+    )
+    assert [str(v) for v in result.violations] == []
+    assert result.conforms, result.report_text
+
+
+@pytest.mark.parametrize("mode", ["none", "rdfs", "owlrl"])
+@pytest.mark.parametrize("per_resource", [False, True])
+def test_fractional_positive_integer_violates_sh_datatype(road, mode, per_resource):
+    result = validate_data(
+        [write_road(road, 2.5)],
+        artifacts=[road / "artifacts"],
+        inference_mode=mode,
+        per_resource=per_resource,
+    )
+    assert not result.conforms
+    assert ("laneCount", "DatatypeConstraintComponent") in {
+        (v.path, v.component) for v in result.violations
+    }
 
 
 def test_directory_did_inputs_are_all_checked(consumer):
