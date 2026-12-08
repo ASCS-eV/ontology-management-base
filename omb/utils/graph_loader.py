@@ -79,7 +79,7 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 import rdflib
-from rdflib import Graph
+from rdflib import XSD, Graph, Literal
 
 from omb.core.constants import FAST_STORE
 from omb.core.iri_utils import did_web_to_url, is_did_web
@@ -102,6 +102,33 @@ __all__ = [
 ]
 
 
+def _parse_jsonld_as_written(
+    graph: Graph, source: Optional[str] = None, **kwargs: str
+) -> None:
+    """rdflib builds the literal for a JSON number from the number itself, whatever
+    datatype the context gives it, and never checks it against that datatype:
+    pySHACL then rejects ``12.5`` as an ``xsd:decimal`` and accepts ``2.5`` as an
+    ``xsd:positiveInteger``. rdflib also leaves a string without a datatype
+    untyped. RDF 1.1 makes it an ``xsd:string``, as Oxigraph does for the shapes,
+    and rdflib compares the two forms unequal, so ``sh:in`` would never match it.
+    The parse goes to a scratch graph and is copied, because removing a literal
+    from rdflib's memory store leaves it in the predicate index.
+
+    ``graph`` must not be an Oxigraph graph, which stores every type derived from
+    ``xsd:integer`` as ``xsd:integer``.
+
+    The rebuild can go once a released rdflib has RDFLib/rdflib#3756, which fixes the
+    numbers, and RDFLib/rdflib#3757, which fixes the strings.
+    """
+    parsed = Graph().parse(source, format="json-ld", **kwargs)
+    for prefix, namespace in parsed.namespaces():
+        graph.bind(prefix, namespace)
+    for s, p, o in parsed:
+        if isinstance(o, Literal) and o.language is None and o.ill_typed is None:
+            o = Literal(str(o), datatype=o.datatype or XSD.string)
+        graph.add((s, p, o))
+
+
 def load_graph(
     file_path: Path,
     format: str = "auto",
@@ -113,15 +140,12 @@ def load_graph(
     Args:
         file_path: Path to the file to load
         format: RDF format ("auto", "json-ld", "turtle", etc.)
-        store: RDF store to use (default: auto-detect oxigraph)
+        store: RDF store to use (default: rdflib's memory store for JSON-LD,
+            auto-detect oxigraph otherwise)
 
     Returns:
         Graph containing the loaded triples
     """
-    if store is None:
-        store = FAST_STORE
-
-    graph = Graph(store=store)
     path = Path(file_path)
 
     # Auto-detect format from extension
@@ -138,7 +162,12 @@ def load_graph(
         else:
             format = "turtle"  # Default fallback
 
-    graph.parse(str(path), format=format)
+    if format == "json-ld":
+        graph = Graph(store=store or "default")
+        _parse_jsonld_as_written(graph, str(path))
+    else:
+        graph = Graph(store=store or FAST_STORE)
+        graph.parse(str(path), format=format)
     return graph
 
 
@@ -180,7 +209,6 @@ def load_graphs(
 def load_jsonld_files(
     files: List[Path],
     root_dir: Path,
-    store: str = None,
     context_url_map: Optional[Dict[str, Path]] = None,
 ) -> Tuple[Graph, Dict[str, str]]:
     """
@@ -193,17 +221,13 @@ def load_jsonld_files(
     Args:
         files: List of JSON-LD file paths to load
         root_dir: Repository root directory for path normalization
-        store: RDF store to use (default: auto-detect oxigraph)
         context_url_map: Optional mapping of context URL → local file path.
             When provided, contexts are inlined before rdflib parsing.
 
     Returns:
         Tuple of (graph, prefixes) where prefixes is a dict of prefix->namespace
     """
-    if store is None:
-        store = FAST_STORE
-
-    graph = Graph(store=store)
+    graph = Graph()
     prefixes: Dict[str, str] = {}
 
     for json_file in files:
@@ -231,14 +255,11 @@ def load_jsonld_files(
                     # absolute paths.  Fall back to as_uri() when cwd is
                     # unavailable (e.g. deleted working directory).
                     file_uri = json_file.absolute().as_uri()
-                graph.parse(
-                    data=json_str,
-                    format="json-ld",
-                    base=file_uri,
-                    publicID=file_uri,
+                _parse_jsonld_as_written(
+                    graph, data=json_str, base=file_uri, publicID=file_uri
                 )
             else:
-                graph.parse(str(json_file), format="json-ld")
+                _parse_jsonld_as_written(graph, str(json_file))
         except Exception as e:
             logger.error("Failed to load %s: %s", rel_path, e)
             err_str = str(e)
@@ -334,8 +355,8 @@ def load_jsonld_with_context(file_path: Path) -> Tuple[Graph, Dict[str, str]]:
     Returns:
         Tuple of (graph, prefixes) where prefixes is dict of prefix->namespace
     """
-    graph = Graph(store=FAST_STORE)
-    graph.parse(str(file_path), format="json-ld")
+    graph = Graph()
+    _parse_jsonld_as_written(graph, str(file_path))
 
     prefixes = _extract_prefixes_from_jsonld(file_path)
 
@@ -405,12 +426,9 @@ def _load_online_did_web_document(
     else:
         json_str = json.dumps(did_document)
 
-    did_graph = Graph(store=FAST_STORE)
-    did_graph.parse(
-        data=json_str,
-        format="json-ld",
-        base=document_url,
-        publicID=document_url,
+    did_graph = Graph()
+    _parse_jsonld_as_written(
+        did_graph, data=json_str, base=document_url, publicID=document_url
     )
     if len(did_graph) == 0:
         raise ValueError(
@@ -508,7 +526,7 @@ def _resolve_fixture_iri(
         abs_path = resolver.to_absolute(fixture_path)
         if abs_path.exists():
             try:
-                found = Graph(store=FAST_STORE)
+                found = Graph()
                 if context_url_map:
                     from omb.utils.context_resolver import (
                         load_jsonld_with_local_contexts,
@@ -517,9 +535,9 @@ def _resolve_fixture_iri(
                     json_str = load_jsonld_with_local_contexts(
                         abs_path, context_url_map
                     )
-                    found.parse(data=json_str, format="json-ld")
+                    _parse_jsonld_as_written(found, data=json_str)
                 else:
-                    found.parse(str(abs_path), format="json-ld")
+                    _parse_jsonld_as_written(found, str(abs_path))
                 rel_path = normalize_path_for_display(abs_path, root_dir)
                 logger.debug("Loaded fixture: %s for %s", rel_path, iri)
                 if verbose:
@@ -531,7 +549,7 @@ def _resolve_fixture_iri(
     # Step 2: Try online did:web resolution if enabled
     if allow_online_fallback and is_did_web(iri):
         try:
-            found = Graph(store=FAST_STORE)
+            found = Graph()
             document_url = _load_online_did_web_document(
                 iri,
                 found,
@@ -547,8 +565,8 @@ def _resolve_fixture_iri(
     # Step 3: Try online HTTP(S) resolution if enabled
     if allow_online_fallback and iri.startswith(("http://", "https://")):
         try:
-            found = Graph(store=FAST_STORE)
-            found.parse(iri, format="json-ld")
+            found = Graph()
+            _parse_jsonld_as_written(found, iri)
             logger.info("Resolved online: %s", iri)
             if verbose:
                 print(f"    ⚡ Resolved online: {iri}")

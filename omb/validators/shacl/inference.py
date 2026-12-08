@@ -54,9 +54,6 @@ HOW IT EVALUATES THEM:
   - The fixpoint loop is semi-naive: after the first full round, each round
     only considers joins with at least one premise among the previous round's
     conclusions, instead of rederiving every earlier conclusion every round
-  - Nothing in the hot path calls ``len(graph)``. On the Oxigraph store that is
-    a ``SELECT (COUNT(DISTINCT ...))`` full scan (``oxrdflib.store.__len__``),
-    which on an ontology-sized graph cost more than all of the rules together
   - Stops as soon as a round concludes nothing new
 """
 
@@ -65,7 +62,6 @@ from typing import Iterable, Set, Tuple
 from rdflib import RDF, RDFS, Graph, Literal
 from rdflib.term import Node
 
-from omb.core.constants import FAST_STORE
 from omb.core.logging import get_logger
 
 # Module logger
@@ -215,12 +211,6 @@ def _add_new(graph: Graph, derived: Iterable[Triple]) -> Set[Triple]:
     Conclusions are collected into a set first, because a rule derives the same
     triple once per way of deriving it: ``rdfs:range`` alone reaches sixty
     thousand solutions covering about a thousand distinct triples.
-
-    Which of them are new is decided by membership tests, never by comparing
-    ``len(graph)`` before and after. On the Oxigraph store ``len()`` is a
-    ``SELECT (COUNT(DISTINCT ...))`` full scan; asking it twice per rule cost
-    more than every rule in this module put together. A membership test is an
-    index probe, and the resulting set is what the next round needs anyway.
     """
     new: Set[Triple] = set()
     for triple in set(derived):
@@ -259,7 +249,7 @@ def apply_rdfs_inference(
         Tuple of (combined_graph, inferred_count)
     """
     # Create combined graph for inference
-    combined = Graph(store=FAST_STORE)
+    combined = Graph()
     combined += data_graph
     combined += ontology_graph
 
@@ -321,9 +311,7 @@ def apply_rdfs_inference_sparql(
     Apply the same RDFS rules as :func:`apply_rdfs_inference`, via SPARQL.
 
     Kept as the executable reading of the rule strings above: it is the
-    reference the indexed engine is checked against. Validation does not use it
-    because it is slower: every round re-runs each rule over the whole graph
-    and counts the graph twice, which on the Oxigraph store is a full scan.
+    reference the indexed engine is checked against.
 
     Args:
         data_graph: Data graph to infer on
@@ -335,7 +323,7 @@ def apply_rdfs_inference_sparql(
         Tuple of (combined_graph, inferred_count)
     """
     # Create combined graph for inference
-    combined = Graph(store=FAST_STORE)
+    combined = Graph()
     combined += data_graph
     combined += ontology_graph
 
@@ -402,7 +390,7 @@ def apply_rdfs_inference_transitive(
     Returns:
         Tuple of (combined_graph, inferred_count)
     """
-    combined = Graph(store=FAST_STORE)
+    combined = Graph()
     combined += data_graph
     combined += ontology_graph
 
