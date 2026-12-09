@@ -562,7 +562,7 @@ class RegistryResolver:
 
         matches: List[str] = []
         for base_iri, path in self._imports_catalog_entries.items():
-            if self._iri_matches_base(iris, base_iri):
+            if self._iri_matches_base_either_scheme(iris, base_iri):
                 matches.append(path)
 
         return sorted(set(matches))
@@ -584,7 +584,7 @@ class RegistryResolver:
 
         matches: List[str] = []
         for base_iri, paths in self._imports_shacl_entries.items():
-            if self._iri_matches_base(iris, base_iri):
+            if self._iri_matches_base_either_scheme(iris, base_iri):
                 matches.extend(paths)
 
         return sorted(set(matches))
@@ -611,20 +611,21 @@ class RegistryResolver:
         if isinstance(base_iris, str):
             base_iris = [base_iris]
         for base_iri in base_iris:
-            candidates = {base_iri}
-            if base_iri.startswith("http://"):
-                candidates.add("https://" + base_iri[len("http://") :])
-            elif base_iri.startswith("https://"):
-                candidates.add("http://" + base_iri[len("https://") :])
-
-            for candidate in candidates:
-                base = candidate.rstrip("#/")
-                for iri in iris:
-                    if iri == candidate or iri.startswith(candidate):
-                        return True
-                    if iri.startswith(base + "/") or iri.startswith(base + "#"):
-                        return True
+            base = base_iri.rstrip("#/")
+            for iri in iris:
+                if iri == base_iri or iri.startswith(base_iri):
+                    return True
+                if iri.startswith(base + "/") or iri.startswith(base + "#"):
+                    return True
         return False
+
+    @classmethod
+    def _iri_matches_base_either_scheme(cls, iris: Set[str], base_iri: str) -> bool:
+        for scheme, other in (("http://", "https://"), ("https://", "http://")):
+            if base_iri.startswith(scheme):
+                other_base = other + base_iri[len(scheme) :]
+                return cls._iri_matches_base(iris, [base_iri, other_base])
+        return cls._iri_matches_base(iris, base_iri)
 
     # =========================================================================
     # Test Catalog Methods

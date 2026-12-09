@@ -49,8 +49,8 @@ Each returns its exit code, runs without a virtual environment, and forces UTF-8
 - `class_page_generator.py` generates per-class documentation pages
 - `context_generator.py` generates `.context.jsonld` files from OWL + SHACL
 - `readme_updater.py` updates the README catalog table
-- `asam_imports.py` derives the ASAM OpenDRIVE/OpenSCENARIO vocabularies from the
-  standards submodule
+- `asam_imports.py` derives the ASAM OpenDRIVE, OpenLABEL and OpenSCENARIO vocabularies from
+  the standards submodule
 - `xsd_enum_extractor.py` / `xsd_shacl_sync.py` keep `sh:in` enumerations in step with
   their pinned XSD sources
 

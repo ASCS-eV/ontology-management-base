@@ -175,7 +175,7 @@ def test_base_ontology_filtering_normalizes_http_https(temp_dir):
     _write_imports_catalog(temp_dir, imports_catalog)
 
     resolver = RegistryResolver(temp_dir)
-    filtered = resolver.get_base_ontology_paths_for_iris({"https://schema.org/name"})
+    filtered = resolver.get_base_ontology_paths_for_iris({"http://schema.org/name"})
 
     assert filtered == ["imports/schema/schema.owl.ttl"]
 
@@ -265,10 +265,33 @@ def test_is_imported_namespace_matches_imports_catalog(temp_dir):
     # Matches via imports catalog
     assert resolver.is_imported_namespace("http://www.w3.org/2002/07/owl#Class")
     assert resolver.is_imported_namespace("https://schema.org/Person")
-    # http/https normalization
-    assert resolver.is_imported_namespace("https://schema.org/QuantitativeValue")
     # Not in imports catalog
     assert not resolver.is_imported_namespace("https://unknown.example.org/v1/Thing")
+
+
+def test_is_imported_namespace_other_scheme_returns_false(temp_dir):
+    registry = {"version": "1.0.0", "ontologies": {}}
+    _write_registry(temp_dir, registry)
+    _write_artifacts_catalog(
+        temp_dir,
+        """<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"></catalog>
+""",
+    )
+    _write_imports_catalog(
+        temp_dir,
+        """<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="http://www.w3.org/2002/07/owl" uri="owl/owl.owl.ttl"/>
+  <uri name="https://schema.org/" uri="schema/schema.owl.ttl"/>
+</catalog>
+""",
+    )
+
+    resolver = RegistryResolver(temp_dir)
+
+    assert not resolver.is_imported_namespace("https://www.w3.org/2002/07/owl#Class")
+    assert not resolver.is_imported_namespace("http://schema.org/Person")
 
 
 def test_register_artifact_directory_logs_invalid_context_warning(temp_dir, caplog):
