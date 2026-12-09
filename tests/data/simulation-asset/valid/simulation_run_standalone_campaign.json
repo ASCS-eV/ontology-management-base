@@ -1,0 +1,88 @@
+{
+   "@context": [
+      "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/",
+      {
+         "@vocab": null
+      }
+   ],
+   "@graph": [
+      {
+         "@id": "tag:example.org,2026:sim:campaign/nightly-2026-05-22",
+         "@type": "prov:Activity",
+         "identifier": "nightly-2026-05-22",
+         "title": "Nightly parameter variation campaign",
+         "description": "Batch execution of highway cut-in variants.",
+         "keyword": [
+            "nightly",
+            "closed-loop"
+         ],
+         "startedAtTime": "2026-05-22T00:00:00Z",
+         "endedAtTime": "2026-05-22T01:30:00Z"
+      },
+      {
+         "@id": "tag:example.org,2026:sim:run/cut_in_fog:2026-05-22T00:15:00Z",
+         "@type": "simulation-asset:SimulationRun",
+         "identifier": "cut_in_fog-2026-05-22T00:15:00Z",
+         "title": "Cut-in fog run #1",
+         "isPartOf": "tag:example.org,2026:sim:campaign/nightly-2026-05-22",
+         "wasInformedBy": [
+            "tag:example.org,2026:sim:build/ci-42"
+         ],
+         "used": [
+            "tag:example.org,2026:sim:asset/cut_in_fog@sha256:9c12b4f08e1a2345"
+         ],
+         "wasAssociatedWith": [
+            "tag:example.org,2026:sim:image/closed-loop-sim@sha256:aaaa1111bbbb2222"
+         ],
+         "startedAtTime": "2026-05-22T00:15:00Z",
+         "endedAtTime": "2026-05-22T00:16:12Z"
+      },
+      {
+         "@id": "tag:example.org,2026:sim:image/closed-loop-sim@sha256:aaaa1111bbbb2222",
+         "@type": "prov:SoftwareAgent",
+         "identifier": "registry.example.org/sim/closed-loop-sim@sha256:aaaa1111bbbb2222",
+         "name": "closed-loop-sim",
+         "description": "Container image bundling the simulator and system under test.",
+         "keyword": [
+            "highway",
+            "closed-loop"
+         ],
+         "created": "2026-05-21T23:00:00Z",
+         "softwareVersion": "20260521T230000",
+         "wasGeneratedBy": "tag:example.org,2026:sim:build/ci-42",
+         "wasDerivedFrom": [
+            "tag:example.org,2026:sim:commit/4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:sim:trace/cut_in_fog@sha256:daf1afdb1a88c8b9",
+         "@type": "dcat:Dataset",
+         "identifier": "cut_in_fog.mcap",
+         "title": "cut_in_fog.mcap",
+         "type": "simulation-asset:simulationTrace",
+         "wasGeneratedBy": "tag:example.org,2026:sim:run/cut_in_fog:2026-05-22T00:15:00Z",
+         "wasDerivedFrom": [
+            "tag:example.org,2026:sim:asset/cut_in_fog@sha256:9c12b4f08e1a2345"
+         ],
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;2vGv2xqIyLksLslbL-iZ2xP6eK1olRmS0QY91QLceGU",
+               "@type": "dcat:Distribution",
+               "byteSize": 21,
+               "mediaType": "https://www.iana.org/assignments/media-types/application/vnd.mcap",
+               "conformsTo": [
+                  "https://www.asam.net/standards/detail/osi/",
+                  "https://mcap.dev/spec"
+               ],
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "daf1afdb1a88c8b92c2ec95b2fe899db13fa78ad68951992d1063dd502dc7865"
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

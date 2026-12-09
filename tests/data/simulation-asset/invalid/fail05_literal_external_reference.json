@@ -1,0 +1,45 @@
+{
+   "@context": [
+      "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/",
+      {
+         "@vocab": null
+      }
+   ],
+   "@graph": [
+      {
+         "@id": "tag:example.org,2026:test-fail05_literal_external_reference/asset/cut_in_fog@sha256:9c12b4f08e1a2345",
+         "@type": "simulation-asset:SimulationAsset",
+         "identifier": "//scenarios/cut_in_fog:cut_in_fog",
+         "title": "Cut-in fog with non-IRI external reference",
+         "version": "sha256:9c12b4f08e1a2345",
+         "wasDerivedFrom": [
+            {
+               "@value": "not-an-iri"
+            }
+         ],
+         "hasPart": [
+            "tag:example.org,2026:test-fail05_literal_external_reference/scenarios:cut_in.xosc@sha256:0832aa3ce9dcc5c0"
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:test-fail05_literal_external_reference/scenarios:cut_in.xosc@sha256:0832aa3ce9dcc5c0",
+         "@type": "dcat:Dataset",
+         "identifier": "//scenarios:cut_in.xosc",
+         "title": "cut_in.xosc",
+         "type": "simulation-asset:scenarioDescription",
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;CDKqPOncxcA345PDY0XZZaBE4ixgerOV4pTqCaSfH_M",
+               "@type": "dcat:Distribution",
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "0832aa3ce9dcc5c037e393c36345d965a044e22c607ab395e294ea09a49f1ff3"
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

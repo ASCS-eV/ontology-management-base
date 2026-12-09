@@ -1,0 +1,162 @@
+{
+   "@context": [
+      "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/",
+      {
+         "@vocab": null
+      }
+   ],
+   "@graph": [
+      {
+         "@id": "tag:example.org,2026:sim:asset/cut_in_fog@sha256:9c12b4f08e1a2345",
+         "@type": "simulation-asset:SimulationAsset",
+         "identifier": "//scenarios/cut_in_fog:cut_in_fog",
+         "title": "Cut-in on a two-lane highway, fog",
+         "version": "sha256:9c12b4f08e1a2345",
+         "isVersionOf": "tag:example.org,2026:sim:asset/cut_in_fog",
+         "previousVersion": "tag:example.org,2026:sim:asset/cut_in_fog@sha256:1111222233334444",
+         "accessRights": "access-right:NON_PUBLIC",
+         "about": [
+            "tag:example.org,2026:sim:asset/cut_in_fog#scenario"
+         ],
+         "wasDerivedFrom": [
+            "tag:example.org,2026:sim:asset/cut_in@sha256:a23df4a012f9fe7b"
+         ],
+         "requires": [
+            "tag:example.org,2026:sim//maps:shared_highway@sha256:063b546122731ef1"
+         ],
+         "hasPart": [
+            "tag:example.org,2026:sim//scenarios/cut_in_fog:cut_in_fog.xosc@sha256:1f540ff186f26462",
+            "tag:example.org,2026:sim//configs:cut_in_sim_config@sha256:2222333344445555",
+            "tag:example.org,2026:sim//catalogs:vehicles@sha256:3333444455556666",
+            "tag:example.org,2026:sim//luts:camera_lut@sha256:4444555566667777",
+            "tag:example.org,2026:sim//previews:cut_in_fog_preview@sha256:5555666677778888"
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:sim//scenarios/cut_in_fog:cut_in_fog.xosc@sha256:1f540ff186f26462",
+         "@type": "dcat:Dataset",
+         "identifier": "//scenarios/cut_in_fog:cut_in_fog.xosc",
+         "title": "cut_in_fog.xosc",
+         "type": "simulation-asset:scenarioDescription",
+         "version": "sha256:1f540ff186f26462",
+         "isVersionOf": "tag:example.org,2026:sim//scenarios/cut_in_fog:cut_in_fog.xosc",
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;H1QP8YbyZGJaWfB-O43FBwOPWpT9Q2Fb4SgWIzlveuc",
+               "@type": "dcat:Distribution",
+               "byteSize": 41,
+               "mediaType": "https://www.iana.org/assignments/media-types/application/xml",
+               "conformsTo": [
+                  "https://www.asam.net/standards/detail/openscenario-xml/"
+               ],
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "1f540ff186f264625a59f07e3b8dc507038f5a94fd43615be1281623396f7ae7"
+                  }
+               ]
+            }
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:sim//configs:cut_in_sim_config@sha256:2222333344445555",
+         "@type": "dcat:Dataset",
+         "identifier": "//configs:cut_in_sim_config",
+         "title": "simulation_config_cut_in.json",
+         "type": "simulation-asset:simulatorConfiguration",
+         "version": "sha256:2222333344445555",
+         "isVersionOf": "tag:example.org,2026:sim//configs:cut_in_sim_config",
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;IiIzM0REVWZmZ2hoaWlqamtrbGxtbW5ub29wcHFyc3Q",
+               "@type": "dcat:Distribution",
+               "byteSize": 128,
+               "mediaType": "https://www.iana.org/assignments/media-types/application/json",
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "22223333444455556666777788889999aaaabbbbccccddddeeeeffff00001111"
+                  }
+               ]
+            }
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:sim//catalogs:vehicles@sha256:3333444455556666",
+         "@type": "dcat:Dataset",
+         "identifier": "//catalogs:vehicles",
+         "title": "VehicleCatalog.xosc",
+         "type": "simulation-asset:entityCatalog",
+         "version": "sha256:3333444455556666",
+         "isVersionOf": "tag:example.org,2026:sim//catalogs:vehicles",
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;MzMzRFVVVmZ2d3h4eXl6ent7fHx9fX5-f38BAgMEBQY",
+               "@type": "dcat:Distribution",
+               "byteSize": 256,
+               "mediaType": "https://www.iana.org/assignments/media-types/application/xml",
+               "conformsTo": [
+                  "https://www.asam.net/standards/detail/openscenario-xml/"
+               ],
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "3333444455556666777788889999aaaabbbbccccddddeeeeffff000011112222"
+                  }
+               ]
+            }
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:sim//luts:camera_lut@sha256:4444555566667777",
+         "@type": "dcat:Dataset",
+         "identifier": "//luts:camera_lut",
+         "title": "camera_lut.dds",
+         "type": "simulation-asset:simulatorResource",
+         "version": "sha256:4444555566667777",
+         "isVersionOf": "tag:example.org,2026:sim//luts:camera_lut",
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;REREVVVWZmZ3d3h4eXl6ent7fHx9fX5-f38BAgMEBQc",
+               "@type": "dcat:Distribution",
+               "byteSize": 1024,
+               "format": "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds",
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "444455556666777788889999aaaabbbbccccddddeeeeffff0000111122223333"
+                  }
+               ]
+            }
+         ]
+      },
+      {
+         "@id": "tag:example.org,2026:sim//previews:cut_in_fog_preview@sha256:5555666677778888",
+         "@type": "dcat:Dataset",
+         "identifier": "//previews:cut_in_fog_preview",
+         "title": "cut_in_fog_preview.png",
+         "type": "simulation-asset:previewMedia",
+         "version": "sha256:5555666677778888",
+         "isVersionOf": "tag:example.org,2026:sim//previews:cut_in_fog_preview",
+         "distribution": [
+            {
+               "@id": "ni:///sha-256;VVVVZmZ2d3h4eXl6ent7fHx9fX5-f38BAgMEBQYHCAk",
+               "@type": "dcat:Distribution",
+               "byteSize": 4096,
+               "mediaType": "https://www.iana.org/assignments/media-types/image/png",
+               "checksum": [
+                  {
+                     "@type": "spdx:Checksum",
+                     "algorithm": "spdx:checksumAlgorithm_sha256",
+                     "checksumValue": "55556666777788889999aaaabbbbccccddddeeeeffff00001111222233334444"
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}
