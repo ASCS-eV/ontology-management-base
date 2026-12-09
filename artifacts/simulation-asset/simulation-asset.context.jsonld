@@ -74,12 +74,24 @@
          "@type": "xsd:dateTime",
          "@id": "prov:endedAtTime"
       },
+      "format": {
+         "@type": "@id",
+         "@id": "dcterms:format"
+      },
+      "hasCurrentVersion": {
+         "@type": "@id",
+         "@id": "dcat:hasCurrentVersion"
+      },
       "hasPart": {
          "@type": "@id",
          "@id": "dcterms:hasPart"
       },
       "identifier": {
          "@id": "dcterms:identifier"
+      },
+      "isPartOf": {
+         "@type": "@id",
+         "@id": "dcterms:isPartOf"
       },
       "issued": {
          "@type": "xsd:dateTime",
@@ -102,6 +114,10 @@
       },
       "name": {
          "@id": "foaf:name"
+      },
+      "previousVersion": {
+         "@type": "@id",
+         "@id": "dcat:previousVersion"
       },
       "requires": {
          "@type": "@id",
@@ -139,6 +155,10 @@
       "wasGeneratedBy": {
          "@type": "@id",
          "@id": "prov:wasGeneratedBy"
+      },
+      "wasInformedBy": {
+         "@type": "@id",
+         "@id": "prov:wasInformedBy"
       },
       "Activity": {
          "@id": "prov:Activity"

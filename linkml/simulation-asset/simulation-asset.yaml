@@ -12,7 +12,7 @@
 #     relations, schema.org `about` for the link to a content description;
 #   * only two classes are minted, both specialisations: SimulationAsset
 #     (rdfs:subClassOf dcat:Dataset) and SimulationRun (rdfs:subClassOf
-#     prov:Activity), plus six SKOS concepts for the role a dataset plays in
+#     prov:Activity), plus nine SKOS concepts for the role a dataset plays in
 #     a simulation (ResourceType);
 #   * the schema only adds the constraints a simulation toolchain needs: every
 #     file is checksummed, every asset names its parts, a run names what it
@@ -114,6 +114,8 @@ classes:
       - created
       - version
       - isVersionOf
+      - previousVersion
+      - hasCurrentVersion
       - license
       - accessRights
       - distribution
@@ -125,6 +127,11 @@ classes:
     # Foreign properties keep their standard (wider) range; the profile
     # narrows them here, so the OWL asserts no rdfs:range on a DCMI, PROV or
     # SPDX property and RDFS inference cannot retype other data.
+    # Cross-document links (requires, wasDerivedFrom, wasGeneratedBy,
+    # isVersionOf, previousVersion, hasCurrentVersion, about) stay open IRI
+    # references (uriorcurie -> sh:nodeKind sh:IRI) so standalone assets and
+    # runs validate without embedding external documents; in-document
+    # containment (hasPart, Catalog.dataset) keeps range: Dataset (sh:class).
     slot_usage:
       identifier:
         required: true
@@ -133,10 +140,6 @@ classes:
       accessRights:
         range: AccessRight
       hasPart:
-        range: Dataset
-      requires:
-        range: Dataset
-      wasDerivedFrom:
         range: Dataset
 
   SimulationAsset:
@@ -166,6 +169,7 @@ classes:
       - accessURL
       - downloadURL
       - mediaType
+      - format
       - byteSize
       - conformsTo
       - checksum
@@ -192,17 +196,20 @@ classes:
     class_uri: prov:Activity
     description: >-
       Something that occurs over a period of time and acts upon or with
-      entities (W3C PROV-O), e.g. a build, a conversion or a simulation run.
+      entities (W3C PROV-O), e.g. a build, a conversion, a batch campaign or a
+      simulation run.
     slots:
       - identifier
       - title
+      - description
+      - keyword
+      - isPartOf
+      - wasInformedBy
       - used
       - wasAssociatedWith
       - startedAtTime
       - endedAtTime
     slot_usage:
-      used:
-        range: Dataset
       wasAssociatedWith:
         range: SoftwareAgent
 
@@ -223,10 +230,16 @@ classes:
     class_uri: prov:SoftwareAgent
     description: >-
       Running software that bears responsibility for an activity (W3C PROV-O),
-      e.g. a simulator or a converter in a given version.
+      e.g. a simulator, container image or converter in a given version.
     slots:
+      - identifier
       - name
+      - description
+      - keyword
+      - created
       - softwareVersion
+      - wasDerivedFrom
+      - wasGeneratedBy
     slot_usage:
       name:
         required: true
@@ -299,6 +312,19 @@ slots:
       section 7); the DCMI property carries the back link on its own.
     range: uriorcurie
 
+  previousVersion:
+    slot_uri: dcat:previousVersion
+    description: >-
+      The preceding version of this resource in a version chain (W3C DCAT 3
+      section 11).
+    range: uriorcurie
+
+  hasCurrentVersion:
+    slot_uri: dcat:hasCurrentVersion
+    description: >-
+      The current (latest) version in a version chain (W3C DCAT 3 section 11).
+    range: uriorcurie
+
   license:
     slot_uri: dcterms:license
     description: A legal document giving permission to use the resource, e.g. an SPDX license IRI.
@@ -355,9 +381,25 @@ slots:
 
   wasGeneratedBy:
     slot_uri: prov:wasGeneratedBy
-    description: The activity that produced the dataset, e.g. a simulation run.
-    range: Activity
-    inlined: false
+    description: >-
+      The activity that produced the resource, e.g. a simulation run, a
+      trace-to-scenario conversion or a CI container build.
+    range: uriorcurie
+
+  isPartOf:
+    slot_uri: dcterms:isPartOf
+    description: >-
+      A parent resource or batch campaign of which this activity is a part,
+      e.g. a parameter-variation campaign grouping many simulation runs.
+    range: uriorcurie
+
+  wasInformedBy:
+    slot_uri: prov:wasInformedBy
+    description: >-
+      An activity that preceded and informed this one (W3C PROV-O), e.g. a
+      build or scenario-extraction activity preceding a simulation run.
+    range: uriorcurie
+    multivalued: true
 
   accessURL:
     slot_uri: dcat:accessURL
@@ -372,9 +414,17 @@ slots:
   mediaType:
     slot_uri: dcat:mediaType
     description: >-
-      The media type of the file, as an IANA media-type IRI
-      (https://www.iana.org/assignments/media-types/<type>/<subtype>).
+      The media type of the file, as an IANA-registered media-type IRI
+      (https://www.iana.org/assignments/media-types/<type>/<subtype>). Use
+      only for IANA-registered media types (W3C DCAT 3 section 6.8).
     range: uri
+
+  format:
+    slot_uri: dcterms:format
+    description: >-
+      The file format of the distribution when no IANA media type is
+      registered (W3C DCAT 3 section 6.8), e.g. a format authority IRI.
+    range: uriorcurie
 
   byteSize:
     slot_uri: dcat:byteSize
@@ -481,6 +531,21 @@ enums:
         instantiates: [skos:Concept]
         title: Simulator resource
         description: A resource the simulator needs to execute the content, e.g. a sensor lookup table or a material definition.
+      simulatorConfiguration:
+        meaning: simulation-asset:simulatorConfiguration
+        instantiates: [skos:Concept]
+        title: Simulator configuration
+        description: A simulator or renderer configuration file paired with the scenario, e.g. world or weather settings.
+      entityCatalog:
+        meaning: simulation-asset:entityCatalog
+        instantiates: [skos:Concept]
+        title: Entity catalog
+        description: A reusable entity or object catalog referenced by a scenario, e.g. an OpenSCENARIO VehicleCatalog.
+      previewMedia:
+        meaning: simulation-asset:previewMedia
+        instantiates: [skos:Concept]
+        title: Preview media
+        description: Visual preview media depicting the scenario or trace, e.g. a thumbnail image or animated clip.
       simulationTrace:
         meaning: simulation-asset:simulationTrace
         instantiates: [skos:Concept]

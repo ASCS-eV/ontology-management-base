@@ -40,6 +40,10 @@ dcterms:description a owl:DatatypeProperty ;
 	rdfs:comment "A free-text account of the resource."@en ;
 	rdfs:label "description"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcterms:format a owl:ObjectProperty ;
+	rdfs:comment "The file format of the distribution when no IANA media type is registered (W3C DCAT 3 section 6.8), e.g. a format authority IRI."@en ;
+	rdfs:label "format"@en ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcterms:hasPart a owl:ObjectProperty ;
 	rdfs:comment "A dataset included in the described one, e.g. the scenario, road network and 3D models that make up a simulation asset."@en ;
 	rdfs:label "hasPart"@en ;
@@ -47,6 +51,10 @@ dcterms:hasPart a owl:ObjectProperty ;
 dcterms:identifier a owl:AnnotationProperty ;
 	rdfs:comment "Identifier of the resource in the system that manages it, e.g. a build target label. Stable across versions."@en ;
 	rdfs:label "identifier"@en ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcterms:isPartOf a owl:ObjectProperty ;
+	rdfs:comment "A parent resource or batch campaign of which this activity is a part, e.g. a parameter-variation campaign grouping many simulation runs."@en ;
+	rdfs:label "isPartOf"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcterms:isVersionOf a owl:ObjectProperty ;
 	rdfs:comment "The resource of which this one is a version: links a content-addressed edition to the stable, version-independent identity of the resource. DCAT 3's inverse dcat:isVersionOf may only be stated in addition to dcat:hasVersion on the logical resource, never in its place (DCAT 3 section 7); the DCMI property carries the back link on its own."@en ;
@@ -116,13 +124,13 @@ dcat:Catalog a owl:Class ;
 dcat:Dataset a owl:Class ;
 	rdfs:comment "A collection of data published or curated by a single agent (W3C DCAT 3). Every resource a simulation needs or produces is one: a scenario, a road network, a 3D model, an OSI trace."@en ;
 	rdfs:label "Dataset"@en ;
-	rdfs:subClassOf _:b1be2a04ea3aa , _:b2b163e8007ef , _:b42410b308753 , _:b49e8e50e2803 , _:b601125a3fc38 , _:b6c8dfcb2f04a , _:b7ea966e7ee66 , _:bb027510ce292 , _:bc6a599995029 , _:bc6ce5fce6835 , _:bea9332330244 , _:bf648d7e478cd ;
+	rdfs:subClassOf _:b1be2a04ea3aa , _:b2b163e8007ef , _:b2c987b61e3eb , _:b42410b308753 , _:b49e8e50e2803 , _:b601125a3fc38 , _:b6c8dfcb2f04a , _:b7ea966e7ee66 , _:b919370f04f26 , _:bb027510ce292 , _:bc6a599995029 , _:bea9332330244 ;
 	skos:exactMatch simulation-asset:Dataset ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcat:Distribution a owl:Class ;
 	rdfs:comment "A specific representation of a dataset (W3C DCAT 3), typically a file, identified by its checksum and reachable through an access or download URL."@en ;
 	rdfs:label "Distribution"@en ;
-	rdfs:subClassOf _:b0faed37663cc , _:b44be8e3a66d4 , _:b5bc91aa5615d , _:b86bc9c5b735c , _:b87b515d3c184 , _:bd0f0fcf49007 ;
+	rdfs:subClassOf _:b0faed37663cc , _:b44be8e3a66d4 , _:b4d9e4cc90b08 , _:b5bc91aa5615d , _:b86bc9c5b735c , _:b87b515d3c184 , _:bd0f0fcf49007 ;
 	skos:exactMatch simulation-asset:Distribution ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcat:accessURL a owl:ObjectProperty ;
@@ -148,28 +156,36 @@ dcat:downloadURL a owl:ObjectProperty ;
 	rdfs:comment "The URL of the downloadable file."@en ;
 	rdfs:label "downloadURL"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcat:hasCurrentVersion a owl:ObjectProperty ;
+	rdfs:comment "The current (latest) version in a version chain (W3C DCAT 3 section 11)."@en ;
+	rdfs:label "hasCurrentVersion"@en ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcat:keyword a owl:DatatypeProperty ;
 	rdfs:comment "A keyword or tag describing the resource."@en ;
 	rdfs:label "keyword"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcat:mediaType a owl:ObjectProperty ;
-	rdfs:comment "The media type of the file, as an IANA media-type IRI (https://www.iana.org/assignments/media-types/<type>/<subtype>)."@en ;
+	rdfs:comment "The media type of the file, as an IANA-registered media-type IRI (https://www.iana.org/assignments/media-types/<type>/<subtype>). Use only for IANA-registered media types (W3C DCAT 3 section 6.8)."@en ;
 	rdfs:label "mediaType"@en ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcat:previousVersion a owl:ObjectProperty ;
+	rdfs:comment "The preceding version of this resource in a version chain (W3C DCAT 3 section 11)."@en ;
+	rdfs:label "previousVersion"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 dcat:version a owl:DatatypeProperty ;
 	rdfs:comment "The version indicator of this edition of the resource, e.g. a content digest or a release number."@en ;
 	rdfs:label "version"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 prov:Activity a owl:Class ;
-	rdfs:comment "Something that occurs over a period of time and acts upon or with entities (W3C PROV-O), e.g. a build, a conversion or a simulation run."@en ;
+	rdfs:comment "Something that occurs over a period of time and acts upon or with entities (W3C PROV-O), e.g. a build, a conversion, a batch campaign or a simulation run."@en ;
 	rdfs:label "Activity"@en ;
-	rdfs:subClassOf _:b0c095ca0b5ef , _:b742325f3431b , _:b95eca8b978d5 , _:bf0a589a31cbc ;
+	rdfs:subClassOf _:b4ca8223dc357 , _:b742325f3431b , _:b95eca8b978d5 , _:ba6e2a8b55292 , _:bf0a589a31cbc ;
 	skos:exactMatch simulation-asset:Activity ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 prov:SoftwareAgent a owl:Class ;
-	rdfs:comment "Running software that bears responsibility for an activity (W3C PROV-O), e.g. a simulator or a converter in a given version."@en ;
+	rdfs:comment "Running software that bears responsibility for an activity (W3C PROV-O), e.g. a simulator, container image or converter in a given version."@en ;
 	rdfs:label "SoftwareAgent"@en ;
-	rdfs:subClassOf _:b26ebe52a6386 , _:b5ce3e466324d , _:bfab798043969 ;
+	rdfs:subClassOf _:b0cb7defa844a , _:b152bf239a263 , _:b26ebe52a6386 , _:b5ce3e466324d , _:bb0c5a0d35845 , _:bfab798043969 ;
 	skos:exactMatch simulation-asset:SoftwareAgent ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 prov:endedAtTime a owl:DatatypeProperty ;
@@ -195,9 +211,12 @@ prov:wasDerivedFrom a owl:ObjectProperty ;
 	rdfs:label "wasDerivedFrom"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 prov:wasGeneratedBy a owl:ObjectProperty ;
-	rdfs:comment "The activity that produced the dataset, e.g. a simulation run."@en ;
+	rdfs:comment "The activity that produced the resource, e.g. a simulation run, a trace-to-scenario conversion or a CI container build."@en ;
 	rdfs:label "wasGeneratedBy"@en ;
-	rdfs:range prov:Activity ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+prov:wasInformedBy a owl:ObjectProperty ;
+	rdfs:comment "An activity that preceded and informed this one (W3C PROV-O), e.g. a build or scenario-extraction activity preceding a simulation run."@en ;
+	rdfs:label "wasInformedBy"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
 foaf:name a owl:DatatypeProperty ;
 	rdfs:comment "The name of the agent."@en ;
@@ -229,7 +248,7 @@ simulation-asset:ResourceType a owl:Class ;
 	rdfs:label "ResourceType"@en ;
 	owl:oneOf _:bdc757b59c8ce ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> ;
-	linkml:permissible_values simulation-asset:objectModel , simulation-asset:roadNetwork , simulation-asset:scenarioDescription , simulation-asset:sceneryModel , simulation-asset:simulationTrace , simulation-asset:simulatorResource .
+	linkml:permissible_values simulation-asset:entityCatalog , simulation-asset:objectModel , simulation-asset:previewMedia , simulation-asset:roadNetwork , simulation-asset:scenarioDescription , simulation-asset:sceneryModel , simulation-asset:simulationTrace , simulation-asset:simulatorConfiguration , simulation-asset:simulatorResource .
 simulation-asset:SimulationAsset a owl:Class ;
 	rdfs:comment "A self-contained set of data that lets a simulator execute one simulation: a scenario together with the datasets it needs (road network, 3D models, simulator resources), listed as its parts. It is the unit a build system or data platform manages internally and the unit a marketplace offers externally. Its content is described by reference (about), not by subclassing."@en ;
 	rdfs:label "SimulationAsset"@en ;
@@ -242,10 +261,18 @@ simulation-asset:SimulationRun a owl:Class ;
 	rdfs:subClassOf prov:Activity , _:b30b9259f05f6 , _:b7f874e145ad4 ;
 	skos:exactMatch simulation-asset:SimulationRun ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+simulation-asset:entityCatalog dcterms:title "Entity catalog"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A reusable entity or object catalog referenced by a scenario, e.g. an OpenSCENARIO VehicleCatalog."@en ;
+	rdfs:label "entityCatalog"@en .
 simulation-asset:objectModel dcterms:title "Object model"@en ;
 	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
 	rdfs:comment "A 3D model of a road user or another movable object, e.g. in glTF."@en ;
 	rdfs:label "objectModel"@en .
+simulation-asset:previewMedia dcterms:title "Preview media"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "Visual preview media depicting the scenario or trace, e.g. a thumbnail image or animated clip."@en ;
+	rdfs:label "previewMedia"@en .
 simulation-asset:roadNetwork dcterms:title "Road network"@en ;
 	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
 	rdfs:comment "A road network or map, e.g. in ASAM OpenDRIVE or NDS."@en ;
@@ -262,6 +289,10 @@ simulation-asset:simulationTrace dcterms:title "Simulation trace"@en ;
 	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
 	rdfs:comment "A recording of a simulation run, e.g. an ASAM OSI trace."@en ;
 	rdfs:label "simulationTrace"@en .
+simulation-asset:simulatorConfiguration dcterms:title "Simulator configuration"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A simulator or renderer configuration file paired with the scenario, e.g. world or weather settings."@en ;
+	rdfs:label "simulatorConfiguration"@en .
 simulation-asset:simulatorResource dcterms:title "Simulator resource"@en ;
 	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
 	rdfs:comment "A resource the simulator needs to execute the content, e.g. a sensor lookup table or a material definition."@en ;
@@ -282,15 +313,22 @@ simulation-asset:simulatorResource dcterms:title "Simulator resource"@en ;
 	owl:imports ontologyheader_ontology:v1 ;
 	owl:versionInfo "v1"@en .
 linkml:permissible_values a owl:AnnotationProperty .
-_:b0c095ca0b5ef a owl:Restriction ;
-	owl:allValuesFrom dcat:Dataset ;
-	owl:onProperty prov:used .
+_:b0bd7361a4a52 rdf:first simulation-asset:entityCatalog ;
+	rdf:rest _:bd6c2ff7ce4a8 .
 _:b0ca788c990a4 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty spdx:checksumValue .
+_:b0cb7defa844a a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty prov:wasGeneratedBy .
+_:b0df3ee8eedc0 rdf:first simulation-asset:simulationTrace ;
+	rdf:rest rdf:nil .
 _:b0faed37663cc a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcat:downloadURL .
+_:b152bf239a263 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:description .
 _:b1be2a04ea3aa a owl:Restriction ;
 	owl:allValuesFrom simulation-asset:ResourceType ;
 	owl:onProperty dcterms:type .
@@ -303,6 +341,9 @@ _:b282edcc6d543 a owl:Restriction ;
 _:b2b163e8007ef a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcterms:type .
+_:b2c987b61e3eb a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:previousVersion .
 _:b30b9259f05f6 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty prov:wasAssociatedWith .
@@ -323,13 +364,17 @@ _:b44b2fa98ece7 rdf:first spdx:checksumAlgorithm_sha256 ;
 _:b44be8e3a66d4 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcat:accessURL .
-_:b4606b207ba77 rdf:first simulation-asset:simulationTrace ;
-	rdf:rest rdf:nil .
 _:b49e8e50e2803 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcat:version .
-_:b4e91e30a761a rdf:first simulation-asset:simulatorResource ;
-	rdf:rest _:b4606b207ba77 .
+_:b4aaf0d4454ba rdf:first simulation-asset:simulatorConfiguration ;
+	rdf:rest _:b0bd7361a4a52 .
+_:b4ca8223dc357 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:isPartOf .
+_:b4d9e4cc90b08 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:format .
 _:b5b57bb3d1bf4 rdf:first xsd:integer ;
 	rdf:rest _:b3503b503488b .
 _:b5bc91aa5615d a owl:Restriction ;
@@ -369,11 +414,17 @@ _:b86bc9c5b735c a owl:Restriction ;
 _:b87b515d3c184 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty spdx:checksum .
+_:b919370f04f26 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:hasCurrentVersion .
 _:b95eca8b978d5 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty prov:endedAtTime .
 _:b9defbbd1c862 rdf:first access-right:RESTRICTED ;
 	rdf:rest _:b867e62af7d75 .
+_:ba6e2a8b55292 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:description .
 _:bac4aafcad941 a rdfs:Datatype ;
 	owl:intersectionOf _:b37f0c79bc872 .
 _:baef5ed385214 rdf:first _:bed447026b00c_1 ;
@@ -381,6 +432,9 @@ _:baef5ed385214 rdf:first _:bed447026b00c_1 ;
 _:bb027510ce292 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcterms:accessRights .
+_:bb0c5a0d35845 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:created .
 _:bb3c6e3a1afaa a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty spdx:algorithm .
@@ -392,15 +446,14 @@ _:bba8989c478bd rdf:first simulation-asset:objectModel ;
 _:bc6a599995029 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcterms:created .
-_:bc6ce5fce6835 a owl:Restriction ;
-	owl:allValuesFrom dcat:Dataset ;
-	owl:onProperty dcterms:requires .
 _:bcf73163f2650 a owl:Restriction ;
 	owl:allValuesFrom simulation-asset:ChecksumAlgorithm ;
 	owl:onProperty spdx:algorithm .
 _:bd0f0fcf49007 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty dcat:mediaType .
+_:bd6c2ff7ce4a8 rdf:first simulation-asset:previewMedia ;
+	rdf:rest _:b0df3ee8eedc0 .
 _:bd7be434fdcc0 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty dcterms:hasPart .
@@ -425,10 +478,9 @@ _:bf0a589a31cbc a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty prov:startedAtTime .
 _:bf113a4451913 rdf:first simulation-asset:sceneryModel ;
-	rdf:rest _:b4e91e30a761a .
-_:bf648d7e478cd a owl:Restriction ;
-	owl:allValuesFrom dcat:Dataset ;
-	owl:onProperty prov:wasDerivedFrom .
+	rdf:rest _:bf3227060b941 .
+_:bf3227060b941 rdf:first simulation-asset:simulatorResource ;
+	rdf:rest _:b4aaf0d4454ba .
 _:bfab798043969 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty schema:softwareVersion .

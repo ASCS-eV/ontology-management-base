@@ -47,28 +47,38 @@ re-uses those standards instead:
 
 ## What the core contains
 
-The profile mints two specialisations, six SKOS concepts and three
+The profile mints two specialisations, nine SKOS concepts and three
 enumerations; every property and every other class *is* the standard term
 (`class_uri` / `slot_uri`):
 
 | Class | IRI | Adds |
 |---|---|---|
-| Dataset | `dcat:Dataset` | `dcterms:identifier` required |
+| Dataset | `dcat:Dataset` | `dcterms:identifier` required; optional DCAT 3 versioning (`dcat:previousVersion`, `dcat:hasCurrentVersion`) |
 | SimulationAsset | `simulation-asset:SimulationAsset` ⊑ `dcat:Dataset` | `dcterms:title` and at least one `dcterms:hasPart` required |
-| Distribution | `dcat:Distribution` | at least one `spdx:checksum` required |
+| Distribution | `dcat:Distribution` | at least one `spdx:checksum` required; `dcat:mediaType` (IANA only) and `dcterms:format` (non-IANA formats) |
 | Checksum | `spdx:Checksum` | algorithm SHA-256, SHA-384 or SHA-512; value as `xsd:hexBinary` |
 | Catalog | `dcat:Catalog` ⊑ `dcat:Dataset` | `dcterms:title` required |
-| Activity | `prov:Activity` | |
+| Activity | `prov:Activity` | campaign grouping (`dcterms:isPartOf`), activity chaining (`prov:wasInformedBy`), `dcterms:description`, `dcat:keyword` |
 | SimulationRun | `simulation-asset:SimulationRun` ⊑ `prov:Activity` | `prov:used` and `prov:wasAssociatedWith` a `prov:SoftwareAgent` required |
-| SoftwareAgent | `prov:SoftwareAgent` | `foaf:name` required, `schema:softwareVersion` |
+| SoftwareAgent | `prov:SoftwareAgent` | `foaf:name` required, `schema:softwareVersion`, optional `dcterms:identifier`, `dcterms:created`, `dcat:keyword`, `prov:wasDerivedFrom`, `prov:wasGeneratedBy` |
 
-The six `skos:Concept`s are the values of `dcterms:type`:
+The nine `skos:Concept`s are the values of `dcterms:type`:
 `scenarioDescription`, `roadNetwork`, `objectModel`, `sceneryModel`,
-`simulatorResource` and `simulationTrace`. Access rights and checksum
+`simulatorResource`, `simulatorConfiguration`, `entityCatalog`, `previewMedia`
+and `simulationTrace`. Access rights and checksum
 algorithms are not minted: they are the individuals of the EU access-right
 table and of SPDX. The enumerations `ResourceType`, `AccessRight` and
 `ChecksumAlgorithm` close these value sets (M12): each is an `owl:oneOf` class
 of the profile and an `sh:in` list in the shapes.
+
+### Formats: `dcat:mediaType` vs. `dcterms:format`
+
+Per W3C DCAT 3 §6.8, `dcat:mediaType` is used strictly for IANA-registered media
+types (such as `application/xml`, `model/gltf-binary`, `model/gltf+json`,
+`application/vnd.mcap`). Simulation bundles also contain formats without an IANA
+registration (such as DirectDraw Surface `.dds` lookup tables or proprietary map
+formats): describe those with `dcterms:format` and/or `dcterms:conformsTo` rather
+than minting unregistered IANA URIs.
 
 ### Parts, not distributions
 
@@ -98,20 +108,29 @@ identity, which changes whenever any byte of any part changes.
 
 | | IRI | Example |
 |---|---|---|
-| logical asset | `tag:` URI (RFC 4151) built from the build label | `tag:example.org,2026:sim//scenarios:cut_in` |
-| asset version | logical IRI + `@sha256:` + 16 hex characters | `…//scenarios:cut_in@sha256:a23df4a012f9fe7b` |
-| part version | as the asset version, from the file's SHA-256 | `…//maps:two_lane_highway@sha256:063b546122731ef1` |
+| logical asset | `tag:` URI (RFC 4151), decoupled from mutable build paths | `tag:example.org,2026:sim:asset/cut_in` |
+| asset version | logical IRI + `@sha256:` + 16 hex characters | `…:asset/cut_in@sha256:a23df4a012f9fe7b` |
+| part version | logical part IRI + `@sha256:` + 16 hex characters | `…//maps:two_lane_highway@sha256:063b546122731ef1` |
 | file | RFC 6920 `ni:` URI of the file's SHA-256 | `ni:///sha-256;BjtUYSJz…` |
 
+- **Decouple logical identity from repository layout.** Keep the current build
+  target label in `dcterms:identifier` and mint the logical IRI from a stable,
+  path-independent slug or UUID (e.g. `tag:example.org,2026:sim:asset/cut_in`).
+  Moving a scenario between directories or packages then updates
+  `dcterms:identifier` without breaking sidecar `schema:about` links or
+  historical trace references.
 - The asset version digest is the SHA-256 of a canonical JSON object holding
-  the asset label and the sorted `[identifier, version]` pairs of its parts.
-- `dcterms:identifier` holds the label, `dcat:version` the `sha256:` digest,
-  and `dcterms:isVersionOf` links the version to the logical IRI. DCAT 3
-  names `dcat:isVersionOf` as the inverse of `dcat:hasVersion`, but an
-  inverse "MUST NOT be used to replace" the property it inverts (DCAT 3
-  §7), and a version alone cannot state `dcat:hasVersion` on the logical
-  asset. A catalogue that describes the logical asset may add
-  `dcat:hasVersion` there.
+  the logical asset identity and the sorted part entries (role, mount path and
+  version).
+- `dcterms:identifier` holds the current build/storage locator, `dcat:version`
+  the `sha256:` digest, and `dcterms:isVersionOf` links the version to the
+  logical IRI. DCAT 3 names `dcat:isVersionOf` as the inverse of
+  `dcat:hasVersion`, but an inverse "MUST NOT be used to replace" the property
+  it inverts (DCAT 3 §7), and a version alone cannot state `dcat:hasVersion` on
+  the logical asset. A catalogue that holds multiple revisions may link versions
+  with `dcat:previousVersion` and `dcat:hasCurrentVersion` (DCAT 3 §11) or scope
+  search queries to the active `dcat:Catalog` revision so historical versions do
+  not produce duplicate search hits.
 - Naming files by content (`ni:`) makes identical files one node across
   assets. The SPDX checksum states the same digest in the form DCAT
   consumers read. The node therefore holds only what the bytes determine
@@ -153,11 +172,21 @@ flowchart LR
    asset. A search application loads the catalog together with the content
    descriptions. `SimulationAsset` is the asset class, and the open IRI
    reference `schema:about` joins an asset to its content description.
-4. **Simulate.** A `SimulationRun` (a `prov:Activity`) `prov:used` one asset
-   *version* and `prov:wasAssociatedWith` the simulator, a `prov:SoftwareAgent`
-   with its version. The resulting trace is a `dcat:Dataset` of type
-   `simulationTrace`, `prov:wasGeneratedBy` the run and
-   `prov:wasDerivedFrom` the asset version.
+4. **Simulate & convert.** A `SimulationRun` (a `prov:Activity`) `prov:used`
+   one asset *version* (referenced by IRI without re-embedding the asset) and
+   `prov:wasAssociatedWith` the simulator or container image, a
+   `prov:SoftwareAgent` carrying its `dcterms:identifier`, `dcterms:created`,
+   `schema:softwareVersion`, and optional build lineage (`prov:wasGeneratedBy`,
+   `prov:wasDerivedFrom`). Parameter-variation runs link to their batch
+   campaign `prov:Activity` with `dcterms:isPartOf`. Likewise, a scenario
+   extracted from a vehicle recording records its converter `prov:Activity` via
+   `prov:wasGeneratedBy` and source recording via `prov:wasDerivedFrom`. The
+   resulting trace is a `dcat:Dataset` of type `simulationTrace`,
+   `prov:wasGeneratedBy` the run and `prov:wasDerivedFrom` the asset version.
+   Platform-specific operational attributes (batch job IDs, CI triggers,
+   internal correlation IDs) belong in a thin downstream extension profile
+   subclassing `SimulationRun` or `SoftwareAgent`, keeping this core profile
+   vendor-neutral.
 5. **Trace file.** An OSI trace in MCAP (ASAM OSI trace file formats) gets a
    metadata record `de.asc-s.simulation-asset` next to `net.asam.osi.trace`,
    named in reverse-domain notation as the specification recommends. It holds
@@ -224,9 +253,14 @@ envited-x LinkML class is renamed and keeps its `class_uri` (M4).
   profile together with another profile of the same class gets the union of
   both profiles' constraints either way, because each shape targets the
   class.
-- `sh:class` on references (`dcterms:hasPart`, `prov:used`, …) needs the
-  referenced nodes typed in the same data graph. A catalog is therefore
-  validated as a whole, with every part it references.
+- `sh:class` is reserved for in-document containment (`dcterms:hasPart`,
+  `dcat:dataset`, `dcat:distribution`, `spdx:checksum`) and the associated
+  `prov:SoftwareAgent` (`prov:wasAssociatedWith`). Cross-document references
+  (`dcterms:requires`, `prov:wasDerivedFrom`, `prov:used`, `prov:wasGeneratedBy`,
+  `dcterms:isPartOf`, `prov:wasInformedBy`, `dcat:previousVersion`,
+  `dcat:hasCurrentVersion`, `dcterms:isVersionOf`, `schema:about`) are checked
+  as IRIs (`sh:nodeKind sh:IRI`) so standalone derived assets and simulation run
+  records validate without embedding external documents.
 - **Namespace.** Like every domain in this repository, the core is published
   under `https://w3id.org/ascs-ev/envited-x/`. The terms a reader meets are
   the standard ones (`dcat:`, `dcterms:`, `prov:`, `spdx:`); only the two
