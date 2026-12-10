@@ -398,3 +398,49 @@ def test_create_temporary_domain_logs_the_pairing(temp_dir, caplog):
         "case.json" in record.message and "case.expected" in record.message
         for record in caplog.records
     ), "the pairing must be visible in the log, not inferred by the reader"
+
+
+def test_register_artifact_directory_loads_all_shacl_files(temp_dir):
+    resolver = _minimal_resolver(temp_dir)
+    ext_artifacts = temp_dir / "external-artifacts"
+
+    multi = ext_artifacts / "multi"
+    multi.mkdir(parents=True)
+    (multi / "multi.owl.ttl").write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "<https://example.org/multi/v1> a owl:Ontology .\n"
+    )
+    (multi / "multi.shacl.ttl").write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+    )
+    (multi / "multi-vocabulary.shacl.ttl").write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+    )
+    (multi / "multi.context.jsonld").write_text(
+        '{"@context": {"@vocab": "https://example.org/multi/v1/"}}'
+    )
+
+    survey_like = ext_artifacts / "survey-like"
+    survey_like.mkdir(parents=True)
+    (survey_like / "survey-like.owl.ttl").write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "<https://example.org/survey-like/v1> a owl:Ontology .\n"
+    )
+    (survey_like / "survey-like-result.shacl.ttl").write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+    )
+    (survey_like / "survey-like-service.shacl.ttl").write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+    )
+
+    registered = resolver.register_artifact_directory(ext_artifacts)
+
+    assert sorted(registered) == ["multi", "survey-like"]
+    assert [Path(p).name for p in resolver.get_shacl_paths("multi")] == [
+        "multi-vocabulary.shacl.ttl",
+        "multi.shacl.ttl",
+    ]
+    assert [Path(p).name for p in resolver.get_shacl_paths("survey-like")] == [
+        "survey-like-result.shacl.ttl",
+        "survey-like-service.shacl.ttl",
+    ]

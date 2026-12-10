@@ -487,7 +487,9 @@ def generate_xml_catalog(
             is_single_shacl = len(shacl_paths) == 1
             for shacl_path in shacl_paths:
                 shacl_iri = extract_shacl_iri(shacl_path)
-                if not shacl_iri and is_single_shacl:
+                if not shacl_iri and (
+                    is_single_shacl or Path(shacl_path).name == f"{domain}.shacl.ttl"
+                ):
                     shacl_iri = build_shapes_iri(iri)
                 if not shacl_iri:
                     logger.warning(
@@ -567,7 +569,9 @@ def generate_imports_catalog(
             is_single_shacl = len(shacl_paths) == 1
             for shacl_path in shacl_paths:
                 shacl_iri = extract_shacl_iri(shacl_path)
-                if not shacl_iri and is_single_shacl:
+                if not shacl_iri and (
+                    is_single_shacl or Path(shacl_path).name == f"{domain}.shacl.ttl"
+                ):
                     shacl_iri = build_shapes_iri(iri)
                 if not shacl_iri:
                     logger.warning(
