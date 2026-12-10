@@ -618,7 +618,7 @@ class ShaclValidator:
         """
         from rdflib import RDF, RDFS
 
-        work = Graph(store=FAST_STORE)
+        work = Graph()
         work += data_graph
         for triple in self._referenced_individuals(work, closed_ontology):
             work.add(triple)
@@ -670,7 +670,7 @@ class ShaclValidator:
         ``fixture_cache`` is shared across calls so that a reference repeated
         in many documents is resolved once (see ``load_fixtures_for_iris``).
         """
-        data_graph = Graph(store=FAST_STORE)
+        data_graph = Graph()
         prefixes = {}
         for data_path in jsonld_files:
             document, document_prefixes = load_jsonld_files(
@@ -885,19 +885,16 @@ class ShaclValidator:
         if self.inference_mode == "rdfs":
             combined, inferred = apply_rdfs_inference(data_graph, ontology_graph)
             self._log(f"  Inferred {inferred} new triples")
-            if self.verbose:
-                # len() is a full scan on the Oxigraph store; only pay for it
-                # when the number is actually going to be shown.
-                self._log(f"  Total triples: {len(combined)}")
+            self._log(f"  Total triples: {len(combined)}")
             return combined, inferred
         elif self.inference_mode in ("owlrl", "both"):
             # Use pyshacl's built-in inference
-            combined = Graph(store=FAST_STORE)
+            combined = Graph()
             combined += data_graph
             return combined, 0
         else:
             # No inference
-            combined = Graph(store=FAST_STORE)
+            combined = Graph()
             combined += data_graph
             combined += ontology_graph
             return combined, 0
