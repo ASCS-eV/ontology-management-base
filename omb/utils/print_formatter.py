@@ -337,6 +337,31 @@ def _render_path(report_graph: Graph, path) -> str:
     return _TRUNCATED_NODE
 
 
+def _path_key(report_graph: Graph, path):
+    """Structural key for a SHACL path that preserves full IRIs without blank-node IDs."""
+    if not isinstance(path, BNode):
+        return path
+    if _is_sequence_path(report_graph, path):
+        return (
+            "seq",
+            tuple(_path_key(report_graph, s) for s in Collection(report_graph, path)),
+        )
+    alternatives = report_graph.value(path, _SH.alternativePath)
+    if alternatives is not None:
+        return (
+            "alt",
+            tuple(
+                _path_key(report_graph, s)
+                for s in Collection(report_graph, alternatives)
+            ),
+        )
+    for operator, _ in _UNARY_PATHS:
+        operand = report_graph.value(path, operator)
+        if operand is not None:
+            return (operator, _path_key(report_graph, operand))
+    return path
+
+
 def _violation_message(message) -> str:
     """A result message in the stable, compact form :attr:`Violation.message` holds.
 
@@ -399,12 +424,16 @@ def extract_violations(
     even though the nested result says Violation, and the reverse holds too.
 
     The same violation surfaces once per shape that reaches it: pySHACL validates a
-    nested shape that has a target on its own, as well as through each parent. Ends
-    of chains are de-duplicated on the RDF terms identifying the violation (focus
-    node, value, constraint component, source shape and message), so two distinct
-    blank nodes failing the same way remain two violations. Each is reported at its
-    longest path, the one rooted at the validated document; among equally long
-    paths the lowest-sorting violation wins.
+    nested shape that has a target on its own, as well as through each parent, and
+    merged bundles or class hierarchies can declare duplicate anonymous property
+    shapes. Ends of chains are de-duplicated on the leaf focus node (as an RDF term,
+    so two distinct blank nodes failing the same way remain two violations), leaf
+    property path (preserving full IRIs across blank-node path structures), value,
+    constraint component, named source shape (blank-node shapes normalize to ``""``),
+    severity, and normalized message (before display shortening). Each violation is
+    kept at its longest path, the one rooted at the validated document; on
+    equal-length paths a named root beats a blank-node root, and ties after that go
+    to the lowest-sorting violation.
 
     Args:
         report_graph: SHACL validation report graph.
@@ -429,21 +458,31 @@ def extract_violations(
         root_focus = report_graph.value(root, _SH.focusNode)
         file = file_of(root_focus) if file_of and root_focus is not None else ""
         for path, leaf in _iter_violation_leaves(report_graph, root, ()):
-            identity = tuple(
-                report_graph.value(leaf, predicate)
-                for predicate in (
-                    _SH.focusNode,
-                    _SH.value,
-                    _SH.sourceConstraintComponent,
-                    _SH.sourceShape,
-                    _SH.resultMessage,
-                )
+            leaf_focus = report_graph.value(leaf, _SH.focusNode)
+            leaf_path = _path_key(
+                report_graph, report_graph.value(leaf, _SH.resultPath)
             )
-            _, value, component, shape, message = identity
+            value = report_graph.value(leaf, _SH.value)
+            component = report_graph.value(leaf, _SH.sourceConstraintComponent)
+            shape = report_graph.value(leaf, _SH.sourceShape)
+            message = report_graph.value(leaf, _SH.resultMessage)
+
             component_name = "" if component is None else _local_name(component)
-            text = _violation_message(message)
+            source_shape = "" if isinstance(shape, BNode) else _term_text(shape)
+            cleaned_message = _clean(message).strip()
+            text = _shorten_node_renderings(cleaned_message)
+            identity = (
+                leaf_focus,
+                leaf_path,
+                value,
+                component,
+                source_shape,
+                severity,
+                cleaned_message,
+            )
             candidate = (
                 -len(path),
+                isinstance(root_focus, BNode),
                 Violation(
                     file=file,
                     path="/".join(path),
@@ -451,14 +490,14 @@ def extract_violations(
                     component=component_name,
                     focus_node=_term_text(root_focus),
                     value=_term_text(value),
-                    source_shape="" if isinstance(shape, BNode) else _term_text(shape),
+                    source_shape=source_shape,
                     severity=severity,
                 ),
             )
             if identity not in best or candidate < best[identity]:
                 best[identity] = candidate
 
-    return sorted(violation for _, violation in best.values())
+    return sorted(violation for _, _, violation in best.values())
 
 
 def format_artifact_coherence_result(
