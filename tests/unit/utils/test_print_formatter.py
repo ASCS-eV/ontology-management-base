@@ -7,7 +7,7 @@ import json
 from io import StringIO
 from pathlib import Path
 
-from rdflib import RDF, Graph, Literal, Namespace
+from rdflib import RDF, BNode, Graph, Literal, Namespace, URIRef
 
 from omb.core.result import Violation
 from omb.utils import print_formatter
@@ -424,3 +424,215 @@ def test_shorten_node_renderings_keeps_short_renderings():
 
 def test_extract_violations_empty_graph_returns_no_violations():
     assert print_formatter.extract_violations(Graph()) == []
+
+
+def test_extract_violations_deduplicates_duplicate_anonymous_property_shapes():
+    """Duplicate anonymous sh:property shapes (merged bundles or class hierarchy)
+    produce one violation per failing node/property/constraint."""
+    shapes = """
+ex:BundleAShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property [ sh:path ex:width ; sh:datatype xsd:integer ] .
+ex:BundleBShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property [ sh:path ex:width ; sh:datatype xsd:integer ] .
+"""
+    _, report = _report(shapes, 'ex:road a ex:Road ; ex:width "wide" .')
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [(v.focus_node, v.path, v.value, v.source_shape) for v in violations] == [
+        ("https://example.org/v1/road", "width", "wide", "")
+    ]
+
+
+def test_extract_violations_deduplicates_duplicate_anonymous_complex_path_shapes():
+    """Duplicate anonymous shapes with a complex BNode sh:path collapse to one violation."""
+    shapes = """
+ex:BundleAShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property [ sh:path ( ex:format ex:mimeType ) ; sh:minCount 1 ] .
+ex:BundleBShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property [ sh:path ( ex:format ex:mimeType ) ; sh:minCount 1 ] .
+"""
+    _, report = _report(shapes, "ex:road a ex:Road .")
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [(v.focus_node, v.path, v.component) for v in violations] == [
+        (
+            "https://example.org/v1/road",
+            "format/mimeType",
+            "MinCountConstraintComponent",
+        )
+    ]
+
+
+def test_extract_violations_collapses_standalone_bnode_shadow_across_anonymous_shapes():
+    """A nested blank node failing two anonymous sh:property copies (via parent sh:node
+    and via a standalone targetClass) keeps only the longer document-rooted path."""
+    shapes = (
+        LANE_SHAPES
+        + """
+ex:ImportedLaneShape a sh:NodeShape ; sh:targetClass ex:Lane ;
+    sh:property [ sh:path ex:width ; sh:datatype xsd:integer ] .
+"""
+    )
+    data = 'ex:road a ex:Road ; ex:lane [ a ex:Lane ; ex:width "wide" ] .'
+    _, report = _report(shapes, data)
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [(v.focus_node, v.path, v.value) for v in violations] == [
+        ("https://example.org/v1/road", "lane/width", "wide")
+    ]
+
+
+def test_extract_violations_keeps_distinct_missing_properties_on_same_blank_node():
+    """Two distinct missing properties with identical messages on the same blank node
+    stay two violations because the leaf resultPath differs."""
+    shapes = """
+ex:RoadShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property [ sh:path ex:lane ; sh:node ex:LaneShape ] .
+ex:LaneShape a sh:NodeShape ;
+    sh:property [ sh:path ex:width ; sh:minCount 1 ; sh:message "Required property missing" ] ;
+    sh:property [ sh:path ex:length ; sh:minCount 1 ; sh:message "Required property missing" ] .
+"""
+    data = 'ex:road a ex:Road ; ex:lane [ ex:id "l1" ] .'
+    _, report = _report(shapes, data)
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [(v.path, v.message, v.value) for v in violations] == [
+        ("lane/length", "Required property missing", ""),
+        ("lane/width", "Required property missing", ""),
+    ]
+
+
+def test_extract_violations_keeps_distinct_named_shapes_apart():
+    """Two distinct named URIRef shapes failing on the same node/property remain separate."""
+    shapes = """
+ex:RoadShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property ex:WidthShapeA , ex:WidthShapeB .
+ex:WidthShapeA a sh:PropertyShape ; sh:path ex:width ; sh:datatype xsd:integer .
+ex:WidthShapeB a sh:PropertyShape ; sh:path ex:width ; sh:datatype xsd:integer .
+"""
+    _, report = _report(shapes, 'ex:road a ex:Road ; ex:width "wide" .')
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [v.source_shape for v in violations] == [
+        "https://example.org/v1/WidthShapeA",
+        "https://example.org/v1/WidthShapeB",
+    ]
+
+
+def test_extract_violations_deduplicates_sh_in_message_order_variants():
+    """Hash-dependent sh:in value ordering in raw resultMessage collapses to one violation."""
+    SH = Namespace("http://www.w3.org/ns/shacl#")
+    EX = Namespace("https://example.org/v1/")
+    report = Graph()
+    focus = BNode()
+
+    for res_id, message in (
+        ("urn:res1", "Value Literal('bad') not in list ['ex:b', 'ex:c', 'ex:a']"),
+        ("urn:res2", "Value Literal('bad') not in list ['ex:c', 'ex:a', 'ex:b']"),
+    ):
+        res = URIRef(res_id)
+        report.add((res, RDF.type, SH.ValidationResult))
+        report.add((res, SH.focusNode, focus))
+        report.add((res, SH.resultPath, EX.kind))
+        report.add((res, SH.value, Literal("bad")))
+        report.add((res, SH.sourceConstraintComponent, SH.InConstraintComponent))
+        report.add((res, SH.sourceShape, BNode()))
+        report.add((res, SH.resultMessage, Literal(message)))
+
+    violations = print_formatter.extract_violations(report)
+
+    assert len(violations) == 1
+    assert violations[0].path == "kind"
+    assert (
+        violations[0].message
+        == "Value Literal('bad') not in list ['ex:a', 'ex:b', 'ex:c']"
+    )
+
+
+def test_extract_violations_prefers_named_root_over_blank_node_on_equal_path_length():
+    """When a named IRI root and a blank-node root reach the same leaf at equal depth,
+    the named root wins even though '[BNODE]' sorts before 'https://' in ASCII."""
+    data = 'ex:road a ex:Road ; ex:lane ex:l1 . [ a ex:Road ; ex:lane ex:l1 ] . ex:l1 ex:width "wide" .'
+    _, report = _report(LANE_SHAPES, data)
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [(v.focus_node, v.path, v.value) for v in violations] == [
+        ("https://example.org/v1/road", "lane/width", "wide")
+    ]
+
+
+def test_extract_violations_keeps_distinct_long_anonymous_constraints_apart():
+    """Display shortening to '[ ... ]' must not collapse distinct long anonymous shapes."""
+    shapes = """
+ex:TeamShape a sh:NodeShape ; sh:targetClass ex:Team ;
+    sh:property [
+        sh:path ex:member ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedValueShape [
+            sh:class ex:Driver ;
+            sh:property [ sh:path ex:driverLicenseNumberIdentifierField ; sh:minCount 1 ]
+        ]
+    ] ;
+    sh:property [
+        sh:path ex:member ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedValueShape [
+            sh:class ex:Vehicle ;
+            sh:property [ sh:path ex:vehicleRegistrationNumberIdentifierField ; sh:minCount 1 ]
+        ]
+    ] .
+"""
+    _, report = _report(shapes, "ex:team a ex:Team .")
+
+    violations = print_formatter.extract_violations(report)
+
+    assert len(violations) == 2
+    assert {v.path for v in violations} == {"member"}
+    assert {v.component for v in violations} == {"QualifiedMinCountConstraintComponent"}
+
+
+def test_extract_violations_keeps_complex_paths_with_different_namespaces_apart():
+    """Complex BNode paths sharing local names in different namespaces do not collide."""
+    shapes = """
+@prefix ex2: <https://other.example.org/v1/> .
+ex:RoadShape a sh:NodeShape ; sh:targetClass ex:Road ;
+    sh:property [ sh:path ( ex:format ex:mimeType ) ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path ( ex2:format ex2:mimeType ) ; sh:datatype xsd:integer ] .
+"""
+    data = """
+@prefix ex2: <https://other.example.org/v1/> .
+ex:road a ex:Road ;
+    ex:format [ ex:mimeType "bad" ] ;
+    ex2:format [ ex2:mimeType "bad" ] .
+"""
+    _, report = _report(shapes, data)
+
+    violations = print_formatter.extract_violations(report)
+
+    assert [(v.path, v.value) for v in violations] == [
+        ("format/mimeType", "bad"),
+        ("format/mimeType", "bad"),
+    ]
+
+
+def test_extract_violations_keeps_advisory_warning_and_info_apart():
+    """Warning and Info results from anonymous shapes do not overwrite each other."""
+    shapes = """
+ex:RoadShapeA a sh:NodeShape ; sh:targetClass ex:Road ; sh:severity sh:Warning ;
+    sh:property [ sh:path ex:width ; sh:datatype xsd:integer ; sh:severity sh:Warning ] .
+ex:RoadShapeB a sh:NodeShape ; sh:targetClass ex:Road ; sh:severity sh:Info ;
+    sh:property [ sh:path ex:width ; sh:datatype xsd:integer ; sh:severity sh:Info ] .
+"""
+    conforms, report = _report(
+        shapes, 'ex:road a ex:Road ; ex:width "wide" .', allow_warnings=True
+    )
+
+    assert conforms is True
+    advisory = print_formatter.extract_violations(report, advisory=True)
+    assert [v.severity for v in advisory] == ["Info", "Warning"]
