@@ -1,0 +1,55 @@
+{
+   "@context": [
+      "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/context",
+      {
+         "ex": "https://example.org/ontologies/v1#",
+         "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      }
+   ],
+   "@graph": [
+      {
+         "@id": "https://example.org/ontologies/v1#ToucanCrossing",
+         "@type": "rdfs:Class",
+         "rdfs:subClassOf": {
+            "@id": "openlabel:SpecialStructurePedestrianCrossing"
+         },
+         "rdfs:label": "Toucan Crossing",
+         "rdfs:comment": "A type of crossing designed for both pedestrians and cyclists",
+         "rdfs:seeAlso": "https://docs.example.org/ontologies/v1#ToucanCrossing"
+      },
+      {
+         "@id": "https://example.org/ontologies/v1#ScenarioStatus",
+         "@type": "rdfs:Class",
+         "rdfs:subClassOf": {
+            "@id": "rdfs:Class"
+         },
+         "rdfs:label": "Scenario Status",
+         "rdfs:comment": "Internal status code",
+         "rdfs:seeAlso": "https://docs.example.org/ontologies/v1#ScenarioStatus"
+      },
+      {
+         "@id": "did:web:test.openlabel.net:Scenario:extensions",
+         "@type": "Scenario",
+         "ex:projectReference": "PRJ-42",
+         "hasTag": [
+            {
+               "@type": "ex:ToucanCrossing"
+            },
+            {
+               "@type": "ex:ScenarioStatus"
+            },
+            {
+               "@type": "WeatherRain",
+               "weatherRainValue": [
+                  0.5
+               ],
+               "weatherRainRange": [
+                  {
+                     "minValue": 1
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

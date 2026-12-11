@@ -1,609 +1,943 @@
 {
-   "comments": {
-      "description": "Auto-generated JSON-LD context for compact instance syntax",
-      "generator": "context_generator.py",
-      "source_owl": "artifacts/openlabel/openlabel.owl.ttl",
-      "source_shacl": "artifacts/openlabel/openlabel.shacl.ttl",
-      "note": "Transitional artifact - will be replaced by LinkML-generated context"
-   },
    "@context": {
-      "@version": 1.1,
       "xsd": "http://www.w3.org/2001/XMLSchema#",
-      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-      "owl": "http://www.w3.org/2002/07/owl#",
-      "sh": "http://www.w3.org/ns/shacl#",
-      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "asam_openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
+      "linkml": "https://w3id.org/linkml/",
+      "openlabel": "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/",
       "schema": "https://schema.org/",
-      "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
-      "AdminTag": {
-         "@id": "openlabel:AdminTag",
-         "@type": "@id"
-      },
-      "Behaviour": {
-         "@id": "openlabel:Behaviour",
-         "@type": "@id"
-      },
-      "BehaviourCommunication": {
-         "@id": "openlabel:BehaviourCommunication",
-         "@type": "@vocab"
-      },
-      "ConnectivityCommunication": {
-         "@id": "openlabel:ConnectivityCommunication",
-         "@type": "@vocab"
-      },
-      "ConnectivityPositioning": {
-         "@id": "openlabel:ConnectivityPositioning",
-         "@type": "@vocab"
-      },
-      "DaySunElevation": {
-         "@id": "openlabel:DaySunElevation",
-         "@type": "xsd:boolean"
-      },
-      "DaySunPosition": {
-         "@id": "openlabel:DaySunPosition",
-         "@type": "@vocab"
-      },
-      "DrivableAreaEdge": {
-         "@id": "openlabel:DrivableAreaEdge",
-         "@type": "@vocab"
-      },
-      "DrivableAreaSurfaceCondition": {
-         "@id": "openlabel:DrivableAreaSurfaceCondition",
-         "@type": "@vocab"
-      },
-      "DrivableAreaSurfaceFeature": {
-         "@id": "openlabel:DrivableAreaSurfaceFeature",
-         "@type": "@vocab"
-      },
-      "DrivableAreaSurfaceType": {
-         "@id": "openlabel:DrivableAreaSurfaceType",
-         "@type": "@vocab"
-      },
-      "DrivableAreaType": {
-         "@id": "openlabel:DrivableAreaType",
-         "@type": "@vocab"
-      },
-      "EnvironmentParticulates": {
-         "@id": "openlabel:EnvironmentParticulates",
-         "@type": "@vocab"
-      },
-      "GeometryTransverse": {
-         "@id": "openlabel:GeometryTransverse",
-         "@type": "@vocab"
-      },
-      "HorizontalCurves": {
-         "@id": "openlabel:HorizontalCurves",
-         "@type": "xsd:boolean"
-      },
-      "HorizontalStraights": {
-         "@id": "openlabel:HorizontalStraights",
-         "@type": "xsd:boolean"
-      },
-      "IlluminationArtificial": {
-         "@id": "openlabel:IlluminationArtificial",
-         "@type": "@vocab"
-      },
-      "IlluminationCloudiness": {
-         "@id": "openlabel:IlluminationCloudiness",
-         "@type": "xsd:boolean"
-      },
-      "IlluminationLowLight": {
-         "@id": "openlabel:IlluminationLowLight",
-         "@type": "@vocab"
-      },
-      "JunctionIntersection": {
-         "@id": "openlabel:JunctionIntersection",
-         "@type": "@vocab"
-      },
-      "JunctionRoundabout": {
-         "@id": "openlabel:JunctionRoundabout",
-         "@type": "@vocab"
-      },
-      "LaneSpecificationDimensions": {
-         "@id": "openlabel:LaneSpecificationDimensions",
-         "@type": "xsd:boolean"
-      },
-      "LaneSpecificationLaneCount": {
-         "@id": "openlabel:LaneSpecificationLaneCount",
-         "@type": "xsd:boolean"
-      },
-      "LaneSpecificationMarking": {
-         "@id": "openlabel:LaneSpecificationMarking",
-         "@type": "xsd:boolean"
-      },
-      "LaneSpecificationTravelDirection": {
-         "@id": "openlabel:LaneSpecificationTravelDirection",
-         "@type": "@vocab"
-      },
-      "LaneSpecificationType": {
-         "@id": "openlabel:LaneSpecificationType",
-         "@type": "@vocab"
-      },
-      "LongitudinalDownSlope": {
-         "@id": "openlabel:LongitudinalDownSlope",
-         "@type": "xsd:boolean"
-      },
-      "LongitudinalLevelPlane": {
-         "@id": "openlabel:LongitudinalLevelPlane",
-         "@type": "xsd:boolean"
-      },
-      "LongitudinalUpSlope": {
-         "@id": "openlabel:LongitudinalUpSlope",
-         "@type": "xsd:boolean"
-      },
-      "MotionAccelerate": {
-         "@id": "openlabel:MotionAccelerate",
-         "@type": "xsd:boolean"
-      },
-      "MotionAway": {
-         "@id": "openlabel:MotionAway",
-         "@type": "xsd:boolean"
-      },
-      "MotionCross": {
-         "@id": "openlabel:MotionCross",
-         "@type": "xsd:boolean"
-      },
-      "MotionCutIn": {
-         "@id": "openlabel:MotionCutIn",
-         "@type": "xsd:boolean"
-      },
-      "MotionCutOut": {
-         "@id": "openlabel:MotionCutOut",
-         "@type": "xsd:boolean"
-      },
-      "MotionDecelerate": {
-         "@id": "openlabel:MotionDecelerate",
-         "@type": "xsd:boolean"
-      },
-      "MotionDrive": {
-         "@id": "openlabel:MotionDrive",
-         "@type": "xsd:boolean"
-      },
-      "MotionLaneChangeLeft": {
-         "@id": "openlabel:MotionLaneChangeLeft",
-         "@type": "xsd:boolean"
-      },
-      "MotionLaneChangeRight": {
-         "@id": "openlabel:MotionLaneChangeRight",
-         "@type": "xsd:boolean"
-      },
-      "MotionOvertake": {
-         "@id": "openlabel:MotionOvertake",
-         "@type": "xsd:boolean"
-      },
-      "MotionReverse": {
-         "@id": "openlabel:MotionReverse",
-         "@type": "xsd:boolean"
-      },
-      "MotionRun": {
-         "@id": "openlabel:MotionRun",
-         "@type": "xsd:boolean"
-      },
-      "MotionSlide": {
-         "@id": "openlabel:MotionSlide",
-         "@type": "xsd:boolean"
-      },
-      "MotionStop": {
-         "@id": "openlabel:MotionStop",
-         "@type": "xsd:boolean"
-      },
-      "MotionTowards": {
-         "@id": "openlabel:MotionTowards",
-         "@type": "xsd:boolean"
-      },
-      "MotionTurn": {
-         "@id": "openlabel:MotionTurn",
-         "@type": "xsd:boolean"
-      },
-      "MotionTurnLeft": {
-         "@id": "openlabel:MotionTurnLeft",
-         "@type": "xsd:boolean"
-      },
-      "MotionTurnRight": {
-         "@id": "openlabel:MotionTurnRight",
-         "@type": "xsd:boolean"
-      },
-      "MotionUTurn": {
-         "@id": "openlabel:MotionUTurn",
-         "@type": "xsd:boolean"
-      },
-      "MotionWalk": {
-         "@id": "openlabel:MotionWalk",
-         "@type": "xsd:boolean"
-      },
-      "Odd": {
-         "@id": "openlabel:Odd",
-         "@type": "@id"
-      },
-      "ParticulatesDust": {
-         "@id": "openlabel:ParticulatesDust",
-         "@type": "xsd:boolean"
-      },
-      "ParticulatesMarine": {
-         "@id": "openlabel:ParticulatesMarine",
-         "@type": "xsd:boolean"
-      },
-      "ParticulatesPollution": {
-         "@id": "openlabel:ParticulatesPollution",
-         "@type": "xsd:boolean"
-      },
-      "ParticulatesVolcanic": {
-         "@id": "openlabel:ParticulatesVolcanic",
-         "@type": "xsd:boolean"
-      },
-      "RainType": {
-         "@id": "openlabel:RainType",
-         "@type": "@vocab"
-      },
-      "RoadUser": {
-         "@id": "openlabel:RoadUser",
-         "@type": "@id"
-      },
-      "RoadUserAnimal": {
-         "@id": "openlabel:RoadUserAnimal",
-         "@type": "xsd:boolean"
-      },
-      "RoadUserHuman": {
-         "@id": "openlabel:RoadUserHuman",
-         "@type": "@vocab"
-      },
-      "RoadUserVehicle": {
-         "@id": "openlabel:RoadUserVehicle",
-         "@type": "@vocab"
-      },
-      "SceneryFixedStructure": {
-         "@id": "openlabel:SceneryFixedStructure",
-         "@type": "@vocab"
-      },
-      "ScenerySpecialStructure": {
-         "@id": "openlabel:ScenerySpecialStructure",
-         "@type": "@vocab"
-      },
-      "SceneryTemporaryStructure": {
-         "@id": "openlabel:SceneryTemporaryStructure",
-         "@type": "@vocab"
-      },
-      "SceneryZone": {
-         "@id": "openlabel:SceneryZone",
-         "@type": "@vocab"
-      },
-      "SignsInformation": {
-         "@id": "openlabel:SignsInformation",
-         "@type": "@vocab"
-      },
-      "SignsRegulatory": {
-         "@id": "openlabel:SignsRegulatory",
-         "@type": "@vocab"
-      },
-      "SignsWarning": {
-         "@id": "openlabel:SignsWarning",
-         "@type": "@vocab"
-      },
-      "SubjectVehicleSpeed": {
-         "@id": "openlabel:SubjectVehicleSpeed",
-         "@type": "xsd:boolean"
-      },
-      "TrafficAgentDensity": {
-         "@id": "openlabel:TrafficAgentDensity",
-         "@type": "xsd:boolean"
-      },
-      "TrafficFlowRate": {
-         "@id": "openlabel:TrafficFlowRate",
-         "@type": "xsd:boolean"
-      },
-      "TrafficSpecialVehicle": {
-         "@id": "openlabel:TrafficSpecialVehicle",
-         "@type": "xsd:boolean"
-      },
-      "TrafficVolume": {
-         "@id": "openlabel:TrafficVolume",
-         "@type": "xsd:boolean"
-      },
-      "WeatherRain": {
-         "@id": "openlabel:WeatherRain",
-         "@type": "xsd:boolean"
-      },
-      "WeatherSnow": {
-         "@id": "openlabel:WeatherSnow",
-         "@type": "xsd:boolean"
-      },
-      "WeatherWind": {
-         "@id": "openlabel:WeatherWind",
-         "@type": "xsd:boolean"
+      "sdo": "https://schema.org/",
+      "@vocab": "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/",
+      "daySunElevationRange": {
+         "@type": "@id",
+         "@id": "daySunElevationRange"
       },
       "daySunElevationValue": {
-         "@id": "openlabel:daySunElevationValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "daySunElevationValue"
+      },
+      "hasTag": {
+         "@type": "@id",
+         "@id": "hasTag"
+      },
+      "horizontalCurvesRange": {
+         "@type": "@id",
+         "@id": "horizontalCurvesRange"
       },
       "horizontalCurvesValue": {
-         "@id": "openlabel:horizontalCurvesValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "horizontalCurvesValue"
+      },
+      "illuminationCloudinessRange": {
+         "@type": "@id",
+         "@id": "illuminationCloudinessRange"
       },
       "illuminationCloudinessValue": {
-         "@id": "openlabel:illuminationCloudinessValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "illuminationCloudinessValue"
+      },
+      "laneSpecificationDimensionsRange": {
+         "@type": "@id",
+         "@id": "laneSpecificationDimensionsRange"
       },
       "laneSpecificationDimensionsValue": {
-         "@id": "openlabel:laneSpecificationDimensionsValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "laneSpecificationDimensionsValue"
+      },
+      "laneSpecificationLaneCountRange": {
+         "@type": "@id",
+         "@id": "laneSpecificationLaneCountRange"
       },
       "laneSpecificationLaneCountValue": {
-         "@id": "openlabel:laneSpecificationLaneCountValue",
-         "@type": "xsd:integer"
+         "@type": "xsd:positiveInteger",
+         "@id": "laneSpecificationLaneCountValue"
       },
       "licenseURI": {
-         "@id": "openlabel:licenseURI",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "licenseURI"
+      },
+      "longitudinalDownSlopeRange": {
+         "@type": "@id",
+         "@id": "longitudinalDownSlopeRange"
       },
       "longitudinalDownSlopeValue": {
-         "@id": "openlabel:longitudinalDownSlopeValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "longitudinalDownSlopeValue"
+      },
+      "longitudinalUpSlopeRange": {
+         "@type": "@id",
+         "@id": "longitudinalUpSlopeRange"
       },
       "longitudinalUpSlopeValue": {
-         "@id": "openlabel:longitudinalUpSlopeValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "longitudinalUpSlopeValue"
+      },
+      "maxValue": {
+         "@type": "xsd:decimal",
+         "@id": "maxValue"
+      },
+      "minValue": {
+         "@type": "xsd:decimal",
+         "@id": "minValue"
+      },
+      "motionAccelerateRange": {
+         "@type": "@id",
+         "@id": "motionAccelerateRange"
       },
       "motionAccelerateValue": {
-         "@id": "openlabel:motionAccelerateValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "motionAccelerateValue"
+      },
+      "motionDecelerateRange": {
+         "@type": "@id",
+         "@id": "motionDecelerateRange"
       },
       "motionDecelerateValue": {
-         "@id": "openlabel:motionDecelerateValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "motionDecelerateValue"
+      },
+      "motionDriveRange": {
+         "@type": "@id",
+         "@id": "motionDriveRange"
       },
       "motionDriveValue": {
-         "@id": "openlabel:motionDriveValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "motionDriveValue"
       },
       "ownerEmail": {
-         "@id": "openlabel:ownerEmail",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "ownerEmail"
       },
       "ownerName": {
-         "@id": "openlabel:ownerName",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "ownerName"
       },
       "ownerURL": {
-         "@id": "openlabel:ownerURL",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "ownerURL"
+      },
+      "particulatesWaterRange": {
+         "@type": "@id",
+         "@id": "particulatesWaterRange"
       },
       "particulatesWaterValue": {
-         "@id": "openlabel:particulatesWaterValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "particulatesWaterValue"
       },
       "scenarioCreatedDate": {
-         "@id": "openlabel:scenarioCreatedDate",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@type": "xsd:dateTime",
+         "@id": "scenarioCreatedDate"
       },
       "scenarioDefinition": {
-         "@id": "openlabel:scenarioDefinition",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioDefinition"
       },
       "scenarioDefinitionLanguageURI": {
-         "@id": "openlabel:scenarioDefinitionLanguageURI",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioDefinitionLanguageURI"
       },
       "scenarioDescription": {
-         "@id": "openlabel:scenarioDescription",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioDescription"
       },
       "scenarioName": {
-         "@id": "openlabel:scenarioName",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioName"
       },
       "scenarioParentReference": {
-         "@id": "openlabel:scenarioParentReference",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioParentReference"
       },
       "scenarioUniqueReference": {
-         "@id": "openlabel:scenarioUniqueReference",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioUniqueReference"
       },
       "scenarioVersion": {
-         "@id": "openlabel:scenarioVersion",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioVersion"
       },
       "scenarioVisualisationURL": {
-         "@id": "openlabel:scenarioVisualisationURL",
-         "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+         "@id": "scenarioVisualisationURL"
+      },
+      "subjectVehicleSpeedRange": {
+         "@type": "@id",
+         "@id": "subjectVehicleSpeedRange"
       },
       "subjectVehicleSpeedValue": {
-         "@id": "openlabel:subjectVehicleSpeedValue",
-         "@type": "xsd:integer"
+         "@type": "xsd:nonNegativeInteger",
+         "@id": "subjectVehicleSpeedValue"
+      },
+      "trafficAgentDensityRange": {
+         "@type": "@id",
+         "@id": "trafficAgentDensityRange"
       },
       "trafficAgentDensityValue": {
-         "@id": "openlabel:trafficAgentDensityValue",
-         "@type": "xsd:integer"
+         "@type": "xsd:nonNegativeInteger",
+         "@id": "trafficAgentDensityValue"
+      },
+      "trafficAgentTypeValue": {
+         "@type": "@id",
+         "@id": "trafficAgentTypeValue"
+      },
+      "trafficFlowRateRange": {
+         "@type": "@id",
+         "@id": "trafficFlowRateRange"
       },
       "trafficFlowRateValue": {
-         "@id": "openlabel:trafficFlowRateValue",
-         "@type": "xsd:integer"
+         "@type": "xsd:nonNegativeInteger",
+         "@id": "trafficFlowRateValue"
+      },
+      "trafficVolumeRange": {
+         "@type": "@id",
+         "@id": "trafficVolumeRange"
       },
       "trafficVolumeValue": {
-         "@id": "openlabel:trafficVolumeValue",
-         "@type": "xsd:integer"
+         "@type": "xsd:nonNegativeInteger",
+         "@id": "trafficVolumeValue"
+      },
+      "weatherRainRange": {
+         "@type": "@id",
+         "@id": "weatherRainRange"
       },
       "weatherRainValue": {
-         "@id": "openlabel:weatherRainValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "weatherRainValue"
+      },
+      "weatherSnowRange": {
+         "@type": "@id",
+         "@id": "weatherSnowRange"
       },
       "weatherSnowValue": {
-         "@id": "openlabel:weatherSnowValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "weatherSnowValue"
+      },
+      "weatherWindRange": {
+         "@type": "@id",
+         "@id": "weatherWindRange"
       },
       "weatherWindValue": {
-         "@id": "openlabel:weatherWindValue",
-         "@type": "xsd:decimal"
+         "@type": "xsd:decimal",
+         "@id": "weatherWindValue"
       },
-      "ArtificialStreetLighting": "openlabel:ArtificialStreetLighting",
-      "ArtificialVehicleLighting": "openlabel:ArtificialVehicleLighting",
-      "BehaviourMotion": "openlabel:BehaviourMotion",
-      "CommunicationHeadlightFlash": "openlabel:CommunicationHeadlightFlash",
-      "CommunicationHorn": "openlabel:CommunicationHorn",
-      "CommunicationSignalEmergency": "openlabel:CommunicationSignalEmergency",
-      "CommunicationSignalHazard": "openlabel:CommunicationSignalHazard",
-      "CommunicationSignalLeft": "openlabel:CommunicationSignalLeft",
-      "CommunicationSignalRight": "openlabel:CommunicationSignalRight",
-      "CommunicationSignalSlowing": "openlabel:CommunicationSignalSlowing",
-      "CommunicationV2i": "openlabel:CommunicationV2i",
-      "CommunicationV2v": "openlabel:CommunicationV2v",
-      "CommunicationWave": "openlabel:CommunicationWave",
-      "DrivableAreaGeometry": "openlabel:DrivableAreaGeometry",
-      "DrivableAreaLaneSpecification": "openlabel:DrivableAreaLaneSpecification",
-      "DrivableAreaSigns": "openlabel:DrivableAreaSigns",
-      "DrivableAreaSurface": "openlabel:DrivableAreaSurface",
-      "DynamicElementsSubjectVehicle": "openlabel:DynamicElementsSubjectVehicle",
-      "DynamicElementsTraffic": "openlabel:DynamicElementsTraffic",
-      "EdgeLineMarkers": "openlabel:EdgeLineMarkers",
-      "EdgeNone": "openlabel:EdgeNone",
-      "EdgeShoulderGrass": "openlabel:EdgeShoulderGrass",
-      "EdgeShoulderPavedOrGravel": "openlabel:EdgeShoulderPavedOrGravel",
-      "EdgeSolidBarriers": "openlabel:EdgeSolidBarriers",
-      "EdgeTemporaryLineMarkers": "openlabel:EdgeTemporaryLineMarkers",
-      "EnvironmentConnectivity": "openlabel:EnvironmentConnectivity",
-      "EnvironmentIllumination": "openlabel:EnvironmentIllumination",
-      "EnvironmentWeather": "openlabel:EnvironmentWeather",
-      "FixedStructureBuilding": "openlabel:FixedStructureBuilding",
-      "FixedStructureStreetFurniture": "openlabel:FixedStructureStreetFurniture",
-      "FixedStructureStreetlight": "openlabel:FixedStructureStreetlight",
-      "FixedStructureVegetation": "openlabel:FixedStructureVegetation",
-      "GeometryHorizontal": "openlabel:GeometryHorizontal",
-      "GeometryLongitudinal": "openlabel:GeometryLongitudinal",
-      "HumanAnimalRider": "openlabel:HumanAnimalRider",
-      "HumanCyclist": "openlabel:HumanCyclist",
-      "HumanDriver": "openlabel:HumanDriver",
-      "HumanMotorcyclist": "openlabel:HumanMotorcyclist",
-      "HumanPassenger": "openlabel:HumanPassenger",
-      "HumanPedestrian": "openlabel:HumanPedestrian",
-      "HumanWheelchairUser": "openlabel:HumanWheelchairUser",
-      "IlluminationDay": "openlabel:IlluminationDay",
-      "InformationSignsUniform": "openlabel:InformationSignsUniform",
-      "InformationSignsUniformFullTime": "openlabel:InformationSignsUniformFullTime",
-      "InformationSignsUniformTemporary": "openlabel:InformationSignsUniformTemporary",
-      "InformationSignsVariable": "openlabel:InformationSignsVariable",
-      "InformationSignsVariableFullTime": "openlabel:InformationSignsVariableFullTime",
-      "InformationSignsVariableTemporary": "openlabel:InformationSignsVariableTemporary",
-      "IntersectionCrossroad": "openlabel:IntersectionCrossroad",
-      "IntersectionGradeSeperated": "openlabel:IntersectionGradeSeperated",
-      "IntersectionStaggered": "openlabel:IntersectionStaggered",
-      "IntersectionTJunction": "openlabel:IntersectionTJunction",
-      "IntersectionYJunction": "openlabel:IntersectionYJunction",
-      "LaneTypeBus": "openlabel:LaneTypeBus",
-      "LaneTypeCycle": "openlabel:LaneTypeCycle",
-      "LaneTypeEmergency": "openlabel:LaneTypeEmergency",
-      "LaneTypeSpecial": "openlabel:LaneTypeSpecial",
-      "LaneTypeTraffic": "openlabel:LaneTypeTraffic",
-      "LaneTypeTram": "openlabel:LaneTypeTram",
-      "LowLightAmbient": "openlabel:LowLightAmbient",
-      "LowLightNight": "openlabel:LowLightNight",
-      "MotorwayManaged": "openlabel:MotorwayManaged",
-      "MotorwayUnmanaged": "openlabel:MotorwayUnmanaged",
-      "OddDynamicElements": "openlabel:OddDynamicElements",
-      "OddEnvironment": "openlabel:OddEnvironment",
-      "OddScenery": "openlabel:OddScenery",
-      "ParticulatesWater": "openlabel:ParticulatesWater",
-      "PositioningGalileo": "openlabel:PositioningGalileo",
-      "PositioningGlonass": "openlabel:PositioningGlonass",
-      "PositioningGps": "openlabel:PositioningGps",
-      "RainTypeConvective": "openlabel:RainTypeConvective",
-      "RainTypeDynamic": "openlabel:RainTypeDynamic",
-      "RainTypeOrographic": "openlabel:RainTypeOrographic",
-      "RegulatorySignsUniform": "openlabel:RegulatorySignsUniform",
-      "RegulatorySignsUniformFullTime": "openlabel:RegulatorySignsUniformFullTime",
-      "RegulatorySignsUniformTemporary": "openlabel:RegulatorySignsUniformTemporary",
-      "RegulatorySignsVariable": "openlabel:RegulatorySignsVariable",
-      "RegulatorySignsVariableFullTime": "openlabel:RegulatorySignsVariableFullTime",
-      "RegulatorySignsVariableTemporary": "openlabel:RegulatorySignsVariableTemporary",
-      "RoadTypeDistributor": "openlabel:RoadTypeDistributor",
-      "RoadTypeMinor": "openlabel:RoadTypeMinor",
-      "RoadTypeMotorway": "openlabel:RoadTypeMotorway",
-      "RoadTypeParking": "openlabel:RoadTypeParking",
-      "RoadTypeRadial": "openlabel:RoadTypeRadial",
-      "RoadTypeShared": "openlabel:RoadTypeShared",
-      "RoadTypeSlip": "openlabel:RoadTypeSlip",
-      "RoundaboutCompact": "openlabel:RoundaboutCompact",
-      "RoundaboutCompactNosignal": "openlabel:RoundaboutCompactNosignal",
-      "RoundaboutCompactSignal": "openlabel:RoundaboutCompactSignal",
-      "RoundaboutDouble": "openlabel:RoundaboutDouble",
-      "RoundaboutDoubleNosignal": "openlabel:RoundaboutDoubleNosignal",
-      "RoundaboutDoubleSignal": "openlabel:RoundaboutDoubleSignal",
-      "RoundaboutLarge": "openlabel:RoundaboutLarge",
-      "RoundaboutLargeNosignal": "openlabel:RoundaboutLargeNosignal",
-      "RoundaboutLargeSignal": "openlabel:RoundaboutLargeSignal",
-      "RoundaboutMini": "openlabel:RoundaboutMini",
-      "RoundaboutMiniNosignal": "openlabel:RoundaboutMiniNosignal",
-      "RoundaboutMiniSignal": "openlabel:RoundaboutMiniSignal",
-      "RoundaboutNormal": "openlabel:RoundaboutNormal",
-      "RoundaboutNormalNosignal": "openlabel:RoundaboutNormalNosignal",
-      "RoundaboutNormalSignal": "openlabel:RoundaboutNormalSignal",
-      "Scenario": "openlabel:Scenario",
-      "SceneryDrivableArea": "openlabel:SceneryDrivableArea",
-      "SceneryJunction": "openlabel:SceneryJunction",
-      "SpecialStructureAutoAccess": "openlabel:SpecialStructureAutoAccess",
-      "SpecialStructureBridge": "openlabel:SpecialStructureBridge",
-      "SpecialStructurePedestrianCrossing": "openlabel:SpecialStructurePedestrianCrossing",
-      "SpecialStructureRailCrossing": "openlabel:SpecialStructureRailCrossing",
-      "SpecialStructureTollPlaza": "openlabel:SpecialStructureTollPlaza",
-      "SpecialStructureTunnel": "openlabel:SpecialStructureTunnel",
-      "SunPositionBehind": "openlabel:SunPositionBehind",
-      "SunPositionFront": "openlabel:SunPositionFront",
-      "SunPositionLeft": "openlabel:SunPositionLeft",
-      "SunPositionRight": "openlabel:SunPositionRight",
-      "SurfaceConditionContamination": "openlabel:SurfaceConditionContamination",
-      "SurfaceConditionFlooded": "openlabel:SurfaceConditionFlooded",
-      "SurfaceConditionIcy": "openlabel:SurfaceConditionIcy",
-      "SurfaceConditionMirage": "openlabel:SurfaceConditionMirage",
-      "SurfaceConditionSnow": "openlabel:SurfaceConditionSnow",
-      "SurfaceConditionStandingWater": "openlabel:SurfaceConditionStandingWater",
-      "SurfaceConditionWet": "openlabel:SurfaceConditionWet",
-      "SurfaceFeatureCrack": "openlabel:SurfaceFeatureCrack",
-      "SurfaceFeaturePothole": "openlabel:SurfaceFeaturePothole",
-      "SurfaceFeatureRut": "openlabel:SurfaceFeatureRut",
-      "SurfaceFeatureSwell": "openlabel:SurfaceFeatureSwell",
-      "SurfaceTypeLoose": "openlabel:SurfaceTypeLoose",
-      "SurfaceTypeSegmented": "openlabel:SurfaceTypeSegmented",
-      "SurfaceTypeUniform": "openlabel:SurfaceTypeUniform",
-      "Tag": "openlabel:Tag",
-      "TemporaryStructureConstructionDetour": "openlabel:TemporaryStructureConstructionDetour",
-      "TemporaryStructureRefuseCollection": "openlabel:TemporaryStructureRefuseCollection",
-      "TemporaryStructureRoadSignage": "openlabel:TemporaryStructureRoadSignage",
-      "TemporaryStructureRoadWorks": "openlabel:TemporaryStructureRoadWorks",
-      "TrafficAgentType": "openlabel:TrafficAgentType",
-      "TransverseBarriers": "openlabel:TransverseBarriers",
-      "TransverseDivided": "openlabel:TransverseDivided",
-      "TransverseLanesTogether": "openlabel:TransverseLanesTogether",
-      "TransversePavements": "openlabel:TransversePavements",
-      "TransverseUndivided": "openlabel:TransverseUndivided",
-      "TravelDirectionLeft": "openlabel:TravelDirectionLeft",
-      "TravelDirectionRight": "openlabel:TravelDirectionRight",
-      "V2iCellular": "openlabel:V2iCellular",
-      "V2iSatellite": "openlabel:V2iSatellite",
-      "V2iWifi": "openlabel:V2iWifi",
-      "V2vCellular": "openlabel:V2vCellular",
-      "V2vSatellite": "openlabel:V2vSatellite",
-      "V2vWifi": "openlabel:V2vWifi",
-      "VehicleAgricultural": "openlabel:VehicleAgricultural",
-      "VehicleBus": "openlabel:VehicleBus",
-      "VehicleCar": "openlabel:VehicleCar",
-      "VehicleConstruction": "openlabel:VehicleConstruction",
-      "VehicleCycle": "openlabel:VehicleCycle",
-      "VehicleEmergency": "openlabel:VehicleEmergency",
-      "VehicleMotorcycle": "openlabel:VehicleMotorcycle",
-      "VehicleTrailer": "openlabel:VehicleTrailer",
-      "VehicleTruck": "openlabel:VehicleTruck",
-      "VehicleVan": "openlabel:VehicleVan",
-      "VehicleWheelchair": "openlabel:VehicleWheelchair",
-      "WarningSignsUniform": "openlabel:WarningSignsUniform",
-      "WarningSignsUniformFullTime": "openlabel:WarningSignsUniformFullTime",
-      "WarningSignsUniformTemporary": "openlabel:WarningSignsUniformTemporary",
-      "WarningSignsVariable": "openlabel:WarningSignsVariable",
-      "WarningSignsVariableFullTime": "openlabel:WarningSignsVariableFullTime",
-      "WarningSignsVariableTemporary": "openlabel:WarningSignsVariableTemporary",
-      "ZoneGeoFenced": "openlabel:ZoneGeoFenced",
-      "ZoneInterference": "openlabel:ZoneInterference",
-      "ZoneRegion": "openlabel:ZoneRegion",
-      "ZoneSchool": "openlabel:ZoneSchool",
-      "ZoneTrafficManagement": "openlabel:ZoneTrafficManagement"
+      "AdminTag": {
+         "@id": "AdminTag"
+      },
+      "ArtificialStreetLighting": {
+         "@id": "ArtificialStreetLighting"
+      },
+      "ArtificialVehicleLighting": {
+         "@id": "ArtificialVehicleLighting"
+      },
+      "Behaviour": {
+         "@id": "Behaviour"
+      },
+      "BehaviourCommunication": {
+         "@id": "BehaviourCommunication"
+      },
+      "BehaviourMotion": {
+         "@id": "BehaviourMotion"
+      },
+      "CommunicationHeadlightFlash": {
+         "@id": "CommunicationHeadlightFlash"
+      },
+      "CommunicationHorn": {
+         "@id": "CommunicationHorn"
+      },
+      "CommunicationSignalEmergency": {
+         "@id": "CommunicationSignalEmergency"
+      },
+      "CommunicationSignalHazard": {
+         "@id": "CommunicationSignalHazard"
+      },
+      "CommunicationSignalLeft": {
+         "@id": "CommunicationSignalLeft"
+      },
+      "CommunicationSignalRight": {
+         "@id": "CommunicationSignalRight"
+      },
+      "CommunicationSignalSlowing": {
+         "@id": "CommunicationSignalSlowing"
+      },
+      "CommunicationV2i": {
+         "@id": "CommunicationV2i"
+      },
+      "CommunicationV2v": {
+         "@id": "CommunicationV2v"
+      },
+      "CommunicationWave": {
+         "@id": "CommunicationWave"
+      },
+      "ConnectivityCommunication": {
+         "@id": "ConnectivityCommunication"
+      },
+      "ConnectivityPositioning": {
+         "@id": "ConnectivityPositioning"
+      },
+      "DaySunElevation": {
+         "@id": "DaySunElevation"
+      },
+      "DaySunPosition": {
+         "@id": "DaySunPosition"
+      },
+      "DrivableAreaEdge": {
+         "@id": "DrivableAreaEdge"
+      },
+      "DrivableAreaGeometry": {
+         "@id": "DrivableAreaGeometry"
+      },
+      "DrivableAreaLaneSpecification": {
+         "@id": "DrivableAreaLaneSpecification"
+      },
+      "DrivableAreaSigns": {
+         "@id": "DrivableAreaSigns"
+      },
+      "DrivableAreaSurface": {
+         "@id": "DrivableAreaSurface"
+      },
+      "DrivableAreaSurfaceCondition": {
+         "@id": "DrivableAreaSurfaceCondition"
+      },
+      "DrivableAreaSurfaceFeature": {
+         "@id": "DrivableAreaSurfaceFeature"
+      },
+      "DrivableAreaSurfaceType": {
+         "@id": "DrivableAreaSurfaceType"
+      },
+      "DrivableAreaType": {
+         "@id": "DrivableAreaType"
+      },
+      "DynamicElementsSubjectVehicle": {
+         "@id": "DynamicElementsSubjectVehicle"
+      },
+      "DynamicElementsTraffic": {
+         "@id": "DynamicElementsTraffic"
+      },
+      "EdgeLineMarkers": {
+         "@id": "EdgeLineMarkers"
+      },
+      "EdgeNone": {
+         "@id": "EdgeNone"
+      },
+      "EdgeShoulderGrass": {
+         "@id": "EdgeShoulderGrass"
+      },
+      "EdgeShoulderPavedOrGravel": {
+         "@id": "EdgeShoulderPavedOrGravel"
+      },
+      "EdgeSolidBarriers": {
+         "@id": "EdgeSolidBarriers"
+      },
+      "EdgeTemporaryLineMarkers": {
+         "@id": "EdgeTemporaryLineMarkers"
+      },
+      "EnvironmentConnectivity": {
+         "@id": "EnvironmentConnectivity"
+      },
+      "EnvironmentIllumination": {
+         "@id": "EnvironmentIllumination"
+      },
+      "EnvironmentParticulates": {
+         "@id": "EnvironmentParticulates"
+      },
+      "EnvironmentWeather": {
+         "@id": "EnvironmentWeather"
+      },
+      "FixedStructureBuilding": {
+         "@id": "FixedStructureBuilding"
+      },
+      "FixedStructureStreetFurniture": {
+         "@id": "FixedStructureStreetFurniture"
+      },
+      "FixedStructureStreetlight": {
+         "@id": "FixedStructureStreetlight"
+      },
+      "FixedStructureVegetation": {
+         "@id": "FixedStructureVegetation"
+      },
+      "GeometryHorizontal": {
+         "@id": "GeometryHorizontal"
+      },
+      "GeometryLongitudinal": {
+         "@id": "GeometryLongitudinal"
+      },
+      "GeometryTransverse": {
+         "@id": "GeometryTransverse"
+      },
+      "HorizontalCurves": {
+         "@id": "HorizontalCurves"
+      },
+      "HorizontalStraights": {
+         "@id": "HorizontalStraights"
+      },
+      "HumanAnimalRider": {
+         "@id": "HumanAnimalRider"
+      },
+      "HumanCyclist": {
+         "@id": "HumanCyclist"
+      },
+      "HumanDriver": {
+         "@id": "HumanDriver"
+      },
+      "HumanMotorcyclist": {
+         "@id": "HumanMotorcyclist"
+      },
+      "HumanPassenger": {
+         "@id": "HumanPassenger"
+      },
+      "HumanPedestrian": {
+         "@id": "HumanPedestrian"
+      },
+      "HumanWheelchairUser": {
+         "@id": "HumanWheelchairUser"
+      },
+      "IlluminationArtificial": {
+         "@id": "IlluminationArtificial"
+      },
+      "IlluminationCloudiness": {
+         "@id": "IlluminationCloudiness"
+      },
+      "IlluminationDay": {
+         "@id": "IlluminationDay"
+      },
+      "IlluminationLowLight": {
+         "@id": "IlluminationLowLight"
+      },
+      "InformationSignsUniform": {
+         "@id": "InformationSignsUniform"
+      },
+      "InformationSignsUniformFullTime": {
+         "@id": "InformationSignsUniformFullTime"
+      },
+      "InformationSignsUniformTemporary": {
+         "@id": "InformationSignsUniformTemporary"
+      },
+      "InformationSignsVariable": {
+         "@id": "InformationSignsVariable"
+      },
+      "InformationSignsVariableFullTime": {
+         "@id": "InformationSignsVariableFullTime"
+      },
+      "InformationSignsVariableTemporary": {
+         "@id": "InformationSignsVariableTemporary"
+      },
+      "IntersectionCrossroad": {
+         "@id": "IntersectionCrossroad"
+      },
+      "IntersectionGradeSeperated": {
+         "@id": "IntersectionGradeSeperated"
+      },
+      "IntersectionStaggered": {
+         "@id": "IntersectionStaggered"
+      },
+      "IntersectionTJunction": {
+         "@id": "IntersectionTJunction"
+      },
+      "IntersectionYJunction": {
+         "@id": "IntersectionYJunction"
+      },
+      "JunctionIntersection": {
+         "@id": "JunctionIntersection"
+      },
+      "JunctionRoundabout": {
+         "@id": "JunctionRoundabout"
+      },
+      "LaneSpecificationDimensions": {
+         "@id": "LaneSpecificationDimensions"
+      },
+      "LaneSpecificationLaneCount": {
+         "@id": "LaneSpecificationLaneCount"
+      },
+      "LaneSpecificationMarking": {
+         "@id": "LaneSpecificationMarking"
+      },
+      "LaneSpecificationTravelDirection": {
+         "@id": "LaneSpecificationTravelDirection"
+      },
+      "LaneSpecificationType": {
+         "@id": "LaneSpecificationType"
+      },
+      "LaneTypeBus": {
+         "@id": "LaneTypeBus"
+      },
+      "LaneTypeCycle": {
+         "@id": "LaneTypeCycle"
+      },
+      "LaneTypeEmergency": {
+         "@id": "LaneTypeEmergency"
+      },
+      "LaneTypeSpecial": {
+         "@id": "LaneTypeSpecial"
+      },
+      "LaneTypeTraffic": {
+         "@id": "LaneTypeTraffic"
+      },
+      "LaneTypeTram": {
+         "@id": "LaneTypeTram"
+      },
+      "LongitudinalDownSlope": {
+         "@id": "LongitudinalDownSlope"
+      },
+      "LongitudinalLevelPlane": {
+         "@id": "LongitudinalLevelPlane"
+      },
+      "LongitudinalUpSlope": {
+         "@id": "LongitudinalUpSlope"
+      },
+      "LowLightAmbient": {
+         "@id": "LowLightAmbient"
+      },
+      "LowLightNight": {
+         "@id": "LowLightNight"
+      },
+      "MotionAccelerate": {
+         "@id": "MotionAccelerate"
+      },
+      "MotionAway": {
+         "@id": "MotionAway"
+      },
+      "MotionCross": {
+         "@id": "MotionCross"
+      },
+      "MotionCutIn": {
+         "@id": "MotionCutIn"
+      },
+      "MotionCutOut": {
+         "@id": "MotionCutOut"
+      },
+      "MotionDecelerate": {
+         "@id": "MotionDecelerate"
+      },
+      "MotionDrive": {
+         "@id": "MotionDrive"
+      },
+      "MotionLaneChangeLeft": {
+         "@id": "MotionLaneChangeLeft"
+      },
+      "MotionLaneChangeRight": {
+         "@id": "MotionLaneChangeRight"
+      },
+      "MotionOvertake": {
+         "@id": "MotionOvertake"
+      },
+      "MotionReverse": {
+         "@id": "MotionReverse"
+      },
+      "MotionRun": {
+         "@id": "MotionRun"
+      },
+      "MotionSlide": {
+         "@id": "MotionSlide"
+      },
+      "MotionStop": {
+         "@id": "MotionStop"
+      },
+      "MotionTowards": {
+         "@id": "MotionTowards"
+      },
+      "MotionTurn": {
+         "@id": "MotionTurn"
+      },
+      "MotionTurnLeft": {
+         "@id": "MotionTurnLeft"
+      },
+      "MotionTurnRight": {
+         "@id": "MotionTurnRight"
+      },
+      "MotionUTurn": {
+         "@id": "MotionUTurn"
+      },
+      "MotionWalk": {
+         "@id": "MotionWalk"
+      },
+      "MotorwayManaged": {
+         "@id": "MotorwayManaged"
+      },
+      "MotorwayUnmanaged": {
+         "@id": "MotorwayUnmanaged"
+      },
+      "Odd": {
+         "@id": "Odd"
+      },
+      "OddDynamicElements": {
+         "@id": "OddDynamicElements"
+      },
+      "OddEnvironment": {
+         "@id": "OddEnvironment"
+      },
+      "OddScenery": {
+         "@id": "OddScenery"
+      },
+      "ParticulatesDust": {
+         "@id": "ParticulatesDust"
+      },
+      "ParticulatesMarine": {
+         "@id": "ParticulatesMarine"
+      },
+      "ParticulatesPollution": {
+         "@id": "ParticulatesPollution"
+      },
+      "ParticulatesVolcanic": {
+         "@id": "ParticulatesVolcanic"
+      },
+      "ParticulatesWater": {
+         "@id": "ParticulatesWater"
+      },
+      "PositioningGalileo": {
+         "@id": "PositioningGalileo"
+      },
+      "PositioningGlonass": {
+         "@id": "PositioningGlonass"
+      },
+      "PositioningGps": {
+         "@id": "PositioningGps"
+      },
+      "QuantitativeValue": {
+         "@id": "QuantitativeValue"
+      },
+      "RainType": {
+         "@id": "RainType"
+      },
+      "RainTypeConvective": {
+         "@id": "RainTypeConvective"
+      },
+      "RainTypeDynamic": {
+         "@id": "RainTypeDynamic"
+      },
+      "RainTypeOrographic": {
+         "@id": "RainTypeOrographic"
+      },
+      "RegulatorySignsUniform": {
+         "@id": "RegulatorySignsUniform"
+      },
+      "RegulatorySignsUniformFullTime": {
+         "@id": "RegulatorySignsUniformFullTime"
+      },
+      "RegulatorySignsUniformTemporary": {
+         "@id": "RegulatorySignsUniformTemporary"
+      },
+      "RegulatorySignsVariable": {
+         "@id": "RegulatorySignsVariable"
+      },
+      "RegulatorySignsVariableFullTime": {
+         "@id": "RegulatorySignsVariableFullTime"
+      },
+      "RegulatorySignsVariableTemporary": {
+         "@id": "RegulatorySignsVariableTemporary"
+      },
+      "RoadTypeDistributor": {
+         "@id": "RoadTypeDistributor"
+      },
+      "RoadTypeMinor": {
+         "@id": "RoadTypeMinor"
+      },
+      "RoadTypeMotorway": {
+         "@id": "RoadTypeMotorway"
+      },
+      "RoadTypeParking": {
+         "@id": "RoadTypeParking"
+      },
+      "RoadTypeRadial": {
+         "@id": "RoadTypeRadial"
+      },
+      "RoadTypeShared": {
+         "@id": "RoadTypeShared"
+      },
+      "RoadTypeSlip": {
+         "@id": "RoadTypeSlip"
+      },
+      "RoadUser": {
+         "@id": "RoadUser"
+      },
+      "RoadUserAnimal": {
+         "@id": "RoadUserAnimal"
+      },
+      "RoadUserHuman": {
+         "@id": "RoadUserHuman"
+      },
+      "RoadUserVehicle": {
+         "@id": "RoadUserVehicle"
+      },
+      "RoundaboutCompact": {
+         "@id": "RoundaboutCompact"
+      },
+      "RoundaboutCompactNosignal": {
+         "@id": "RoundaboutCompactNosignal"
+      },
+      "RoundaboutCompactSignal": {
+         "@id": "RoundaboutCompactSignal"
+      },
+      "RoundaboutDouble": {
+         "@id": "RoundaboutDouble"
+      },
+      "RoundaboutDoubleNosignal": {
+         "@id": "RoundaboutDoubleNosignal"
+      },
+      "RoundaboutDoubleSignal": {
+         "@id": "RoundaboutDoubleSignal"
+      },
+      "RoundaboutLarge": {
+         "@id": "RoundaboutLarge"
+      },
+      "RoundaboutLargeNosignal": {
+         "@id": "RoundaboutLargeNosignal"
+      },
+      "RoundaboutLargeSignal": {
+         "@id": "RoundaboutLargeSignal"
+      },
+      "RoundaboutMini": {
+         "@id": "RoundaboutMini"
+      },
+      "RoundaboutMiniNosignal": {
+         "@id": "RoundaboutMiniNosignal"
+      },
+      "RoundaboutMiniSignal": {
+         "@id": "RoundaboutMiniSignal"
+      },
+      "RoundaboutNormal": {
+         "@id": "RoundaboutNormal"
+      },
+      "RoundaboutNormalNosignal": {
+         "@id": "RoundaboutNormalNosignal"
+      },
+      "RoundaboutNormalSignal": {
+         "@id": "RoundaboutNormalSignal"
+      },
+      "Scenario": {
+         "@id": "Scenario"
+      },
+      "SceneryDrivableArea": {
+         "@id": "SceneryDrivableArea"
+      },
+      "SceneryFixedStructure": {
+         "@id": "SceneryFixedStructure"
+      },
+      "SceneryJunction": {
+         "@id": "SceneryJunction"
+      },
+      "ScenerySpecialStructure": {
+         "@id": "ScenerySpecialStructure"
+      },
+      "SceneryTemporaryStructure": {
+         "@id": "SceneryTemporaryStructure"
+      },
+      "SceneryZone": {
+         "@id": "SceneryZone"
+      },
+      "SignsInformation": {
+         "@id": "SignsInformation"
+      },
+      "SignsRegulatory": {
+         "@id": "SignsRegulatory"
+      },
+      "SignsWarning": {
+         "@id": "SignsWarning"
+      },
+      "SpecialStructureAutoAccess": {
+         "@id": "SpecialStructureAutoAccess"
+      },
+      "SpecialStructureBridge": {
+         "@id": "SpecialStructureBridge"
+      },
+      "SpecialStructurePedestrianCrossing": {
+         "@id": "SpecialStructurePedestrianCrossing"
+      },
+      "SpecialStructureRailCrossing": {
+         "@id": "SpecialStructureRailCrossing"
+      },
+      "SpecialStructureTollPlaza": {
+         "@id": "SpecialStructureTollPlaza"
+      },
+      "SpecialStructureTunnel": {
+         "@id": "SpecialStructureTunnel"
+      },
+      "SubjectVehicleSpeed": {
+         "@id": "SubjectVehicleSpeed"
+      },
+      "SunPositionBehind": {
+         "@id": "SunPositionBehind"
+      },
+      "SunPositionFront": {
+         "@id": "SunPositionFront"
+      },
+      "SunPositionLeft": {
+         "@id": "SunPositionLeft"
+      },
+      "SunPositionRight": {
+         "@id": "SunPositionRight"
+      },
+      "SurfaceConditionContamination": {
+         "@id": "SurfaceConditionContamination"
+      },
+      "SurfaceConditionFlooded": {
+         "@id": "SurfaceConditionFlooded"
+      },
+      "SurfaceConditionIcy": {
+         "@id": "SurfaceConditionIcy"
+      },
+      "SurfaceConditionMirage": {
+         "@id": "SurfaceConditionMirage"
+      },
+      "SurfaceConditionSnow": {
+         "@id": "SurfaceConditionSnow"
+      },
+      "SurfaceConditionStandingWater": {
+         "@id": "SurfaceConditionStandingWater"
+      },
+      "SurfaceConditionWet": {
+         "@id": "SurfaceConditionWet"
+      },
+      "SurfaceFeatureCrack": {
+         "@id": "SurfaceFeatureCrack"
+      },
+      "SurfaceFeaturePothole": {
+         "@id": "SurfaceFeaturePothole"
+      },
+      "SurfaceFeatureRut": {
+         "@id": "SurfaceFeatureRut"
+      },
+      "SurfaceFeatureSwell": {
+         "@id": "SurfaceFeatureSwell"
+      },
+      "SurfaceTypeLoose": {
+         "@id": "SurfaceTypeLoose"
+      },
+      "SurfaceTypeSegmented": {
+         "@id": "SurfaceTypeSegmented"
+      },
+      "SurfaceTypeUniform": {
+         "@id": "SurfaceTypeUniform"
+      },
+      "Tag": {
+         "@id": "Tag"
+      },
+      "TemporaryStructureConstructionDetour": {
+         "@id": "TemporaryStructureConstructionDetour"
+      },
+      "TemporaryStructureRefuseCollection": {
+         "@id": "TemporaryStructureRefuseCollection"
+      },
+      "TemporaryStructureRoadSignage": {
+         "@id": "TemporaryStructureRoadSignage"
+      },
+      "TemporaryStructureRoadWorks": {
+         "@id": "TemporaryStructureRoadWorks"
+      },
+      "TrafficAgentDensity": {
+         "@id": "TrafficAgentDensity"
+      },
+      "TrafficAgentType": {
+         "@id": "TrafficAgentType"
+      },
+      "TrafficFlowRate": {
+         "@id": "TrafficFlowRate"
+      },
+      "TrafficSpecialVehicle": {
+         "@id": "TrafficSpecialVehicle"
+      },
+      "TrafficVolume": {
+         "@id": "TrafficVolume"
+      },
+      "TransverseBarriers": {
+         "@id": "TransverseBarriers"
+      },
+      "TransverseDivided": {
+         "@id": "TransverseDivided"
+      },
+      "TransverseLanesTogether": {
+         "@id": "TransverseLanesTogether"
+      },
+      "TransversePavements": {
+         "@id": "TransversePavements"
+      },
+      "TransverseUndivided": {
+         "@id": "TransverseUndivided"
+      },
+      "TravelDirectionLeft": {
+         "@id": "TravelDirectionLeft"
+      },
+      "TravelDirectionRight": {
+         "@id": "TravelDirectionRight"
+      },
+      "V2iCellular": {
+         "@id": "V2iCellular"
+      },
+      "V2iSatellite": {
+         "@id": "V2iSatellite"
+      },
+      "V2iWifi": {
+         "@id": "V2iWifi"
+      },
+      "V2vCellular": {
+         "@id": "V2vCellular"
+      },
+      "V2vSatellite": {
+         "@id": "V2vSatellite"
+      },
+      "V2vWifi": {
+         "@id": "V2vWifi"
+      },
+      "VehicleAgricultural": {
+         "@id": "VehicleAgricultural"
+      },
+      "VehicleBus": {
+         "@id": "VehicleBus"
+      },
+      "VehicleCar": {
+         "@id": "VehicleCar"
+      },
+      "VehicleConstruction": {
+         "@id": "VehicleConstruction"
+      },
+      "VehicleCycle": {
+         "@id": "VehicleCycle"
+      },
+      "VehicleEmergency": {
+         "@id": "VehicleEmergency"
+      },
+      "VehicleMotorcycle": {
+         "@id": "VehicleMotorcycle"
+      },
+      "VehicleTrailer": {
+         "@id": "VehicleTrailer"
+      },
+      "VehicleTruck": {
+         "@id": "VehicleTruck"
+      },
+      "VehicleVan": {
+         "@id": "VehicleVan"
+      },
+      "VehicleWheelchair": {
+         "@id": "VehicleWheelchair"
+      },
+      "WarningSignsUniform": {
+         "@id": "WarningSignsUniform"
+      },
+      "WarningSignsUniformFullTime": {
+         "@id": "WarningSignsUniformFullTime"
+      },
+      "WarningSignsUniformTemporary": {
+         "@id": "WarningSignsUniformTemporary"
+      },
+      "WarningSignsVariable": {
+         "@id": "WarningSignsVariable"
+      },
+      "WarningSignsVariableFullTime": {
+         "@id": "WarningSignsVariableFullTime"
+      },
+      "WarningSignsVariableTemporary": {
+         "@id": "WarningSignsVariableTemporary"
+      },
+      "WeatherRain": {
+         "@id": "WeatherRain"
+      },
+      "WeatherSnow": {
+         "@id": "WeatherSnow"
+      },
+      "WeatherWind": {
+         "@id": "WeatherWind"
+      },
+      "ZoneGeoFenced": {
+         "@id": "ZoneGeoFenced"
+      },
+      "ZoneInterference": {
+         "@id": "ZoneInterference"
+      },
+      "ZoneRegion": {
+         "@id": "ZoneRegion"
+      },
+      "ZoneSchool": {
+         "@id": "ZoneSchool"
+      },
+      "ZoneTrafficManagement": {
+         "@id": "ZoneTrafficManagement"
+      }
    }
 }

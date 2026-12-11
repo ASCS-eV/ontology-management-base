@@ -894,8 +894,8 @@ class RegistryResolver:
         Register an external artifact directory with the resolver.
 
         Scans ``artifact_dir`` for domain subdirectories, each containing
-        ``{domain}.owl.ttl``, ``{domain}.shacl.ttl``, and
-        ``{domain}.context.jsonld`` files.  Reads ``@vocab`` from context
+        ``{domain}.owl.ttl``, zero or more ``*.shacl.ttl`` shape files, and
+        optionally ``{domain}.context.jsonld``.  Reads ``@vocab`` from context
         files to determine the ontology IRI for each domain.
 
         This enables consuming repositories to register their own generated
@@ -927,7 +927,7 @@ class RegistryResolver:
 
             domain = child.name
             owl_path = child / f"{domain}.owl.ttl"
-            shacl_path = child / f"{domain}.shacl.ttl"
+            shacl_paths = sorted(child.glob("*.shacl.ttl"))
             context_path = child / f"{domain}.context.jsonld"
 
             # Need at least the ontology file. Say so out loud: a directory that is
@@ -946,13 +946,13 @@ class RegistryResolver:
                 rel_base = artifact_dir
 
             owl_rel = (rel_base / domain / f"{domain}.owl.ttl").as_posix()
-            shacl_rel = (rel_base / domain / f"{domain}.shacl.ttl").as_posix()
+            shacl_rels = [(rel_base / domain / p.name).as_posix() for p in shacl_paths]
             ctx_rel = (rel_base / domain / f"{domain}.context.jsonld").as_posix()
 
             # Build artifact domain entry
             info: Dict[str, object] = {
                 "ontology": owl_rel,
-                "shacl": [shacl_rel] if shacl_path.exists() else [],
+                "shacl": shacl_rels,
                 "jsonld": ctx_rel if context_path.exists() else None,
             }
             self._artifact_domains[domain] = info

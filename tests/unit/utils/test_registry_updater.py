@@ -82,6 +82,93 @@ def test_generate_xml_catalog_includes_entries(temp_dir: Path):
     assert "http://example.org/demo/v1/context" in xml
 
 
+def test_generate_xml_catalog_multi_shacl_keeps_headerless_primary(temp_dir: Path):
+    domain_dir = temp_dir / "demo"
+    domain_dir.mkdir()
+
+    ontology_file = domain_dir / "demo.owl.ttl"
+    ontology_file.write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "<http://example.org/demo/v1> a owl:Ontology .\n",
+        encoding="utf-8",
+    )
+    primary_shacl = domain_dir / "demo.shacl.ttl"
+    primary_shacl.write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+        "<http://example.org/demo/v1/Shape> a sh:NodeShape .\n",
+        encoding="utf-8",
+    )
+    vocab_shacl = domain_dir / "demo-vocabulary.shacl.ttl"
+    vocab_shacl.write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "<http://example.org/demo/v1/shapes/vocabulary> a owl:Ontology .\n",
+        encoding="utf-8",
+    )
+
+    ontologies = {
+        "demo": {
+            "ontology": ontology_file,
+            "shacl": [primary_shacl, vocab_shacl],
+            "jsonld": None,
+            "properties": None,
+            "instance": None,
+        }
+    }
+
+    xml = registry_updater.generate_xml_catalog(
+        ontologies, {"ontologies": {}}, temp_dir / "catalog-v001.xml"
+    )
+    assert 'name="http://example.org/demo/v1/shapes" uri="demo/demo.shacl.ttl"' in xml
+    assert (
+        'name="http://example.org/demo/v1/shapes/vocabulary" '
+        'uri="demo/demo-vocabulary.shacl.ttl"' in xml
+    )
+
+
+def test_generate_xml_catalog_multi_shacl_skips_headerless_auxiliary(
+    temp_dir: Path, caplog
+):
+    domain_dir = temp_dir / "demo"
+    domain_dir.mkdir()
+
+    ontology_file = domain_dir / "demo.owl.ttl"
+    ontology_file.write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "<http://example.org/demo/v1> a owl:Ontology .\n",
+        encoding="utf-8",
+    )
+    primary_shacl = domain_dir / "demo.shacl.ttl"
+    primary_shacl.write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+        "<http://example.org/demo/v1/Shape> a sh:NodeShape .\n",
+        encoding="utf-8",
+    )
+    aux_shacl = domain_dir / "demo-extra.shacl.ttl"
+    aux_shacl.write_text(
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+        "<http://example.org/demo/v1/ExtraShape> a sh:NodeShape .\n",
+        encoding="utf-8",
+    )
+
+    ontologies = {
+        "demo": {
+            "ontology": ontology_file,
+            "shacl": [primary_shacl, aux_shacl],
+            "jsonld": None,
+            "properties": None,
+            "instance": None,
+        }
+    }
+
+    caplog.set_level(logging.WARNING)
+    xml = registry_updater.generate_xml_catalog(
+        ontologies, {"ontologies": {}}, temp_dir / "catalog-v001.xml"
+    )
+    assert 'name="http://example.org/demo/v1/shapes" uri="demo/demo.shacl.ttl"' in xml
+    assert "demo-extra.shacl.ttl" not in xml
+    assert "No SHACL IRI found in demo-extra.shacl.ttl, skipping" in caplog.text
+
+
 def test_extract_catalog_hints_returns_none_when_no_file(temp_dir: Path):
     owl_file = temp_dir / "demo.owl.ttl"
     owl_file.write_text(

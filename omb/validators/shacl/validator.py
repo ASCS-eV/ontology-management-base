@@ -499,6 +499,10 @@ class ShaclValidator:
                 continue
             if self.inference_mode == "rdfs":
                 combined = self._abox_inference(data_graph, closed_ontology)
+                for triple in self._referenced_tbox_declarations(
+                    combined, closed_ontology
+                ):
+                    combined.add(triple)
             else:
                 combined, _ = self._apply_inference(data_graph, closed_ontology)
             conforms, report_text, report_graph = self._run_validation(
@@ -594,6 +598,31 @@ class ShaclValidator:
             if isinstance(node, URIRef) and node not in tbox_terms:
                 yield from closed_ontology.triples((node, None, None))
 
+    def _referenced_tbox_declarations(self, work: Graph, closed_ontology: Graph):
+        from rdflib import URIRef
+        from rdflib.namespace import OWL, RDF, RDFS
+
+        for prop in set(work.predicates()):
+            if not isinstance(prop, URIRef):
+                continue
+            for prop_type in (OWL.ObjectProperty, OWL.DatatypeProperty):
+                triple = (prop, RDF.type, prop_type)
+                if triple in closed_ontology:
+                    yield triple
+            yield from closed_ontology.triples((prop, RDFS.label, None))
+
+        for cls in set(work.objects(None, RDF.type)):
+            if not isinstance(cls, URIRef):
+                continue
+            for cls_type in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty):
+                triple = (cls, RDF.type, cls_type)
+                if triple in closed_ontology:
+                    yield triple
+            yield from closed_ontology.triples((cls, RDFS.label, None))
+            for sup in closed_ontology.objects(cls, RDFS.subClassOf):
+                if isinstance(sup, URIRef):
+                    yield (cls, RDFS.subClassOf, sup)
+
     def _abox_inference(self, data_graph: Graph, closed_ontology: Graph) -> Graph:
         """Fast ABox RDFS inference over one document's data graph.
 
@@ -609,12 +638,6 @@ class ShaclValidator:
         ``rdfs:subClassOf`` / ``rdfs:subPropertyOf``. Passes repeat until one
         concludes nothing new, at most ``MAX_ITERATIONS`` times; hitting that
         cap logs a warning.
-
-        Returns the data plus inferred instance triples, together with the
-        ontology's description of the individuals the data refers to (see
-        :meth:`_referenced_individuals`). The ontology's TBox is NOT merged in,
-        since fully-materialized ``rdf:type`` triples are sufficient for SHACL
-        ``sh:class`` / ``sh:closed`` evaluation.
         """
         from rdflib import RDF, RDFS
 
