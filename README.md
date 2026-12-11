@@ -180,9 +180,9 @@ Hook flow (via `hooks/copy_artifacts.py`):
 <!-- START_CATALOG_TABLE -->
 | Ontology / Resource IRI | Local Artifact File |
 | :--- | :--- |
-| `https://openlabel.asam.net/V1-0-0/ontologies/` | [openlabel/openlabel.owl.ttl](artifacts/openlabel/openlabel.owl.ttl) |
-| `https://openlabel.asam.net/V1-0-0/ontologies/context` | [openlabel/openlabel.context.jsonld](artifacts/openlabel/openlabel.context.jsonld) |
-| `https://openlabel.asam.net/V1-0-0/ontologies/shapes` | [openlabel/openlabel.shacl.ttl](artifacts/openlabel/openlabel.shacl.ttl) |
+| `https://openlabel.asam.net/V1-0-0/ontologies/` | [openlabel-v1.0.0/openlabel-v1.0.0.owl.ttl](artifacts/openlabel-v1.0.0/openlabel-v1.0.0.owl.ttl) |
+| `https://openlabel.asam.net/V1-0-0/ontologies/context` | [openlabel-v1.0.0/openlabel-v1.0.0.context.jsonld](artifacts/openlabel-v1.0.0/openlabel-v1.0.0.context.jsonld) |
+| `https://openlabel.asam.net/V1-0-0/ontologies/shapes` | [openlabel-v1.0.0/openlabel-v1.0.0.shacl.ttl](artifacts/openlabel-v1.0.0/openlabel-v1.0.0.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/environment-model/v5` | [environment-model/environment-model.owl.ttl](artifacts/environment-model/environment-model.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/environment-model/v5/context` | [environment-model/environment-model.context.jsonld](artifacts/environment-model/environment-model.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/environment-model/v5/shapes` | [environment-model/environment-model.shacl.ttl](artifacts/environment-model/environment-model.shacl.ttl) |
@@ -198,9 +198,10 @@ Hook flow (via `hooks/copy_artifacts.py`):
 | `https://w3id.org/ascs-ev/envited-x/manifest/v5` | [manifest/manifest.owl.ttl](artifacts/manifest/manifest.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/manifest/v5/context` | [manifest/manifest.context.jsonld](artifacts/manifest/manifest.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/manifest/v5/shapes` | [manifest/manifest.shacl.ttl](artifacts/manifest/manifest.shacl.ttl) |
-| `https://w3id.org/ascs-ev/envited-x/openlabel/v2` | [openlabel-v2/openlabel-v2.owl.ttl](artifacts/openlabel-v2/openlabel-v2.owl.ttl) |
-| `https://w3id.org/ascs-ev/envited-x/openlabel/v2/context` | [openlabel-v2/openlabel-v2.context.jsonld](artifacts/openlabel-v2/openlabel-v2.context.jsonld) |
-| `https://w3id.org/ascs-ev/envited-x/openlabel/v2/shapes` | [openlabel-v2/openlabel-v2.shacl.ttl](artifacts/openlabel-v2/openlabel-v2.shacl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha` | [openlabel/openlabel.owl.ttl](artifacts/openlabel/openlabel.owl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/context` | [openlabel/openlabel.context.jsonld](artifacts/openlabel/openlabel.context.jsonld) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes` | [openlabel/openlabel.shacl.ttl](artifacts/openlabel/openlabel.shacl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes/vocabulary` | [openlabel/openlabel-vocabulary.shacl.ttl](artifacts/openlabel/openlabel-vocabulary.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6` | [ositrace/ositrace.owl.ttl](artifacts/ositrace/ositrace.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6/context` | [ositrace/ositrace.context.jsonld](artifacts/ositrace/ositrace.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6/shapes` | [ositrace/ositrace.shacl.ttl](artifacts/ositrace/ositrace.shacl.ttl) |

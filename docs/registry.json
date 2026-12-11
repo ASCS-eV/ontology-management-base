@@ -233,17 +233,18 @@
          }
       },
       "openlabel": {
-         "namespace": "asam",
-         "iri": "https://openlabel.asam.net/V1-0-0/ontologies/",
-         "latest": "v1.0.0",
+         "namespace": "ascs-ev",
+         "iri": "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha",
+         "latest": "v1.1.0-alpha",
          "versions": {
-            "v1.0.0": {
+            "v1.1.0-alpha": {
                "releaseTag": "v0.5.5",
-               "versionInfo": "v1.0.0",
-               "versionIri": "https://openlabel.asam.net/V1-0-0/ontologies/",
+               "versionInfo": "v1.1.0-alpha",
+               "versionIri": "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha",
                "files": {
                   "ontology": "artifacts/openlabel/openlabel.owl.ttl",
                   "shacl": [
+                     "artifacts/openlabel/openlabel-vocabulary.shacl.ttl",
                      "artifacts/openlabel/openlabel.shacl.ttl"
                   ],
                   "jsonld": "artifacts/openlabel/openlabel.context.jsonld",
@@ -253,23 +254,23 @@
             }
          }
       },
-      "openlabel-v2": {
-         "namespace": "ascs-ev",
-         "iri": "https://w3id.org/ascs-ev/envited-x/openlabel/v2",
-         "latest": "v2.0.0",
+      "openlabel-v1.0.0": {
+         "namespace": "asam",
+         "iri": "https://openlabel.asam.net/V1-0-0/ontologies/",
+         "latest": "v1.0.0",
          "versions": {
-            "v2.0.0": {
+            "v1.0.0": {
                "releaseTag": "v0.5.5",
-               "versionInfo": "v2.0.0",
-               "versionIri": "https://w3id.org/ascs-ev/envited-x/openlabel/v2",
+               "versionInfo": "v1.0.0",
+               "versionIri": "https://openlabel.asam.net/V1-0-0/ontologies/",
                "files": {
-                  "ontology": "artifacts/openlabel-v2/openlabel-v2.owl.ttl",
+                  "ontology": "artifacts/openlabel-v1.0.0/openlabel-v1.0.0.owl.ttl",
                   "shacl": [
-                     "artifacts/openlabel-v2/openlabel-v2.shacl.ttl"
+                     "artifacts/openlabel-v1.0.0/openlabel-v1.0.0.shacl.ttl"
                   ],
-                  "jsonld": "artifacts/openlabel-v2/openlabel-v2.context.jsonld",
-                  "properties": "artifacts/openlabel-v2/PROPERTIES.md",
-                  "instance": "tests/data/openlabel-v2/valid/openlabel-v2_instance.json"
+                  "jsonld": "artifacts/openlabel-v1.0.0/openlabel-v1.0.0.context.jsonld",
+                  "properties": "artifacts/openlabel-v1.0.0/PROPERTIES.md",
+                  "instance": "tests/data/openlabel-v1.0.0/valid/openlabel-v1.0.0_instance.json"
                }
             }
          }
@@ -465,5 +466,5 @@
          }
       }
    },
-   "generated": "2026-12-10T17:25:08.223252+00:00"
+   "generated": "2026-12-11T13:27:09.694147+00:00"
 }

@@ -21,7 +21,7 @@ export PYTHONUTF8 := "1"
 export PYTHONIOENCODING := "utf-8"
 
 # LinkML domains that `just generate` builds (space-separated; add new domains here).
-LINKML_DOMAINS := "openlabel-v2"
+LINKML_DOMAINS := "openlabel"
 
 # Gaia-X artifact update script (see `just generate-gx`).
 GX_UPDATE_SCRIPT := "artifacts/gx/update-from-submodule.sh"
@@ -69,7 +69,7 @@ generate:
     done
     echo "[OK] Artifacts generated"
 
-# Generate artifacts for a single domain, e.g. `just generate-domain openlabel-v2`.
+# Generate artifacts for a single domain, e.g. `just generate-domain openlabel`.
 # The output MUST stay byte-identical to the committed artifacts/ (CI fails on any
 # diff): the flags and the `tr`/`sed` cleanup below are load-bearing; change them only
 # alongside a reviewed artifact re-record.
@@ -243,6 +243,20 @@ asam-pin-check:
         exit 1
     fi
     echo "[OK] $path is pinned at $pin, tagged $tags"
+
+# Regenerate linkml/openlabel/REFINEMENT_PROOF.md. Its property-based corpus
+# depends on the Python and Hypothesis versions, so it is generated with the Python
+# CI checks it with (Pinned Standards Drift), in an isolated environment that leaves
+# .venv alone.
+refinement-proof:
+    UV_PYTHON=3.12 uv run --isolated --frozen --group dev python scripts/schema_refinement_prover.py --spec linkml/openlabel/proof_spec.yaml --out linkml/openlabel/REFINEMENT_PROOF.md
+
+# Conformance tests for the OpenLABEL structural schema against the pinned ASAM
+# OpenLABEL v1.0.0 JSON Schema and tagging ontology. Skips without the submodule, so
+# CI runs this in the job that already pays for the checkout and sets
+# OMB_REQUIRE_PINNED_SOURCES=1 to turn those skips into failures.
+test-asam-openlabel:
+    {{run}} python -m pytest tests/unit/test_openlabel_schema.py tests/unit/test_schema_refinement.py -q
 
 # ===== Cleaning =====
 

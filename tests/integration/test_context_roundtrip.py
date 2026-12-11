@@ -7,6 +7,7 @@ produce equivalent RDF triples to verbose instances (explicit @value/@type).
 """
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -160,12 +161,19 @@ class TestContextRoundtripGeneric:
 
         # Should have standard prefixes
         assert "xsd" in ctx, "Context should define xsd prefix"
-        # LinkML uses underscores in prefix names (e.g., openlabel_v2)
+        # Versioned domains (e.g., openlabel-v1.0.0) may retain their base prefix
+        base_domain = re.sub(r"-v\d.*$", "", domain)
         domain_key = domain.replace("-", "_")
+        base_domain_key = base_domain.replace("-", "_")
         assert (
             domain in ctx
             or domain_key in ctx
-            or any(isinstance(v, str) and domain in v for v in ctx.values())
+            or base_domain in ctx
+            or base_domain_key in ctx
+            or any(
+                isinstance(v, str) and (domain in v or base_domain in v)
+                for v in ctx.values()
+            )
         ), f"Context should define {domain} prefix"
 
     @pytest.mark.parametrize("domain", _context_domains())
