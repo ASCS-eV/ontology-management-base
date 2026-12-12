@@ -1,0 +1,65 @@
+{
+   "@context": [
+      "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context",
+      {
+         "ex": "https://example.org/ontologies/v2#",
+         "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      }
+   ],
+   "@graph": [
+      {
+         "@id": "https://example.org/ontologies/v2#ToucanCrossing",
+         "@type": "rdfs:Class",
+         "rdfs:subClassOf": {
+            "@id": "openlabel_v2:SpecialStructurePedestrianCrossing"
+         },
+         "rdfs:label": "Toucan Crossing",
+         "rdfs:comment": "A type of crossing designed for both pedestrians and cyclists",
+         "rdfs:seeAlso": "https://docs.example.org/ontologies/v2#ToucanCrossing"
+      },
+      {
+         "@id": "https://example.org/ontologies/v2#ScenarioStatus",
+         "@type": "rdfs:Class",
+         "rdfs:subClassOf": {
+            "@id": "rdfs:Class"
+         },
+         "rdfs:label": "Scenario Status",
+         "rdfs:comment": "Internal status code",
+         "rdfs:seeAlso": "https://docs.example.org/ontologies/v2#ScenarioStatus"
+      },
+      {
+         "@id": "did:web:test.openlabel-v2.net:Scenario:extensions",
+         "@type": "Scenario",
+         "ex:projectReference": "PRJ-107",
+         "hasTag": [
+            {
+               "@type": "ex:ToucanCrossing"
+            },
+            {
+               "@type": "ex:ScenarioStatus"
+            },
+            {
+               "@type": "WeatherAmbientAirTemperature",
+               "weatherAmbientAirTemperatureValue": [
+                  -2.5
+               ],
+               "weatherAmbientAirTemperatureRange": [
+                  {
+                     "minValue": -5.0,
+                     "maxValue": 0.0
+                  }
+               ]
+            },
+            {
+               "@type": "MotionAccelerate",
+               "behaviourActor": {
+                  "@type": "BehaviourActorSubjectVehicle"
+               },
+               "motionAccelerateValue": [
+                  1.5
+               ]
+            }
+         ]
+      }
+   ]
+}

@@ -1,0 +1,650 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context",
+   "@id": "did:web:test.openlabel-v2.net:Scenario:comprehensive",
+   "@type": "Scenario",
+   "licenseURI": "https://creativecommons.org/licenses/by/4.0/",
+   "ownerEmail": "qa@example.org",
+   "ownerName": "ASCS QA",
+   "ownerURL": "https://www.example.org",
+   "scenarioCreatedDate": "2025-03-01T12:00:00",
+   "scenarioDefinition": "Comprehensive v2 scenario",
+   "scenarioDefinitionLanguageURI": "https://www.asam.net/standards/detail/openscenario/",
+   "scenarioDescription": "Comprehensive scenario exercising ISO 34503, PAS 1883:2025, ISO 34504, and BSI Flex 1891 classes and value/range slots.",
+   "scenarioName": "openlabel_v2_comprehensive",
+   "scenarioParentReference": "550e8400-e29b-41d4-a716-446655440001",
+   "scenarioUniqueReference": "6ba7b810-9dad-11d1-80b4-00c04fd430c9",
+   "scenarioVersion": "2.0.0",
+   "scenarioVisualisationURL": "https://example.org/vis/comprehensive.webp",
+   "hasTag": [
+      {
+         "@type": "ZoneGeoFenced"
+      },
+      {
+         "@type": "ZoneRegion"
+      },
+      {
+         "@type": "ZoneEnvironmental"
+      },
+      {
+         "@type": "ZoneIndustrial"
+      },
+      {
+         "@type": "ZoneParkingLot"
+      },
+      {
+         "@type": "ZoneSchool"
+      },
+      {
+         "@type": "ZoneTrafficManagement"
+      },
+      {
+         "@type": "ZoneMobileWork"
+      },
+      {
+         "@type": "ZoneUrbanCanyon"
+      },
+      {
+         "@type": "ZoneOverheadWires"
+      },
+      {
+         "@type": "ZoneDenseFoliage"
+      },
+      {
+         "@type": "ZonePort"
+      },
+      {
+         "@type": "ZoneFreightDistributionCentre"
+      },
+      {
+         "@type": "RoadTypePrimaryManaged"
+      },
+      {
+         "@type": "RoadTypePrimaryUnmanaged"
+      },
+      {
+         "@type": "RoadTypeRadialManaged"
+      },
+      {
+         "@type": "RoadTypeDistributorUnmanaged"
+      },
+      {
+         "@type": "RoadTypeMinorManaged"
+      },
+      {
+         "@type": "RoadTypeSlipUnmanaged"
+      },
+      {
+         "@type": "RoadTypeParkingManaged"
+      },
+      {
+         "@type": "RoadTypeSharedUnmanaged"
+      },
+      {
+         "@type": "DrivableAreaSpeedLimit",
+         "drivableAreaSpeedLimitValue": [
+            50.0,
+            80.0
+         ],
+         "drivableAreaSpeedLimitRange": [
+            {
+               "minValue": 30.0,
+               "maxValue": 100.0
+            }
+         ]
+      },
+      {
+         "@type": "TransverseSuperelevationBanking"
+      },
+      {
+         "@type": "ClearLaneMarking"
+      },
+      {
+         "@type": "BlurredLaneMarking"
+      },
+      {
+         "@type": "NoLaneMarking"
+      },
+      {
+         "@type": "TemporaryLaneMarking"
+      },
+      {
+         "@type": "LaneTypeShared"
+      },
+      {
+         "@type": "LaneSpecificationSpeedLimit",
+         "laneSpecificationSpeedLimitValue": [
+            60.0
+         ],
+         "laneSpecificationSpeedLimitRange": [
+            {
+               "minValue": 40.0,
+               "maxValue": 80.0
+            }
+         ]
+      },
+      {
+         "@type": "LaneSpecificationUsage",
+         "laneSpecificationUsageValue": [
+            "HOV 2+ during peak hours"
+         ]
+      },
+      {
+         "@type": "FixedSigns"
+      },
+      {
+         "@type": "MovableSigns"
+      },
+      {
+         "@type": "EdgeShoulderPavedOrGravel"
+      },
+      {
+         "@type": "EdgeSnowbanks"
+      },
+      {
+         "@type": "EdgeBurningMaterials"
+      },
+      {
+         "@type": "EdgeSheerDrop"
+      },
+      {
+         "@type": "EdgeWaterOnRoadside"
+      },
+      {
+         "@type": "SurfaceTypeAsphalt"
+      },
+      {
+         "@type": "SurfaceTypeCementConcrete"
+      },
+      {
+         "@type": "SurfaceTypeCobblestone"
+      },
+      {
+         "@type": "SurfaceTypeGraniteSetts"
+      },
+      {
+         "@type": "SurfaceTypePavers"
+      },
+      {
+         "@type": "SurfaceTypeGravel"
+      },
+      {
+         "@type": "SurfaceFeatureSpeedBump"
+      },
+      {
+         "@type": "SurfaceFeatureCutRoadSurface"
+      },
+      {
+         "@type": "SurfaceFeatureEarthquakeHorizontal"
+      },
+      {
+         "@type": "SurfaceFeatureEarthquakeVertical"
+      },
+      {
+         "@type": "SurfaceConditionIcyBlack"
+      },
+      {
+         "@type": "SurfaceConditionIcyPacked"
+      },
+      {
+         "@type": "SurfaceConditionFloodedFlowingWater"
+      },
+      {
+         "@type": "SurfaceConditionStandingWaterStill"
+      },
+      {
+         "@type": "SurfaceConditionContaminationLava"
+      },
+      {
+         "@type": "SurfaceConditionContaminationSandSilt"
+      },
+      {
+         "@type": "SurfaceConditionContaminationSettledAsh"
+      },
+      {
+         "@type": "RoundaboutMultipleSignalised"
+      },
+      {
+         "@type": "RoundaboutMultipleNonSignalisedWithYielding"
+      },
+      {
+         "@type": "RoundaboutMultipleNonSignalisedWithoutYielding"
+      },
+      {
+         "@type": "IntersectionTJunctionSignalised"
+      },
+      {
+         "@type": "IntersectionTJunctionNonSignalised"
+      },
+      {
+         "@type": "IntersectionYJunctionSignalised"
+      },
+      {
+         "@type": "IntersectionCrossroadNonSignalised"
+      },
+      {
+         "@type": "IntersectionStaggeredSignalised"
+      },
+      {
+         "@type": "IntersectionGradeSeparatedSignalised"
+      },
+      {
+         "@type": "IntersectionGradeSeparatedNonSignalised"
+      },
+      {
+         "@type": "SpecialStructuresUsageDrivingOn"
+      },
+      {
+         "@type": "SpecialStructuresUsageDrivingUnder"
+      },
+      {
+         "@type": "SpecialStructuresDimensionHeight",
+         "specialStructuresDimensionHeightValue": [
+            4.5
+         ],
+         "specialStructuresDimensionHeightRange": [
+            {
+               "minValue": 4.0,
+               "maxValue": 5.0
+            }
+         ]
+      },
+      {
+         "@type": "SpecialStructuresDimensionLength",
+         "specialStructuresDimensionLengthValue": [
+            250.0
+         ],
+         "specialStructuresDimensionLengthRange": [
+            {
+               "minValue": 200.0,
+               "maxValue": 300.0
+            }
+         ]
+      },
+      {
+         "@type": "SpecialStructuresDimensionWidth",
+         "specialStructuresDimensionWidthValue": [
+            12.0
+         ],
+         "specialStructuresDimensionWidthRange": [
+            {
+               "minValue": 10.0,
+               "maxValue": 14.0
+            }
+         ]
+      },
+      {
+         "@type": "SpecialStructuresDimensionShoulderWidth",
+         "specialStructuresDimensionShoulderWidthValue": [
+            2.5
+         ],
+         "specialStructuresDimensionShoulderWidthRange": [
+            {
+               "minValue": 2.0,
+               "maxValue": 3.0
+            }
+         ]
+      },
+      {
+         "@type": "WeatherAmbientAirTemperature",
+         "weatherAmbientAirTemperatureValue": [
+            -12.5,
+            3.0
+         ],
+         "weatherAmbientAirTemperatureRange": [
+            {
+               "minValue": -15.0,
+               "maxValue": 5.0
+            }
+         ]
+      },
+      {
+         "@type": "ParticulatesSand"
+      },
+      {
+         "@type": "ParticulatesBlowingDebris"
+      },
+      {
+         "@type": "ParticulatesWaterSpray"
+      },
+      {
+         "@type": "ParticulatesInsectSwarms"
+      },
+      {
+         "@type": "ParticulatesIntensity",
+         "particulatesIntensityValue": [
+            15.0
+         ],
+         "particulatesIntensityRange": [
+            {
+               "minValue": 10.0,
+               "maxValue": 25.0
+            }
+         ]
+      },
+      {
+         "@type": "ParticulatesSize",
+         "particulatesSizeValue": [
+            2.5
+         ],
+         "particulatesSizeRange": [
+            {
+               "minValue": 1.0,
+               "maxValue": 10.0
+            }
+         ]
+      },
+      {
+         "@type": "DaySunElevation",
+         "daySunElevationValue": [
+            22.5
+         ]
+      },
+      {
+         "@type": "SunPositionFront"
+      },
+      {
+         "@type": "CommunicationTypeFleetManagement"
+      },
+      {
+         "@type": "CommunicationTypeTrafficManagement"
+      },
+      {
+         "@type": "CommunicationV2I"
+      },
+      {
+         "@type": "CommunicationV2V"
+      },
+      {
+         "@type": "CommunicationV2N"
+      },
+      {
+         "@type": "CommunicationV2P"
+      },
+      {
+         "@type": "CommunicationTechnologyCellular"
+      },
+      {
+         "@type": "CommunicationTechnologyDSRC"
+      },
+      {
+         "@type": "CommunicationTechnologyITSG5"
+      },
+      {
+         "@type": "CommunicationTechnologySatellite"
+      },
+      {
+         "@type": "CommunicationTechnologySidelinkPC5"
+      },
+      {
+         "@type": "CommunicationTechnologyWLAN"
+      },
+      {
+         "@type": "CommunicationDownlinkLatency"
+      },
+      {
+         "@type": "CommunicationDownlinkThroughput"
+      },
+      {
+         "@type": "CommunicationUplinkLatency"
+      },
+      {
+         "@type": "CommunicationUplinkThroughput"
+      },
+      {
+         "@type": "PositioningSatelliteRTK"
+      },
+      {
+         "@type": "PositioningSatelliteBeiDou"
+      },
+      {
+         "@type": "PositioningLocalNavIC"
+      },
+      {
+         "@type": "PositioningLocalQZSS"
+      },
+      {
+         "@type": "PositioningLocalIRNSS"
+      },
+      {
+         "@type": "ConnectivityRTKCorrectionCountrySpecific"
+      },
+      {
+         "@type": "ConnectivityRTKCorrectionSiteSpecific"
+      },
+      {
+         "@type": "ConnectivityRTKCorrectionGlobalSpecific"
+      },
+      {
+         "@type": "TrafficAgentDensity",
+         "trafficAgentDensityValue": [
+            7.25
+         ],
+         "trafficAgentDensityRange": [
+            {
+               "minValue": 5.0,
+               "maxValue": 12.5
+            }
+         ]
+      },
+      {
+         "@type": "TrafficAgentType",
+         "trafficAgentTypeValue": [
+            {
+               "@type": "VehicleTram"
+            },
+            {
+               "@type": "RoadUserNonMotorVehicle"
+            },
+            {
+               "@type": "HumanEscooter"
+            },
+            {
+               "@type": "HumanMotorcycle"
+            },
+            {
+               "@type": "HumanPersonalTransporter"
+            },
+            {
+               "@type": "HumanStroller"
+            },
+            {
+               "@type": "HumanWheelchair"
+            },
+            {
+               "@type": "RoadUserHorseRider"
+            }
+         ]
+      },
+      {
+         "@type": "TrafficSpecialVehicle",
+         "trafficSpecialVehicleValue": [
+            {
+               "@type": "TrafficAgentSpecialVehicleAmbulance"
+            },
+            {
+               "@type": "TrafficAgentSpecialVehiclePolice"
+            },
+            {
+               "@type": "TrafficAgentSpecialVehicleWorkVehicle"
+            },
+            {
+               "@type": "TrafficAgentSpecialVehicleTrafficManagement"
+            },
+            {
+               "@type": "TrafficAgentSpecialVehicleFireEngine"
+            }
+         ]
+      },
+      {
+         "@type": "CommunicationHeadlightFlash",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "CommunicationHorn",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "CommunicationSignalHazard",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "CommunicationSignalLeft",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "CommunicationSignalRight",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "CommunicationSignalSlowing",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "CommunicationWave",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "CommunicationSignalEmergency",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "InternalWarningSignalling",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "InternalIntentSignalling",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "InternalEmergencySignalling",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "PremanoeuvrePositioning",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "PostmanoeuvrePositioning",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "MotionAccelerate",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         },
+         "motionAccelerateValue": [
+            1.8
+         ],
+         "motionAccelerateRange": [
+            {
+               "minValue": 1.0,
+               "maxValue": 2.5
+            }
+         ]
+      },
+      {
+         "@type": "MotionDecelerate",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         },
+         "motionDecelerateValue": [
+            3.2
+         ]
+      },
+      {
+         "@type": "MotionDrive",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         },
+         "motionDriveRange": [
+            {
+               "minValue": 50.0,
+               "maxValue": 80.0
+            }
+         ]
+      },
+      {
+         "@type": "MotionTurnabout",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "MotionParkingManoeuvre"
+      },
+      {
+         "@type": "MotionLaneChangeLeft"
+      },
+      {
+         "@type": "MotionTurnLeftUnprotected"
+      },
+      {
+         "@type": "MotionTurnRightSignalised"
+      },
+      {
+         "@type": "MotionCutAcross"
+      },
+      {
+         "@type": "MotionYield"
+      },
+      {
+         "@type": "MotionPass"
+      },
+      {
+         "@type": "MotionNonVehicleTurnLeft"
+      },
+      {
+         "@type": "MotionNonVehicleTurnRight"
+      },
+      {
+         "@type": "MotionNonVehicleCross"
+      },
+      {
+         "@type": "MotionNonVehicleWait"
+      },
+      {
+         "@type": "MotionNonVehicleWalk"
+      },
+      {
+         "@type": "MotionNonVehicleJog"
+      },
+      {
+         "@type": "MotionNonVehicleRun"
+      },
+      {
+         "@type": "MotionNonVehicleSlide"
+      },
+      {
+         "@type": "MotionNonVehicleJump"
+      },
+      {
+         "@type": "IlluminationDaytime"
+      }
+   ]
+}

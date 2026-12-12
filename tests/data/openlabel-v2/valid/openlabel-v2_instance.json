@@ -1,0 +1,108 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context",
+   "@id": "did:web:test.openlabel-v2.net:Scenario:highway_cut_in_winter",
+   "@type": "Scenario",
+   "licenseURI": "https://creativecommons.org/licenses/by/4.0/",
+   "ownerEmail": "contact@example.org",
+   "ownerName": "Example Org",
+   "ownerURL": "https://www.example.org",
+   "scenarioCreatedDate": "2025-02-10T08:30:00",
+   "scenarioDefinition": "Scenario Definition Content",
+   "scenarioDefinitionLanguageURI": "https://www.asam.net/standards/detail/openscenario/",
+   "scenarioDescription": "Highway cut-in with external signalling, winter surface conditions, and special vehicles.",
+   "scenarioName": "highway_cut_in_winter",
+   "scenarioParentReference": "550e8400-e29b-41d4-a716-446655440000",
+   "scenarioUniqueReference": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+   "scenarioVersion": "2.0.0",
+   "scenarioVisualisationURL": "https://example.org/vis/highway_cut_in_winter.webp",
+   "hasTag": [
+      {
+         "@type": "RoadTypeMotorwayManaged"
+      },
+      {
+         "@type": "DrivableAreaSpeedLimit",
+         "drivableAreaSpeedLimitValue": [
+            130.0
+         ]
+      },
+      {
+         "@type": "RoundaboutNormalNonSignalisedWithYielding"
+      },
+      {
+         "@type": "WeatherAmbientAirTemperature",
+         "weatherAmbientAirTemperatureValue": [
+            -4.5
+         ]
+      },
+      {
+         "@type": "RainTypeDynamic",
+         "weatherRainValue": [
+            1.2
+         ]
+      },
+      {
+         "@type": "SurfaceConditionIcyBlack"
+      },
+      {
+         "@type": "ParticulatesWaterSpray"
+      },
+      {
+         "@type": "CommunicationV2V"
+      },
+      {
+         "@type": "CommunicationTechnologySidelinkPC5"
+      },
+      {
+         "@type": "TrafficAgentDensity",
+         "trafficAgentDensityValue": [
+            12.5
+         ]
+      },
+      {
+         "@type": "TrafficAgentType",
+         "trafficAgentTypeValue": [
+            {
+               "@type": "VehicleTram"
+            },
+            {
+               "@type": "HumanEscooter"
+            }
+         ]
+      },
+      {
+         "@type": "TrafficSpecialVehicle",
+         "trafficSpecialVehicleValue": [
+            {
+               "@type": "TrafficAgentSpecialVehicleAmbulance"
+            }
+         ]
+      },
+      {
+         "@type": "PremanoeuvrePositioning",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "MotionAccelerate",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         },
+         "motionAccelerateValue": [
+            2.4
+         ]
+      },
+      {
+         "@type": "MotionCutIn",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      },
+      {
+         "@type": "CommunicationSignalLeft",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      }
+   ]
+}
