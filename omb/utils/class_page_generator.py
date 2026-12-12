@@ -490,10 +490,28 @@ def collect_property_paths(classes: Dict[str, ClassInfo]) -> Set[str]:
     return paths
 
 
+def _find_class_domain(
+    class_iri: str, all_classes: Dict[str, Dict[str, ClassInfo]]
+) -> Optional[str]:
+    for domain, classes in all_classes.items():
+        if class_iri in classes:
+            return domain
+    return extract_domain_from_iri(class_iri)
+
+
+def _find_property_domain(
+    prop_path: str, property_paths_by_domain: Dict[str, Set[str]]
+) -> Optional[str]:
+    for domain, paths in property_paths_by_domain.items():
+        if prop_path in paths:
+            return domain
+    return extract_domain_from_iri(prop_path)
+
+
 def _get_class_info(
     class_iri: str, all_classes: Dict[str, Dict[str, ClassInfo]]
 ) -> Optional[ClassInfo]:
-    domain = extract_domain_from_iri(class_iri)
+    domain = _find_class_domain(class_iri, all_classes)
     if domain and domain in all_classes and class_iri in all_classes[domain]:
         return all_classes[domain][class_iri]
     return None
@@ -505,7 +523,7 @@ def _format_inheritance_link(
     all_classes: Dict[str, Dict[str, ClassInfo]],
 ) -> str:
     class_name = local_name(class_iri)
-    domain = extract_domain_from_iri(class_iri)
+    domain = _find_class_domain(class_iri, all_classes)
 
     if domain in EXTERNAL_DOMAINS:
         ext = EXTERNAL_DOMAINS[domain]
@@ -624,7 +642,7 @@ def _render_inheritance_mermaid(
         lines.append(f"{id_map[parent]} --> {id_map[child]}")
 
     for iri in sorted(nodes):
-        domain = extract_domain_from_iri(iri)
+        domain = _find_class_domain(iri, all_classes)
         class_name = local_name(iri)
         url = None
         if domain in EXTERNAL_DOMAINS:
@@ -725,7 +743,7 @@ def render_class_page(
 
             prop_label = prop.name
             if prop.path.startswith("http"):
-                prop_domain = extract_domain_from_iri(prop.path)
+                prop_domain = _find_property_domain(prop.path, property_paths_by_domain)
                 if (
                     prop_domain
                     and prop_domain in property_paths_by_domain
@@ -819,7 +837,7 @@ def _format_class_link(
 ) -> str:
     """Format a class reference as a link."""
     class_name = local_name(class_iri)
-    domain = extract_domain_from_iri(class_iri)
+    domain = _find_class_domain(class_iri, all_classes)
 
     if domain in EXTERNAL_DOMAINS:
         ext = EXTERNAL_DOMAINS[domain]
