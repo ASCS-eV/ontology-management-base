@@ -1,0 +1,39 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context",
+   "@id": "did:web:test.openlabel-v2.net:Scenario:night_urban_intersection",
+   "@type": "Scenario",
+   "scenarioName": "night_urban_intersection",
+   "scenarioDescription": "Night-time urban intersection with street lighting, indoor parking exit lights, and low-ambient transition.",
+   "hasTag": [
+      {
+         "@type": "IlluminationNightTime"
+      },
+      {
+         "@type": "IlluminationLowAmbient"
+      },
+      {
+         "@type": "ArtificialStreetLighting"
+      },
+      {
+         "@type": "ArtificialIndoorLights"
+      },
+      {
+         "@type": "IntersectionCrossroadSignalised"
+      },
+      {
+         "@type": "IntersectionGradeSeparatedNonSignalised"
+      },
+      {
+         "@type": "MotionYield",
+         "behaviourActor": {
+            "@type": "BehaviourActorSubjectVehicle"
+         }
+      },
+      {
+         "@type": "CommunicationHeadlightFlash",
+         "behaviourActor": {
+            "@type": "BehaviourActorTrafficAgent"
+         }
+      }
+   ]
+}

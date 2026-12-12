@@ -202,6 +202,10 @@ Hook flow (via `hooks/copy_artifacts.py`):
 | `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/context` | [openlabel/openlabel.context.jsonld](artifacts/openlabel/openlabel.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes` | [openlabel/openlabel.shacl.ttl](artifacts/openlabel/openlabel.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes/vocabulary` | [openlabel/openlabel-vocabulary.shacl.ttl](artifacts/openlabel/openlabel-vocabulary.shacl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha` | [openlabel-v2/openlabel-v2.owl.ttl](artifacts/openlabel-v2/openlabel-v2.owl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context` | [openlabel-v2/openlabel-v2.context.jsonld](artifacts/openlabel-v2/openlabel-v2.context.jsonld) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/shapes` | [openlabel-v2/openlabel-v2.shacl.ttl](artifacts/openlabel-v2/openlabel-v2.shacl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/shapes/vocabulary` | [openlabel-v2/openlabel-v2-vocabulary.shacl.ttl](artifacts/openlabel-v2/openlabel-v2-vocabulary.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6` | [ositrace/ositrace.owl.ttl](artifacts/ositrace/ositrace.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6/context` | [ositrace/ositrace.context.jsonld](artifacts/ositrace/ositrace.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6/shapes` | [ositrace/ositrace.shacl.ttl](artifacts/ositrace/ositrace.shacl.ttl) |
