@@ -21,7 +21,7 @@ export PYTHONUTF8 := "1"
 export PYTHONIOENCODING := "utf-8"
 
 # LinkML domains that `just generate` builds (space-separated; add new domains here).
-LINKML_DOMAINS := "openlabel"
+LINKML_DOMAINS := "openlabel openlabel-v2"
 
 # Gaia-X artifact update script (see `just generate-gx`).
 GX_UPDATE_SCRIPT := "artifacts/gx/update-from-submodule.sh"

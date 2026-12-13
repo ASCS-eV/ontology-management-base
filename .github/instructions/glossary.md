@@ -28,7 +28,7 @@
 
 | Pattern                                             | Example                                           | Meaning                                       |
 | --------------------------------------------------- | ------------------------------------------------- | --------------------------------------------- |
-| `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}/` | `https://w3id.org/ascs-ev/envited-x/scenario/v6/` | Ontology namespace (also supports SemVer prereleases such as `openlabel/v1.1.0-alpha/`) |
+| `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}/` | `https://w3id.org/ascs-ev/envited-x/scenario/v6/` | Ontology namespace (also supports SemVer prereleases such as `openlabel/v2.0.0-alpha/`) |
 | `did:web:{host}:{Type}:{id}`                        | `did:web:registry.gaia-x.eu:LegalPerson:abc`      | Decentralized identifier (external reference) |
 | `http://www.w3.org/...`                             | `http://www.w3.org/2001/XMLSchema#string`         | W3C standard namespace                        |
 

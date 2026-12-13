@@ -1,0 +1,389 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix openlabel_v2: <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/> .
+
+<https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/shapes/vocabulary>
+    a owl:Ontology ;
+    owl:imports <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha> .
+
+openlabel_v2:UndeclaredPropertyShape a sh:NodeShape ;
+    sh:target openlabel_v2:UndeclaredPropertyTarget ;
+    sh:sparql openlabel_v2:UndeclaredPropertyConstraint .
+
+openlabel_v2:UndeclaredPropertyTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                SELECT DISTINCT ?this ?path WHERE {
+                    ?this ?path ?value .
+                    FILTER(
+                        STR(?path) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                    )
+                }
+            }
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#ObjectProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+            }
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#DatatypeProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+            }
+        }""" .
+
+openlabel_v2:UndeclaredPropertyConstraint a sh:SPARQLConstraint ;
+    sh:message "{?path} is not a property of the OpenLABEL tagging vocabulary." ;
+    sh:select """
+        SELECT DISTINCT $this ?path ?value WHERE {
+            $this ?path ?value .
+            FILTER(
+                STR(?path) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+            )
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#ObjectProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+            }
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#DatatypeProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+            }
+        }""" .
+
+openlabel_v2:UndeclaredClassShape a sh:NodeShape ;
+    sh:target openlabel_v2:UndeclaredClassTarget ;
+    sh:sparql openlabel_v2:UndeclaredClassConstraint .
+
+openlabel_v2:UndeclaredClassTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                SELECT DISTINCT ?this ?value WHERE {
+                    ?this a ?value .
+                    FILTER(
+                        STR(?value) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                    )
+                }
+            }
+            FILTER NOT EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+        }""" .
+
+openlabel_v2:UndeclaredClassConstraint a sh:SPARQLConstraint ;
+    sh:message "{?value} is not a class of the OpenLABEL tagging vocabulary." ;
+    sh:select """
+        SELECT DISTINCT $this ?value WHERE {
+            $this a ?value .
+            FILTER(
+                STR(?value) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+            )
+            FILTER NOT EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+        }""" .
+
+openlabel_v2:MixedTypesShape a sh:NodeShape ;
+    sh:target openlabel_v2:MixedTypesTarget ;
+    sh:sparql openlabel_v2:MixedTypesConstraint .
+
+openlabel_v2:MixedTypesTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                SELECT DISTINCT ?this ?other ?value WHERE {
+                    ?this a ?other , ?value .
+                    FILTER(STRSTARTS(STR(?other), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/") && STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+                    FILTER(STR(?other) < STR(?value))
+                }
+            }
+            FILTER NOT EXISTS { ?other (<http://www.w3.org/2000/01/rdf-schema#subClassOf>+|^<http://www.w3.org/2000/01/rdf-schema#subClassOf>+) ?value }
+            FILTER EXISTS {
+                ?other a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+            FILTER EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+        }""" .
+
+openlabel_v2:MixedTypesConstraint a sh:SPARQLConstraint ;
+    sh:message "The node has types {?other} and {?value}, and neither is a subclass of the other." ;
+    sh:select """
+        SELECT DISTINCT $this ?other ?value WHERE {
+            $this a ?other , ?value .
+            FILTER(STRSTARTS(STR(?other), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/") && STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+            FILTER(STR(?other) < STR(?value))
+            FILTER NOT EXISTS { ?other (<http://www.w3.org/2000/01/rdf-schema#subClassOf>+|^<http://www.w3.org/2000/01/rdf-schema#subClassOf>+) ?value }
+            FILTER EXISTS {
+                ?other a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+            FILTER EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+            FILTER NOT EXISTS {
+                $this a ?subOther .
+                ?subOther <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?other .
+                FILTER(?subOther != ?other && STRSTARTS(STR(?subOther), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+                FILTER NOT EXISTS { ?other <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?subOther }
+                FILTER EXISTS {
+                    ?subOther a <http://www.w3.org/2002/07/owl#Class> ;
+                        <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                    FILTER NOT EXISTS { ?subOther a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                    FILTER NOT EXISTS { ?subOther a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+                }
+            }
+            FILTER NOT EXISTS {
+                $this a ?subValue .
+                ?subValue <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?value .
+                FILTER(?subValue != ?value && STRSTARTS(STR(?subValue), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/"))
+                FILTER NOT EXISTS { ?value <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?subValue }
+                FILTER EXISTS {
+                    ?subValue a <http://www.w3.org/2002/07/owl#Class> ;
+                        <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                    FILTER NOT EXISTS { ?subValue a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                    FILTER NOT EXISTS { ?subValue a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+                }
+            }
+        }""" .
+
+openlabel_v2:TermAsInstanceShape a sh:NodeShape ;
+    sh:target openlabel_v2:TermAsInstanceTarget ;
+    sh:sparql openlabel_v2:TermAsInstanceConstraint .
+
+openlabel_v2:TermAsInstanceTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                ?this a ?type .
+                FILTER(
+                    STR(?type) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            }
+            UNION {
+                ?this ?p ?o .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            }
+            UNION {
+                ?s ?p ?this .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            }
+            FILTER(
+                isIRI(?this)
+                && (
+                    STR(?this) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            )
+        }""" .
+
+openlabel_v2:TermAsInstanceConstraint a sh:SPARQLConstraint ;
+    sh:message "A term of the OpenLABEL tagging vocabulary is used as an instance." ;
+    sh:select """
+        SELECT DISTINCT $this WHERE {
+            {
+                $this a ?type .
+                FILTER(
+                    STR(?type) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            }
+            UNION {
+                $this ?p ?o .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            }
+            UNION {
+                ?s ?p $this .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            }
+            FILTER(
+                isIRI($this)
+                && (
+                    STR($this) = "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha"
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/")
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha#")
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha?")
+                )
+            )
+        }""" .
+
+openlabel_v2:TagInstanceShape a sh:NodeShape ;
+    sh:targetObjectsOf openlabel_v2:hasTag ;
+    sh:sparql openlabel_v2:TagConcreteTypeConstraint .
+
+openlabel_v2:TagConcreteTypeConstraint a sh:SPARQLConstraint ;
+    sh:message "Each hasTag value must be an instance of a concrete Tag subclass (not an untyped node, abstract Tag, or file:// IRI)." ;
+    sh:select """
+        SELECT DISTINCT $this WHERE {
+            FILTER(
+                (isIRI($this) && STRSTARTS(STR($this), "file:"))
+                || NOT EXISTS {
+                    $this a ?t .
+                    FILTER(
+                        isIRI(?t)
+                        && ?t != <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/Tag>
+                        && ?t != <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/AdminTag>
+                        && ?t != <http://www.w3.org/2002/07/owl#Thing>
+                        && ?t != <http://www.w3.org/2000/01/rdf-schema#Resource>
+                    )
+                }
+                || (
+                    EXISTS { $this a <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle> }
+                    && NOT EXISTS {
+                        $this a ?sub .
+                        ?sub <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle> .
+                        FILTER(
+                            isIRI(?sub)
+                            && ?sub != <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle>
+                        )
+                    }
+                )
+            )
+        }""" .
+
+openlabel_v2:QuantitativeValueBoundsShape a sh:NodeShape ;
+    sh:targetClass openlabel_v2:QuantitativeValue ;
+    sh:property [
+        sh:path openlabel_v2:minValue ;
+        sh:lessThanOrEquals openlabel_v2:maxValue ;
+        sh:message "QuantitativeValue minValue must be less than or equal to maxValue."
+    ] .
+
+openlabel_v2:PositiveDimensionValueShape a sh:NodeShape ;
+    sh:targetSubjectsOf
+        openlabel_v2:horizontalCurvesValue ,
+        openlabel_v2:laneSpecificationDimensionsValue ,
+        openlabel_v2:particulatesSizeValue ,
+        openlabel_v2:specialStructuresDimensionHeightValue ,
+        openlabel_v2:specialStructuresDimensionLengthValue ,
+        openlabel_v2:specialStructuresDimensionWidthValue ;
+    sh:property [ sh:path openlabel_v2:horizontalCurvesValue ; sh:minExclusive 0 ] ,
+                [ sh:path openlabel_v2:laneSpecificationDimensionsValue ; sh:minExclusive 0 ] ,
+                [ sh:path openlabel_v2:particulatesSizeValue ; sh:minExclusive 0 ] ,
+                [ sh:path openlabel_v2:specialStructuresDimensionHeightValue ; sh:minExclusive 0 ] ,
+                [ sh:path openlabel_v2:specialStructuresDimensionLengthValue ; sh:minExclusive 0 ] ,
+                [ sh:path openlabel_v2:specialStructuresDimensionWidthValue ; sh:minExclusive 0 ] .
+
+openlabel_v2:PositiveDimensionRangeShape a sh:NodeShape ;
+    sh:targetObjectsOf
+        openlabel_v2:horizontalCurvesRange ,
+        openlabel_v2:laneSpecificationDimensionsRange ,
+        openlabel_v2:particulatesSizeRange ,
+        openlabel_v2:specialStructuresDimensionHeightRange ,
+        openlabel_v2:specialStructuresDimensionLengthRange ,
+        openlabel_v2:specialStructuresDimensionWidthRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minExclusive 0 ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minExclusive 0 ] .
+
+openlabel_v2:NonNegativeRangeBoundsShape a sh:NodeShape ;
+    sh:targetObjectsOf
+        openlabel_v2:drivableAreaSpeedLimitRange ,
+        openlabel_v2:horizontalCurvesRange ,
+        openlabel_v2:laneSpecificationDimensionsRange ,
+        openlabel_v2:laneSpecificationSpeedLimitRange ,
+        openlabel_v2:longitudinalDownSlopeRange ,
+        openlabel_v2:longitudinalUpSlopeRange ,
+        openlabel_v2:motionAccelerateRange ,
+        openlabel_v2:motionDecelerateRange ,
+        openlabel_v2:motionDriveRange ,
+        openlabel_v2:particulatesIntensityRange ,
+        openlabel_v2:particulatesSizeRange ,
+        openlabel_v2:particulatesWaterRange ,
+        openlabel_v2:specialStructuresDimensionHeightRange ,
+        openlabel_v2:specialStructuresDimensionLengthRange ,
+        openlabel_v2:specialStructuresDimensionShoulderWidthRange ,
+        openlabel_v2:specialStructuresDimensionWidthRange ,
+        openlabel_v2:subjectVehicleSpeedRange ,
+        openlabel_v2:trafficAgentDensityRange ,
+        openlabel_v2:trafficFlowRateRange ,
+        openlabel_v2:weatherRainRange ,
+        openlabel_v2:weatherSnowRange ,
+        openlabel_v2:weatherWindRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minInclusive 0 ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minInclusive 0 ] .
+
+openlabel_v2:LaneCountRangeBoundsShape a sh:NodeShape ;
+    sh:targetObjectsOf openlabel_v2:laneSpecificationLaneCountRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minInclusive 1 ; sh:pattern "^[0-9]+(\\.0+)?$" ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minInclusive 1 ; sh:pattern "^[0-9]+(\\.0+)?$" ] .
+
+openlabel_v2:TrafficVolumeRangeBoundsShape a sh:NodeShape ;
+    sh:targetObjectsOf openlabel_v2:trafficVolumeRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minInclusive 0 ; sh:pattern "^[0-9]+(\\.0+)?$" ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minInclusive 0 ; sh:pattern "^[0-9]+(\\.0+)?$" ] .
+
+openlabel_v2:CloudinessRangeBoundsShape a sh:NodeShape ;
+    sh:targetObjectsOf openlabel_v2:illuminationCloudinessRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minInclusive 0 ; sh:maxInclusive 8 ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minInclusive 0 ; sh:maxInclusive 8 ] .
+
+openlabel_v2:SunElevationRangeBoundsShape a sh:NodeShape ;
+    sh:targetObjectsOf openlabel_v2:daySunElevationRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minInclusive -90 ; sh:maxInclusive 90 ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minInclusive -90 ; sh:maxInclusive 90 ] .
+
+openlabel_v2:AmbientTemperatureRangeBoundsShape a sh:NodeShape ;
+    sh:targetObjectsOf openlabel_v2:weatherAmbientAirTemperatureRange ;
+    sh:property [ sh:path openlabel_v2:minValue ; sh:minInclusive -273.15 ] ,
+                [ sh:path openlabel_v2:maxValue ; sh:minInclusive -273.15 ] .

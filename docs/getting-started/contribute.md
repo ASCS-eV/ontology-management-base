@@ -6,7 +6,7 @@ This guide describes how to add or update ontologies, shapes, and test data.
 
 Choose the authoring path that matches your domain:
 
-- **LinkML domains** (`openlabel` and domains migrated under `linkml/`): edit `linkml/{domain}/{domain}.yaml` and run `just generate-domain {domain}`. See [Authoring with LinkML](../authoring/linkml-workflow.md).
+- **LinkML domains** (`openlabel`, `openlabel-v2`, and domains migrated under `linkml/`): edit `linkml/{domain}/{domain}.yaml` and run `just generate-domain {domain}`. See [Authoring with LinkML](../authoring/linkml-workflow.md).
 - **Hand-authored domains** (not yet migrated to LinkML): edit `artifacts/{domain}/{domain}.owl.ttl`, `artifacts/{domain}/{domain}.shacl.ttl`, and regenerate `artifacts/{domain}/{domain}.context.jsonld` with `onto-generate-context`.
 
 Then complete these steps for any domain:

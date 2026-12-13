@@ -142,6 +142,7 @@ ENVITED-X Ontology Stack
 │       openlabel family (cross-cutting)                  │  ODD/Labeling
 │  openlabel-v1.0.0 (ASAM legacy for hdmap/scenario v6)   │  (shared by
 │  openlabel v1.1.0-alpha (LinkML ASAM-compatible)        │   multiple)
+│  openlabel-v2 v2.0.0-alpha (ISO 34503 / PAS 1883 / Flex)│
 └─────────────────────────────────────────────────────────┘
 ```
 

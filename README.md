@@ -37,14 +37,14 @@ flowchart TD
 
 **New to this project?** Read [Purpose and Design](https://ascs-ev.github.io/ontology-management-base/concepts/purpose/) and the [install, test, build guide](https://ascs-ev.github.io/ontology-management-base/getting-started/install-test-build/).
 
-**Looking for ontologies?** Browse the [ontology catalog](https://ascs-ev.github.io/ontology-management-base/ontologies/catalog/) or the [OpenLABEL guide (v1.0, v1.1)](https://ascs-ev.github.io/ontology-management-base/ontologies/openlabel/).
+**Looking for ontologies?** Browse the [ontology catalog](https://ascs-ev.github.io/ontology-management-base/ontologies/catalog/) or the [OpenLABEL family guide (v1.0, v1.1, v2)](https://ascs-ev.github.io/ontology-management-base/ontologies/openlabel/).
 
 **Need technical details?** See [concepts](https://ascs-ev.github.io/ontology-management-base/ontologies/concepts/) and the [validation suite](https://ascs-ev.github.io/ontology-management-base/validation/suite/).
 
 ## Quick Links
 
 - **[Full Documentation](https://ascs-ev.github.io/ontology-management-base/)** — Complete guides and references
-- **[OpenLABEL Tagging (v1.0, v1.1)](https://ascs-ev.github.io/ontology-management-base/ontologies/openlabel/)** — Choose between ASAM v1.0 and LinkML v1.1
+- **[OpenLABEL Tagging (v1.0, v1.1, v2)](https://ascs-ev.github.io/ontology-management-base/ontologies/openlabel/)** — Choose between ASAM v1.0, LinkML v1.1, and v2
 - **[Validation](https://ascs-ev.github.io/ontology-management-base/validation/suite/)** — Run checks on your data
 - **[Authoring with LinkML](https://ascs-ev.github.io/ontology-management-base/authoring/linkml-workflow/)** — Generate OWL, SHACL, context, and JSON Schema from LinkML
 - **[Contributing](https://ascs-ev.github.io/ontology-management-base/getting-started/contribute/)** — How to add or modify ontologies
@@ -195,6 +195,10 @@ The MkDocs build runs `hooks/copy_artifacts.py` automatically (see [Contribute](
 | `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/context` | [openlabel/openlabel.context.jsonld](artifacts/openlabel/openlabel.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes` | [openlabel/openlabel.shacl.ttl](artifacts/openlabel/openlabel.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes/vocabulary` | [openlabel/openlabel-vocabulary.shacl.ttl](artifacts/openlabel/openlabel-vocabulary.shacl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha` | [openlabel-v2/openlabel-v2.owl.ttl](artifacts/openlabel-v2/openlabel-v2.owl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context` | [openlabel-v2/openlabel-v2.context.jsonld](artifacts/openlabel-v2/openlabel-v2.context.jsonld) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/shapes` | [openlabel-v2/openlabel-v2.shacl.ttl](artifacts/openlabel-v2/openlabel-v2.shacl.ttl) |
+| `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/shapes/vocabulary` | [openlabel-v2/openlabel-v2-vocabulary.shacl.ttl](artifacts/openlabel-v2/openlabel-v2-vocabulary.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6` | [ositrace/ositrace.owl.ttl](artifacts/ositrace/ositrace.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6/context` | [ositrace/ositrace.context.jsonld](artifacts/ositrace/ositrace.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/ositrace/v6/shapes` | [ositrace/ositrace.shacl.ttl](artifacts/ositrace/ositrace.shacl.ttl) |

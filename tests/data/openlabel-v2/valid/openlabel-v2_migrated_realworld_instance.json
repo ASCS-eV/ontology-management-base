@@ -1,0 +1,133 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context",
+   "@id": "did:web:test.openlabel-v2.net:Scenario:motorway_realworld_migrated",
+   "@type": "Scenario",
+   "scenarioName": "motorway_realworld_migrated",
+   "scenarioDescription": "Real-world motorway scenario migrated to OpenLABEL v2 with co-owners, units, solar elevation, cloudiness, lane geometry, and ego/traffic-agent acceleration and deceleration profiles.",
+   "ownerName": [
+      "PMSF IT Consulting",
+      "Continental Corporation"
+   ],
+   "scenarioCreatedDate": "2024-09-12T14:20:00",
+   "scenarioVersion": "2.0.0",
+   "hasTag": [
+      {
+         "@type": "RoadTypeMotorwayUnmanaged"
+      },
+      {
+         "@type": "HorizontalStraights"
+      },
+      {
+         "@type": "LongitudinalLevelPlane"
+      },
+      {
+         "@type": "TransverseDivided"
+      },
+      {
+         "@type": "TransverseBarriers"
+      },
+      {
+         "@type": "EdgeLineMarkers"
+      },
+      {
+         "@type": "EdgeSolidBarriers"
+      },
+      {
+         "@type": "LaneTypeTraffic"
+      },
+      {
+         "@type": "LaneTypeEmergency"
+      },
+      {
+         "@type": "RegulatorySignsVariableFullTime"
+      },
+      {
+         "@type": "InformationSignsVariableTemporary"
+      },
+      {
+         "@type": "LaneSpecificationLaneCount",
+         "laneSpecificationLaneCountValue": [
+            2
+         ]
+      },
+      {
+         "@type": "LaneSpecificationDimensions",
+         "laneSpecificationDimensionsRange": [
+            {
+               "minValue": "3.4",
+               "maxValue": "3.7",
+               "unitText": "m"
+            }
+         ]
+      },
+      {
+         "@type": "SubjectVehicleSpeed",
+         "subjectVehicleSpeedRange": [
+            {
+               "minValue": "69.0",
+               "maxValue": "122.0",
+               "unitText": "km/h"
+            }
+         ]
+      },
+      {
+         "@type": "MotionAccelerate",
+         "behaviourActor": "SubjectVehicle",
+         "motionAccelerateRange": [
+            {
+               "minValue": "0.003",
+               "maxValue": "8.648",
+               "unitText": "m/s^2"
+            }
+         ]
+      },
+      {
+         "@type": "MotionDecelerate",
+         "behaviourActor": "TrafficAgent",
+         "motionDecelerateValue": [
+            "2.452"
+         ]
+      },
+      {
+         "@type": "IlluminationDaytime"
+      },
+      {
+         "@type": "SunPositionBehind"
+      },
+      {
+         "@type": "DaySunElevation",
+         "daySunElevationRange": [
+            {
+               "minValue": "10.0",
+               "maxValue": "30.0",
+               "unitText": "deg"
+            }
+         ]
+      },
+      {
+         "@type": "IlluminationCloudiness",
+         "illuminationCloudinessValue": [
+            "8.0"
+         ]
+      },
+      {
+         "@type": "RainTypeDynamic"
+      },
+      {
+         "@type": "WeatherRain",
+         "weatherRainValue": [
+            "0.0"
+         ]
+      },
+      {
+         "@type": "WeatherWind",
+         "weatherWindRange": [
+            {
+               "minValue": "3.4",
+               "maxValue": "5.4",
+               "unitText": "m/s"
+            }
+         ]
+      }
+   ]
+}
