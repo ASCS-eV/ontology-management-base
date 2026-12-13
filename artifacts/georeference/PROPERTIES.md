@@ -1,5 +1,7 @@
 ## georeference Properties
 
+Georeferencing ontology with common classes for location, coordinate reference systems, and spatial properties.
+
 ### Class Diagram
 
 ```mermaid
@@ -25,8 +27,7 @@ class Class_definition_for_ProjectLocation
 |---|---|---|---|
 |Class definition for BoundingBox|https://w3id.org/ascs-ev/envited-x/georeference/v5/BoundingBox|Defines a rectangular spatial extent using minimum and maximum values for the x and y axes.||
 |Class definition for GeodeticReferenceSystem|https://w3id.org/ascs-ev/envited-x/georeference/v5/GeodeticReferenceSystem|Defines the reference system used to represent coordinates, including projection type and ellipsoid model.||
-|Class definition for Georeference|https://w3id.org/ascs-ev/envited-x/georeference/v5/Georeference|A georeferencing dataset that defines the coordinate system, location, and spatial properties of a simulation asset.
-                    This class serves as an optional metadata extension and does not function as a standalone data resource.||
+|Class definition for Georeference|https://w3id.org/ascs-ev/envited-x/georeference/v5/Georeference|A georeferencing dataset that defines the coordinate system, location, and spatial properties of a simulation asset. This class serves as an optional metadata extension and does not function as a standalone data resource.||
 |Class definition for LatLonCoordinate|https://w3id.org/ascs-ev/envited-x/georeference/v5/LatLonCoordinate|Defines world coordinates in latitude and longitude, expressed in degrees.||
 |Class definition for ProjectLocation|https://w3id.org/ascs-ev/envited-x/georeference/v5/ProjectLocation|Contains attributes describing the location of a simulation asset, such as country, region, city, and bounding box.||
 

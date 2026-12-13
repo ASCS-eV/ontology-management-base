@@ -1080,6 +1080,8 @@ class RegistryResolver:
         for iri, domain in self._iri_to_domain.items():
             if rdf_type.startswith(iri.rstrip("/") + "/"):
                 return domain
+            if rdf_type.startswith(iri.rstrip("/") + "?"):
+                return domain
             if rdf_type.startswith(iri.rstrip("#") + "#"):
                 return domain
 

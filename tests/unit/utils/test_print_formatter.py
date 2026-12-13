@@ -395,7 +395,7 @@ ex:LaneShape a sh:NodeShape ; sh:closed true ;
 
     assert violation.path == "lane/extra"
     assert violation.message == (
-        'Node [ ... ] is closed. It cannot have value: Literal("boom")'
+        'Node [ ... ] is closed. It cannot have value: Literal("boom", datatype=xsd:string)'
     )
 
 

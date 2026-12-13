@@ -159,6 +159,43 @@ def test_update_catalog_missing_markers_preserves_authored_page(tmp_path):
     assert catalog.read_text(encoding="utf-8") == "# Hand-authored catalog"
 
 
+def test_extract_class_definitions_and_consumer_registry_support_skos_and_pav(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    domain = artifacts / "demo"
+    domain.mkdir(parents=True)
+    (domain / "demo.owl.ttl").write_text(
+        "@prefix ex: <https://example.org/demo/v2/> .\n"
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "@prefix pav: <http://purl.org/pav/> .\n"
+        "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
+        "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n"
+        "<https://example.org/demo/v2> a owl:Ontology ;\n"
+        '  pav:version "2.0.0-alpha" ;\n'
+        '  skos:definition "Demo ontology overview."@en .\n'
+        'ex:Rain a owl:Class ; rdfs:label "Rain"@en ;\n'
+        '  skos:definition "Liquid precipitation."@en .\n',
+        encoding="utf-8",
+    )
+    (domain / "demo.shacl.ttl").write_text(
+        "@prefix ex: <https://example.org/demo/v2/> .\n"
+        "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+        "ex:RainShape a sh:NodeShape ; sh:targetClass ex:Rain .\n",
+        encoding="utf-8",
+    )
+    output = tmp_path / "out"
+    assert (
+        properties_updater.main(
+            ["--artifacts", str(artifacts), "--output", str(output)]
+        )
+        == 0
+    )
+    md = (output / "artifacts/demo/PROPERTIES.md").read_text(encoding="utf-8")
+    assert "Demo ontology overview." in md
+    assert "Liquid precipitation." in md
+    catalog = (output / "docs/ontologies/catalog.md").read_text(encoding="utf-8")
+    assert "|demo|v2.0.0-alpha|" in catalog
+
+
 @pytest.mark.parametrize("failure", ["missing", "empty", "malformed"])
 def test_main_invalid_artifacts_returns_error(
     external_documentation_artifacts, tmp_path, failure

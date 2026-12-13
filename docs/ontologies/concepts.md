@@ -14,6 +14,10 @@ SHACL files describe validation constraints. They test data quality and enforce 
 
 Contexts map compact JSON keys to full IRIs. They are used for authoring and parsing JSON-LD instances.
 
+## JSON Schemas
+
+Domains that also validate raw non-RDF file formats (such as `openlabel` `v1.1.0-alpha` for ASAM OpenLABEL JSON files) ship a companion `*.schema.json` generated from a LinkML structural schema.
+
 ## How They Work Together
 
 - Data instances declare `@context` and `@type` using W3ID IRIs.
@@ -22,6 +26,4 @@ Contexts map compact JSON keys to full IRIs. They are used for authoring and par
 
 ## Interactive Class Diagrams
 
-Class pages embed **WebVOWL** for interactive ontology visualization. The viewer
-loads the OWL file via the published raw GitHub URL and renders an interactive
-graph directly in the docs.
+Class pages embed **WebVOWL** for interactive ontology visualization. The viewer loads the OWL file from the published GitHub Pages site (`site_url` under `artifacts/<domain>/<versionInfo>/`, falling back to `raw.githubusercontent.com` when `site_url` is unset) and renders an interactive graph directly in the docs.

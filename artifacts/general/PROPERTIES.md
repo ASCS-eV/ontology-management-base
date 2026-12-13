@@ -1,5 +1,7 @@
 ## general Properties
 
+DEPRECATED: This ontology is superseded by the envited-x wrapper architecture (envited-x/v3). Domain ontologies should import envited-x/v3 instead and use the ResourceDescription/DomainSpecification pattern. Kept for backward compatibility with older domain versions.
+
 ### Class Diagram
 
 ```mermaid

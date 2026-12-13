@@ -28,7 +28,7 @@
 
 | Pattern                                             | Example                                           | Meaning                                       |
 | --------------------------------------------------- | ------------------------------------------------- | --------------------------------------------- |
-| `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}/` | `https://w3id.org/ascs-ev/envited-x/scenario/v5/` | Ontology namespace                            |
+| `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}/` | `https://w3id.org/ascs-ev/envited-x/scenario/v6/` | Ontology namespace (also supports SemVer prereleases such as `openlabel/v1.1.0-alpha/`) |
 | `did:web:{host}:{Type}:{id}`                        | `did:web:registry.gaia-x.eu:LegalPerson:abc`      | Decentralized identifier (external reference) |
 | `http://www.w3.org/...`                             | `http://www.w3.org/2001/XMLSchema#string`         | W3C standard namespace                        |
 
@@ -78,18 +78,18 @@
 
 | Term                  | Definition                                                                 |
 | --------------------- | -------------------------------------------------------------------------- |
-| **file_collector**    | Internal utility for scanning file systems (used by registry_updater only) |
-| **registry_updater**  | Module that creates and updates catalog XML files                          |
+| **file_collector**    | Shared utility for catalog building and `--data-paths` hierarchy discovery |
+| **registry_updater**  | Module that creates and updates catalog XML files and `docs/registry.json` |
 | **registry_resolver** | Module that reads catalogs and resolves IRIs to paths                      |
 | **graph_loader**      | Module that loads RDF files into rdflib Graph objects                      |
 | **validator**         | Module that performs a specific type of validation                         |
 
 ## ENVITED-X Specific
 
-| Term              | Definition                                                                     |
-| ----------------- | ------------------------------------------------------------------------------ |
-| **ENVITED-X**     | The parent project/ecosystem this ontology suite belongs to                    |
-| **Data Resource** | A dataset described by metadata (from Gaia-X)                                  |
-| **Manifest**      | A file listing the contents and metadata of a data package                     |
-| **Georeference**  | Geographic coordinate system and location information                          |
-| **Gaia-X**        | European data infrastructure initiative; provides base types (`gx:` namespace) |
+| Term                    | Definition                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| **ENVITED-X**           | The parent project/ecosystem this ontology suite belongs to                    |
+| **ResourceDescription** | ENVITED-X base metadata node wrapping `gx:VirtualResource`                     |
+| **Manifest**            | A file listing the contents and metadata of a data package                     |
+| **Georeference**        | Geographic coordinate system and location information                          |
+| **Gaia-X**              | European data infrastructure initiative; provides base types (`gx:` namespace) |

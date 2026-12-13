@@ -1,5 +1,7 @@
 ## openlabel Properties
 
+Ontology for scenario tagging based on the ASAM OpenLABEL standard and ISO 34503:2023 Operational Design Domain taxonomy.
+
 ### Class Diagram
 
 _Class diagram omitted for size (244 classes). See class hierarchy and definitions below._
@@ -255,250 +257,250 @@ _Class diagram omitted for size (244 classes). See class hierarchy and definitio
 
 |Class|IRI|Description|Parents|
 |---|---|---|---|
-|AdminTag|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/AdminTag||Tag|
-|ArtificialStreetLighting|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ArtificialStreetLighting||IlluminationArtificial|
-|ArtificialVehicleLighting|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ArtificialVehicleLighting||IlluminationArtificial|
-|Behaviour|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Behaviour||Tag|
-|BehaviourCommunication|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/BehaviourCommunication||Behaviour|
-|BehaviourMotion|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/BehaviourMotion||Behaviour|
-|CommunicationHeadlightFlash|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationHeadlightFlash||BehaviourCommunication|
-|CommunicationHorn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationHorn||BehaviourCommunication|
-|CommunicationSignalEmergency|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalEmergency||BehaviourCommunication|
-|CommunicationSignalHazard|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalHazard||BehaviourCommunication|
-|CommunicationSignalLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalLeft||BehaviourCommunication|
-|CommunicationSignalRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalRight||BehaviourCommunication|
-|CommunicationSignalSlowing|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalSlowing||BehaviourCommunication|
-|CommunicationV2i|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationV2i||ConnectivityCommunication|
-|CommunicationV2v|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationV2v||ConnectivityCommunication|
-|CommunicationWave|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationWave||BehaviourCommunication|
-|ConnectivityCommunication|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ConnectivityCommunication||EnvironmentConnectivity|
-|ConnectivityPositioning|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ConnectivityPositioning||EnvironmentConnectivity|
-|DaySunElevation|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DaySunElevation||IlluminationDay|
-|DaySunPosition|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DaySunPosition||IlluminationDay|
-|DrivableAreaEdge|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaEdge||SceneryDrivableArea|
-|DrivableAreaGeometry|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaGeometry||SceneryDrivableArea|
-|DrivableAreaLaneSpecification|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaLaneSpecification||SceneryDrivableArea|
-|DrivableAreaSigns|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSigns||SceneryDrivableArea|
-|DrivableAreaSurface|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurface||SceneryDrivableArea|
-|DrivableAreaSurfaceCondition|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurfaceCondition||DrivableAreaSurface|
-|DrivableAreaSurfaceFeature|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurfaceFeature||DrivableAreaSurface|
-|DrivableAreaSurfaceType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurfaceType||DrivableAreaSurface|
-|DrivableAreaType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaType||SceneryDrivableArea|
-|DynamicElementsSubjectVehicle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DynamicElementsSubjectVehicle||OddDynamicElements|
-|DynamicElementsTraffic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DynamicElementsTraffic||OddDynamicElements|
-|EdgeLineMarkers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeLineMarkers||DrivableAreaEdge|
-|EdgeNone|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeNone||DrivableAreaEdge|
-|EdgeShoulderGrass|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeShoulderGrass||DrivableAreaEdge|
-|EdgeShoulderPavedOrGravel|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeShoulderPavedOrGravel||DrivableAreaEdge|
-|EdgeSolidBarriers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeSolidBarriers||DrivableAreaEdge|
-|EdgeTemporaryLineMarkers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeTemporaryLineMarkers||DrivableAreaEdge|
-|EnvironmentConnectivity|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentConnectivity||OddEnvironment|
-|EnvironmentIllumination|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentIllumination||OddEnvironment|
-|EnvironmentParticulates|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentParticulates||OddEnvironment|
-|EnvironmentWeather|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentWeather||OddEnvironment|
-|FixedStructureBuilding|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureBuilding||SceneryFixedStructure|
-|FixedStructureStreetFurniture|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureStreetFurniture||SceneryFixedStructure|
-|FixedStructureStreetlight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureStreetlight||SceneryFixedStructure|
-|FixedStructureVegetation|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureVegetation||SceneryFixedStructure|
-|GeometryHorizontal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/GeometryHorizontal||DrivableAreaGeometry|
-|GeometryLongitudinal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/GeometryLongitudinal||DrivableAreaGeometry|
-|GeometryTransverse|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/GeometryTransverse||DrivableAreaGeometry|
-|HorizontalCurves|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HorizontalCurves||GeometryHorizontal|
-|HorizontalStraights|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HorizontalStraights||GeometryHorizontal|
-|HumanAnimalRider|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanAnimalRider||RoadUserHuman|
-|HumanCyclist|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanCyclist||RoadUserHuman|
-|HumanDriver|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanDriver||RoadUserHuman|
-|HumanMotorcyclist|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanMotorcyclist||RoadUserHuman|
-|HumanPassenger|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanPassenger||RoadUserHuman|
-|HumanPedestrian|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanPedestrian||RoadUserHuman|
-|HumanWheelchairUser|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanWheelchairUser||RoadUserHuman|
-|IlluminationArtificial|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationArtificial||EnvironmentIllumination|
-|IlluminationCloudiness|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationCloudiness||EnvironmentIllumination|
-|IlluminationDay|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationDay||EnvironmentIllumination|
-|IlluminationLowLight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationLowLight||EnvironmentIllumination|
-|InformationSignsUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsUniform||SignsInformation|
-|InformationSignsUniformFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsUniformFullTime||InformationSignsUniform|
-|InformationSignsUniformTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsUniformTemporary||InformationSignsUniform|
-|InformationSignsVariable|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsVariable||SignsInformation|
-|InformationSignsVariableFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsVariableFullTime||InformationSignsVariable|
-|InformationSignsVariableTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsVariableTemporary||InformationSignsVariable|
-|IntersectionCrossroad|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionCrossroad||JunctionIntersection|
-|IntersectionGradeSeperated|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionGradeSeperated||JunctionIntersection|
-|IntersectionStaggered|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionStaggered||JunctionIntersection|
-|IntersectionTJunction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionTJunction||JunctionIntersection|
-|IntersectionYJunction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionYJunction||JunctionIntersection|
-|JunctionIntersection|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/JunctionIntersection||SceneryJunction|
-|JunctionRoundabout|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/JunctionRoundabout||SceneryJunction|
-|LaneSpecificationDimensions|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationDimensions||DrivableAreaLaneSpecification|
-|LaneSpecificationLaneCount|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationLaneCount||DrivableAreaLaneSpecification|
-|LaneSpecificationMarking|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationMarking||DrivableAreaLaneSpecification|
-|LaneSpecificationTravelDirection|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationTravelDirection||DrivableAreaLaneSpecification|
-|LaneSpecificationType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationType||DrivableAreaLaneSpecification|
-|LaneTypeBus|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeBus||LaneSpecificationType|
-|LaneTypeCycle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeCycle||LaneSpecificationType|
-|LaneTypeEmergency|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeEmergency||LaneSpecificationType|
-|LaneTypeSpecial|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeSpecial||LaneSpecificationType|
-|LaneTypeTraffic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeTraffic||LaneSpecificationType|
-|LaneTypeTram|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeTram||LaneSpecificationType|
-|LongitudinalDownSlope|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LongitudinalDownSlope||GeometryLongitudinal|
-|LongitudinalLevelPlane|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LongitudinalLevelPlane||GeometryLongitudinal|
-|LongitudinalUpSlope|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LongitudinalUpSlope||GeometryLongitudinal|
-|LowLightAmbient|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LowLightAmbient||IlluminationLowLight|
-|LowLightNight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LowLightNight||IlluminationLowLight|
-|MotionAccelerate|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionAccelerate||BehaviourMotion|
-|MotionAway|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionAway||BehaviourMotion|
-|MotionCross|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionCross||BehaviourMotion|
-|MotionCutIn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionCutIn||BehaviourMotion|
-|MotionCutOut|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionCutOut||BehaviourMotion|
-|MotionDecelerate|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionDecelerate||BehaviourMotion|
-|MotionDrive|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionDrive||BehaviourMotion|
-|MotionLaneChangeLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionLaneChangeLeft||BehaviourMotion|
-|MotionLaneChangeRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionLaneChangeRight||BehaviourMotion|
-|MotionOvertake|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionOvertake||BehaviourMotion|
-|MotionReverse|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionReverse||BehaviourMotion|
-|MotionRun|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionRun||BehaviourMotion|
-|MotionSlide|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionSlide||BehaviourMotion|
-|MotionStop|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionStop||BehaviourMotion|
-|MotionTowards|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTowards||BehaviourMotion|
-|MotionTurn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTurn||BehaviourMotion|
-|MotionTurnLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTurnLeft||BehaviourMotion|
-|MotionTurnRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTurnRight||BehaviourMotion|
-|MotionUTurn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionUTurn||BehaviourMotion|
-|MotionWalk|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionWalk||BehaviourMotion|
-|MotorwayManaged|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotorwayManaged||RoadTypeMotorway|
-|MotorwayUnmanaged|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotorwayUnmanaged||RoadTypeMotorway|
-|Odd|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Odd||Tag|
-|OddDynamicElements|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/OddDynamicElements||Odd|
-|OddEnvironment|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/OddEnvironment||Odd|
-|OddScenery|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/OddScenery||Odd|
-|ParticulatesDust|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesDust||EnvironmentParticulates|
-|ParticulatesMarine|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesMarine||EnvironmentParticulates|
-|ParticulatesPollution|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesPollution||EnvironmentParticulates|
-|ParticulatesVolcanic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesVolcanic||EnvironmentParticulates|
-|ParticulatesWater|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesWater||EnvironmentParticulates|
-|PositioningGalileo|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGalileo||ConnectivityPositioning|
-|PositioningGlonass|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGlonass||ConnectivityPositioning|
-|PositioningGps|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGps||ConnectivityPositioning|
-|QuantitativeValue|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/QuantitativeValue|||
-|RainType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainType||WeatherRain|
-|RainTypeConvective|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeConvective||RainType|
-|RainTypeDynamic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeDynamic||RainType|
-|RainTypeOrographic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeOrographic||RainType|
-|RegulatorySignsUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsUniform||SignsRegulatory|
-|RegulatorySignsUniformFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsUniformFullTime||RegulatorySignsUniform|
-|RegulatorySignsUniformTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsUniformTemporary||RegulatorySignsUniform|
-|RegulatorySignsVariable|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsVariable||SignsRegulatory|
-|RegulatorySignsVariableFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsVariableFullTime||RegulatorySignsVariable|
-|RegulatorySignsVariableTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsVariableTemporary||RegulatorySignsVariable|
-|RoadTypeDistributor|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeDistributor||DrivableAreaType|
-|RoadTypeMinor|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeMinor||DrivableAreaType|
-|RoadTypeMotorway|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeMotorway||DrivableAreaType|
-|RoadTypeParking|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeParking||DrivableAreaType|
-|RoadTypeRadial|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeRadial||DrivableAreaType|
-|RoadTypeShared|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeShared||DrivableAreaType|
-|RoadTypeSlip|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeSlip||DrivableAreaType|
-|RoadUser|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUser||Tag|
-|RoadUserAnimal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUserAnimal||RoadUser|
-|RoadUserHuman|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUserHuman||RoadUser|
-|RoadUserVehicle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUserVehicle||RoadUser|
-|RoundaboutCompact|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutCompact||JunctionRoundabout|
-|RoundaboutCompactNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutCompactNosignal||RoundaboutCompact|
-|RoundaboutCompactSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutCompactSignal||RoundaboutCompact|
-|RoundaboutDouble|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutDouble||JunctionRoundabout|
-|RoundaboutDoubleNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutDoubleNosignal||RoundaboutDouble|
-|RoundaboutDoubleSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutDoubleSignal||RoundaboutDouble|
-|RoundaboutLarge|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutLarge||JunctionRoundabout|
-|RoundaboutLargeNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutLargeNosignal||RoundaboutLarge|
-|RoundaboutLargeSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutLargeSignal||RoundaboutLarge|
-|RoundaboutMini|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutMini||JunctionRoundabout|
-|RoundaboutMiniNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutMiniNosignal||RoundaboutMini|
-|RoundaboutMiniSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutMiniSignal||RoundaboutMini|
-|RoundaboutNormal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutNormal||JunctionRoundabout|
-|RoundaboutNormalNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutNormalNosignal||RoundaboutNormal|
-|RoundaboutNormalSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutNormalSignal||RoundaboutNormal|
-|Scenario|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Scenario|||
-|SceneryDrivableArea|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryDrivableArea||OddScenery|
-|SceneryFixedStructure|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryFixedStructure||OddScenery|
-|SceneryJunction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryJunction||OddScenery|
-|ScenerySpecialStructure|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ScenerySpecialStructure||OddScenery|
-|SceneryTemporaryStructure|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryTemporaryStructure||OddScenery|
-|SceneryZone|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryZone||OddScenery|
-|SignsInformation|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SignsInformation||DrivableAreaSigns|
-|SignsRegulatory|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SignsRegulatory||DrivableAreaSigns|
-|SignsWarning|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SignsWarning||DrivableAreaSigns|
-|SpecialStructureAutoAccess|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureAutoAccess||ScenerySpecialStructure|
-|SpecialStructureBridge|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureBridge||ScenerySpecialStructure|
-|SpecialStructurePedestrianCrossing|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructurePedestrianCrossing||ScenerySpecialStructure|
-|SpecialStructureRailCrossing|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureRailCrossing||ScenerySpecialStructure|
-|SpecialStructureTollPlaza|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureTollPlaza||ScenerySpecialStructure|
-|SpecialStructureTunnel|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureTunnel||ScenerySpecialStructure|
-|SubjectVehicleSpeed|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SubjectVehicleSpeed||DynamicElementsSubjectVehicle|
-|SunPositionBehind|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionBehind||DaySunPosition|
-|SunPositionFront|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionFront||DaySunPosition|
-|SunPositionLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionLeft||DaySunPosition|
-|SunPositionRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionRight||DaySunPosition|
-|SurfaceConditionContamination|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionContamination||DrivableAreaSurfaceCondition|
-|SurfaceConditionFlooded|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionFlooded||DrivableAreaSurfaceCondition|
-|SurfaceConditionIcy|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionIcy||DrivableAreaSurfaceCondition|
-|SurfaceConditionMirage|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionMirage||DrivableAreaSurfaceCondition|
-|SurfaceConditionSnow|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionSnow||DrivableAreaSurfaceCondition|
-|SurfaceConditionStandingWater|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionStandingWater||DrivableAreaSurfaceCondition|
-|SurfaceConditionWet|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionWet||DrivableAreaSurfaceCondition|
-|SurfaceFeatureCrack|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeatureCrack||DrivableAreaSurfaceFeature|
-|SurfaceFeaturePothole|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeaturePothole||DrivableAreaSurfaceFeature|
-|SurfaceFeatureRut|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeatureRut||DrivableAreaSurfaceFeature|
-|SurfaceFeatureSwell|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeatureSwell||DrivableAreaSurfaceFeature|
-|SurfaceTypeLoose|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceTypeLoose||DrivableAreaSurfaceType|
-|SurfaceTypeSegmented|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceTypeSegmented||DrivableAreaSurfaceType|
-|SurfaceTypeUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceTypeUniform||DrivableAreaSurfaceType|
-|Tag|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Tag|||
-|TemporaryStructureConstructionDetour|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureConstructionDetour||SceneryTemporaryStructure|
-|TemporaryStructureRefuseCollection|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureRefuseCollection||SceneryTemporaryStructure|
-|TemporaryStructureRoadSignage|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureRoadSignage||SceneryTemporaryStructure|
-|TemporaryStructureRoadWorks|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureRoadWorks||SceneryTemporaryStructure|
-|TrafficAgentDensity|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficAgentDensity||DynamicElementsTraffic|
-|TrafficAgentType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficAgentType||DynamicElementsTraffic|
-|TrafficFlowRate|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficFlowRate||DynamicElementsTraffic|
-|TrafficSpecialVehicle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficSpecialVehicle||DynamicElementsTraffic|
-|TrafficVolume|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficVolume||DynamicElementsTraffic|
-|TransverseBarriers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseBarriers||GeometryTransverse|
-|TransverseDivided|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseDivided||GeometryTransverse|
-|TransverseLanesTogether|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseLanesTogether||GeometryTransverse|
-|TransversePavements|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransversePavements||GeometryTransverse|
-|TransverseUndivided|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseUndivided||GeometryTransverse|
-|TravelDirectionLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TravelDirectionLeft||LaneSpecificationTravelDirection|
-|TravelDirectionRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TravelDirectionRight||LaneSpecificationTravelDirection|
-|V2iCellular|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2iCellular||CommunicationV2i|
-|V2iSatellite|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2iSatellite||CommunicationV2i|
-|V2iWifi|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2iWifi||CommunicationV2i|
-|V2vCellular|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2vCellular||CommunicationV2v|
-|V2vSatellite|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2vSatellite||CommunicationV2v|
-|V2vWifi|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2vWifi||CommunicationV2v|
-|VehicleAgricultural|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleAgricultural||RoadUserVehicle|
-|VehicleBus|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleBus||RoadUserVehicle|
-|VehicleCar|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleCar||RoadUserVehicle|
-|VehicleConstruction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleConstruction||RoadUserVehicle|
-|VehicleCycle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleCycle||RoadUserVehicle|
-|VehicleEmergency|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleEmergency||RoadUserVehicle|
-|VehicleMotorcycle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleMotorcycle||RoadUserVehicle|
-|VehicleTrailer|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleTrailer||RoadUserVehicle|
-|VehicleTruck|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleTruck||RoadUserVehicle|
-|VehicleVan|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleVan||RoadUserVehicle|
-|VehicleWheelchair|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleWheelchair||RoadUserVehicle|
-|WarningSignsUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsUniform||SignsWarning|
-|WarningSignsUniformFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsUniformFullTime||WarningSignsUniform|
-|WarningSignsUniformTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsUniformTemporary||WarningSignsUniform|
-|WarningSignsVariable|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsVariable||SignsWarning|
-|WarningSignsVariableFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsVariableFullTime||WarningSignsVariable|
-|WarningSignsVariableTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsVariableTemporary||WarningSignsVariable|
-|WeatherRain|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WeatherRain||EnvironmentWeather|
-|WeatherSnow|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WeatherSnow||EnvironmentWeather|
-|WeatherWind|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WeatherWind||EnvironmentWeather|
-|ZoneGeoFenced|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneGeoFenced||SceneryZone|
-|ZoneInterference|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneInterference||SceneryZone|
-|ZoneRegion|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneRegion||SceneryZone|
-|ZoneSchool|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneSchool||SceneryZone|
-|ZoneTrafficManagement|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneTrafficManagement||SceneryZone|
+|AdminTag|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/AdminTag|The base tag to use when extending the Administration tags with new classes.|Tag|
+|ArtificialStreetLighting|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ArtificialStreetLighting|Streetlights.|IlluminationArtificial|
+|ArtificialVehicleLighting|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ArtificialVehicleLighting|Oncoming vehicle lights.|IlluminationArtificial|
+|Behaviour|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Behaviour|An activity performed by a road user.|Tag|
+|BehaviourCommunication|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/BehaviourCommunication|Communication type of road user behaviour.|Behaviour|
+|BehaviourMotion|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/BehaviourMotion|An activity in which the road user changes position, velocity or direction.|Behaviour|
+|CommunicationHeadlightFlash|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationHeadlightFlash|Flash headlight.|BehaviourCommunication|
+|CommunicationHorn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationHorn|Sound horn.|BehaviourCommunication|
+|CommunicationSignalEmergency|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalEmergency|Signal emergency.|BehaviourCommunication|
+|CommunicationSignalHazard|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalHazard|Signal hazard.|BehaviourCommunication|
+|CommunicationSignalLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalLeft|Signal left.|BehaviourCommunication|
+|CommunicationSignalRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalRight|Signal right.|BehaviourCommunication|
+|CommunicationSignalSlowing|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationSignalSlowing|Signal slowing.|BehaviourCommunication|
+|CommunicationV2i|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationV2i|Vehicle to infrastructure communication (V2I).|ConnectivityCommunication|
+|CommunicationV2v|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationV2v|Vehicle to vehicle communication (V2V).|ConnectivityCommunication|
+|CommunicationWave|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/CommunicationWave|Wave.|BehaviourCommunication|
+|ConnectivityCommunication|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ConnectivityCommunication|Type of communication connectivity.|EnvironmentConnectivity|
+|ConnectivityPositioning|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ConnectivityPositioning|Type of positioning system.|EnvironmentConnectivity|
+|DaySunElevation|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DaySunElevation|Presence of a specified sun elevation above the horizon.|IlluminationDay|
+|DaySunPosition|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DaySunPosition|Position of the sun relative to the direction of travel.|IlluminationDay|
+|DrivableAreaEdge|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaEdge|Type of drivable area edge.|SceneryDrivableArea|
+|DrivableAreaGeometry|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaGeometry|Drivable area geometry.|SceneryDrivableArea|
+|DrivableAreaLaneSpecification|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaLaneSpecification|Drivable area lane specification.|SceneryDrivableArea|
+|DrivableAreaSigns|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSigns|Drivable area signs.|SceneryDrivableArea|
+|DrivableAreaSurface|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurface|Drivable area surface.|SceneryDrivableArea|
+|DrivableAreaSurfaceCondition|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurfaceCondition|Type of drivable area surface condition.|DrivableAreaSurface|
+|DrivableAreaSurfaceFeature|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurfaceFeature|Type of drivable area surface feature.|DrivableAreaSurface|
+|DrivableAreaSurfaceType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaSurfaceType|Type of drivable area surface.|DrivableAreaSurface|
+|DrivableAreaType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DrivableAreaType|Type of drivable area.|SceneryDrivableArea|
+|DynamicElementsSubjectVehicle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DynamicElementsSubjectVehicle|Subject vehicle dynamic element.|OddDynamicElements|
+|DynamicElementsTraffic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/DynamicElementsTraffic|Traffic dynamic elements.|OddDynamicElements|
+|EdgeLineMarkers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeLineMarkers|Line markers.|DrivableAreaEdge|
+|EdgeNone|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeNone|None.|DrivableAreaEdge|
+|EdgeShoulderGrass|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeShoulderGrass|Shoulder (grass).|DrivableAreaEdge|
+|EdgeShoulderPavedOrGravel|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeShoulderPavedOrGravel|Shoulder (paved or gravel).|DrivableAreaEdge|
+|EdgeSolidBarriers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeSolidBarriers|Solid barriers (e.g. grating, rails, curb, cones).|DrivableAreaEdge|
+|EdgeTemporaryLineMarkers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EdgeTemporaryLineMarkers|Temporary line markers.|DrivableAreaEdge|
+|EnvironmentConnectivity|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentConnectivity|Connectivity conditions.|OddEnvironment|
+|EnvironmentIllumination|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentIllumination|Illumination conditions.|OddEnvironment|
+|EnvironmentParticulates|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentParticulates|Type of particulates present in the environment.|OddEnvironment|
+|EnvironmentWeather|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/EnvironmentWeather|Weather conditions.|OddEnvironment|
+|FixedStructureBuilding|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureBuilding|Buildings.|SceneryFixedStructure|
+|FixedStructureStreetFurniture|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureStreetFurniture|Street furniture (e.g. bollards).|SceneryFixedStructure|
+|FixedStructureStreetlight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureStreetlight|Street lights.|SceneryFixedStructure|
+|FixedStructureVegetation|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/FixedStructureVegetation|Vegetation.|SceneryFixedStructure|
+|GeometryHorizontal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/GeometryHorizontal|Horizontal plane geometry of the drivable area.|DrivableAreaGeometry|
+|GeometryLongitudinal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/GeometryLongitudinal|Longitudinal plane geometry of the drivable area.|DrivableAreaGeometry|
+|GeometryTransverse|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/GeometryTransverse|Type of transverse geometry.|DrivableAreaGeometry|
+|HorizontalCurves|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HorizontalCurves|Presence of curved roadway geometry.|GeometryHorizontal|
+|HorizontalStraights|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HorizontalStraights|Presence of straight roadway geometry.|GeometryHorizontal|
+|HumanAnimalRider|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanAnimalRider|Animal rider (e.g. horse rider).|RoadUserHuman|
+|HumanCyclist|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanCyclist|Cyclist.|RoadUserHuman|
+|HumanDriver|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanDriver|Driver.|RoadUserHuman|
+|HumanMotorcyclist|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanMotorcyclist|Motorcyclist.|RoadUserHuman|
+|HumanPassenger|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanPassenger|Passenger.|RoadUserHuman|
+|HumanPedestrian|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanPedestrian|Pedestrian.|RoadUserHuman|
+|HumanWheelchairUser|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/HumanWheelchairUser|Wheelchair user.|RoadUserHuman|
+|IlluminationArtificial|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationArtificial|Type of artificial illumination.|EnvironmentIllumination|
+|IlluminationCloudiness|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationCloudiness|Presence of cloudiness.|EnvironmentIllumination|
+|IlluminationDay|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationDay|Daytime illumination.|EnvironmentIllumination|
+|IlluminationLowLight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IlluminationLowLight|Type of low-light condition.|EnvironmentIllumination|
+|InformationSignsUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsUniform|Uniform (full-time/temporary unspecified).|SignsInformation|
+|InformationSignsUniformFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsUniformFullTime|Uniform full-time.|InformationSignsUniform|
+|InformationSignsUniformTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsUniformTemporary|Uniform temporary.|InformationSignsUniform|
+|InformationSignsVariable|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsVariable|Variable (full-time/temporary unspecified).|SignsInformation|
+|InformationSignsVariableFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsVariableFullTime|Variable full-time.|InformationSignsVariable|
+|InformationSignsVariableTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/InformationSignsVariableTemporary|Variable temporary.|InformationSignsVariable|
+|IntersectionCrossroad|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionCrossroad|Crossroads.|JunctionIntersection|
+|IntersectionGradeSeperated|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionGradeSeperated|Grade separated.|JunctionIntersection|
+|IntersectionStaggered|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionStaggered|Staggered.|JunctionIntersection|
+|IntersectionTJunction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionTJunction|T-Junctions.|JunctionIntersection|
+|IntersectionYJunction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/IntersectionYJunction|Y-Junction.|JunctionIntersection|
+|JunctionIntersection|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/JunctionIntersection|Type of intersection.|SceneryJunction|
+|JunctionRoundabout|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/JunctionRoundabout|Type of roundabout.|SceneryJunction|
+|LaneSpecificationDimensions|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationDimensions|Presence of specified lane dimensions.|DrivableAreaLaneSpecification|
+|LaneSpecificationLaneCount|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationLaneCount|Presence of a specified lane count.|DrivableAreaLaneSpecification|
+|LaneSpecificationMarking|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationMarking|Presence of lane markings.|DrivableAreaLaneSpecification|
+|LaneSpecificationTravelDirection|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationTravelDirection|Direction of travel.|DrivableAreaLaneSpecification|
+|LaneSpecificationType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneSpecificationType|Type of lane.|DrivableAreaLaneSpecification|
+|LaneTypeBus|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeBus|Bus lane.|LaneSpecificationType|
+|LaneTypeCycle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeCycle|Cycle lane.|LaneSpecificationType|
+|LaneTypeEmergency|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeEmergency|Emergency lane.|LaneSpecificationType|
+|LaneTypeSpecial|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeSpecial|Special purpose lane.|LaneSpecificationType|
+|LaneTypeTraffic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeTraffic|Traffic lane.|LaneSpecificationType|
+|LaneTypeTram|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LaneTypeTram|Tram lane.|LaneSpecificationType|
+|LongitudinalDownSlope|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LongitudinalDownSlope|Presence of a downhill gradient.|GeometryLongitudinal|
+|LongitudinalLevelPlane|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LongitudinalLevelPlane|Presence of a level longitudinal plane.|GeometryLongitudinal|
+|LongitudinalUpSlope|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LongitudinalUpSlope|Presence of an uphill gradient.|GeometryLongitudinal|
+|LowLightAmbient|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LowLightAmbient|Low ambient lighting.|IlluminationLowLight|
+|LowLightNight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/LowLightNight|Night.|IlluminationLowLight|
+|MotionAccelerate|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionAccelerate|An activity where the road user increases their velocity.|BehaviourMotion|
+|MotionAway|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionAway|An activity where the road user is further away from the object by the end.|BehaviourMotion|
+|MotionCross|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionCross|An activity where the trajectory of the road user crosses the trajectory of the object.|BehaviourMotion|
+|MotionCutIn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionCutIn|An activity where the subject vehicle ends up directly in front of the object vehicle.|BehaviourMotion|
+|MotionCutOut|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionCutOut|An activity where the object vehicle suddenly moves out of the lane.|BehaviourMotion|
+|MotionDecelerate|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionDecelerate|An activity where the road user decreases their velocity.|BehaviourMotion|
+|MotionDrive|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionDrive|An activity where the subject vehicle is moving in the direction it is facing.|BehaviourMotion|
+|MotionLaneChangeLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionLaneChangeLeft|An activity where the subject vehicle is in a lane left of the original.|BehaviourMotion|
+|MotionLaneChangeRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionLaneChangeRight|An activity where the subject vehicle is in a lane right of the original.|BehaviourMotion|
+|MotionOvertake|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionOvertake|An activity where the subject starts behind and ends up in front by changing lanes.|BehaviourMotion|
+|MotionReverse|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionReverse|An activity where the subject vehicle is moving in the opposite direction to which it is facing.|BehaviourMotion|
+|MotionRun|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionRun|Locomotion mode where at a specific point no foot touches the ground.|BehaviourMotion|
+|MotionSlide|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionSlide|An activity where a pedestrian is slipping/sliding on the road.|BehaviourMotion|
+|MotionStop|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionStop|An activity where the road user is stationary.|BehaviourMotion|
+|MotionTowards|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTowards|An activity where the road user is closer to the object by the end.|BehaviourMotion|
+|MotionTurn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTurn|An activity where the road user changes their heading.|BehaviourMotion|
+|MotionTurnLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTurnLeft|Subject exits the intersection on a road to the left of the original.|BehaviourMotion|
+|MotionTurnRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionTurnRight|Subject exits the intersection on a road to the right of the original.|BehaviourMotion|
+|MotionUTurn|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionUTurn|Subject performs a turn resulting in heading in the opposite direction.|BehaviourMotion|
+|MotionWalk|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotionWalk|Locomotion mode where at least one foot is always on the ground.|BehaviourMotion|
+|MotorwayManaged|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotorwayManaged|Managed motorways.|RoadTypeMotorway|
+|MotorwayUnmanaged|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/MotorwayUnmanaged|Unmanaged motorways.|RoadTypeMotorway|
+|Odd|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Odd|Operational design domain.|Tag|
+|OddDynamicElements|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/OddDynamicElements|Dynamic elements subset of the operational design domain.|Odd|
+|OddEnvironment|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/OddEnvironment|Environment-related subset of the operational design domain.|Odd|
+|OddScenery|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/OddScenery|Scenery-related subset of the operational design domain.|Odd|
+|ParticulatesDust|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesDust|Presence of sand or dust particulates.|EnvironmentParticulates|
+|ParticulatesMarine|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesMarine|Presence of marine spray in coastal areas.|EnvironmentParticulates|
+|ParticulatesPollution|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesPollution|Presence of smoke or pollution particulates.|EnvironmentParticulates|
+|ParticulatesVolcanic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesVolcanic|Presence of volcanic ash particulates.|EnvironmentParticulates|
+|ParticulatesWater|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ParticulatesWater|Presence of non-precipitating water droplets or ice crystals.|EnvironmentParticulates|
+|PositioningGalileo|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGalileo|Galileo.|ConnectivityPositioning|
+|PositioningGlonass|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGlonass|GLObal NAvigation Satellite System (GLONASS).|ConnectivityPositioning|
+|PositioningGps|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/PositioningGps|Global Positioning System (GPS).|ConnectivityPositioning|
+|QuantitativeValue|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/QuantitativeValue|A closed or one-sided interval for a quantitative tag value. At least one of minValue and maxValue is required.||
+|RainType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainType|Type of rainfall.|WeatherRain|
+|RainTypeConvective|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeConvective|Convective.|RainType|
+|RainTypeDynamic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeDynamic|Dynamic.|RainType|
+|RainTypeOrographic|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RainTypeOrographic|Orographic.|RainType|
+|RegulatorySignsUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsUniform|Uniform (full-time/temporary unspecified).|SignsRegulatory|
+|RegulatorySignsUniformFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsUniformFullTime|Uniform full-time.|RegulatorySignsUniform|
+|RegulatorySignsUniformTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsUniformTemporary|Uniform temporary.|RegulatorySignsUniform|
+|RegulatorySignsVariable|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsVariable|Variable (full-time/temporary unspecified).|SignsRegulatory|
+|RegulatorySignsVariableFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsVariableFullTime|Variable full-time.|RegulatorySignsVariable|
+|RegulatorySignsVariableTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RegulatorySignsVariableTemporary|Variable temporary.|RegulatorySignsVariable|
+|RoadTypeDistributor|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeDistributor|Distributor roads.|DrivableAreaType|
+|RoadTypeMinor|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeMinor|Minor roads.|DrivableAreaType|
+|RoadTypeMotorway|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeMotorway|Motorways.|DrivableAreaType|
+|RoadTypeParking|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeParking|Parking.|DrivableAreaType|
+|RoadTypeRadial|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeRadial|Radial roads.|DrivableAreaType|
+|RoadTypeShared|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeShared|Shared space.|DrivableAreaType|
+|RoadTypeSlip|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadTypeSlip|Slip roads.|DrivableAreaType|
+|RoadUser|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUser|A road user participating in the scenario.|Tag|
+|RoadUserAnimal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUserAnimal|Animal road user.|RoadUser|
+|RoadUserHuman|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUserHuman|Human road user type.|RoadUser|
+|RoadUserVehicle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoadUserVehicle|Vehicle type.|RoadUser|
+|RoundaboutCompact|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutCompact|Compact (signalisation unspecified).|JunctionRoundabout|
+|RoundaboutCompactNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutCompactNosignal|Compact non-signalised.|RoundaboutCompact|
+|RoundaboutCompactSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutCompactSignal|Compact signalised.|RoundaboutCompact|
+|RoundaboutDouble|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutDouble|Double (signalisation unspecified).|JunctionRoundabout|
+|RoundaboutDoubleNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutDoubleNosignal|Double non-signalised.|RoundaboutDouble|
+|RoundaboutDoubleSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutDoubleSignal|Double signalised.|RoundaboutDouble|
+|RoundaboutLarge|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutLarge|Large (signalisation unspecified).|JunctionRoundabout|
+|RoundaboutLargeNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutLargeNosignal|Large non-signalised.|RoundaboutLarge|
+|RoundaboutLargeSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutLargeSignal|Large signalised.|RoundaboutLarge|
+|RoundaboutMini|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutMini|Mini (signalisation unspecified).|JunctionRoundabout|
+|RoundaboutMiniNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutMiniNosignal|Mini non-signalised.|RoundaboutMini|
+|RoundaboutMiniSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutMiniSignal|Mini signalised.|RoundaboutMini|
+|RoundaboutNormal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutNormal|Normal (signalisation unspecified).|JunctionRoundabout|
+|RoundaboutNormalNosignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutNormalNosignal|Normal non-signalised.|RoundaboutNormal|
+|RoundaboutNormalSignal|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/RoundaboutNormalSignal|Normal signalised.|RoundaboutNormal|
+|Scenario|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Scenario|A scenario that can be tagged with OpenLABEL tags.||
+|SceneryDrivableArea|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryDrivableArea|Drivable area of the scenery.|OddScenery|
+|SceneryFixedStructure|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryFixedStructure|Type of basic road structure present in the scenery.|OddScenery|
+|SceneryJunction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryJunction|Junctions present in the scenery.|OddScenery|
+|ScenerySpecialStructure|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ScenerySpecialStructure|Type of special structure present in the scenery.|OddScenery|
+|SceneryTemporaryStructure|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryTemporaryStructure|Type of temporary drivable area structure present in the scenery.|OddScenery|
+|SceneryZone|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SceneryZone|Type of zone.|OddScenery|
+|SignsInformation|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SignsInformation|Type of information sign.|DrivableAreaSigns|
+|SignsRegulatory|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SignsRegulatory|Type of regulatory sign.|DrivableAreaSigns|
+|SignsWarning|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SignsWarning|Type of warning sign.|DrivableAreaSigns|
+|SpecialStructureAutoAccess|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureAutoAccess|Automatic access control.|ScenerySpecialStructure|
+|SpecialStructureBridge|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureBridge|Bridges.|ScenerySpecialStructure|
+|SpecialStructurePedestrianCrossing|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructurePedestrianCrossing|Pedestrian crossings.|ScenerySpecialStructure|
+|SpecialStructureRailCrossing|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureRailCrossing|Rail crossings.|ScenerySpecialStructure|
+|SpecialStructureTollPlaza|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureTollPlaza|Toll plaza.|ScenerySpecialStructure|
+|SpecialStructureTunnel|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SpecialStructureTunnel|Tunnels.|ScenerySpecialStructure|
+|SubjectVehicleSpeed|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SubjectVehicleSpeed|Presence of a specified subject vehicle speed.|DynamicElementsSubjectVehicle|
+|SunPositionBehind|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionBehind|Sun behind.|DaySunPosition|
+|SunPositionFront|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionFront|Sun in front.|DaySunPosition|
+|SunPositionLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionLeft|Sun on the left.|DaySunPosition|
+|SunPositionRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SunPositionRight|Sun on the right.|DaySunPosition|
+|SurfaceConditionContamination|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionContamination|Surface contamination.|DrivableAreaSurfaceCondition|
+|SurfaceConditionFlooded|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionFlooded|Flooded roadways.|DrivableAreaSurfaceCondition|
+|SurfaceConditionIcy|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionIcy|Icy.|DrivableAreaSurfaceCondition|
+|SurfaceConditionMirage|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionMirage|Mirage effect on the drivable area surface.|DrivableAreaSurfaceCondition|
+|SurfaceConditionSnow|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionSnow|Snow on drivable area.|DrivableAreaSurfaceCondition|
+|SurfaceConditionStandingWater|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionStandingWater|Standing water.|DrivableAreaSurfaceCondition|
+|SurfaceConditionWet|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceConditionWet|Wet road.|DrivableAreaSurfaceCondition|
+|SurfaceFeatureCrack|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeatureCrack|Cracks.|DrivableAreaSurfaceFeature|
+|SurfaceFeaturePothole|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeaturePothole|Potholes.|DrivableAreaSurfaceFeature|
+|SurfaceFeatureRut|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeatureRut|Ruts.|DrivableAreaSurfaceFeature|
+|SurfaceFeatureSwell|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceFeatureSwell|Swells.|DrivableAreaSurfaceFeature|
+|SurfaceTypeLoose|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceTypeLoose|Loose (e.g. gravel, earth, sand).|DrivableAreaSurfaceType|
+|SurfaceTypeSegmented|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceTypeSegmented|Segmented (e.g. concrete slabs, granite setts, cobblestones).|DrivableAreaSurfaceType|
+|SurfaceTypeUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/SurfaceTypeUniform|Uniform (e.g. asphalt).|DrivableAreaSurfaceType|
+|Tag|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/Tag|The base tag.||
+|TemporaryStructureConstructionDetour|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureConstructionDetour|Construction site detours.|SceneryTemporaryStructure|
+|TemporaryStructureRefuseCollection|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureRefuseCollection|Refuse collection.|SceneryTemporaryStructure|
+|TemporaryStructureRoadSignage|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureRoadSignage|Road signage.|SceneryTemporaryStructure|
+|TemporaryStructureRoadWorks|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TemporaryStructureRoadWorks|Road works.|SceneryTemporaryStructure|
+|TrafficAgentDensity|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficAgentDensity|Presence of a specified traffic agent density.|DynamicElementsTraffic|
+|TrafficAgentType|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficAgentType|Presence of a specified traffic agent type.|DynamicElementsTraffic|
+|TrafficFlowRate|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficFlowRate|Presence of a specified traffic flow rate.|DynamicElementsTraffic|
+|TrafficSpecialVehicle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficSpecialVehicle|Presence of special vehicles.|DynamicElementsTraffic|
+|TrafficVolume|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TrafficVolume|Presence of a specified traffic volume.|DynamicElementsTraffic|
+|TransverseBarriers|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseBarriers|Barriers on edges.|GeometryTransverse|
+|TransverseDivided|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseDivided|Divided.|GeometryTransverse|
+|TransverseLanesTogether|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseLanesTogether|Types of lanes together.|GeometryTransverse|
+|TransversePavements|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransversePavements|Pavements.|GeometryTransverse|
+|TransverseUndivided|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TransverseUndivided|Undivided.|GeometryTransverse|
+|TravelDirectionLeft|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TravelDirectionLeft|Left.|LaneSpecificationTravelDirection|
+|TravelDirectionRight|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/TravelDirectionRight|Right.|LaneSpecificationTravelDirection|
+|V2iCellular|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2iCellular|V2I via cellular network.|CommunicationV2i|
+|V2iSatellite|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2iSatellite|V2I via satellite.|CommunicationV2i|
+|V2iWifi|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2iWifi|V2I via WiFi.|CommunicationV2i|
+|V2vCellular|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2vCellular|V2V via cellular network.|CommunicationV2v|
+|V2vSatellite|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2vSatellite|V2V via satellite.|CommunicationV2v|
+|V2vWifi|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/V2vWifi|V2V via WiFi.|CommunicationV2v|
+|VehicleAgricultural|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleAgricultural|Agricultural vehicle.|RoadUserVehicle|
+|VehicleBus|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleBus|Bus.|RoadUserVehicle|
+|VehicleCar|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleCar|Car.|RoadUserVehicle|
+|VehicleConstruction|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleConstruction|Construction vehicle.|RoadUserVehicle|
+|VehicleCycle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleCycle|Cycle.|RoadUserVehicle|
+|VehicleEmergency|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleEmergency|Emergency vehicle.|RoadUserVehicle|
+|VehicleMotorcycle|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleMotorcycle|Motorcycle.|RoadUserVehicle|
+|VehicleTrailer|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleTrailer|Trailer.|RoadUserVehicle|
+|VehicleTruck|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleTruck|Truck.|RoadUserVehicle|
+|VehicleVan|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleVan|Van.|RoadUserVehicle|
+|VehicleWheelchair|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/VehicleWheelchair|Wheelchair.|RoadUserVehicle|
+|WarningSignsUniform|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsUniform|Uniform.|SignsWarning|
+|WarningSignsUniformFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsUniformFullTime|Uniform full-time.|WarningSignsUniform|
+|WarningSignsUniformTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsUniformTemporary|Uniform temporary.|WarningSignsUniform|
+|WarningSignsVariable|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsVariable|Variable (full-time/temporary unspecified).|SignsWarning|
+|WarningSignsVariableFullTime|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsVariableFullTime|Variable full-time.|WarningSignsVariable|
+|WarningSignsVariableTemporary|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WarningSignsVariableTemporary|Variable temporary.|WarningSignsVariable|
+|WeatherRain|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WeatherRain|Presence of rainfall.|EnvironmentWeather|
+|WeatherSnow|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WeatherSnow|Presence of snowfall.|EnvironmentWeather|
+|WeatherWind|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/WeatherWind|Presence of wind.|EnvironmentWeather|
+|ZoneGeoFenced|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneGeoFenced|GeoFenced areas.|SceneryZone|
+|ZoneInterference|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneInterference|Interference zones.|SceneryZone|
+|ZoneRegion|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneRegion|Regions or states.|SceneryZone|
+|ZoneSchool|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneSchool|School zones.|SceneryZone|
+|ZoneTrafficManagement|https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/ZoneTrafficManagement|Traffic management zones.|SceneryZone|
 
 ## Prefixes
 

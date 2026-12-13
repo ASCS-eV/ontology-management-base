@@ -1,5 +1,7 @@
 ## automotive-simulator Properties
 
+An ontology with common classes to describe the attributes of an automotive simulator.
+
 ### Class Diagram
 
 ```mermaid

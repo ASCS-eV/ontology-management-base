@@ -14,29 +14,7 @@ This folder contains the **Gaia-X Trust Framework ontology and SHACL shapes** (v
 
 ### Current Version: 2.5.0
 
-This is a **clean upstream release** (`v2.5.0`) taken directly from the canonical
-Gaia-X repository — there are no downstream patches applied.
-
-Fixes previously carried on an ASCS fork (double hash fragments in enum IRIs,
-the `httpsschema` → `schema` prefix rename, `any_of` type coercion, and the
-`waterUsageEffectiveness` slot collision) have all landed upstream and are
-included in `v2.5.0`.
-
-See [VERSIONING.md](VERSIONING.md) for the full versioning scheme and provenance details.
-
-## IRI Notes (Enum Values)
-
-The OWL generator now uses a non-hash enum separator (`/`) to avoid double-hash
-fragments in enum IRIs. As a result, enum IRIs are emitted like:
-
-```
-https://w3id.org/gaia-x/development#GaiaXTermsAndConditions/<hash>
-```
-
-This change causes a large diff in the generated OWL because all enum IRIs are
-rewritten. It also introduces percent-encoding for reserved characters in enum
-values (for example `%20` for spaces and `%2F` for `/`). This is expected and
-keeps IRIs valid.
+This is a clean upstream release (`v2.5.0`) taken directly from the canonical Gaia-X `service-characteristics` repository with no downstream patches. See [VERSIONING.md](VERSIONING.md) for the versioning scheme, upstream provenance, and update workflow (`just generate-gx`).
 
 ---
 

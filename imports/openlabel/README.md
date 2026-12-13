@@ -55,8 +55,7 @@ has ASAM's files.
 `openlabel/openlabel.owl.ttl`. `RegistryResolver` loads the file for data that references an IRI
 in that namespace.
 
-`artifacts/openlabel/openlabel.owl.ttl` is OMB's legacy copy of the same 1,333 triples. It adds
-an ontology header of 4 triples. `artifacts/catalog-v001.xml` maps the same IRI to it.
+`artifacts/openlabel-v1.0.0/openlabel-v1.0.0.owl.ttl` is OMB's legacy copy of the same 1,333 triples (with an ontology header of 4 triples), mapped under the same ASAM IRI in `artifacts/catalog-v001.xml`. The LinkML-generated class-based OpenLABEL domain lives under `artifacts/openlabel/` (`v1.1.0-alpha`, ASAM-compatible).
 
 ## License
 

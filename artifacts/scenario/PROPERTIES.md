@@ -1,5 +1,7 @@
 ## scenario Properties
 
+An ontology with common classes to describe a scenario asset.
+
 ### Class Diagram
 
 ```mermaid

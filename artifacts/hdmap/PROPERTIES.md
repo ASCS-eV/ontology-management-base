@@ -1,5 +1,7 @@
 ## hdmap Properties
 
+An ontology with common classes to describe a high-definition map (HD map) assets used in simulation.
+
 ### Class Diagram
 
 ```mermaid

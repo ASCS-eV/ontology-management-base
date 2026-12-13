@@ -47,7 +47,7 @@ import json
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import rdflib
 from rdflib import OWL, RDF, RDFS, URIRef
@@ -56,6 +56,14 @@ from rdflib.exceptions import ParserError
 from omb.core.logging import configure_cli_logging, get_logger
 from omb.core.paths import builtin_data_root
 from omb.core.result import ReturnCodes
+from omb.utils.doc_helpers import (
+    anchor_id as _anchor_id,
+    best_literal as _best_literal,
+    extract_description,
+    extract_ontology_description,
+    extract_version_info,
+    normalize_version_info as _normalize_version_info,
+)
 from omb.utils.print_formatter import ensure_utf8_output
 
 logger = get_logger(__name__)
@@ -121,16 +129,6 @@ def parse_graph(file_path: Path, fmt: str) -> rdflib.Graph:
     return graph
 
 
-def _best_literal(values: Iterable[rdflib.term.Node]) -> Optional[str]:
-    literals = [v for v in values if isinstance(v, rdflib.term.Literal)]
-    if not literals:
-        return None
-    for literal in literals:
-        if getattr(literal, "language", None) == "en":
-            return str(literal)
-    return str(literals[0])
-
-
 def _display_name(iri: str, label: Optional[str]) -> str:
     if label:
         return label
@@ -139,13 +137,6 @@ def _display_name(iri: str, label: Optional[str]) -> str:
     if "/" in iri:
         return iri.rstrip("/").rsplit("/", 1)[-1]
     return iri
-
-
-def _normalize_version_info(value: str) -> str:
-    cleaned = value.replace("Version ", "").strip()
-    if not cleaned:
-        return "unknown"
-    return cleaned if cleaned.startswith("v") else f"v{cleaned}"
 
 
 def _resolve_version_dir(version_entry: dict, fallback: Optional[str]) -> str:
@@ -173,7 +164,7 @@ def extract_class_definitions(owl_file: Path) -> Dict[str, ClassInfo]:
             continue
         iri_str = str(class_iri)
         label = _best_literal(graph.objects(class_iri, RDFS.label))
-        comment = _best_literal(graph.objects(class_iri, RDFS.comment))
+        comment = extract_description(graph, class_iri)
 
         parent_iris = []
         for parent in graph.objects(class_iri, RDFS.subClassOf):
@@ -323,7 +314,7 @@ def render_mermaid_class_diagram(classes: Dict[str, ClassInfo]) -> str:
 
 
 def _escape_pipes(value: str) -> str:
-    return value.replace("|", "\\|")
+    return " ".join(value.split()).replace("|", "\\|")
 
 
 def render_class_table(classes: Dict[str, ClassInfo]) -> str:
@@ -409,12 +400,6 @@ def _replace_with_prefix(uri: str, prefixes: Dict[str, str]) -> Tuple[str, str]:
     return "", uri
 
 
-def _anchor_id(value: str) -> str:
-    cleaned = "".join(ch if ch.isalnum() or ch in "-_" else "-" for ch in value)
-    cleaned = cleaned.strip("-_").lower()
-    return cleaned or "property"
-
-
 def render_properties_table(
     properties: List[ShaclProperty], prefixes: Dict[str, str]
 ) -> str:
@@ -493,6 +478,7 @@ def render_properties_markdown(
     classes: Dict[str, ClassInfo],
     shacl_properties: List[ShaclProperty],
     prefixes: Dict[str, str],
+    ontology_description: Optional[str] = None,
 ) -> str:
     """
     Render the full PROPERTIES.md content for a domain.
@@ -520,9 +506,12 @@ def render_properties_markdown(
             for namespace, prefix in sorted(prefixes.items(), key=lambda x: x[1])
         ]
 
+    header_lines = [f"## {domain} Properties", ""]
+    if ontology_description:
+        header_lines.extend([ontology_description, ""])
+
     content_lines = [
-        f"## {domain} Properties",
-        "",
+        *header_lines,
         "### Class Diagram",
         "",
         class_diagram,
@@ -579,10 +568,13 @@ def generate_properties_docs(
             continue
 
         owl_file = _find_first_file(domain_dir, ".owl.ttl")
+        ontology_description = None
         if not owl_file:
             logger.warning("No OWL file found for %s", domain)
             classes: Dict[str, ClassInfo] = {}
         else:
+            owl_graph = parse_graph(owl_file, "turtle")
+            ontology_description = extract_ontology_description(owl_graph)
             classes = extract_class_definitions(owl_file)
 
         all_properties: List[ShaclProperty] = []
@@ -594,7 +586,11 @@ def generate_properties_docs(
             all_prefixes.update(extract_prefixes(graph))
 
         properties_content = render_properties_markdown(
-            domain, classes, all_properties, all_prefixes
+            domain,
+            classes,
+            all_properties,
+            all_prefixes,
+            ontology_description=ontology_description,
         )
 
         properties_file = output_root / domain / "PROPERTIES.md"
@@ -964,8 +960,8 @@ def _consumer_registry(artifacts_dir: Path, domains: List[str]) -> dict:
             ontology = next(graph.subjects(RDF.type, OWL.Ontology), None)
             if ontology is not None:
                 iri = str(ontology)
-                if version is None:
-                    version = _best_literal(graph.objects(ontology, OWL.versionInfo))
+            if version is None:
+                version = extract_version_info(graph)
         version = _normalize_version_info(version or "unknown")
         if "/" in version or "\\" in version:
             raise ValueError(

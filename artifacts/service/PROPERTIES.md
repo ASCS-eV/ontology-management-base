@@ -1,5 +1,7 @@
 ## service Properties
 
+An ontology with common classes to describe the attributes of a simulation service.
+
 ### Class Diagram
 
 ```mermaid

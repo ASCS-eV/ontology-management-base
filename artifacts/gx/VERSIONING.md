@@ -55,18 +55,7 @@ into `gx.owl.ttl` so downstream consumers can identify the profile.
 
 - **Upstream Tag**: `v2.5.0`
 - **Commit**: [6316558](https://gitlab.com/gaia-x/technical-committee/service-characteristics-working-group/service-characteristics/-/commit/6316558730e897de5945ab3eb1bce0455712240f)
-- **Post-release fixes**: none — this is a clean upstream release
-
-### Previously Carried Fixes (now upstream)
-
-These fixes were maintained downstream on an ASCS fork prior to `v2.5.0` and
-are included in the upstream release. They are listed for historical context
-only; no action is required.
-
-| Fix | Description | Status |
-| --- | --- | --- |
-| Double hash fragment (`c41d423`) | Fixed enum IRI generation producing `...development##Value` instead of `...development#/Value` | Upstream |
-| schema.org prefix (`711b6d4`) | Replaced non-standard `httpsschema` prefix with `schema` / `https://schema.org/` for `linkml:types` compatibility | Upstream |
+- **Post-release fixes**: none (clean upstream release)
 
 ## Updating to a New Upstream Release
 

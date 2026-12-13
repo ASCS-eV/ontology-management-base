@@ -1,6 +1,6 @@
 # Catalog and Search
 
-This catalog is generated from `docs/registry.json` and is indexed by the site search. Use it to discover domains, versions, and ontology files. Each domain links to a dedicated page with class hierarchy and definitions, and the file columns link to raw files hosted under the documentation site.
+This catalog is generated from `docs/registry.json` and is indexed by the site search. Use it to discover domains, versions, and ontology files. Each domain links to a dedicated page with class hierarchy and definitions, and the file columns link to raw files hosted under the documentation site. For guidance on choosing between `openlabel-v1.0.0` and `openlabel` (`v1.1.0-alpha`), see [OpenLABEL Tagging (v1.0, v1.1)](openlabel.md).
 
 ## How to Search
 

@@ -1,5 +1,7 @@
 ## simulated-sensor Properties
 
+An ontology with common classes to describe a simulated sensor.
+
 ### Class Diagram
 
 ```mermaid

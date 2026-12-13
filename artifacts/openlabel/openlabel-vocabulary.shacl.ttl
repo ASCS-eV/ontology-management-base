@@ -19,6 +19,8 @@ openlabel:UndeclaredPropertyTarget a sh:SPARQLTarget ;
                     FILTER(
                         STR(?path) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                         || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                     )
                 }
             }
@@ -42,6 +44,8 @@ openlabel:UndeclaredPropertyConstraint a sh:SPARQLConstraint ;
             FILTER(
                 STR(?path) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                 || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
             )
             FILTER NOT EXISTS {
                 ?path a <http://www.w3.org/2002/07/owl#ObjectProperty> ;
@@ -68,6 +72,8 @@ openlabel:UndeclaredClassTarget a sh:SPARQLTarget ;
                     FILTER(
                         STR(?value) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                         || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                     )
                 }
             }
@@ -88,6 +94,8 @@ openlabel:UndeclaredClassConstraint a sh:SPARQLConstraint ;
             FILTER(
                 STR(?value) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                 || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
             )
             FILTER NOT EXISTS {
                 ?value a <http://www.w3.org/2002/07/owl#Class> ;
@@ -151,6 +159,7 @@ openlabel:MixedTypesConstraint a sh:SPARQLConstraint ;
                 $this a ?subOther .
                 ?subOther <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?other .
                 FILTER(?subOther != ?other && STRSTARTS(STR(?subOther), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                FILTER NOT EXISTS { ?other <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?subOther }
                 FILTER EXISTS {
                     ?subOther a <http://www.w3.org/2002/07/owl#Class> ;
                         <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
@@ -162,6 +171,7 @@ openlabel:MixedTypesConstraint a sh:SPARQLConstraint ;
                 $this a ?subValue .
                 ?subValue <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?value .
                 FILTER(?subValue != ?value && STRSTARTS(STR(?subValue), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                FILTER NOT EXISTS { ?value <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?subValue }
                 FILTER EXISTS {
                     ?subValue a <http://www.w3.org/2002/07/owl#Class> ;
                         <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
@@ -183,6 +193,8 @@ openlabel:TermAsInstanceTarget a sh:SPARQLTarget ;
                 FILTER(
                     STR(?type) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             }
             UNION {
@@ -190,6 +202,8 @@ openlabel:TermAsInstanceTarget a sh:SPARQLTarget ;
                 FILTER(
                     STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             }
             UNION {
@@ -197,6 +211,8 @@ openlabel:TermAsInstanceTarget a sh:SPARQLTarget ;
                 FILTER(
                     STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             }
             FILTER(
@@ -204,6 +220,8 @@ openlabel:TermAsInstanceTarget a sh:SPARQLTarget ;
                 && (
                     STR(?this) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             )
         }""" .
@@ -217,6 +235,8 @@ openlabel:TermAsInstanceConstraint a sh:SPARQLConstraint ;
                 FILTER(
                     STR(?type) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             }
             UNION {
@@ -224,6 +244,8 @@ openlabel:TermAsInstanceConstraint a sh:SPARQLConstraint ;
                 FILTER(
                     STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             }
             UNION {
@@ -231,6 +253,8 @@ openlabel:TermAsInstanceConstraint a sh:SPARQLConstraint ;
                 FILTER(
                     STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             }
             FILTER(
@@ -238,6 +262,8 @@ openlabel:TermAsInstanceConstraint a sh:SPARQLConstraint ;
                 && (
                     STR($this) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
                     || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
                 )
             )
         }""" .

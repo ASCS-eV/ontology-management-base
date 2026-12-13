@@ -1,5 +1,7 @@
 ## manifest Properties
 
+An ontology with common classes to describe the structure as list of contents of a domain specific asset using a manifest.json e.g. in an archive.
+
 ### Class Diagram
 
 ```mermaid
@@ -38,13 +40,8 @@ Category <|-- MiscellaneousCategory
 |Category|https://w3id.org/ascs-ev/envited-x/manifest/v5/Category|A class representing different categories of artifacts in a manifest.||
 |Class definition for Dimensions|https://w3id.org/ascs-ev/envited-x/manifest/v5/Dimensions|General class for defining the dimensions of a data file, e.g., of type image or video, referenced inside a manifest:FileMetadata.||
 |Class definition for File Metadata|https://w3id.org/ascs-ev/envited-x/manifest/v5/FileMetadata|Represents the properties of a data file referenced within a Link instance.||
-|Class definition for Link|https://w3id.org/ascs-ev/envited-x/manifest/v5/Link|Defines a Link instance that connects to data and mandatory metadata
-                    within an asset or related published simulation assets; can include
-                    web references.||
-|Class definition for Manifest|https://w3id.org/ascs-ev/envited-x/manifest/v5/Manifest|Defines the structure of an asset (e.g. simulation asset) as list of contents
-                    using a manifest.json, listing explicitely included artifacts, referenced
-                    artifacts and license information as linked properties. Typically used for
-                    archives.||
+|Class definition for Link|https://w3id.org/ascs-ev/envited-x/manifest/v5/Link|Defines a Link instance that connects to data and mandatory metadata within an asset or related published simulation assets; can include web references.||
+|Class definition for Manifest|https://w3id.org/ascs-ev/envited-x/manifest/v5/Manifest|Defines the structure of an asset (e.g. simulation asset) as list of contents using a manifest.json, listing explicitely included artifacts, referenced artifacts and license information as linked properties. Typically used for archives.||
 |LicenseCategory|https://w3id.org/ascs-ev/envited-x/manifest/v5/LicenseCategory||Category|
 |ManifestCategory|https://w3id.org/ascs-ev/envited-x/manifest/v5/ManifestCategory||Category|
 |MiscellaneousCategory|https://w3id.org/ascs-ev/envited-x/manifest/v5/MiscellaneousCategory||Category|

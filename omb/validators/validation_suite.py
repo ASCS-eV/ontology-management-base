@@ -145,7 +145,7 @@ ROOT_DIR = builtin_data_root()
 
 # Known upstream coherence failures that should warn instead of fail.
 # Maps (domain, lowercase_class_name) -> upstream issue URL.
-# Remove entries once the upstream issue is resolved.
+# shortcut: upstream(gaia-x service-characteristics#353): remove once gx:Consent is fixed upstream and submodule is repinned.
 KNOWN_COHERENCE_ISSUES = {
     ("gx", "consent"): (
         "https://gitlab.com/gaia-x/technical-committee/"

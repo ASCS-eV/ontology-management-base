@@ -359,7 +359,7 @@ class ShaclValidator:
         # Step 4: Run SHACL validation
         self._log("Step 4: Running SHACL Validation...")
         conforms, report_text, report_graph = self._run_validation(
-            combined_graph, ontology_graph, shacl_graph
+            combined_graph, ontology_graph, shacl_graph, files=jsonld_files
         )
 
         coverage_error = (
@@ -506,7 +506,7 @@ class ShaclValidator:
             else:
                 combined, _ = self._apply_inference(data_graph, closed_ontology)
             conforms, report_text, report_graph = self._run_validation(
-                combined, closed_ontology, shacl_graph
+                combined, closed_ontology, shacl_graph, files=[f]
             )
             coverage_error = (
                 self._coverage_error([f], routing) if report_graph is not None else None
@@ -922,11 +922,42 @@ class ShaclValidator:
             combined += ontology_graph
             return combined, 0
 
+    def _uncovered_files(self, files: List[Path]) -> List[Path]:
+        return [
+            f
+            for f in files
+            if not (self._input_nodes.get(Path(f), set()) & self._focus_nodes)
+        ]
+
+    def _collect_coverage_focus_nodes(
+        self,
+        shacl_graph: Graph,
+        validation_graph: Graph,
+        files: Optional[List[Path]],
+    ) -> None:
+        from rdflib.namespace import SH
+
+        shapes = ShapesGraph(shacl_graph, logger=logger)
+        custom_target_shapes = []
+        for shape in shapes.shapes:
+            if shape.deactivated:
+                continue
+            if (shape.node, SH.target, None) in shacl_graph:
+                custom_target_shapes.append(shape)
+            else:
+                self._focus_nodes.update(shape.focus_nodes(validation_graph))
+
+        if files is None or self._uncovered_files(files):
+            for shape in custom_target_shapes:
+                shape.set_advanced(True)
+                self._focus_nodes.update(shape.focus_nodes(validation_graph))
+
     def _run_validation(
         self,
         data_graph: Graph,
         ontology_graph: Graph,
         shacl_graph: Graph,
+        files: Optional[List[Path]] = None,
     ) -> Tuple[bool, str, Optional[Graph]]:
         """Run SHACL validation using pyshacl."""
         # Work on a private memory graph. In-place validation leaves pySHACL's
@@ -953,11 +984,7 @@ class ShaclValidator:
                 inplace=True,
             )
 
-            shapes = ShapesGraph(shacl_graph, logger=logger)
-            for shape in shapes.shapes:
-                if not shape.deactivated:
-                    shape.set_advanced(True)
-                    self._focus_nodes.update(shape.focus_nodes(validation_graph))
+            self._collect_coverage_focus_nodes(shacl_graph, validation_graph, files)
 
             if conforms:
                 self._log("  SHACL constraints conform; checking input coverage")
@@ -980,11 +1007,7 @@ class ShaclValidator:
         property shapes, implicit node shapes and non-class targets. Coverage is
         per document; it is not a claim that every triple or property is constrained.
         """
-        uncovered = [
-            self._rel_path(f)
-            for f in files
-            if not self._input_nodes.get(Path(f), set()) & self._focus_nodes
-        ]
+        uncovered = [self._rel_path(f) for f in self._uncovered_files(files)]
         if not files:
             uncovered = ["(no input files)"]
         if not uncovered:

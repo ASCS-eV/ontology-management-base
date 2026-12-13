@@ -4,15 +4,20 @@ This guide describes how to add or update ontologies, shapes, and test data.
 
 ## Workflow
 
-1. Add or update ontology artifacts under `artifacts/{domain}/`.
-2. Add or update JSON-LD contexts in the same folder.
-3. Add test instances under `tests/data/{domain}/`.
-4. Update catalogs and registry.
-5. Run validation.
+Choose the authoring path that matches your domain:
+
+- **LinkML domains** (`openlabel` and domains migrated under `linkml/`): edit `linkml/{domain}/{domain}.yaml` and run `just generate-domain {domain}`. See [Authoring with LinkML](../authoring/linkml-workflow.md).
+- **Hand-authored domains** (not yet migrated to LinkML): edit `artifacts/{domain}/{domain}.owl.ttl`, `artifacts/{domain}/{domain}.shacl.ttl`, and regenerate `artifacts/{domain}/{domain}.context.jsonld` with `onto-generate-context`.
+
+Then complete these steps for any domain:
+
+1. Add valid instances under `tests/data/{domain}/valid/` and invalid fixtures with matching `.expected` snapshots under `tests/data/{domain}/invalid/` (record snapshots with `just validate --run check-failing-tests --domain {domain} --update-expected`).
+2. Update catalogs and registry with `just registry-update`.
+3. Run validation, unit tests, and pre-commit checks.
 
 ## Catalog and Registry Updates
 
-Run the updater to regenerate `docs/registry.json` and the XML catalogs:
+Run the updater to regenerate `docs/registry.json`, XML catalogs, and `config/ontoenv.toml`:
 
 ```bash
 just registry-update
@@ -24,28 +29,29 @@ This updates:
 - `artifacts/catalog-v001.xml`
 - `imports/catalog-v001.xml`
 - `tests/catalog-v001.xml`
+- `config/ontoenv.toml`
 
-## Validation
+## Validation and Tests
 
 ```bash
-just validate --run all --domain {domain}
+just test-domain {domain}
+just test-unit
+just lint
 ```
 
 ## Documentation
 
-Build or preview docs locally (auto-generates docs assets):
+Preview docs locally (auto-generates docs assets):
 
 ```bash
-DOCS_SITE_URL=http://127.0.0.1:8000/ontology-management-base mkdocs serve
+DOCS_SITE_URL=http://127.0.0.1:8000/ontology-management-base just docs-serve
 ```
-
-Notes:
 
 Hook flow (via `hooks/copy_artifacts.py`):
 
-1. The hook runs `properties_updater` and `class_page_generator` (DOCS_SITE_URL is optional and only affects local diagram links).
-2. `properties_updater` writes tracked `artifacts/<domain>/PROPERTIES.md`, generates `docs/ontologies/properties/<domain>.md` (ignored by git), builds the `docs/ontologies/properties.md` domains overview, and refreshes `docs/ontologies/catalog.md`.
-3. `class_page_generator` writes `docs/ontologies/classes/<domain>/*.md` and uses `DOCS_SITE_URL` to build local diagram links.
+1. The hook runs `properties_updater` and `class_page_generator` (`DOCS_SITE_URL` is optional and only affects local diagram links).
+2. `properties_updater` writes tracked `artifacts/<domain>/PROPERTIES.md`, generates `docs/ontologies/properties/<domain>.md` (ignored by git), builds `docs/ontologies/properties.md`, and refreshes `docs/ontologies/catalog.md`.
+3. `class_page_generator` writes `docs/ontologies/classes/<domain>/*.md` and uses `DOCS_SITE_URL` for local diagram links.
 4. The hook copies `artifacts/<domain>/` into `docs/artifacts/<domain>/<versionInfo>/` and adds example instances from `tests/data/`.
 5. Generated folders (`docs/artifacts/`, `docs/ontologies/classes/`, `docs/ontologies/properties/`) are ignored by git.
 

@@ -9,7 +9,7 @@ The validation suite performs four types of checks:
 | `check-syntax`             | Verify JSON/Turtle are well-formed     | All modes        |
 | `check-artifact-coherence` | Verify SHACL targets match OWL classes | Domain mode only |
 | `check-data-conformance`   | Validate data against SHACL shapes     | All modes        |
-| `check-failing-tests`      | Verify invalid data fails correctly    | Domain mode only |
+| `check-failing-tests`      | Verify invalid data fails correctly    | All modes        |
 
 ## Operation Modes
 
@@ -39,21 +39,20 @@ just validate --domain manifest scenario
 just validate --data-paths ./my_data.json ./more_data/
 ```
 
-- Creates temporary in-memory catalog from provided paths
-- Limited checks available (syntax, conformance only)
-- Useful for pre-commit validation
+- Creates a temporary in-memory domain from provided paths via `file_collector.discover_data_hierarchy` and `RegistryResolver`
+- Supports `check-syntax`, `check-data-conformance`, and `check-failing-tests` (when paired `.expected` snapshots sit beside invalid data files)
+- Useful for pre-commit validation and external repositories
 
 ## Data Paths Mode Workflow
 
-When `--data-paths` is used, the system builds a temporary catalog:
+When `--data-paths` is used, `validation_suite.py` (and `omb.api`) builds a temporary domain:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
 │  Step 1: Collect Files                                   │
-│  registry_updater.create_temporary_catalog(paths)        │
+│  file_collector.discover_data_hierarchy(paths)           │
 │                                                          │
-│  Uses file_collector.py to find:                         │
-│  • *.json, *.jsonld files                                │
+│  Finds *.json, *.jsonld files and maps sibling @id IRIs  │
 └──────────────────────────────────────────────────────────┘
                           │
                           ▼
@@ -100,7 +99,7 @@ When `--data-paths` is used, the system builds a temporary catalog:
 ┌─────────────────────────────────────────────────────────┐
 │  2. Extract RDF Types                                   │
 │                                                         │
-│  graph_loader.extract_rdf_types(data_graph)             │
+│  schema_discovery.extract_rdf_types(data_graph)         │
 │  → Returns set of type IRIs                             │
 │  → e.g., {"https://w3id.org/.../Scenario"}              │
 └─────────────────────────────────────────────────────────┘
@@ -165,7 +164,7 @@ External references (did:web: IRIs) are resolved to local fixture files:
 The `did:web:registry.gaia-x.eu:participant:xyz` IRI is:
 
 1. Looked up in `tests/catalog-v001.xml` (fixtures section)
-2. Resolved to local file `tests/fixtures/gx/participant_xyz.json`
+2. Resolved to the local fixture file (for example `tests/fixtures/gx_legalperson_reference.json`)
 3. Loaded into the data graph before validation
 
 ## Coherence Validation Pipeline (check-artifact-coherence)

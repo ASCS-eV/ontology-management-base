@@ -1,5 +1,7 @@
 ## ositrace Properties
 
+An ontology with common classes to describe ASAM OSI trace files, including single-channel .osi and multi-channel .mcap formats.
+
 ### Class Diagram
 
 ```mermaid

@@ -1,5 +1,7 @@
 ## envited-x Properties
 
+ENVITED-X Data Space ontology with common classes for defining a digital asset in the simulation domain.
+
 ### Class Diagram
 
 ```mermaid
@@ -44,32 +46,19 @@ class Class_definition_for_SoftwareResourceBase
 |Class|IRI|Description|Parents|
 |---|---|---|---|
 |Class definition for CodeArtifactBase|https://w3id.org/ascs-ev/envited-x/envited-x/v3/CodeArtifactBase|Base class coupling ENVITED-X code assets to gx:CodeArtifact.|CodeArtifact|
-|Class definition for CodeAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/CodeAsset|A structured digital asset in the ENVITED-X Data Space representing a code artifact.
-                    Carries domain-specific metadata while delegating GX compliance
-                    to the linked CodeArtifactBase node.|Thing|
+|Class definition for CodeAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/CodeAsset|A structured digital asset in the ENVITED-X Data Space representing a code artifact. Carries domain-specific metadata while delegating GX compliance to the linked CodeArtifactBase node.|Thing|
 |Class definition for Content|https://w3id.org/ascs-ev/envited-x/envited-x/v3/Content|Defines the content that can be extended for specific asset types.||
 |Class definition for DataSource|https://w3id.org/ascs-ev/envited-x/envited-x/v3/DataSource|Defines which data resources or measurement systems were used that can be extended for specific asset types.||
-|Class definition for DomainSpecification|https://w3id.org/ascs-ev/envited-x/envited-x/v3/DomainSpecification|A metadata extension that enriches a SimulationAsset with additional structured information.
-                    Unlike envited-x:ResourceDescription, extensions do not represent standalone retrievable data assets but
-                    serve as auxiliary metadata linked to a SimulationAsset.||
+|Class definition for DomainSpecification|https://w3id.org/ascs-ev/envited-x/envited-x/v3/DomainSpecification|A metadata extension that enriches a SimulationAsset with additional structured information. Unlike envited-x:ResourceDescription, extensions do not represent standalone retrievable data assets but serve as auxiliary metadata linked to a SimulationAsset.||
 |Class definition for Format|https://w3id.org/ascs-ev/envited-x/envited-x/v3/Format|Contains properties to describe the format that can be extended for specific asset types.||
 |Class definition for Manifest|https://w3id.org/ascs-ev/envited-x/envited-x/v3/Manifest|Defines a general manifest structure that can be extended for specific asset types, such as HD maps or vehicle models.|Manifest|
 |Class definition for Quality|https://w3id.org/ascs-ev/envited-x/envited-x/v3/Quality|Contains properties to describe general quality criteria that can be extended for specific asset types.||
 |Class definition for Quantity|https://w3id.org/ascs-ev/envited-x/envited-x/v3/Quantity|Contains properties to describe the quantity related criteria that can be extended for specific asset types.||
-|Class definition for ResourceDescription|https://w3id.org/ascs-ev/envited-x/envited-x/v3/ResourceDescription|A base class for ENVITED-X resource descriptions, containing common metadata such as name and description of the simulation asset.
-                    This class extends gx:VirtualResource and can be further specialized by domain-specific ontologies (e.g., HD Maps, Vehicle Models, or Sensor Data).|VirtualResource|
-|Class definition for ServiceAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/ServiceAsset|A structured digital asset in the ENVITED-X Data Space representing a service offering.
-                    Carries domain-specific metadata while delegating GX compliance
-                    to the linked ServiceOfferingBase node.|Thing|
+|Class definition for ResourceDescription|https://w3id.org/ascs-ev/envited-x/envited-x/v3/ResourceDescription|A base class for ENVITED-X resource descriptions, containing common metadata such as name and description of the simulation asset. This class extends gx:VirtualResource and can be further specialized by domain-specific ontologies (e.g., HD Maps, Vehicle Models, or Sensor Data).|VirtualResource|
+|Class definition for ServiceAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/ServiceAsset|A structured digital asset in the ENVITED-X Data Space representing a service offering. Carries domain-specific metadata while delegating GX compliance to the linked ServiceOfferingBase node.|Thing|
 |Class definition for ServiceOfferingBase|https://w3id.org/ascs-ev/envited-x/envited-x/v3/ServiceOfferingBase|Base class coupling ENVITED-X service assets to gx:ServiceOffering.|ServiceOffering|
-|Class definition for SimulationAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/SimulationAsset|A structured digital asset in the ENVITED-X Data Space that aggregates metadata and a structured manifest.
-                    This class serves as a modular container for various simulation-related resources, ensuring interoperability and extensibility.
-                    Every SimulationAsset must be linked to at least one ResourceDescription, which provides essential metadata,
-                    and a Manifest, which defines its internal structure and licensing information.
-                    Subclasses of SimulationAsset can be introduced to represent specific asset types, such as HD Maps or Vehicle Models.|Thing|
-|Class definition for SoftwareAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/SoftwareAsset|A structured digital asset in the ENVITED-X Data Space representing a software resource.
-                    Carries domain-specific metadata while delegating GX compliance
-                    to the linked SoftwareResourceBase node.|Thing|
+|Class definition for SimulationAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/SimulationAsset|A structured digital asset in the ENVITED-X Data Space that aggregates metadata and a structured manifest. This class serves as a modular container for various simulation-related resources, ensuring interoperability and extensibility. Every SimulationAsset must be linked to at least one ResourceDescription, which provides essential metadata, and a Manifest, which defines its internal structure and licensing information. Subclasses of SimulationAsset can be introduced to represent specific asset types, such as HD Maps or Vehicle Models.|Thing|
+|Class definition for SoftwareAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v3/SoftwareAsset|A structured digital asset in the ENVITED-X Data Space representing a software resource. Carries domain-specific metadata while delegating GX compliance to the linked SoftwareResourceBase node.|Thing|
 |Class definition for SoftwareResourceBase|https://w3id.org/ascs-ev/envited-x/envited-x/v3/SoftwareResourceBase|Base class coupling ENVITED-X software assets to gx:SoftwareResource.|SoftwareResource|
 
 ## Prefixes

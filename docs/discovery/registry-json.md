@@ -6,12 +6,12 @@ versions, and file paths (artifacts only). Base imports are resolved through
 
 ## Structure
 
-Each domain entry provides:
+Top-level keys include `version`, `latestRelease`, `generated` (ISO-8601 UTC timestamp), and `ontologies`. Each domain entry provides:
 
 - `namespace` for the owning namespace
 - `latest` for the current version
 - `iri` for the W3ID base IRI
-- `versions` mapping to local files
+- `versions` mapping to local files (`ontology`, `shacl`, `jsonld`, `properties`, `instance`)
 - `versionInfo` and `versionIri` per version (from ontology metadata)
 
 Example snippet:
@@ -19,7 +19,8 @@ Example snippet:
 ```json
 {
   "version": "2.1.0",
-  "latestRelease": "v0.1.2",
+  "latestRelease": "v0.5.5",
+  "generated": "2026-12-12T00:00:00Z",
   "ontologies": {
     "automotive-simulator": {
       "namespace": "gaia-x4plcaad",
@@ -27,7 +28,7 @@ Example snippet:
       "latest": "v2",
       "versions": {
         "v2": {
-          "releaseTag": "v0.1.0",
+          "releaseTag": "v0.5.5",
           "versionInfo": "v2",
           "versionIri": "https://w3id.org/gaia-x4plcaad/ontologies/automotive-simulator/v2",
           "files": {
@@ -44,6 +45,20 @@ Example snippet:
     }
   }
 }
+```
+
+## Quick Searches
+
+List all domain names:
+
+```bash
+jq -r '.ontologies | keys[]' docs/registry.json
+```
+
+Search domains by IRI substring:
+
+```bash
+jq -r '.ontologies | to_entries[] | select(.value.iri | contains("openlabel")) | .key' docs/registry.json
 ```
 
 ## Regeneration

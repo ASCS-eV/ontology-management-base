@@ -1,11 +1,18 @@
 # Validation Suite
 
-`validation_suite.py` is the orchestrator for all checks.
+`onto-validate` (`omb.validators.validation_suite`) orchestrates the four-stage catalog-driven validation pipeline:
+
+1. **Syntax (`check-syntax`)**: verifies JSON-LD and Turtle well-formedness.
+2. **Coherence (`check-artifact-coherence`)**: checks that every SHACL `sh:targetClass` exists in the domain OWL ontology or base `imports/` (domain mode only; also available via `onto-check-coherence`).
+3. **Conformance (`check-data-conformance`)**: loads JSON-LD instances, resolves schemas and fixtures from catalogs, runs RDFS or OWL-RL inference, and validates against SHACL shapes (also available via `onto-check-conformance`).
+4. **Negative fixtures (`check-failing-tests`)**: verifies that every file paired with a `.expected` snapshot fails with the recorded report.
 
 ## Run All Checks
 
 ```bash
 just validate --run all
+# or via installed CLI:
+onto-validate --run all --domain hdmap
 ```
 
 ## Run a Single Check
@@ -156,10 +163,9 @@ pySHACL/OWL-RL.
 
 ## Check Types
 
-- `check-syntax` — JSON/Turtle well-formedness
-- `check-artifact-coherence` — SHACL targets exist in OWL (domain mode only)
-- `check-data-conformance` — SHACL validation of instance data
-- `check-failing-tests` — Invalid data fails as expected, and with the recorded output
-- `all` — Run all applicable checks. Everything except `check-artifact-coherence`, which
-  needs domain artifacts in the standard catalog layout.
+- `check-syntax`: JSON/Turtle well-formedness
+- `check-artifact-coherence`: SHACL targets exist in OWL (domain mode only)
+- `check-data-conformance`: SHACL validation of instance data
+- `check-failing-tests`: Invalid data fails as expected against its recorded `.expected` snapshot (supported in both domain mode and `--data-paths` mode)
+- `all`: runs all applicable checks for the mode (`check-syntax`, `check-artifact-coherence`, `check-data-conformance`, and `check-failing-tests` in domain mode; omits `check-artifact-coherence` in `--data-paths` mode because coherence requires domain artifacts in the standard catalog layout)
 

@@ -16,14 +16,14 @@ tests/
 │   └── scenario/
 │       └── ...
 ├── fixtures/                # Mock external references (did:web:)
-│   ├── gx/
-│   │   └── legalperson_reference.json
+│   ├── gx_legalperson_reference.json
 │   └── ...
 ├── unit/                    # Unit tests
 │   ├── core/
 │   ├── utils/
 │   └── validators/
-└── integration/             # Integration tests
+├── integration/             # Cross-domain and roundtrip integration tests
+└── contract/                # Installed-distribution consumer contract tests
 ```
 
 ## Test Categories
@@ -52,47 +52,9 @@ def test_collect_jsonld_files_finds_nested(temp_dir):
     assert result[0].name == "test.json"
 ```
 
-### 2. Feature/End-to-End Tests
+### 2. Integration and Contract Tests
 
-Test complete features from user perspective:
-
-```python
-# tests/integration/test_validation_suite_e2e.py
-
-def test_domain_mode_validates_manifest(root_dir):
-    """Domain mode should validate all manifest test files."""
-    result = subprocess.run(
-        ["python", "-m", "omb.validators.validation_suite",
-         "--domain", "manifest"],
-        capture_output=True,
-        cwd=root_dir,
-    )
-    assert result.returncode == 0
-    assert "manifest conforms" in result.stdout.decode()
-```
-
-### 3. Integration Tests
-
-Test module interactions:
-
-```python
-# tests/integration/test_catalog_workflow.py
-
-def test_data_paths_mode_creates_temp_catalog(temp_dir, sample_jsonld):
-    """Data paths mode should create temporary catalog and validate."""
-    # Setup
-    data_file = temp_dir / "test.json"
-    data_file.write_text(sample_jsonld)
-
-    # Execute
-    resolver = RegistryResolver(temp_dir)
-    temp_domain = resolver.create_temporary_domain([str(data_file)])
-
-    # Verify
-    assert temp_domain is not None
-    files = resolver.get_test_files(temp_domain)
-    assert len(files) == 1
-```
+Cross-domain validation, context roundtrip, and installed-consumer contract tests live under `tests/integration/` (for example `test_cross_domain_shapes.py`, `test_context_roundtrip.py`) and `tests/contract/` (`test_consumer_contract.py`). Run them with `just test-unit` and `just test-contract`.
 
 ## Required Test Coverage
 
@@ -246,6 +208,6 @@ python3 -m omb.utils.file_collector --test
 
 All PRs must pass:
 
-1. `pytest tests/` - All tests pass
-2. `pytest tests/ --cov=omb` - Coverage > 80%
-3. `just validate` - Full suite passes
+1. `just test-unit` (`pytest tests/ -q` with `--extra publish`)
+2. `just test` (syntax, coherence, conformance, negative fixtures)
+3. `just lint` (`pre-commit run --all-files`) and `just generate` drift check

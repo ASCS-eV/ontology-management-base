@@ -444,3 +444,6 @@ def test_register_artifact_directory_loads_all_shacl_files(temp_dir):
         "survey-like-result.shacl.ttl",
         "survey-like-service.shacl.ttl",
     ]
+    assert (
+        resolver.resolve_type_to_domain("https://example.org/multi/v1?Class") == "multi"
+    )

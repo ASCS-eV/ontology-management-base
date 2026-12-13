@@ -19,23 +19,18 @@ import sys
 from pathlib import Path
 
 import rdflib
-from rdflib import OWL, RDF, Namespace, URIRef
-
-PAV = Namespace("http://purl.org/pav/")
 
 ROOT_DIR = Path(__file__).parent.parent.resolve()
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from omb.utils.doc_helpers import extract_version_info, normalize_version_info  # noqa: E402
+
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
 TESTS_DATA_DIR = ROOT_DIR / "tests" / "data"
 DOCS_DIR = ROOT_DIR / "docs"
 DOCS_ARTIFACTS_DIR = DOCS_DIR / "artifacts"
 DOCS_SITE_URL = os.environ.get("DOCS_SITE_URL")
-
-
-def _normalize_version_info(value: str) -> str:
-    cleaned = value.replace("Version ", "").strip()
-    if not cleaned:
-        return "unknown"
-    return cleaned if cleaned.startswith("v") else f"v{cleaned}"
 
 
 def _safe_path_segment(value: str) -> str:
@@ -45,30 +40,7 @@ def _safe_path_segment(value: str) -> str:
 def _extract_version_info(owl_file: Path) -> str:
     graph = rdflib.Graph()
     graph.parse(str(owl_file), format="turtle")
-
-    ontology = next(graph.subjects(RDF.type, OWL.Ontology), None)
-    if ontology is None:
-        return "unknown"
-
-    version_info = graph.value(ontology, OWL.versionInfo)
-    if version_info is None:
-        version_info = graph.value(ontology, PAV.version)
-    if version_info is not None:
-        return _safe_path_segment(_normalize_version_info(str(version_info)))
-
-    version_iri = graph.value(ontology, OWL.versionIRI)
-    version_iri_str = None
-    if isinstance(version_iri, URIRef):
-        version_iri_str = str(version_iri)
-    elif isinstance(ontology, URIRef):
-        version_iri_str = str(ontology)
-
-    if version_iri_str:
-        matches = re.findall(r"/(v\\d+(?:\\.\\d+)*)/?", version_iri_str)
-        if matches:
-            return _safe_path_segment(_normalize_version_info(matches[-1]))
-
-    return "unknown"
+    return _safe_path_segment(extract_version_info(graph))
 
 
 def _find_instance_file(domain: str) -> Path | None:
@@ -95,7 +67,7 @@ def _copy_domain_artifacts(domain_dir: Path) -> None:
     version_file = domain_dir / "VERSION"
     if version_file.exists():
         version_raw = version_file.read_text().strip()
-        version_info = _normalize_version_info(version_raw)
+        version_info = normalize_version_info(version_raw)
     else:
         version_info = _extract_version_info(owl_file)
 

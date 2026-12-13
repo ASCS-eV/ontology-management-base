@@ -36,7 +36,6 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        # Installs packages like keycloak_client, requests, etc. from pyproject.toml
-        run: pip install -e .
+        run: pip install -e ".[publish]"
       - name: Run Python upload into FC
         run: python3 -m omb.uploaders.fc_upload_with_update
