@@ -123,6 +123,7 @@ def normalize_path_for_display(path: Union[str, Path], root_dir: Path) -> str:
         return path.name
 
 
+# shortcut: upstream(pyshacl): drop once pySHACL renders sh:in sets and blank nodes deterministically.
 #: pySHACL's generic sh:in message ends with the Python repr of the allowed values.
 _SH_IN_MESSAGE = re.compile(r"(?<=not in list )(\[.*\])$", re.DOTALL)
 

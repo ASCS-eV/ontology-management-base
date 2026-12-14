@@ -1,25 +1,13 @@
 # Ontology Management Base
 
-This repository is the working home for the ENVITED-X and Gaia-X4PLC-AAD ontology stack. It contains the OWL ontologies, SHACL shapes, JSON-LD contexts, validation tools, and publishing utilities used across the ecosystem.
+Ontology Management Base maintains the Gaia-X 2.5.0 compliant OWL ontologies, SHACL validation shapes, JSON-LD contexts, LinkML models, and Python validation tools for simulation assets in the ENVITED-X data space.
 
-## Important Notice
+## Choose your starting point
 
-This repository at [ASCS-eV/ontology-management-base](https://github.com/ASCS-eV/ontology-management-base) is the active development home, forked from [GAIA-X4PLC-AAD/ontology-management-base](https://github.com/GAIA-X4PLC-AAD/ontology-management-base) (archived after `v0.1.0`). All new contributions should target this repository.
-
-## What You Can Do Here
-
-- Install, test, build, and contribute to the ontology toolchain
-- Use the ontologies with stable W3ID IRIs and local artifacts
-- Search and discover domains via `docs/registry.json`
-- Validate data and schemas with the catalog-based tooling
-- Understand the Gaia-X connection and Gaia-X4PLC-AAD publishing workflow
-- Follow the long-term ENVITED ecosystem strategy and future LinkML migration
-
-## Start Here
-
-- Install, test, build: `getting-started/install-test-build.md`
-- Contribute: `getting-started/contribute.md`
-- Use the ontologies: `ontologies/using-ontologies.md`
-- Catalog and search: `ontologies/catalog.md`
-- Validation strategy: `validation/strategy.md`
-- Gaia-X4PLC-AAD and federated catalog: `gaiax/gaiax4plc-aad.md`
+- **Understand why these ontologies exist:** read [Purpose and Design](concepts/purpose.md) for the Data Searcher and Data Creator model and the metadata boundary.
+- **Browse ontologies and classes:** open the [Catalog and Search](ontologies/catalog.md), [Property Explorer](ontologies/properties.md), or [Class Explorer](ontologies/classes/index.md).
+- **Use OpenLABEL scenario tagging:** see [OpenLABEL Tagging (v1.0, v1.1)](ontologies/openlabel.md).
+- **Use the ontologies in data:** read [Using the Ontologies](ontologies/using-ontologies.md) and the [Gaia-X Integration Pattern](gaiax/gx-integration-pattern.md).
+- **Validate data in CLI or Python:** see the [Validation Suite](validation/suite.md), [Python API](validation/python-api.md), and [Consumer Contract](validation/consumer-contract.md).
+- **Author or extend ontologies:** follow [Install, Test, Build](getting-started/install-test-build.md), [Authoring with LinkML](authoring/linkml-workflow.md), and [Contribute](getting-started/contribute.md).
+- **Release or upload schemas:** follow the [Release Process](ecosystem/release-process.md), [Governance and Maintenance](ecosystem/maintenance.md), and [Federated Catalog Upload](gaiax/gaiax4plc-aad.md).

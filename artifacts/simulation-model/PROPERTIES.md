@@ -1,5 +1,7 @@
 ## simulation-model Properties
 
+An ontology with common classes to describe the structure of a Modelica FMI based simulation model.
+
 ### Class Diagram
 
 ```mermaid

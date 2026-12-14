@@ -107,7 +107,7 @@ def write_road(root, lane_count):
         "@id": "https://example.org/road/1",
         "@type": "Road",
         "laneCount": lane_count,
-        "width": 3.5,
+        "width": "3.5",
     }
     path.write_text(json.dumps(data), encoding="utf-8")
     return path

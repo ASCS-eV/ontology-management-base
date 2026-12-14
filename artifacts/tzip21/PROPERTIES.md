@@ -1,5 +1,7 @@
 ## tzip21 Properties
 
+Rich Metadata Asset Shape (TZIP-021 + TZIP-012 Token Metadata).
+
 ### Class Diagram
 
 ```mermaid
@@ -31,12 +33,7 @@ Class_definition_for_Attribute <|-- Class_definition_for_OntologyConformanceAttr
 |Class definition for DataRate|https://w3id.org/ascs-ev/envited-x/tzip21/v1/DataRate|A class representing the data rate of an asset.||
 |Class definition for Dimensions|https://w3id.org/ascs-ev/envited-x/tzip21/v1/Dimensions|A class representing the dimensions of an asset.||
 |Class definition for Format|https://w3id.org/ascs-ev/envited-x/tzip21/v1/Format|A class representing the format of an asset.||
-|Class definition for OntologyConformanceAttribute|https://w3id.org/ascs-ev/envited-x/tzip21/v1/OntologyConformanceAttribute|An attribute declaring that the underlying simulation asset (referenced via tzip21:identifier)
-                    conforms to a specific ontology. This specialized attribute type is used to express semantic
-                    conformance relationships in the ENVITED-X ecosystem. The 'name' field contains the reverse
-                    domain notation identifier (e.g., 'com.github.ascs-ev.ontology-management-base.hdmap.ontology'),
-                    and the 'value' field contains the w3id.org ontology URI
-                    (e.g., 'https://w3id.org/ascs-ev/envited-x/hdmap/v6/').|Attribute|
+|Class definition for OntologyConformanceAttribute|https://w3id.org/ascs-ev/envited-x/tzip21/v1/OntologyConformanceAttribute|An attribute declaring that the underlying simulation asset (referenced via tzip21:identifier) conforms to a specific ontology. This specialized attribute type is used to express semantic conformance relationships in the ENVITED-X ecosystem. The 'name' field contains the reverse domain notation identifier (e.g., 'com.github.ascs-ev.ontology-management-base.hdmap.ontology'), and the 'value' field contains the w3id.org ontology URI (e.g., 'https://w3id.org/ascs-ev/envited-x/hdmap/v6/').|Attribute|
 
 ## Prefixes
 

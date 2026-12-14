@@ -33,18 +33,19 @@ import rdflib
 from rdflib import OWL, RDF, URIRef
 from rdflib.namespace import RDFS, SKOS, Namespace
 
-PAV = Namespace("http://purl.org/pav/")
-
-from omb.core.constants import FAST_STORE  # noqa: E402
-from omb.core.logging import configure_cli_logging, get_logger  # noqa: E402
-from omb.core.negative_fixtures import is_negative_fixture  # noqa: E402
-from omb.core.paths import builtin_data_root  # noqa: E402
-from omb.utils.file_collector import (  # noqa: E402
+from omb.core.constants import FAST_STORE
+from omb.core.logging import configure_cli_logging, get_logger
+from omb.core.negative_fixtures import is_negative_fixture
+from omb.core.paths import builtin_data_root
+from omb.utils.doc_helpers import normalize_version_info as _normalize_version_info
+from omb.utils.file_collector import (
     collect_jsonld_files,
     collect_ontology_bundles,
     extract_jsonld_iris,
     write_if_changed,
 )
+
+PAV = Namespace("http://purl.org/pav/")
 
 logger = get_logger(__name__)
 
@@ -179,11 +180,6 @@ def determine_namespace_from_iri(iri: str) -> str:
         return "external"
     except Exception:
         return "unknown"
-
-
-def _normalize_version_info(value: str) -> str:
-    cleaned = value.replace("Version ", "").strip()
-    return cleaned if cleaned.startswith("v") else f"v{cleaned}"
 
 
 def _extract_label_from_graph(g: rdflib.Graph, subject_iri: str) -> Optional[str]:

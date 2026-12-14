@@ -19,63 +19,18 @@ It also supports **mixing native scenario content with OpenLABEL annotations** (
 
 ---
 
-## Contents of this folder
+## Contents
 
-- **`tests/`** – Example files used for validation.
-- **`scenario_instance.json`** – A sample JSON-LD instance of a Scenario asset for reference and testing.
-- **`scenario.owl.ttl`** – The Scenario model (concepts and relationships).
-- **`scenario.shacl.ttl`** – SHACL rules used to check JSON-LD data.
-- **`PROPERTIES.md`** – An auto-generated summary of SHACL properties found in this folder.
-- **`README.md`** – This readme file.
+- `scenario.owl.ttl`: Scenario OWL ontology (`https://w3id.org/ascs-ev/envited-x/scenario/v6`).
+- `scenario.shacl.ttl`: SHACL validation shapes (currently references legacy `openlabel-v1.0.0` shapes for optional OpenLABEL annotations inside `scenario:hasContent`).
+- `scenario.context.jsonld`: JSON-LD context.
+- `PROPERTIES.md`: generated class and property summary.
+- Valid and invalid test instances live under `tests/data/scenario/{valid,invalid}/` (see `tests/data/scenario/valid/scenario_instance.json` for a complete valid example).
 
----
-
-## What a valid Scenario looks like
-
-A typical file includes the property **`scenario:hasContent`**.  
-Each item under this property may be **either**:
-
-1. **Scenario content**, or
-2. **OpenLABEL tag** content, or
-3. **A simple boolean flag** (for minimal OpenLABEL cases)
-
-### Example: mixing Scenario + OpenLABEL
-
-```json
-{
-  "@context": {
-    "scenario": "https://w3id.org/ascs-ev/envited-x/scenario/v6/",
-    "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
-  },
-  "@type": "scenario:Scenario",
-  "scenario:hasContent": [
-    {
-      "@type": "scenario:Content",
-      "scenario:description": "Overtake on rural road",
-      "scenario:actors": ["car", "truck"]
-    },
-    {
-      "@type": "openlabel:Tag",
-      "openlabel:WeatherRain": true
-    }
-  ]
-}
-```
-
----
-
-## How to Run SHACL Validation Tests
-
-See the root guide for the canonical commands and explanations:  
-[Running Tests Locally](../../README.md#validation)
-
-Example command for this folder:
+## Validation
 
 ```bash
-python3 -m omb.validators.validation_suite \
-  --run check-data-conformance \
-  --domain scenario
+just test-domain scenario
 ```
 
 ---

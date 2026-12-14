@@ -8,19 +8,25 @@ W3ID provides persistent identifiers that redirect to the current location of th
 
 Example patterns:
 
-- ENVITED-X: `https://w3id.org/ascs-ev/envited-x/{domain}/{version}`
-- Gaia-X4PLC-AAD: `https://w3id.org/gaia-x4plcaad/ontologies/{domain}/{version}`
-- Gaia-X development: `https://w3id.org/gaia-x/development`
+- ENVITED-X (integer versions): `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}`
+- ENVITED-X (SemVer and prereleases): `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha` and `/latest`
+- Legacy Gaia-X4PLC-AAD: `https://w3id.org/gaia-x4plcaad/ontologies/{domain}/v{n}`
+- Gaia-X development: `https://w3id.org/gaia-x/development#`
+- Legacy ASAM OpenLABEL V1.0.0: `https://openlabel.asam.net/V1-0-0/ontologies/`
+
+For the OpenLABEL domains and how `/openlabel/latest` resolves, see [OpenLABEL Tagging (v1.0, v1.1)](openlabel.md).
 
 ## Content Negotiation
 
 W3ID IRIs use [HTTP content negotiation](https://www.w3.org/TR/cooluris/) to serve different representations of the same resource. The response depends on the `Accept` header your client sends:
 
-| `Accept` header | Response | Description |
+| Path or `Accept` header | Response | Description |
 |---|---|---|
-| `text/turtle` | `ontology.ttl` | OWL ontology definition |
-| `application/ld+json` | `context.jsonld` | JSON-LD context |
-| `text/html` _(browser default)_ | Documentation page | Human-readable class overview |
+| `Accept: text/turtle` | `ontology.ttl` | OWL ontology definition |
+| `Accept: application/ld+json` or `/context` | `context.jsonld` | JSON-LD context |
+| `/shapes` (`Accept: text/turtle`) | `shapes.ttl` | Merged SHACL validation shapes |
+| `/schema` | `schema.json` | JSON Schema (for domains shipping a structural schema such as `openlabel`) |
+| `Accept: text/html` _(browser default)_ | Documentation page | Human-readable class overview |
 
 ### Fetching artifacts with `curl`
 
@@ -28,14 +34,14 @@ W3ID IRIs use [HTTP content negotiation](https://www.w3.org/TR/cooluris/) to ser
 # OWL ontology as Turtle
 curl -L -H "Accept: text/turtle" https://w3id.org/ascs-ev/envited-x/manifest/v5/
 
-# JSON-LD context
-curl -L -H "Accept: application/ld+json" https://w3id.org/ascs-ev/envited-x/manifest/v5/
+# JSON-LD context via Accept header or /context sub-path
+curl -L https://w3id.org/ascs-ev/envited-x/manifest/v5/context
 
 # SHACL shapes
 curl -L -H "Accept: text/turtle" https://w3id.org/ascs-ev/envited-x/manifest/v5/shapes
 
-# JSON-LD context via direct sub-path (no Accept header needed)
-curl -L https://w3id.org/ascs-ev/envited-x/manifest/v5/context
+# JSON Schema (OpenLABEL v1.1.0-alpha)
+curl -L https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/schema
 ```
 
 ### Fetching artifacts with Python

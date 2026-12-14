@@ -1,5 +1,7 @@
 ## vv-report Properties
 
+An ontology with common classes to describe the structure of a verification & validation report.
+
 ### Class Diagram
 
 ```mermaid

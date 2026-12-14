@@ -5,8 +5,6 @@
 
 Ontologies for **discovering and describing simulation assets** in the [ENVITED-X](https://envited-x.net/) data space, maintained by the Automotive Solution Center for Simulation e.V. ([ASCS](https://www.asc-s.de/)). Compliant with [Gaia-X 2.5.0](https://gitlab.com/gaia-x/technical-committee/service-characteristics-working-group/service-characteristics).
 
-> **Note:** This repository is the active development home, forked from [GAIA-X4PLC-AAD/ontology-management-base](https://github.com/GAIA-X4PLC-AAD/ontology-management-base) (archived after `v0.1.0`).
-
 ## What This Does
 
 These ontologies define **searchable metadata** for simulation assets (HD maps, scenarios, sensor traces, environment models). They enable:
@@ -37,23 +35,25 @@ flowchart TD
 
 ## Getting Started
 
-**New to this project?** Start with the [install, test, build guide](https://ascs-ev.github.io/ontology-management-base/getting-started/install-test-build/).
+**New to this project?** Read [Purpose and Design](https://ascs-ev.github.io/ontology-management-base/concepts/purpose/) and the [install, test, build guide](https://ascs-ev.github.io/ontology-management-base/getting-started/install-test-build/).
 
-**Looking for ontologies?** Browse the [ontology catalog](https://ascs-ev.github.io/ontology-management-base/ontologies/catalog/).
+**Looking for ontologies?** Browse the [ontology catalog](https://ascs-ev.github.io/ontology-management-base/ontologies/catalog/) or the [OpenLABEL guide (v1.0, v1.1)](https://ascs-ev.github.io/ontology-management-base/ontologies/openlabel/).
 
-**Need technical details?** See [concepts](https://ascs-ev.github.io/ontology-management-base/ontologies/concepts/) and [validation strategy](https://ascs-ev.github.io/ontology-management-base/validation/strategy/).
+**Need technical details?** See [concepts](https://ascs-ev.github.io/ontology-management-base/ontologies/concepts/) and the [validation suite](https://ascs-ev.github.io/ontology-management-base/validation/suite/).
 
 ## Quick Links
 
 - **[Full Documentation](https://ascs-ev.github.io/ontology-management-base/)** — Complete guides and references
-- **[Validation](https://ascs-ev.github.io/ontology-management-base/validation/strategy/)** — Run checks on your data
+- **[OpenLABEL Tagging (v1.0, v1.1)](https://ascs-ev.github.io/ontology-management-base/ontologies/openlabel/)** — Choose between ASAM v1.0 and LinkML v1.1
+- **[Validation](https://ascs-ev.github.io/ontology-management-base/validation/suite/)** — Run checks on your data
+- **[Authoring with LinkML](https://ascs-ev.github.io/ontology-management-base/authoring/linkml-workflow/)** — Generate OWL, SHACL, context, and JSON Schema from LinkML
 - **[Contributing](https://ascs-ev.github.io/ontology-management-base/getting-started/contribute/)** — How to add or modify ontologies
 - **[ASAM OpenX Standards](https://github.com/ASCS-eV/asam-openx-standards)** — Source standard references (submodule)
-- **[Gaia-X 4 PLC-AAD](https://ascs-ev.github.io/ontology-management-base/gaiax/gaiax4plc-aad/)** — Federated catalog upload flow
 
 ## What's in This Repository
 
-- **Ontologies** — OWL definitions with SHACL validation shapes (`artifacts/`)
+- **LinkML Models** — Source schemas for generated domains (`linkml/`)
+- **Ontologies** — OWL definitions with SHACL validation shapes and contexts (`artifacts/`)
 - **Validation Tools** — Python suite to validate metadata instances (`omb/`)
 - **Test Data** — Valid and invalid examples per domain (`tests/data/`)
 - **Documentation** — Guides, architecture, and specifications (`docs/`)
@@ -166,14 +166,7 @@ DOCS_SITE_URL=http://127.0.0.1:8000/ontology-management-base just docs-serve
 just docs-build
 ```
 
-Notes:
-
-Hook flow (via `hooks/copy_artifacts.py`):
-
-1. The hook runs `properties_updater` and `class_page_generator` (DOCS_SITE_URL is optional and only affects local diagram links).
-2. `properties_updater` writes tracked `artifacts/<domain>/PROPERTIES.md`, generates `docs/ontologies/properties/<domain>.md` (ignored by git), builds the `docs/ontologies/properties.md` domains overview, and refreshes `docs/ontologies/catalog.md`.
-3. `class_page_generator` writes `docs/ontologies/classes/<domain>/*.md` and uses `DOCS_SITE_URL` to build local diagram links.
-4. The hook copies `artifacts/<domain>/` into `docs/artifacts/<domain>/<versionInfo>/` and adds example instances from `tests/data/`.
+The MkDocs build runs `hooks/copy_artifacts.py` automatically (see [Contribute](docs/getting-started/contribute.md#documentation)).
 
 ## Maintained Ontologies
 

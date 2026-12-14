@@ -2,74 +2,22 @@
 
 ## Overview
 
-This folder contains the core **ENVITED-X ontology** – the foundational semantic model that defines key concepts and relationships for simulation assets, data resources, and manifest structures.
+This folder contains the core **ENVITED-X ontology** (`https://w3id.org/ascs-ev/envited-x/envited-x/v3`), defining the shared wrapper classes (`SimulationAsset`, `SoftwareAsset`, `ServiceAsset`, `CodeAsset`) and GX base resource classes (`ResourceDescription`, `SoftwareResourceBase`, `ServiceOfferingBase`, `CodeArtifactBase`) that integrate domain ontologies with the Gaia-X Trust Framework.
 
-- The **ENVITED-X model** (ontology) defines core concepts like `DataResource`, `Asset`, and their properties.
-- The **validation rules** (SHACL) automatically verify instances conform to the ENVITED-X specification.
-- It integrates with domain-specific ontologies (HDMap, Scenario, Environment Model, etc.) and the Gaia-X Trust Framework.
+See [Gaia-X Integration Pattern](../../docs/gaiax/gx-integration-pattern.md) and the [ENVITED Ecosystem Specification (EVES-003)](https://ascs-ev.github.io/EVES/EVES-003/eves-003.html).
 
-This ontology adheres to the [ENVITED Ecosystem Specification (EVES-003)](https://ascs-ev.github.io/EVES/EVES-003/eves-003.html).
+## Contents
 
----
+- `envited-x.owl.ttl`: ENVITED-X core OWL ontology.
+- `envited-x.shacl.ttl`: SHACL validation shapes.
+- `envited-x.context.jsonld`: JSON-LD context.
+- `PROPERTIES.md`: generated class and property summary.
+- Valid and invalid test instances live under `tests/data/envited-x/{valid,invalid}/`.
 
-## Capabilities
-
-- Describe digital simulation assets in **JSON-LD**.
-- Include **asset metadata**, **resource information**, and **manifest references**.
-- Run a **validation** that reports whether an asset conforms to ENVITED-X standards.
-
----
-
-## Contents of this folder
-
-- **`envited-x.owl.ttl`** – The ENVITED-X core ontology (concepts and relationships).
-- **`envited-x.shacl.ttl`** – SHACL rules used to validate JSON-LD instances.
-- **`envited-x_instance.json`** – A sample JSON-LD instance of an ENVITED-X DataResource.
-- **`PROPERTIES.md`** – An auto-generated summary of SHACL properties.
-- **`README.md`** – This readme file.
-
----
-
-## What a valid ENVITED-X instance looks like
-
-A typical instance includes:
-
-- **@context**: Namespace definitions for ENVITED-X, manifest, and other ontologies.
-- **@type**: `envited-x:DataResource` or related types.
-- **@id**: A unique IRI for the resource.
-- **Name & Description**: Human-readable metadata.
-- **Links to related resources**: References to simulation data, documentation, media.
-
-### Example: Basic ENVITED-X instance
-
-```json
-{
-  "@context": {
-    "envited-x": "https://w3id.org/ascs-ev/envited-x/envited-x/v3/",
-    "manifest": "https://w3id.org/ascs-ev/envited-x/manifest/v5/",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
-  },
-  "@type": "envited-x:DataResource",
-  "@id": "https://example.com/assets/my-asset",
-  "envited-x:name": "My Simulation Asset",
-  "envited-x:description": "A high-definition map scenario for autonomous driving",
-  "envited-x:hasVersion": "1.0.0"
-}
-```
-
----
-
-## How to Run SHACL Validation Tests
-
-See the root guide for the canonical commands and explanations:  
-[Running Tests Locally](../../README.md#validation)
-
-Example command for this folder:
+## Validation
 
 ```bash
-python3 -m omb.validators.validation_suite \
-  --run check-data-conformance \
-  --domain envited-x
+just test-domain envited-x
 ```
 
 ---

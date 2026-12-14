@@ -102,6 +102,7 @@ __all__ = [
 ]
 
 
+# shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3756, #3757): delete once pyproject.toml requires rdflib>=8.0.
 def _parse_jsonld_as_written(
     graph: Graph, source: Optional[str] = None, **kwargs: str
 ) -> None:

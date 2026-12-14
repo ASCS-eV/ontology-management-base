@@ -1,5 +1,7 @@
 ## surface-model Properties
 
+An ontology with common classes used to describe a surface-model asset.
+
 ### Class Diagram
 
 ```mermaid

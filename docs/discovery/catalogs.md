@@ -14,12 +14,14 @@ Each catalog maps an IRI to one file. Several test-data files may describe the s
 
 ## Resolver Behavior
 
-`RegistryResolver` loads these catalogs and provides:
+Internally, `omb.utils.registry_resolver.RegistryResolver` loads these catalogs and provides:
 
 - `get_ontology_path(domain)`
 - `get_shacl_paths(domain)`
 - `get_context_path(domain)`
 - `get_base_ontology_paths_for_iris(used_iris)`
+
+`RegistryResolver` is an internal OMB module. External consumers should call the supported public surface in [Python API](../validation/python-api.md) or the `onto-*` CLI commands.
 
 ## Why It Matters
 

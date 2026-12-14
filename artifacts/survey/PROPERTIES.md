@@ -1,5 +1,7 @@
 ## survey Properties
 
+An ontology with common classes used to describe a semiconductor survey including metadata.
+
 ### Class Diagram
 
 ```mermaid

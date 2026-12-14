@@ -72,24 +72,15 @@ Build the site:
 just docs-build
 ```
 
-To preview locally (auto-generates docs assets):
+To preview locally (auto-generates docs assets via `hooks/copy_artifacts.py`; see [Contribute](contribute.md#documentation)):
 
 ```bash
 DOCS_SITE_URL=http://127.0.0.1:8000/ontology-management-base just docs-serve
 ```
 
-Notes:
-
-Hook flow (via `hooks/copy_artifacts.py`):
-
-1. The hook runs `properties_updater` and `class_page_generator` (DOCS_SITE_URL is optional and only affects local diagram links).
-2. `properties_updater` writes tracked `artifacts/<domain>/PROPERTIES.md`, generates `docs/ontologies/properties/<domain>.md` (ignored by git), builds the `docs/ontologies/properties.md` domains overview, and refreshes `docs/ontologies/catalog.md`.
-3. `class_page_generator` writes `docs/ontologies/classes/<domain>/*.md` and uses `DOCS_SITE_URL` to build local diagram links.
-4. The hook copies `artifacts/<domain>/` into `docs/artifacts/<domain>/<versionInfo>/` and adds example instances from `tests/data/`.
-
 ## Common Troubleshooting
 
-- If `pyshacl` is missing, install dev dependencies.
+- If `pyshacl` is missing, reinstall runtime dependencies with `just install` (or `just setup` for full dev tools).
 - If catalogs are missing, run the registry updater:
 
 ```bash

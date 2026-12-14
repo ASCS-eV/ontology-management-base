@@ -19,70 +19,18 @@ It also supports **mixing standard HDMap content with OpenLABEL annotations** (e
 
 ---
 
-## Contents of this folder
+## Contents
 
-- **`tests/`** – Example files used for validation.
-- **`hdmap_instance.json`** – A sample JSON-LD instance of an HDMap asset for reference and testing.
-- **`hdmap.owl.ttl`** – The HDMap model (concepts and relationships).
-- **`hdmap.shacl.ttl`** – SHACL rules used to check JSON-LD data.
-- **`PROPERTIES.md`** – An auto-generated summary of SHACL properties found in this folder.
-- **`README.md`** – This readme file.
+- `hdmap.owl.ttl`: HDMap OWL ontology (`https://w3id.org/ascs-ev/envited-x/hdmap/v6`).
+- `hdmap.shacl.ttl`: SHACL validation shapes (currently references legacy `openlabel-v1.0.0` `openlabel:OddSceneryShape` for optional ODD annotations inside `hdmap:hasContent`).
+- `hdmap.context.jsonld`: JSON-LD context.
+- `PROPERTIES.md`: generated class and property summary.
+- Valid and invalid test instances live under `tests/data/hdmap/{valid,invalid}/` (see `tests/data/hdmap/valid/hdmap_instance.json` for a complete valid example).
 
----
-
-## What a valid HDMap looks like
-
-A typical file includes the property **`hdmap:hasContent`**.  
-Each item under this property may be **either**:
-
-1. **HDMap content** (roads/lanes), or
-2. **OpenLABEL ODD** content (e.g., flags + values), or
-3. **A simple boolean flag** (for minimal OpenLABEL cases)
-
-### Example: mixing HDMap + OpenLABEL
-
-```json
-{
-  "@context": {
-    "hdmap": "https://w3id.org/ascs-ev/envited-x/hdmap/v6/",
-    "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
-  },
-  "hdmap:hasContent": [
-    {
-      "@type": "hdmap:Content",
-      "hdmap:roadTypes": "town",
-      "hdmap:laneTypes": ["driving", "walking"],
-      "hdmap:levelOfDetail": "crosswalk",
-      "hdmap:trafficDirection": "right-hand"
-    },
-    {
-      "@type": "openlabel:Odd",
-      "openlabel:LaneSpecificationDimensions": true,
-      "openlabel:laneSpecificationDimensionsValue": {
-        "@type": "xsd:decimal",
-        "@value": "3.5"
-      }
-    }
-  ]
-}
-```
-
-If an item under `hdmap:hasContent` does not match one of these three options, validation will fail.
-
----
-
-## How to Run SHACL Validation Tests
-
-See the root guide for the canonical commands and explanations:  
-[Running Tests Locally](../../README.md#validation)
-
-Example command for this folder:
+## Validation
 
 ```bash
-python3 -m omb.validators.validation_suite \
-  --run check-data-conformance \
-  --domain hdmap
+just test-domain hdmap
 ```
 
 ---

@@ -6,7 +6,10 @@ Smoke tests for package __init__ modules under omb.
 import importlib
 import importlib.metadata
 import pathlib
+import re
 import tomllib
+
+import pytest
 
 _REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -69,3 +72,38 @@ def test_uploaders_package_import():
 
 def test_shacl_package_import():
     importlib.import_module("omb.validators.shacl")
+
+
+def _check_rdflib_workarounds_retired(pyproject: dict) -> None:
+    floor = None
+    for req in pyproject["project"]["dependencies"]:
+        name, sep, rest = req.partition(">=")
+        if sep and name.strip().lower() == "rdflib":
+            floor = tuple(int(x) for x in re.findall(r"\d+", rest.split(",", 1)[0]))
+            break
+    assert floor is not None, "No rdflib>= floor found in pyproject.toml"
+    if floor < (8,):
+        return
+
+    from omb.utils import graph_loader
+
+    assert not hasattr(graph_loader, "_parse_jsonld_as_written"), (
+        "rdflib>=8.0 includes RDFLib/rdflib#3756 and #3757: delete "
+        "omb/utils/graph_loader.py:_parse_jsonld_as_written and parse JSON-LD directly."
+    )
+    overrides = pyproject.get("tool", {}).get("uv", {}).get("override-dependencies", [])
+    assert not any(dep.lower().startswith("rdflib") for dep in overrides), (
+        "rdflib>=8.0 is on PyPI: remove the rdflib override from "
+        "[tool.uv] override-dependencies in pyproject.toml and re-run `uv lock`."
+    )
+
+
+def test_rdflib_workarounds_retired_once_pypi_floor_reaches_8():
+    """Fail once pyproject.toml requires rdflib>=8 so temporary bridges are deleted."""
+    pyproject = tomllib.loads((_REPO_ROOT / "pyproject.toml").read_text("utf-8"))
+    _check_rdflib_workarounds_retired(pyproject)
+
+    with pytest.raises(AssertionError, match="_parse_jsonld_as_written"):
+        _check_rdflib_workarounds_retired(
+            {"project": {"dependencies": ["rdflib>=8.0.0"]}}
+        )

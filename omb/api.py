@@ -505,6 +505,7 @@ def check_negative_fixtures(
         resolver=resolver,
         allow_online=allow_online,
         allow_warnings=allow_warnings,
+        schema_cache=SchemaCache(),
     )
 
     for data_path in candidates:

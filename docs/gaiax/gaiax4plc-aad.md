@@ -1,31 +1,34 @@
-# Gaia-X 4 PLC-AAD and Federated Catalog
+# Federated Catalog Upload
 
-Gaia-X 4 PLC-AAD established the publishing and validation workflow for this repository.
+Upload domain OWL and SHACL files to a Gaia-X Federated Catalog using `omb/uploaders/fc_upload_with_update.py`.
 
-## Project Context
+## Prerequisites
 
-The Gaia-X 4 PLC-AAD project aligned automotive simulation assets with Gaia-X requirements. The ontologies in this repository implement those requirements and extend them with ENVITED-X domain models.
+Install the optional `publish` extra (which adds `keycloak_client` and `requests`):
 
-## Federated Catalog Upload
+```bash
+pip install 'ontology-management-base[publish]'
+# or in a local checkout:
+uv run --extra publish python -m omb.uploaders.fc_upload_with_update
+```
 
-Publishing to the federated catalog is supported by `omb/uploaders/fc_upload_with_update.py`.
+## Environment Variables
 
-Required environment variables:
+- `FOLDER_TO_UPLOAD`: domain folder under `artifacts/`
+- `FEDERATED_CATALOGUE_URL`: Federated Catalog endpoint URL
+- `DRY_RUN`: set to `true` to preview without writing
+- `KEYCLOAK_USER` and `KEYCLOAK_PASSWORD`: Keycloak user credentials
+- `KEYCLOAK_CLIENT_SECRET_KEY`: Keycloak client secret
+- `KEYCLOAK_CLIENT_ID`, `KEYCLOAK_REALM_NAME`, and `KEYCLOAK_SERVER_URL`: optional Keycloak overrides
 
-- `FOLDER_TO_UPLOAD` selects the domain folder under `artifacts/`
-- `FEDERATED_CATALOGUE_URL` sets the catalog endpoint
-- `DRY_RUN` toggles upload execution
-- `KEYCLOAK_USER` and `KEYCLOAK_PASSWORD` authenticate against Keycloak
-- `KEYCLOAK_CLIENT_ID`, `KEYCLOAK_REALM_NAME`, and `KEYCLOAK_SERVER_URL` can override defaults
-
-Example:
+## Example
 
 ```bash
 export FOLDER_TO_UPLOAD=hdmap
 export FEDERATED_CATALOGUE_URL=https://fc-server.gxfs.gx4fm.org
 export DRY_RUN=true
 
-python3 -m omb.uploaders.fc_upload_with_update
+uv run --extra publish python -m omb.uploaders.fc_upload_with_update
 ```
 
-The uploader authenticates through Keycloak, checks existing schemas, and creates or updates OWL and SHACL files accordingly.
+The uploader authenticates through Keycloak, checks existing schemas, and creates or updates OWL and SHACL files accordingly. GitHub Actions also exposes this flow as a manual workflow in `.github/workflows/ops-fc-upload.yml`.

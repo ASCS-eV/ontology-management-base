@@ -303,9 +303,7 @@ GX properties move into the `hasSoftwareResource` node. Domain properties move i
     "schema:name": "CARLA Simulator Extension",
     "schema:description": "Modified CARLA simulator with sensor degradation models.",
     "gx:license": "EPL-2.0",
-    "gx:producedBy": { "@id": "did:web:..." },
     "gx:copyrightOwnedBy": { "@id": "did:web:..." },
-    "gx:containsPII": false,
     "gx:resourcePolicy": "allow intent"
   },
   "automotive-simulator:hasDomainSpecification": {
@@ -313,6 +311,7 @@ GX properties move into the `hasSoftwareResource` node. Domain properties move i
     "automotive-simulator:hasContent": {
       "@type": "automotive-simulator:Content",
       "automotive-simulator:simulatorMake": "CARLA",
+      "automotive-simulator:softwareVersion": "0.9.15",
       "automotive-simulator:sensorFailureFlag": true,
       "automotive-simulator:sensorAttackFlag": true
     },
@@ -324,7 +323,14 @@ GX properties move into the `hasSoftwareResource` node. Domain properties move i
   },
   "automotive-simulator:hasManifest": {
     "@type": "manifest:Link",
-    "manifest:iri": { "@id": "did:web:..." }
+    "manifest:iri": "did:web:...",
+    "manifest:hasAccessRole": { "@type": "manifest:AccessRole", "@id": "envited-x:isPublic" },
+    "manifest:hasCategory": { "@type": "manifest:Category", "@id": "envited-x:isManifest" },
+    "manifest:hasFileMetadata": {
+      "@type": "manifest:FileMetadata",
+      "manifest:filePath": "./manifest_reference.json",
+      "manifest:mimeType": "application/ld+json"
+    }
   }
 }
 ```
@@ -353,3 +359,34 @@ All wrapper classes follow the identical structural pattern as `SimulationAsset`
 | SHACL openness | Open (wrapper), constrained (base) | Open (wrapper), constrained (base) |
 
 The only difference is which GX class the base resource extends and which linking property is used. The structural pattern is identical.
+
+## Gaia-X Base Ontology and Domain Wrapper Assignments
+
+The Gaia-X Trust Framework ontology (`https://w3id.org/gaia-x/development#`, `artifacts/gx/`) provides the base compliance classes (`gx:VirtualResource`, `gx:SoftwareResource`, `gx:ServiceOffering`, `gx:CodeArtifact`). `gx:VirtualResourceShape` and `gx:CodeArtifactShape` are open (`sh:closed false`), while `gx:SoftwareResourceShape` and `gx:ServiceOfferingShape` are closed (`sh:closed true`); because `gx:CodeArtifact` subclasses `gx:SoftwareResource`, RDFS inference also validates `gx:CodeArtifact` instances against the closed `gx:SoftwareResourceShape` and forbids unpermitted properties such as `gx:producedBy`.
+
+| Wrapper | Base Class | Name and Description | `gx:license` | `gx:producedBy` |
+|---|---|---|---|---|
+| `SimulationAsset` | `ResourceDescription` (`gx:VirtualResource`) | `schema:name` / `schema:description` | Allowed | Allowed |
+| `SoftwareAsset` | `SoftwareResourceBase` (`gx:SoftwareResource`) | `schema:name` / `schema:description` | Allowed | Not allowed (closed shape) |
+| `ServiceAsset` | `ServiceOfferingBase` (`gx:ServiceOffering`) | `schema:name` / `schema:description` | Not allowed | Not allowed (closed shape) |
+| `CodeAsset` | `CodeArtifactBase` (`gx:CodeArtifact`) | `schema:name` / `schema:description` | Allowed | Not allowed (via closed `gx:SoftwareResourceShape`) |
+
+Current domain assignments:
+
+| Domain | Version | Main Class | Wrapper |
+|---|---|---|---|
+| `hdmap` | `v6` | `hdmap:HdMap` | `envited-x:SimulationAsset` |
+| `ositrace` | `v6` | `ositrace:OSITrace` | `envited-x:SimulationAsset` |
+| `scenario` | `v6` | `scenario:Scenario` | `envited-x:SimulationAsset` |
+| `environment-model` | `v5` | `environment-model:EnvironmentModel` | `envited-x:SimulationAsset` |
+| `surface-model` | `v6` | `surface-model:SurfaceModel` | `envited-x:SimulationAsset` |
+| `automotive-simulator` | `v2` | `automotive-simulator:AutomotiveSimulator` | `envited-x:SoftwareAsset` |
+| `simulation-model` | `v3` | `simulation-model:SimulationModel` | `envited-x:SoftwareAsset` |
+| `service` | `v2` | `service:Service` | `envited-x:ServiceAsset` |
+| `survey` | `v6` | `survey:SurveyServiceOffering` / `survey:SurveyResultDataOffering` | `envited-x:ServiceAsset` / `envited-x:SimulationAsset` |
+| `leakage-test` | `v3` | `leakage-test:LeakageTest` | `envited-x:CodeAsset` |
+| `vv-report` | `v2` | `vv-report:VvReport` | `envited-x:CodeAsset` |
+| `simulated-sensor` | `v2` | `simulated-sensor:SimulatedSensor` | Direct `gx:VirtualResource` (nested component) |
+| `tzip21` | `v1` | `tzip21:Asset` | Direct `gx:VirtualResource` (NFT metadata) |
+
+Non-asset supporting vocabularies (`manifest`, `georeference`, `openlabel-v1.0.0`, `openlabel`, `description`, `example`) do not represent standalone GX assets and therefore do not use a wrapper. The legacy `general` ontology (`artifacts/general/`) is marked `owl:deprecated true` and superseded by `envited-x/v3` and `manifest/v5`.

@@ -139,13 +139,13 @@ ENVITED-X Ontology Stack
 └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘
 
 ┌─────────────────────────────────────────────────────────┐
-│       openlabel (cross-cutting)                         │  ODD/Labeling
-│  ISO 34503 taxonomy, weather, road users                │  (shared by
-│  OpenODD modules, OpenLABEL types                       │   multiple)
+│       openlabel family (cross-cutting)                  │  ODD/Labeling
+│  openlabel-v1.0.0 (ASAM legacy for hdmap/scenario v6)   │  (shared by
+│  openlabel v1.1.0-alpha (LinkML ASAM-compatible)        │   multiple)
 └─────────────────────────────────────────────────────────┘
 ```
 
-Each domain ontology:
+In the ENVITED-X data space, participants exchange simulation assets through shared metadata vocabularies, validate self-descriptions against SHACL shapes before publication, and link assets via Gaia-X compliant identifiers. Each domain ontology:
 
 - Is a subclass of `envited-x:SimulationAsset`
 - Has a `DomainSpecification` with format, content, quality, quantity facets

@@ -79,10 +79,7 @@ which triggers on the **release tag push** — the same `v*.*.*` push that start
 
 !!! note "Why not trigger on `release: published`?"
 
-    It cannot work. `cd-release.yml` creates the GitHub Release with `GITHUB_TOKEN`, and
-    GitHub does not start new workflow runs from events created by `GITHUB_TOKEN` (a
-    deliberate recursion guard). The workflow used that trigger up to v0.5.2 and it never
-    fired once — every publish through v0.5.2 had to be dispatched by hand.
+    `cd-release.yml` creates the GitHub Release using `GITHUB_TOKEN`, and GitHub does not trigger downstream workflows from `GITHUB_TOKEN` events. Keeping `cd-pypi.yml` on tag pushes ensures both workflows run automatically.
 
 If a tag push does not reach the workflow, run `cd-pypi.yml` manually. Dispatch it
 **against the release tag**, or supply the `tag` input; the workflow refuses to publish
@@ -169,4 +166,4 @@ After the workflow completes, verify:
 - [GitHub Release](https://github.com/ASCS-eV/ontology-management-base/releases) exists with correct notes
 - `docs/registry.json` on `main` reflects the new tag
 - [Documentation site](https://ascs-ev.github.io/ontology-management-base/) is updated
-- W3ID IRIs resolve (e.g., `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}`)
+- W3ID IRIs resolve for integer versions (`.../envited-x/{domain}/v{n}`), SemVer prereleases (`.../openlabel/v1.1.0-alpha`), `/latest`, `/context`, `/shapes`, and `/schema`

@@ -1,63 +1,19 @@
-# OpenLABEL Ontology & SHACL Validation
+# Legacy OpenLABEL v1.0.0 Ontology and SHACL Validation
 
-## Overview
+> **Legacy domain:** This directory holds the hand-maintained ASAM OpenLABEL V1.0.0 boolean-flag wrapper still imported by `hdmap/v6` and `scenario/v6`. For new scenario tagging use [`artifacts/openlabel/`](../openlabel/) (`v1.1.0-alpha`, ASAM V1.0.0-compatible LinkML model). See [OpenLABEL Tagging (v1.0, v1.1)](../../docs/ontologies/openlabel.md).
 
-This folder helps users **describe OpenLABEL annotations** and **check** that those annotations are valid.
+## Contents
 
-- The **OpenLABEL integration model** (ontology) defines the key tags and properties used to annotate digital assets in scenarios.
-- The **validation rules** (SHACL) automatically verify a JSON-LD file and report what is missing or incorrect.
+- `openlabel-v1.0.0.owl.ttl`: legacy ASAM OpenLABEL V1.0.0 OWL ontology copy.
+- `openlabel-v1.0.0.shacl.ttl`: project-authored SHACL shapes for legacy boolean-flag tags.
+- `openlabel-v1.0.0.context.jsonld`: JSON-LD context for `https://openlabel.asam.net/V1-0-0/ontologies/`.
+- `PROPERTIES.md`: generated summary of OWL classes and SHACL properties.
+- Test instances live under `tests/data/openlabel-v1.0.0/{valid,invalid}/`.
 
-> **Note:** The OpenLABEL ontology is sourced from the ASAM OpenLABEL standard. The SHACL shape file is a project-authored integration artifact and **not** an official ASAM deliverable.
-
----
-
-## What's in this folder
-
-- **`openlabel.owl.ttl`** – RDF/Turtle file defining classes and properties used for scenario tagging with OpenLABEL concepts (e.g., `openlabel:Tag`).
-- **`openlabel.shacl.ttl`** – SHACL shapes that **validate** OpenLABEL instances. These shapes check structure (required properties, allowed values, etc.) for OpenLABEL tags.
-- **`openlabel_instance.json`** – A sample JSON-LD example showing how to express OpenLABEL tags in data.
-- **`tests/`** – Failing and passing test cases used for validation.
-- **`PROPERTIES.md`** – An auto-generated summary of SHACL properties found in this folder.
-- **`README.md`** – This readme file.
-
----
-
-## Typical Use
-
-1. **Model** your OpenLABEL annotations in JSON-LD using the vocabulary IRIs (e.g., `openlabel:Tag`).
-2. **Validate** your JSON-LD against `openlabel.shacl.ttl` to catch structural or value errors early.
-3. Optionally **combine** with other domain models (e.g., HDMap) by referencing OpenLABEL classes via their IRIs.
-
-### Minimal Example
-
-```json
-{
-  "@context": {
-    "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
-  },
-  "@type": "openlabel:Tag",
-  "openlabel:LaneSpecificationDimensions": true,
-  "openlabel:laneSpecificationDimensionsValue": {
-    "@type": "xsd:decimal",
-    "@value": "3.5"
-  }
-}
-```
-
----
-
-## How to Run SHACL Validation Tests
-
-See the root guide for the canonical commands and explanations:  
-[Running Tests Locally](../../README.md#validation)
-
-Example command for this folder:
+## Validation
 
 ```bash
-python3 -m omb.validators.validation_suite \
-  --run check-data-conformance \
-  --domain openlabel
+just test-domain openlabel-v1.0.0
 ```
 
 ---

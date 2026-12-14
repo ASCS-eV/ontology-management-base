@@ -1,5 +1,7 @@
 ## environment-model Properties
 
+Ontology for defining metadata and structure of environment-model assets used in simulation.
+
 ### Class Diagram
 
 ```mermaid
