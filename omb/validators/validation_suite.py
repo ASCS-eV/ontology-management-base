@@ -116,7 +116,7 @@ import difflib
 import os
 import sys
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from omb.core.logging import configure_cli_logging
 from omb.core.negative_fixtures import (
@@ -273,6 +273,10 @@ def validate_data_conformance_all(
     allow_online: bool = True,
     per_resource: bool = False,
     allow_warnings: bool = True,
+    lift: bool = False,
+    migrate_to: Optional[Path] = None,
+    include_close: bool = False,
+    include_approximate: bool = False,
 ) -> int:
     """
     Validate JSON-LD files against SHACL schemas.
@@ -314,6 +318,15 @@ def validate_data_conformance_all(
     # Note: enable_http is not passed here because catalog_resolver is already
     # HTTP-bootstrapped when --remote is used.  ShaclValidator uses the
     # pre-built resolver directly.
+    transform_kwargs = {}
+    if lift or migrate_to is not None:
+        transform_kwargs = {
+            "lift": lift,
+            "migrate_to": migrate_to,
+            "include_close": include_close,
+            "include_approximate": include_approximate,
+        }
+
     validator = ShaclValidator(
         root_dir,
         inference_mode=inference_mode,
@@ -322,6 +335,7 @@ def validate_data_conformance_all(
         strict=strict,
         allow_online=allow_online,
         allow_warnings=allow_warnings,
+        **transform_kwargs,
     )
 
     for domain in ontology_domains:
@@ -407,6 +421,10 @@ def check_failing_tests_all(
     update_expected: bool = False,
     allow_warnings: bool = True,
     require_fixtures: bool = False,
+    lift: bool = False,
+    migrate_to: Optional[Path] = None,
+    include_close: bool = False,
+    include_approximate: bool = False,
 ) -> int:
     """
     Run failing test cases from tests/data/{domain}/invalid/ directories.
@@ -455,6 +473,15 @@ def check_failing_tests_all(
 
     print("📋 Using catalog-based test discovery\n", flush=True)
 
+    transform_kwargs = {}
+    if lift or migrate_to is not None:
+        transform_kwargs = {
+            "lift": lift,
+            "migrate_to": migrate_to,
+            "include_close": include_close,
+            "include_approximate": include_approximate,
+        }
+
     # Create validator with shared resolver (already HTTP-bootstrapped if --remote)
     validator = ShaclValidator(
         root_dir,
@@ -463,6 +490,7 @@ def check_failing_tests_all(
         resolver=catalog_resolver,
         allow_online=allow_online,
         allow_warnings=allow_warnings,
+        **transform_kwargs,
     )
 
     examined = 0
@@ -767,6 +795,20 @@ def check_environment(skip_env_check: bool = False) -> int:
 
 
 # --- CLI / Main Logic ---
+def _resolve_migration_target(
+    migrate_to: str, catalog_resolver: RegistryResolver
+) -> Optional[Path]:
+    """Resolve ``--migrate-to`` as a filesystem OWL path or catalog domain."""
+    cand = Path(migrate_to)
+    if cand.is_file():
+        return cand.resolve()
+    owl_str = catalog_resolver.get_ontology_path(migrate_to)
+    if not owl_str:
+        return None
+    owl_path = catalog_resolver.to_absolute(owl_str)
+    return owl_path if owl_path.is_file() else None
+
+
 def main() -> int:
     """Run validation checks based on arguments and return a process exit code.
 
@@ -909,6 +951,36 @@ def main() -> int:
         "without an active virtual environment. Installed packages never emit it.",
     )
 
+    target_group.add_argument(
+        "--lift",
+        action="store_true",
+        default=False,
+        help="Lift raw ASAM OpenLABEL V1.0.0 JSON files into RDF via W3C RML-Core "
+        "before SHACL validation (data-paths mode).",
+    )
+
+    target_group.add_argument(
+        "--migrate-to",
+        default=None,
+        help="Migrate data graphs to the target OMB domain or OWL ontology via "
+        "W3C SPARQL 1.1 + SKOS before SHACL validation (data-paths mode).",
+    )
+
+    target_group.add_argument(
+        "--include-close",
+        action="store_true",
+        default=False,
+        help="Also rewrite unambiguous skos:closeMatch links when using --migrate-to.",
+    )
+
+    target_group.add_argument(
+        "--include-approximate",
+        action="store_true",
+        default=False,
+        help="Also rewrite unambiguous skos:closeMatch/broadMatch/narrowMatch links "
+        "when using --migrate-to.",
+    )
+
     args = parser.parse_args()
 
     env_code = check_environment(skip_env_check=args.skip_env_check)
@@ -1003,6 +1075,7 @@ def main() -> int:
         # Discovery includes all requested documents, while sibling files are only
         # registered for reference resolution. Per-resource uses these same inputs.
         domain_files = list(top_level_files)
+
         # A recording run classifies every named file as a candidate negative fixture:
         # the snapshot that normally does the classifying is the very thing it is about
         # to write. Only for `--run check-failing-tests --update-expected`, so an
@@ -1077,6 +1150,19 @@ def main() -> int:
     _strict = args.strict
     _allow_online = args.allow_online
     _per_resource = args.per_resource
+    _lift = args.lift
+    _include_close = args.include_close
+    _include_approximate = args.include_approximate
+
+    _migrate_owl: Optional[Path] = None
+    if args.migrate_to:
+        _migrate_owl = _resolve_migration_target(args.migrate_to, catalog_resolver)
+        if _migrate_owl is None:
+            print(
+                f"❌ Error: migration target '{args.migrate_to}' not found in catalog or filesystem.",
+                file=sys.stderr,
+            )
+            return ReturnCodes.GENERAL_ERROR
 
     # Artifact coherence requires standard catalog structure with domain
     # artifacts, so it stays unsupported in data-paths mode. check-failing-tests
@@ -1119,6 +1205,10 @@ def main() -> int:
                     allow_online=_allow_online,
                     per_resource=_per_resource,
                     allow_warnings=args.allow_warnings,
+                    lift=_lift,
+                    migrate_to=_migrate_owl,
+                    include_close=_include_close,
+                    include_approximate=_include_approximate,
                 ),
             )
         ],
@@ -1137,6 +1227,10 @@ def main() -> int:
                     # one. Under `--run all`, or in domain mode, having none is normal.
                     require_fixtures=bool(data_paths)
                     and args.run == "check-failing-tests",
+                    lift=_lift,
+                    migrate_to=_migrate_owl,
+                    include_close=_include_close,
+                    include_approximate=_include_approximate,
                 ),
             )
         ],
@@ -1177,6 +1271,7 @@ def main() -> int:
             return rc
 
     print(f"\n✅ {args.run.upper()} checks completed successfully!", flush=True)
+    return ReturnCodes.SUCCESS
 
 
 if __name__ == "__main__":

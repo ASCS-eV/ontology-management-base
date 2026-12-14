@@ -507,3 +507,85 @@ def test_syntax_cli_rejects_malformed_json(consumer):
         "--offline",
     )
     assert result.returncode == 101, result.stdout + result.stderr
+
+
+def test_installed_wheel_lifts_and_validates_raw_asam_openlabel_json(consumer):
+    from omb.api import lift_openlabel, validate_graph
+
+    raw = {
+        "openlabel": {
+            "metadata": {"schema_version": "1.0.0", "tagged_file": "wheel_test.osc"},
+            "ontologies": {"0": "https://openlabel.asam.net/V1-0-0/ontologies/"},
+            "tags": {
+                "0": {
+                    "type": "scenarioCreatedDate",
+                    "ontology_uid": "0",
+                    "tag_data": {
+                        "text": [{"type": "value", "val": "2025-01-15T10:30:00Z"}]
+                    },
+                },
+                "1": {
+                    "type": "LaneSpecificationLaneCount",
+                    "ontology_uid": "0",
+                    "tag_data": {"num": [{"type": "value", "val": 2}]},
+                },
+                "2": {
+                    "type": "SubjectVehicleSpeed",
+                    "ontology_uid": "0",
+                    "tag_data": {"num": [{"type": "value", "val": 80}]},
+                },
+                "3": {
+                    "type": "TrafficAgentType",
+                    "ontology_uid": "0",
+                    "tag_data": {"text": [{"type": "value", "val": "VehicleCar"}]},
+                },
+                "4": {
+                    "type": "WeatherRain",
+                    "ontology_uid": "0",
+                    "tag_data": {
+                        "vec": [{"type": "range", "val": [0.5, 2.5], "unit": "mm/h"}]
+                    },
+                },
+            },
+        }
+    }
+    raw_path = consumer / "raw_openlabel.json"
+    raw_path.write_text(json.dumps(raw), encoding="utf-8")
+
+    lifted = lift_openlabel(raw_path, target_domain="openlabel")
+    assert '"QuantitativeValue"' not in json.dumps(lifted.to_compact_jsonld())
+    res = validate_graph(lifted.graph, label=raw_path.name)
+    assert res.conforms, res.report_text
+
+    cli_res = run_cli(
+        consumer,
+        "onto-validate",
+        "--data-paths",
+        raw_path,
+        "--lift",
+        "--offline",
+    )
+    assert cli_res.returncode == 0, cli_res.stdout + cli_res.stderr
+
+    mig_cli = run_cli(
+        consumer,
+        "onto-validate",
+        "--data-paths",
+        raw_path,
+        "--lift",
+        "--migrate-to",
+        "openlabel",
+        "--offline",
+    )
+    assert mig_cli.returncode == 0, mig_cli.stdout + mig_cli.stderr
+
+    lift_cli = run_cli(
+        consumer,
+        "onto-lift",
+        raw_path,
+        "--target-domain",
+        "asam-v1",
+        "--migrate-to",
+        "openlabel",
+    )
+    assert lift_cli.returncode == 0, lift_cli.stdout + lift_cli.stderr

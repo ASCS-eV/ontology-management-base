@@ -8,6 +8,7 @@ This repository uses a catalog-driven layout for ontologies, imports, and tests.
 linkml/                     LinkML source models and generator options
 artifacts/                  Domain ontologies, SHACL shapes, JSON-LD contexts, and PROPERTIES.md
 imports/                    Base vocabularies and verbatim ASAM imports
+mappings/                   Declarative W3C RML-Core lifting and W3C SPARQL 1.1 SKOS migration artifacts
 tests/                      Unit, integration, contract tests, domain data, and fixtures
   catalog-v001.xml          Unified test catalog
 omb/                        Python validation library, CLI tools, and generators

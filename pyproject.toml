@@ -99,6 +99,7 @@ onto-check-conformance = "omb.validators.conformance_validator:main"
 onto-check-coherence = "omb.validators.coherence_validator:main"
 onto-generate-docs = "omb.utils.properties_updater:main"
 onto-generate-context = "omb.utils.context_generator:main"
+onto-lift = "omb.utils.openlabel_lifter:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["omb"]
@@ -106,10 +107,11 @@ packages = ["omb"]
 [tool.hatch.build.targets.wheel.force-include]
 "artifacts" = "omb/data/artifacts"
 "imports" = "omb/data/imports"
+"mappings" = "omb/data/mappings"
 "docs/registry.json" = "omb/data/docs/registry.json"
 
 [tool.hatch.build.targets.sdist]
-include = ["omb", "artifacts", "imports", "docs/registry.json", "pyproject.toml", "README.md", "LICENSE"]
+include = ["omb", "artifacts", "imports", "mappings", "docs/registry.json", "pyproject.toml", "README.md", "LICENSE"]
 
 [tool.ruff]
 line-length = 88

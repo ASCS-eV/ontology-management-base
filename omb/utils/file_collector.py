@@ -140,8 +140,8 @@ def collect_files_by_extension(
     else:
         ext_set = set(extensions)
 
-    # Ensure all extensions start with a dot
-    ext_set = {ext if ext.startswith(".") else f".{ext}" for ext in ext_set}
+    # Ensure all extensions start with a dot and compare case-insensitively
+    ext_set = {(ext if ext.startswith(".") else f".{ext}").lower() for ext in ext_set}
 
     files = []
 
@@ -150,7 +150,7 @@ def collect_files_by_extension(
 
         if path.is_file():
             # Check if file has the right extension
-            if path.suffix in ext_set:
+            if path.suffix.lower() in ext_set:
                 files.append(path if return_pathlib else str(path))
             elif warn_on_invalid:
                 sys.stderr.write(
@@ -159,7 +159,7 @@ def collect_files_by_extension(
         elif path.is_dir():
             # Walk directory recursively
             for file_path in path.rglob("*"):
-                if file_path.is_file() and file_path.suffix in ext_set:
+                if file_path.is_file() and file_path.suffix.lower() in ext_set:
                     files.append(file_path if return_pathlib else str(file_path))
         elif warn_on_invalid:
             sys.stderr.write(
