@@ -74,20 +74,30 @@ license: https://www.eclipse.org/legal/epl-2.0/
 #    Polymorphic class-ranged object slot trafficAgentTypeValue uses native
 #    LinkML any_of over concrete RoadUser subclasses so RDFS range entailment
 #    cannot let empty objects or bare strings pass sh:class.
-# 5. Compact JSON-LD (no redundant nested @type):
+# 5. Compact JSON-LD (no redundant nested @type) & RDFS validation requirement:
 #    Monomorphic object properties (*Range -> QuantitativeValue) omit nested
 #    @type in instances; default RDFS inference entails QuantitativeValue from
 #    rdfs:range. Only polymorphic OWL class hierarchies (hasTag,
-#    trafficAgentTypeValue) carry nested @type.
-# 6. Pure W3C SHACL Core range bounds in openlabel-v2-vocabulary.shacl.ttl:
+#    trafficAgentTypeValue) carry nested @type. Consequently, compact v2 data
+#    must be validated with RDFS inference (inference="rdfs").
+# 6. Pure W3C SHACL Core range bounds & ISO 34503 conditional requirements in
+#    openlabel-v2-vocabulary.shacl.ttl:
 #    LinkML range_expression on QuantitativeValue slots generates 183 anonymous
 #    owl:intersectionOf blank nodes that slow OWL-RL validation ~4x. Shared
-#    QuantitativeValue bounds and minValue <= maxValue live as SHACL Core
-#    sh:targetObjectsOf shapes in openlabel-v2-vocabulary.shacl.ttl alongside
-#    SHACL-AF vocabulary guards C1a-C3 and TagInstanceShape.
+#    QuantitativeValue bounds, minValue <= maxValue (via sh:targetObjectsOf over
+#    all 27 *Range properties so interval checks fire even without RDFS), and
+#    TrafficVolumeTimePeriodShape (ISO 34503:2023 11.1 shall) live as SHACL Core
+#    shapes in openlabel-v2-vocabulary.shacl.ttl alongside SHACL-AF vocabulary
+#    guards C1a-C3 and positive TagInstanceShape.
 # 7. W3C JSON-LD 1.1 decimal serialization:
 #    Fractional xsd:decimal values in JSON-LD instances must be serialized as
 #    JSON strings ("3.5") per JSON-LD 1.1 section 8.2.2 + XSD 1.1 section 3.3.3.
+#    Unquoted JSON floats expand to xsd:double and fail sh:datatype xsd:decimal.
+# 8. rdfs:label = identifier convention:
+#    Following openlabel v1.1.0-alpha and ASAM OpenLABEL V1.0.0, classes and
+#    slots omit LinkML title so rdfs:label equals the PascalCase/camelCase
+#    vocabulary identifier (for example "MotionCutAcross"), while prose meanings
+#    live in skos:definition and former released identifiers in skos:altLabel.
 # ============================================================================
 
 prefixes:
@@ -4986,21 +4996,27 @@ slots:
     domain: TrafficFlowRate
     range: QuantitativeValue
     multivalued: true
-  # DESIGN DECISION: Realigned with ISO 34503:2023 11.1 c) as count of agents
-  # passing a reference point during trafficVolumeTimePeriod (close_mappings
-  # to v1.1 distance-weighted vehicle-km volume).
+  # DESIGN DECISION: ISO 34503:2023 11.1 ii) defines traffic volume as the count
+  # of agents passing a reference point during trafficVolumeTimePeriod (which is
+  # required whenever trafficVolumeValue or trafficVolumeRange is present).
+  # openlabel_v1 (v1.1.0-alpha) already adopted this ISO 34503 definition
+  # (exact_mappings), whereas ASAM OpenLABEL V1.0.0 defined vehicle-km
+  # (close_mappings).
   trafficVolumeValue:
     description: Number of traffic agents passing a reference point during a specified period of time; the
-      period is stated by the specifier via trafficVolumeTimePeriod.
+      period must be stated via trafficVolumeTimePeriod.
     comments:
     - '[ISO 34503:2023] 11.1 ii) (traffic volume)'
     notes:
-    - 'v1 description: "Volume (vehicle km)" (PAS 1883:2020, Section 5.4.a.2). ISO 34503:2023, 11.1 defines
-      volume as the number of agents passing a reference point for a specified period of time.'
+    - 'ASAM OpenLABEL V1.0.0 defined "Volume (vehicle km)" (PAS 1883:2020, Section 5.4.a.2), so
+      asam_openlabel:trafficVolumeValue is a skos:closeMatch. openlabel v1.1.0-alpha already adopted the
+      ISO 34503:2023, 11.1 count-over-period meaning (skos:exactMatch); v2 enforces mandatory
+      trafficVolumeTimePeriod via TrafficVolumeTimePeriodShape.'
     see_also:
     - https://www.iso.org/standard/78952.html
-    close_mappings:
+    exact_mappings:
     - openlabel_v1:trafficVolumeValue
+    close_mappings:
     - asam_openlabel:trafficVolumeValue
     domain: TrafficVolume
     range: nonNegativeInteger

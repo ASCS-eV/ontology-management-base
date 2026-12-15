@@ -273,37 +273,88 @@ openlabel_v2:TagInstanceShape a sh:NodeShape ;
     sh:sparql openlabel_v2:TagConcreteTypeConstraint .
 
 openlabel_v2:TagConcreteTypeConstraint a sh:SPARQLConstraint ;
-    sh:message "Each hasTag value must be an instance of a concrete Tag subclass (not an untyped node, abstract Tag, or file:// IRI)." ;
+    sh:message "Each hasTag value must be an instance of a concrete openlabel_v2:Tag subclass (not an untyped node, abstract class, foreign/v1/ASAM tag, or file:// IRI)." ;
     sh:select """
         SELECT DISTINCT $this WHERE {
             FILTER(
                 (isIRI($this) && STRSTARTS(STR($this), "file:"))
                 || NOT EXISTS {
                     $this a ?t .
+                    ?t <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/Tag> .
                     FILTER(
                         isIRI(?t)
-                        && ?t != <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/Tag>
-                        && ?t != <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/AdminTag>
-                        && ?t != <http://www.w3.org/2002/07/owl#Thing>
-                        && ?t != <http://www.w3.org/2000/01/rdf-schema#Resource>
+                        && ?t NOT IN (
+                            <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/Tag>,
+                            <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/AdminTag>,
+                            <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle>
+                        )
                     )
                 }
-                || (
-                    EXISTS { $this a <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle> }
-                    && NOT EXISTS {
+                || EXISTS {
+                    $this a ?abs .
+                    FILTER(
+                        ?abs IN (
+                            <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/Tag>,
+                            <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/AdminTag>,
+                            <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle>
+                        )
+                    )
+                    FILTER NOT EXISTS {
                         $this a ?sub .
-                        ?sub <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle> .
+                        ?sub <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?abs .
                         FILTER(
                             isIRI(?sub)
-                            && ?sub != <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle>
+                            && ?sub != ?abs
+                            && ?sub NOT IN (
+                                <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/Tag>,
+                                <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/AdminTag>,
+                                <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/MotionNonVehicle>
+                            )
                         )
                     }
-                )
+                }
             )
         }""" .
 
+openlabel_v2:TrafficVolumeTimePeriodShape a sh:NodeShape ;
+    sh:targetSubjectsOf
+        openlabel_v2:trafficVolumeValue ,
+        openlabel_v2:trafficVolumeRange ;
+    sh:property [
+        sh:path openlabel_v2:trafficVolumeTimePeriod ;
+        sh:minCount 1 ;
+        sh:message "TrafficVolume requires trafficVolumeTimePeriod whenever trafficVolumeValue or trafficVolumeRange is present (ISO 34503:2023, 11.1)."
+    ] .
+
 openlabel_v2:QuantitativeValueBoundsShape a sh:NodeShape ;
-    sh:targetClass openlabel_v2:QuantitativeValue ;
+    sh:targetObjectsOf
+        openlabel_v2:daySunElevationRange ,
+        openlabel_v2:drivableAreaSpeedLimitRange ,
+        openlabel_v2:horizontalCurvesRange ,
+        openlabel_v2:illuminationCloudinessRange ,
+        openlabel_v2:laneSpecificationDimensionsRange ,
+        openlabel_v2:laneSpecificationLaneCountRange ,
+        openlabel_v2:laneSpecificationSpeedLimitRange ,
+        openlabel_v2:longitudinalDownSlopeRange ,
+        openlabel_v2:longitudinalUpSlopeRange ,
+        openlabel_v2:motionAccelerateRange ,
+        openlabel_v2:motionDecelerateRange ,
+        openlabel_v2:motionDriveRange ,
+        openlabel_v2:particulatesIntensityRange ,
+        openlabel_v2:particulatesSizeRange ,
+        openlabel_v2:particulatesWaterRange ,
+        openlabel_v2:specialStructuresDimensionHeightRange ,
+        openlabel_v2:specialStructuresDimensionLengthRange ,
+        openlabel_v2:specialStructuresDimensionShoulderWidthRange ,
+        openlabel_v2:specialStructuresDimensionWidthRange ,
+        openlabel_v2:subjectVehicleSpeedRange ,
+        openlabel_v2:trafficAgentDensityRange ,
+        openlabel_v2:trafficFlowRateRange ,
+        openlabel_v2:trafficVolumeRange ,
+        openlabel_v2:weatherAmbientAirTemperatureRange ,
+        openlabel_v2:weatherRainRange ,
+        openlabel_v2:weatherSnowRange ,
+        openlabel_v2:weatherWindRange ;
     sh:property [
         sh:path openlabel_v2:minValue ;
         sh:lessThanOrEquals openlabel_v2:maxValue ;

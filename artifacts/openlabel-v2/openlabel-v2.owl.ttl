@@ -12,10 +12,8 @@
 dcterms:license a owl:AnnotationProperty .
 dcterms:title a owl:AnnotationProperty .
 pav:version a owl:AnnotationProperty .
-xsd:nonNegativeInteger a rdfs:Datatype ;
-	owl:equivalentClass _:b7b2faec843a5 .
-xsd:positiveInteger a rdfs:Datatype ;
-	owl:equivalentClass _:b7f01c08909a5 .
+xsd:nonNegativeInteger a rdfs:Datatype .
+xsd:positiveInteger a rdfs:Datatype .
 skos:altLabel a owl:AnnotationProperty .
 skos:broadMatch a owl:AnnotationProperty .
 skos:closeMatch a owl:AnnotationProperty .
@@ -3761,9 +3759,10 @@ openlabel_v2:trafficVolumeValue a owl:DatatypeProperty ;
 	rdfs:label "trafficVolumeValue"@en ;
 	rdfs:range xsd:nonNegativeInteger ;
 	rdfs:seeAlso <https://www.iso.org/standard/78952.html> ;
-	skos:closeMatch asam_openlabel:trafficVolumeValue , openlabel_v1:trafficVolumeValue ;
-	skos:definition "Number of traffic agents passing a reference point during a specified period of time; the period is stated by the specifier via trafficVolumeTimePeriod."@en ;
-	skos:editorialNote "v1 description: \"Volume (vehicle km)\" (PAS 1883:2020, Section 5.4.a.2). ISO 34503:2023, 11.1 defines volume as the number of agents passing a reference point for a specified period of time."@en ;
+	skos:closeMatch asam_openlabel:trafficVolumeValue ;
+	skos:definition "Number of traffic agents passing a reference point during a specified period of time; the period must be stated via trafficVolumeTimePeriod."@en ;
+	skos:editorialNote "ASAM OpenLABEL V1.0.0 defined \"Volume (vehicle km)\" (PAS 1883:2020, Section 5.4.a.2), so asam_openlabel:trafficVolumeValue is a skos:closeMatch. openlabel v1.1.0-alpha already adopted the ISO 34503:2023, 11.1 count-over-period meaning (skos:exactMatch); v2 enforces mandatory trafficVolumeTimePeriod via TrafficVolumeTimePeriodShape."@en ;
+	skos:exactMatch openlabel_v1:trafficVolumeValue ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha> ;
 	skos:note "[ISO 34503:2023] 11.1 ii) (traffic volume)"@en .
 openlabel_v2:unitText a owl:DatatypeProperty ;
@@ -3854,17 +3853,23 @@ openlabel_v2:weatherWindValue a owl:DatatypeProperty ;
 	a owl:Ontology ;
 	rdfs:label "openlabel-v2"@en ;
 	skos:definition "Scenario tagging ontology aligned with ISO 34503:2023 (ODD taxonomy), PAS 1883:2025 (attribute extensions), BSI Flex 1891 v1.0:2025-01 (partial behaviour alignment, draft citations pending verification against published BSI Flex 1891 text; optional behaviourActor role, full per-actor dynamic entity grouping and relative target links deferred), and ISO 34504:2024 (scenario categorization). Intentionally breaks with ASAM OpenLABEL V1.0.0 (use openlabel v1.1.0-alpha for ASAM V1.0.0 compatibility). Tags describe conditions present in a scenario, not an ODD specification. \"Subject vehicle\" denotes the ego or host vehicle (ISO 34501:2022, Term 3.3); behaviour descriptions use \"actor\" (ISO 34501:2022, Term 3.16)."@en .
+_:b0031869f560a rdf:first xsd:decimal ;
+	rdf:rest _:be2ccf2c14771 .
 _:b00420c7bf553 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficFlowRateValue .
 _:b007590422409 rdf:first "WorkVehicle" ;
 	rdf:rest _:b8bfaba0cf068 .
-_:b01f33f964a7f rdf:first _:b758862792a51 ;
-	rdf:rest rdf:nil .
+_:b042b7b7cd9e9 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_19 .
+_:b047986d8fabd rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_3 .
 _:b04b7d0d7520a a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:unitText .
 _:b058606e9bf05 owl:unionOf _:bb36fc46b8d31 .
+_:b05980bcb0e4b xsd:minInclusive "-90"^^xsd:decimal .
+_:b05980bcb0e4b_1 xsd:minInclusive "-90"^^xsd:decimal .
 _:b06714651cba7 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficFlowRateRange .
@@ -3874,19 +3879,11 @@ _:b0700e676b84d a owl:Restriction ;
 _:b070a2d234d11 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:horizontalCurvesRange .
-_:b078e0c6c5ab1 a rdfs:Datatype ;
-	owl:onDatatype xsd:float ;
-	owl:withRestrictions _:b5c04534c1e9f .
-_:b078e0c6c5ab1_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:float ;
-	owl:withRestrictions _:b5c04534c1e9f_1 .
 _:b08e9ab2f7d51 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel_v2:minValue .
-_:b08f614f9ae14 rdf:first xsd:decimal ;
-	rdf:rest _:b7d5713d5ce96 .
-_:b0947da80914f rdf:first _:b83d278fe83c6_9 ;
-	rdf:rest rdf:nil .
+_:b0908898befa7 rdf:first xsd:decimal ;
+	rdf:rest _:bf513bfe68644 .
 _:b09830d08407e a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:laneSpecificationUsageValue .
@@ -3902,8 +3899,6 @@ _:b0d1da1913479 rdf:first _:b85f9cdb282d3 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479_1 rdf:first _:b478626ebbf1c ;
 	rdf:rest rdf:nil .
-_:b0d340cb65165 rdf:first _:b83d278fe83c6_16 ;
-	rdf:rest rdf:nil .
 _:b0ebb0041b0d3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficAgentTypeValue .
@@ -3917,19 +3912,15 @@ _:b0f98d54ae643_1 rdf:first openlabel_v2:RoadUserNonMotorVehicle ;
 _:b0fb7c965a191 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:longitudinalUpSlopeRange .
-_:b1061aff14556 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_1 .
-_:b128d6421178f xsd:minInclusive "-273.15"^^xsd:double .
-_:b128d6421178f_1 xsd:minInclusive "-273.15"^^xsd:double .
-_:b12b33f306806 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec .
+_:b1183dfede4c2 rdf:first _:b94b0d39d9946_20 ;
+	rdf:rest rdf:nil .
+_:b1183dfede4c2_1 rdf:first _:b94b0d39d9946_26 ;
+	rdf:rest rdf:nil .
+_:b128d25416356 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_6 .
 _:b13bba5cd82db a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:scenarioDescription .
-_:b14d3398f0122 rdf:first xsd:decimal ;
-	rdf:rest _:be7ce1ec74346 .
-_:b14d5f6b08175 rdf:first _:b83d278fe83c6_19 ;
-	rdf:rest rdf:nil .
 _:b15392b004947 a rdfs:Datatype ;
 	owl:intersectionOf _:bb98875709dbc .
 _:b15e544e70c8f a owl:Restriction ;
@@ -3938,85 +3929,307 @@ _:b15e544e70c8f a owl:Restriction ;
 _:b18c4d03e60c9 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:weatherRainRange .
+_:b19d69e474c4c xsd:maxInclusive "90"^^xsd:decimal .
+_:b19d69e474c4c_1 xsd:maxInclusive "90"^^xsd:decimal .
 _:b1ba0c5fd8528 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:trafficVolumeTimePeriod .
 _:b1d464dfff699 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionHeightRange .
+_:b1d63a185114a rdf:first _:b268d76e5b821_27 ;
+	rdf:rest rdf:nil .
 _:b1e7af2ad67c6 a rdfs:Datatype ;
-	owl:intersectionOf _:bd6427cb2d7ba .
+	owl:intersectionOf _:b24e114de88c5 .
+_:b1e853d20fcd5 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_11 .
 _:b1f27c986091c a rdfs:Datatype ;
-	owl:intersectionOf _:bbfd6620caa96 .
+	owl:intersectionOf _:b4ad141569367 .
 _:b1f48656927f6 a rdfs:Datatype ;
-	owl:intersectionOf _:b766410d7a2a2 .
-_:b1f894115c17e rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_18 .
+	owl:intersectionOf _:bbf5b96cc0d48 .
+_:b1fa78f731fb4 rdf:first xsd:decimal ;
+	rdf:rest _:b380efff0d6cb .
 _:b1fc106b4583a a rdfs:Datatype ;
-	owl:intersectionOf _:b31590c71d6cc .
+	owl:intersectionOf _:b343b2bf11913 .
 _:b1fea68bcbab1 a owl:Restriction ;
 	owl:allValuesFrom _:bba39ad9ed0f4 ;
 	owl:onProperty openlabel_v2:trafficAgentTypeValue .
-_:b1ff75da9ee47 rdf:first _:bb3ade7776edd_1 ;
-	rdf:rest _:bd8e57bf26e48_1 .
 _:b20946753578d a owl:Restriction ;
 	owl:allValuesFrom _:b429e76e37b3d ;
 	owl:onProperty openlabel_v2:weatherAmbientAirTemperatureValue .
-_:b22ba7905d81b rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_3 .
 _:b22d8c4ff62c9 rdf:first openlabel_v2:MotionNonVehicleTurnRight ;
 	rdf:rest _:b38409c0b4f10 .
 _:b239fc914c638 a rdfs:Datatype ;
-	owl:intersectionOf _:baf46abd9d6b6 .
+	owl:intersectionOf _:be27a7459548e .
+_:b24e114de88c5 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_9 .
 _:b24f1f2b0ec6e rdf:first _:bcd219be88cf9 ;
 	rdf:rest rdf:nil .
 _:b253b67c060ee a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionHeightValue .
-_:b26ef1f64b0a9 rdf:first xsd:decimal ;
-	rdf:rest _:bee171ddc6715 .
-_:b26f4017298cc rdf:first xsd:integer ;
-	rdf:rest _:b01f33f964a7f .
+_:b268d76e5b821 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9 .
+_:b268d76e5b821_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_1 .
+_:b268d76e5b821_10 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_10 .
+_:b268d76e5b821_11 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_11 .
+_:b268d76e5b821_12 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_12 .
+_:b268d76e5b821_13 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_13 .
+_:b268d76e5b821_14 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_14 .
+_:b268d76e5b821_15 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_15 .
+_:b268d76e5b821_16 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_16 .
+_:b268d76e5b821_17 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_17 .
+_:b268d76e5b821_18 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_18 .
+_:b268d76e5b821_19 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_19 .
+_:b268d76e5b821_2 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_2 .
+_:b268d76e5b821_20 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_20 .
+_:b268d76e5b821_21 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_21 .
+_:b268d76e5b821_22 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_22 .
+_:b268d76e5b821_23 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_23 .
+_:b268d76e5b821_24 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_24 .
+_:b268d76e5b821_25 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_25 .
+_:b268d76e5b821_26 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_26 .
+_:b268d76e5b821_27 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_27 .
+_:b268d76e5b821_28 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_28 .
+_:b268d76e5b821_29 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_29 .
+_:b268d76e5b821_3 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_3 .
+_:b268d76e5b821_30 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_30 .
+_:b268d76e5b821_31 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_31 .
+_:b268d76e5b821_32 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_32 .
+_:b268d76e5b821_33 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_33 .
+_:b268d76e5b821_34 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_34 .
+_:b268d76e5b821_35 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_35 .
+_:b268d76e5b821_36 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_36 .
+_:b268d76e5b821_37 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_37 .
+_:b268d76e5b821_38 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_38 .
+_:b268d76e5b821_39 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_39 .
+_:b268d76e5b821_4 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_4 .
+_:b268d76e5b821_40 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_40 .
+_:b268d76e5b821_41 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_41 .
+_:b268d76e5b821_42 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_42 .
+_:b268d76e5b821_43 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_43 .
+_:b268d76e5b821_5 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_5 .
+_:b268d76e5b821_6 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_6 .
+_:b268d76e5b821_7 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_7 .
+_:b268d76e5b821_8 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_8 .
+_:b268d76e5b821_9 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b347f55b2c4d9_9 .
 _:b271a3e13ea80 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:motionDecelerateRange .
+_:b2768ec178048 rdf:first xsd:decimal ;
+	rdf:rest _:b1d63a185114a .
 _:b27f9cdebb1b4 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:behaviourActor .
-_:b293e3e02258b rdf:first _:b83d278fe83c6_30 ;
-	rdf:rest rdf:nil .
 _:b29d2c4160b04 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:particulatesWaterValue .
 _:b2b5668ce5593 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:longitudinalDownSlopeValue .
-_:b2b8c9f87d1bf rdf:first xsd:decimal ;
-	rdf:rest _:b4b41cc01aa0e .
 _:b2be25cc6ae24 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:drivableAreaSpeedLimitValue .
+_:b2c1545ef7c22 xsd:maxInclusive "8"^^xsd:decimal .
+_:b2c1545ef7c22_1 xsd:maxInclusive "8"^^xsd:decimal .
 _:b2f85b25bda65 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:unitText .
+_:b300656da1a11 xsd:minInclusive -273.15 .
+_:b300656da1a11_1 xsd:minInclusive -273.15 .
 _:b30148a4d92d1 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:trafficVolumeRange .
-_:b30dc9d956c33 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_20 .
-_:b31590c71d6cc rdf:first xsd:decimal ;
-	rdf:rest _:b42b2fa63eec0 .
+_:b31e4c04d7be5 rdf:first xsd:decimal ;
+	rdf:rest _:b50f2c7eb2a22 .
 _:b320ce3365351 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:particulatesIntensityRange .
-_:b322f29f357b9 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_8 .
 _:b3233d49a6044 a rdfs:Datatype ;
-	owl:intersectionOf _:ba97e5c59232f .
+	owl:intersectionOf _:bc3c3bf069a48 .
 _:b33661fc6117b rdf:first _:b62dbdcb9c17d ;
 	rdf:rest _:b64653ea6bb86 .
-_:b3403ea5ceb94 rdf:first xsd:decimal ;
-	rdf:rest _:b6a58cb345689 .
+_:b343b2bf11913 rdf:first xsd:decimal ;
+	rdf:rest _:bf653c90bbb23 .
+_:b347f55b2c4d9 rdf:first _:b94b0d39d9946 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_1 rdf:first _:b94b0d39d9946_1 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_10 rdf:first _:b94b0d39d9946_10 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_11 rdf:first _:b94b0d39d9946_11 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_12 rdf:first _:b94b0d39d9946_12 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_13 rdf:first _:b94b0d39d9946_13 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_14 rdf:first _:b94b0d39d9946_14 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_15 rdf:first _:b94b0d39d9946_15 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_16 rdf:first _:b94b0d39d9946_16 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_17 rdf:first _:b94b0d39d9946_17 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_18 rdf:first _:b94b0d39d9946_18 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_19 rdf:first _:b94b0d39d9946_19 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_2 rdf:first _:b94b0d39d9946_2 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_20 rdf:first _:b94b0d39d9946_21 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_21 rdf:first _:b94b0d39d9946_22 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_22 rdf:first _:b94b0d39d9946_23 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_23 rdf:first _:b94b0d39d9946_24 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_24 rdf:first _:b94b0d39d9946_25 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_25 rdf:first _:b94b0d39d9946_27 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_26 rdf:first _:b94b0d39d9946_28 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_27 rdf:first _:b94b0d39d9946_29 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_28 rdf:first _:b94b0d39d9946_30 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_29 rdf:first _:b94b0d39d9946_31 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_3 rdf:first _:b94b0d39d9946_3 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_30 rdf:first _:b94b0d39d9946_32 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_31 rdf:first _:b94b0d39d9946_33 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_32 rdf:first _:b94b0d39d9946_34 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_33 rdf:first _:b94b0d39d9946_35 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_34 rdf:first _:b94b0d39d9946_36 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_35 rdf:first _:b94b0d39d9946_37 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_36 rdf:first _:b94b0d39d9946_38 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_37 rdf:first _:b94b0d39d9946_39 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_38 rdf:first _:b94b0d39d9946_40 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_39 rdf:first _:b94b0d39d9946_41 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_4 rdf:first _:b94b0d39d9946_4 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_40 rdf:first _:b94b0d39d9946_42 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_41 rdf:first _:b94b0d39d9946_43 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_42 rdf:first _:b94b0d39d9946_44 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_43 rdf:first _:b94b0d39d9946_45 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_5 rdf:first _:b94b0d39d9946_5 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_6 rdf:first _:b94b0d39d9946_6 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_7 rdf:first _:b94b0d39d9946_7 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_8 rdf:first _:b94b0d39d9946_8 ;
+	rdf:rest rdf:nil .
+_:b347f55b2c4d9_9 rdf:first _:b94b0d39d9946_9 ;
+	rdf:rest rdf:nil .
+_:b34c1edf0d1d1 rdf:first _:b268d76e5b821_2 ;
+	rdf:rest rdf:nil .
+_:b35cbc39605d4 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_12 .
 _:b362b27733c7c a rdfs:Datatype ;
 	owl:oneOf _:bd1aa71170bb0 .
 _:b3684e38c803c a owl:Restriction ;
@@ -4024,35 +4237,37 @@ _:b3684e38c803c a owl:Restriction ;
 	owl:onProperty openlabel_v2:unitText .
 _:b37be2ba9b7ae rdf:first openlabel_v2:RoadUser ;
 	rdf:rest rdf:nil .
+_:b380efff0d6cb rdf:first _:b268d76e5b821_14 ;
+	rdf:rest rdf:nil .
 _:b38409c0b4f10 rdf:first openlabel_v2:MotionNonVehicleWait ;
 	rdf:rest _:beb5c28a1b535 .
+_:b385caa314b09 rdf:first xsd:decimal ;
+	rdf:rest _:b7f362918a4b3 .
 _:b387087b4d066 rdf:first "Ambulance" ;
 	rdf:rest _:bf923afee26b8 .
 _:b394b343e0bd3 a rdfs:Datatype ;
-	owl:intersectionOf _:b5371a93846d7 .
-_:b3a16c5c227fe rdf:first _:b83d278fe83c6_1 ;
-	rdf:rest rdf:nil .
+	owl:intersectionOf _:b99509779ff46 .
 _:b3aa76df28897 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:unitText .
 _:b3b2bc8fcaaeb a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:licenseURI .
+_:b3c2ba245eb65 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b677dfee03bae .
+_:b3c2ba245eb65_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b677dfee03bae_1 .
 _:b3c350ad7065d a owl:Restriction ;
 	owl:allValuesFrom _:b5fb6c9bc875e ;
 	owl:onProperty openlabel_v2:particulatesWaterValue .
-_:b3c4b92dbccb0 rdf:first _:b435a4a7c4d39 ;
-	rdf:rest rdf:nil .
-_:b3c4b92dbccb0_1 rdf:first _:b435a4a7c4d39_1 ;
-	rdf:rest rdf:nil .
 _:b3d29ad3384ea a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:daySunElevationRange .
 _:b3dc24ddbce46 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:longitudinalDownSlopeRange .
-_:b3e8a030d8fda rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_4 .
 _:b3ed92791f1ac a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:longitudinalUpSlopeRange .
@@ -4067,99 +4282,54 @@ _:b4114d6dbbf1a rdf:first openlabel_v2:MotionNonVehicleTurnLeft ;
 _:b417e60d4d1a0 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:maxValue .
-_:b42116d9379f9 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_5 .
 _:b425b7e07b1dd a owl:Restriction ;
 	owl:allValuesFrom _:bf4f1f0b637a8 ;
 	owl:onProperty openlabel_v2:behaviourActor .
 _:b429e76e37b3d a rdfs:Datatype ;
-	owl:intersectionOf _:b4375b233b9df .
-_:b42b2fa63eec0 rdf:first _:b83d278fe83c6_7 ;
-	rdf:rest rdf:nil .
+	owl:intersectionOf _:b858664d5defd .
 _:b42c74ef4f7ac a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:daySunElevationValue .
 _:b43182bdf31af a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:weatherSnowRange .
-_:b435a4a7c4d39 xsd:minInclusive 0 .
-_:b435a4a7c4d39_1 xsd:minInclusive 0 .
-_:b435a4a7c4d39_10 xsd:minInclusive 0 .
-_:b435a4a7c4d39_11 xsd:minInclusive 0 .
-_:b435a4a7c4d39_12 xsd:minInclusive 0 .
-_:b435a4a7c4d39_13 xsd:minInclusive 0 .
-_:b435a4a7c4d39_14 xsd:minInclusive 0 .
-_:b435a4a7c4d39_15 xsd:minInclusive 0 .
-_:b435a4a7c4d39_16 xsd:minInclusive 0 .
-_:b435a4a7c4d39_17 xsd:minInclusive 0 .
-_:b435a4a7c4d39_18 xsd:minInclusive 0 .
-_:b435a4a7c4d39_19 xsd:minInclusive 0 .
-_:b435a4a7c4d39_2 xsd:minInclusive 0 .
-_:b435a4a7c4d39_20 xsd:minInclusive 0 .
-_:b435a4a7c4d39_21 xsd:minInclusive 0 .
-_:b435a4a7c4d39_22 xsd:minInclusive 0 .
-_:b435a4a7c4d39_23 xsd:minInclusive 0 .
-_:b435a4a7c4d39_24 xsd:minInclusive 0 .
-_:b435a4a7c4d39_25 xsd:minInclusive 0 .
-_:b435a4a7c4d39_26 xsd:minInclusive 0 .
-_:b435a4a7c4d39_27 xsd:minInclusive 0 .
-_:b435a4a7c4d39_28 xsd:minInclusive 0 .
-_:b435a4a7c4d39_29 xsd:minInclusive 0 .
-_:b435a4a7c4d39_3 xsd:minInclusive 0 .
-_:b435a4a7c4d39_30 xsd:minInclusive 0 .
-_:b435a4a7c4d39_31 xsd:minInclusive 0 .
-_:b435a4a7c4d39_32 xsd:minInclusive 0 .
-_:b435a4a7c4d39_33 xsd:minInclusive 0 .
-_:b435a4a7c4d39_34 xsd:minInclusive 0 .
-_:b435a4a7c4d39_35 xsd:minInclusive 0 .
-_:b435a4a7c4d39_36 xsd:minInclusive 0 .
-_:b435a4a7c4d39_37 xsd:minInclusive 0 .
-_:b435a4a7c4d39_38 xsd:minInclusive 0 .
-_:b435a4a7c4d39_39 xsd:minInclusive 0 .
-_:b435a4a7c4d39_4 xsd:minInclusive 0 .
-_:b435a4a7c4d39_40 xsd:minInclusive 0 .
-_:b435a4a7c4d39_41 xsd:minInclusive 0 .
-_:b435a4a7c4d39_42 xsd:minInclusive 0 .
-_:b435a4a7c4d39_43 xsd:minInclusive 0 .
-_:b435a4a7c4d39_44 xsd:minInclusive 0 .
-_:b435a4a7c4d39_45 xsd:minInclusive 0 .
-_:b435a4a7c4d39_46 xsd:minInclusive 0 .
-_:b435a4a7c4d39_5 xsd:minInclusive 0 .
-_:b435a4a7c4d39_6 xsd:minInclusive 0 .
-_:b435a4a7c4d39_7 xsd:minInclusive 0 .
-_:b435a4a7c4d39_8 xsd:minInclusive 0 .
-_:b435a4a7c4d39_9 xsd:minInclusive 0 .
-_:b4375b233b9df rdf:first xsd:decimal ;
-	rdf:rest _:b827e831a2116 .
+_:b431a790ff7f6 rdf:first _:b268d76e5b821_25 ;
+	rdf:rest rdf:nil .
+_:b4377ac6ace25 rdf:first xsd:decimal ;
+	rdf:rest _:b8898be5a4012 .
 _:b43d0a3eb3776 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:laneSpecificationSpeedLimitRange .
 _:b43f7d8b3e13a a rdfs:Datatype ;
-	owl:intersectionOf _:bbfd1a36cf8ff .
+	owl:intersectionOf _:b128d25416356 .
 _:b43f8bdf5368d a owl:Restriction ;
 	owl:allValuesFrom _:bca278a49bbee ;
 	owl:onProperty openlabel_v2:trafficFlowRateValue .
-_:b454e41acc99d rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_7 .
 _:b457889bcfda8 rdf:first openlabel_v2:Behaviour ;
 	rdf:rest _:b4f84d340d378 .
 _:b46410afe9bd6 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:unitText .
-_:b46c216c2c3df rdf:first xsd:decimal ;
-	rdf:rest _:b6b5efd9f6268 .
 _:b475de9984884 a rdfs:Datatype ;
-	owl:intersectionOf _:b56de19a9a91e .
+	owl:intersectionOf _:b55e7268faf7d .
 _:b478626ebbf1c a rdfs:Datatype ;
 	owl:oneOf _:bf63467769911 .
 _:b47fc46367092 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:motionDecelerateRange .
-_:b481ad4b0a411 rdf:first xsd:decimal ;
-	rdf:rest _:b3a16c5c227fe .
+_:b47fd61c452b4 rdf:first _:b300656da1a11 ;
+	rdf:rest rdf:nil .
+_:b47fd61c452b4_1 rdf:first _:b300656da1a11_1 ;
+	rdf:rest rdf:nil .
 _:b481faeff2584 a owl:Restriction ;
 	owl:allValuesFrom _:b70d97d8a9f66 ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionShoulderWidthValue .
+_:b48539172b2f0 rdf:first _:b05980bcb0e4b ;
+	rdf:rest rdf:nil .
+_:b48539172b2f0_1 rdf:first _:b05980bcb0e4b_1 ;
+	rdf:rest rdf:nil .
+_:b49183547d20d rdf:first _:b268d76e5b821 ;
+	rdf:rest rdf:nil .
 _:b49e51e2b483f a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:particulatesWaterRange .
@@ -4167,12 +4337,12 @@ _:b4aa43c7bfa49 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:weatherWindRange .
 _:b4acc8b462790 a rdfs:Datatype ;
-	owl:intersectionOf _:b959552117d1d .
-_:b4b41cc01aa0e rdf:first _:b83d278fe83c6_27 ;
-	rdf:rest rdf:nil .
+	owl:intersectionOf _:b1fa78f731fb4 .
+_:b4ad141569367 rdf:first xsd:decimal ;
+	rdf:rest _:b431a790ff7f6 .
 _:b4b54a79f141d owl:unionOf _:b8df0d5f7c7b8 .
 _:b4b844f5bc2b9 a rdfs:Datatype ;
-	owl:intersectionOf _:b65871960be86 .
+	owl:intersectionOf _:b66f2b368803b .
 _:b4b9a15d82e65 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:unitText .
@@ -4188,51 +4358,49 @@ _:b4c7c6b39ab47 a owl:Restriction ;
 _:b4ccf1870e60f a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:trafficVolumeTimePeriod .
-_:b4d38a228212c rdf:first xsd:decimal ;
-	rdf:rest _:b565f4e1325aa_1 .
 _:b4d766534f315 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:particulatesSizeRange .
-_:b4db80a06cd0e rdf:first _:b83d278fe83c6_8 ;
-	rdf:rest rdf:nil .
-_:b4dc37425636a rdf:first xsd:decimal ;
-	rdf:rest _:b898058ff4c29 .
 _:b4e2f1250a7d5 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:scenarioParentReference .
 _:b4e3c6e500ab7 a owl:Restriction ;
 	owl:allValuesFrom _:b1e7af2ad67c6 ;
 	owl:onProperty openlabel_v2:particulatesIntensityValue .
-_:b4ec8379828fb rdf:first xsd:decimal ;
-	rdf:rest _:b0d340cb65165 .
+_:b4eca9099d418 rdf:first xsd:decimal ;
+	rdf:rest _:bae1654f94eca .
 _:b4f84d340d378 rdf:first openlabel_v2:Odd ;
 	rdf:rest _:be91de9a0b408 .
 _:b50783dc5b7f2 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:motionAccelerateRange .
+_:b50dbfa5f6c18 rdf:first _:b268d76e5b821_42 ;
+	rdf:rest rdf:nil .
+_:b50f2c7eb2a22 rdf:first _:bad3573452fdb ;
+	rdf:rest _:be26cb4d46b72 .
+_:b50f2c7eb2a22_1 rdf:first _:bb32f81e75852 ;
+	rdf:rest _:be26cb4d46b72_2 .
 _:b50fbe684c13d a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:licenseURI .
 _:b516b47273c8f a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficVolumeTimePeriod .
-_:b52017399795a rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_6 .
-_:b52048c8f05fd rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_2 .
 _:b52b182b1a400 a rdfs:Datatype ;
-	owl:intersectionOf _:b4ec8379828fb .
+	owl:intersectionOf _:b5ffc1b7d9066 .
 _:b52db939febc5 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:weatherSnowRange .
 _:b52e31e4b78f1 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:laneSpecificationLaneCountRange .
+_:b52edfd328eda rdf:first _:b268d76e5b821_8 ;
+	rdf:rest rdf:nil .
+_:b5327ff893ea8 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_21 .
 _:b53309496e374 a owl:Restriction ;
 	owl:allValuesFrom _:b95c2e6a1a59c ;
 	owl:onProperty openlabel_v2:weatherWindValue .
-_:b5371a93846d7 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_12 .
 _:b53c1a31238a9 a owl:Restriction ;
 	owl:allValuesFrom _:bda9d60fa8f22 ;
 	owl:onProperty openlabel_v2:motionDriveValue .
@@ -4240,17 +4408,13 @@ _:b53d4c8e2dfac a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:longitudinalUpSlopeValue .
 _:b542a9fb075f3 a rdfs:Datatype ;
-	owl:intersectionOf _:bb90ab13ee7b2 .
-_:b55022307b1b2 rdf:first _:b078e0c6c5ab1 ;
-	rdf:rest rdf:nil .
-_:b55bce576fcc2 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_15 .
-_:b565f4e1325aa rdf:first _:bb3ade7776edd ;
-	rdf:rest _:bd8e57bf26e48 .
-_:b565f4e1325aa_1 rdf:first _:bf4bf226d0d4b_1 ;
-	rdf:rest _:bd8e57bf26e48_3 .
-_:b56de19a9a91e rdf:first xsd:decimal ;
-	rdf:rest _:b7c776e874517 .
+	owl:intersectionOf _:b77f7c61f94f5 .
+_:b5513125c4bae rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_5 .
+_:b55e7268faf7d rdf:first xsd:decimal ;
+	rdf:rest _:bad1ac5466dfa .
+_:b5635a08c5cdb rdf:first xsd:decimal ;
+	rdf:rest _:b50dbfa5f6c18 .
 _:b57462a8fbaee a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:longitudinalDownSlopeRange .
@@ -4258,37 +4422,41 @@ _:b57858382fe61 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:minValue .
 _:b579a8c25fc30 a rdfs:Datatype ;
-	owl:intersectionOf _:b4d38a228212c .
+	owl:intersectionOf _:b31e4c04d7be5 .
 _:b58ee42651cbf a rdfs:Datatype ;
-	owl:intersectionOf _:b96f890572977 .
+	owl:intersectionOf _:b047986d8fabd .
 _:b58f8e35a65e0 rdf:first xsd:string ;
 	rdf:rest _:be6cd68e6a076 .
+_:b59f939b3e426 rdf:first xsd:decimal ;
+	rdf:rest _:b8afec2e210f4 .
 _:b5a6921b66c59 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:weatherRainRange .
 _:b5b9a0e865b4d rdf:first "FireEngine" ;
 	rdf:rest rdf:nil .
-_:b5c04534c1e9f rdf:first _:b128d6421178f ;
-	rdf:rest rdf:nil .
-_:b5c04534c1e9f_1 rdf:first _:b128d6421178f_1 ;
-	rdf:rest rdf:nil .
-_:b5c29a9e7c958 rdf:first xsd:decimal ;
-	rdf:rest _:b55022307b1b2 .
 _:b5c2bb9139bce a rdfs:Datatype ;
-	owl:intersectionOf _:b481ad4b0a411 .
+	owl:intersectionOf _:be0cc87ce4963 .
 _:b5ccbf79a6848 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:motionDriveRange .
 _:b5cea7af84186 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioParentReference .
+_:b5d1de36eb1b1 rdf:first xsd:decimal ;
+	rdf:rest _:b99bab57e3b71 .
 _:b5d1f256f166e a rdfs:Datatype ;
-	owl:intersectionOf _:b30dc9d956c33 .
+	owl:intersectionOf _:b73ed190c7411 .
+_:b5e88e5943cea rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_1 .
 _:b5fb6c9bc875e a rdfs:Datatype ;
-	owl:intersectionOf _:b1061aff14556 .
+	owl:intersectionOf _:bda4d98f7dcfb .
 _:b5fed8a11e753 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:Tag ;
 	owl:onProperty openlabel_v2:hasTag .
+_:b5ffc1b7d9066 rdf:first xsd:decimal ;
+	rdf:rest _:bfc16334b38bd .
+_:b607851b3b8af rdf:first xsd:decimal ;
+	rdf:rest _:b52edfd328eda .
 _:b60c892c909b6 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioName .
@@ -4297,7 +4465,6 @@ _:b60f0133a8559 a owl:Restriction ;
 	owl:onProperty openlabel_v2:drivableAreaSpeedLimitValue .
 _:b6126918dd4db rdf:first openlabel_v2:MotionNonVehicleCross ;
 	rdf:rest _:bdc0979a96f85 .
-_:b6165ccdf2dbd xsd:minInclusive 1 .
 _:b62dbdcb9c17d owl:unionOf _:b7f5d2f1456e5 .
 _:b641586c9fcb9 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -4307,8 +4474,6 @@ _:b64653ea6bb86 rdf:first openlabel_v2:RoadUser ;
 _:b6478fe971814 a owl:Restriction ;
 	owl:allValuesFrom xsd:dateTime ;
 	owl:onProperty openlabel_v2:scenarioCreatedDate .
-_:b65871960be86 rdf:first xsd:decimal ;
-	rdf:rest _:b4db80a06cd0e .
 _:b6593a264650d a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:hasTag .
@@ -4318,58 +4483,52 @@ _:b65c889c258aa a owl:Restriction ;
 _:b666561d3d45e a owl:Restriction ;
 	owl:allValuesFrom _:b58ee42651cbf ;
 	owl:onProperty openlabel_v2:motionDecelerateValue .
+_:b66f2b368803b rdf:first xsd:decimal ;
+	rdf:rest _:b711696c95739 .
 _:b6761de551033 owl:intersectionOf _:b33661fc6117b .
+_:b677dfee03bae rdf:first _:b2c1545ef7c22 ;
+	rdf:rest rdf:nil .
+_:b677dfee03bae_1 rdf:first _:b2c1545ef7c22_1 ;
+	rdf:rest rdf:nil .
+_:b67d46e450f45 rdf:first xsd:decimal ;
+	rdf:rest _:b34c1edf0d1d1 .
 _:b68b527d7d5d6 a rdfs:Datatype ;
 	owl:intersectionOf _:bf0bc4a23a072 .
 _:b68bd4b9c3d42 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:particulatesIntensityValue .
-_:b6a4bfa640950 rdf:first xsd:decimal ;
-	rdf:rest _:bfe095252bcd6 .
-_:b6a58cb345689 rdf:first _:b83d278fe83c6_23 ;
-	rdf:rest rdf:nil .
 _:b6a68b0ecad3d a owl:Restriction ;
 	owl:allValuesFrom xsd:nonNegativeInteger ;
 	owl:onProperty openlabel_v2:trafficVolumeValue .
-_:b6acd81c3951e rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_11 .
-_:b6aee8d4f29eb a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b8d5ac0823f3a .
-_:b6aee8d4f29eb_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b8d5ac0823f3a_1 .
 _:b6b559bcf9b23 a rdfs:Datatype ;
-	owl:intersectionOf _:b6acd81c3951e .
-_:b6b5efd9f6268 rdf:first _:b83d278fe83c6_33 ;
-	rdf:rest rdf:nil .
+	owl:intersectionOf _:bad72f4c0f6e1 .
 _:b6c62834df8ac a owl:Restriction ;
 	owl:allValuesFrom _:b43f7d8b3e13a ;
 	owl:onProperty openlabel_v2:longitudinalDownSlopeValue .
-_:b6d721c10d8f3 rdf:first xsd:decimal ;
-	rdf:rest _:bf637d6ff352b .
 _:b6d7bf85e3705 a owl:Restriction ;
 	owl:allValuesFrom _:bb91bbd7fb793 ;
 	owl:onProperty openlabel_v2:horizontalCurvesValue .
-_:b6e37163cb3f4 xsd:minInclusive -90 .
-_:b6e37163cb3f4_1 xsd:minInclusive -90 .
 _:b6e868e5da40a a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionLengthValue .
+_:b6ec6c46ea805 rdf:first _:b268d76e5b821_26 ;
+	rdf:rest rdf:nil .
 _:b6f0a1ff82bd9 a rdfs:Datatype ;
-	owl:intersectionOf _:b12b33f306806 .
+	owl:intersectionOf _:b74385f29a2cd .
 _:b6f313b075858 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:weatherAmbientAirTemperatureRange .
 _:b6fddb3f3ea4c a rdfs:Datatype ;
-	owl:intersectionOf _:b6a4bfa640950 .
+	owl:intersectionOf _:b0908898befa7 .
 _:b70970068ef5e a rdfs:Datatype ;
-	owl:intersectionOf _:b1f894115c17e .
+	owl:intersectionOf _:b5e88e5943cea .
 _:b70ca8d0425f3 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:scenarioUniqueReference .
 _:b70d97d8a9f66 a rdfs:Datatype ;
-	owl:intersectionOf _:becea4a2d1364 .
+	owl:intersectionOf _:bc7ceb4509e6b .
+_:b711696c95739 rdf:first _:b268d76e5b821_28 ;
+	rdf:rest rdf:nil .
 _:b711a7c8cf199 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:ownerURL .
@@ -4387,39 +4546,42 @@ _:b725a4cda24a6 a owl:Restriction ;
 _:b739e3929b2d5 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionWidthRange .
+_:b73ed190c7411 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_15 .
+_:b74385f29a2cd rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_13 .
 _:b74b03fd00f9d a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficSpecialVehicleValue .
-_:b758862792a51 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b8c3ac9908e44 .
 _:b762e80f67a14 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:scenarioVersion .
-_:b766410d7a2a2 rdf:first xsd:decimal ;
-	rdf:rest _:b565f4e1325aa .
+_:b77f7c61f94f5 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_14 .
 _:b791a5d349197 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:particulatesSizeValue .
 _:b793d23e1074e a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioVisualisationURL .
-_:b7b2faec843a5 owl:intersectionOf _:ba49117be811a .
+_:b7952348b5831 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b47fd61c452b4 .
+_:b7952348b5831_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b47fd61c452b4_1 .
+_:b7b3e3d3a05ad rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_7 .
 _:b7bcbc211ccb3 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:ownerEmail .
-_:b7c6a88380d17 rdf:first xsd:decimal ;
-	rdf:rest _:b14d5f6b08175 .
-_:b7c776e874517 rdf:first _:b83d278fe83c6_15 ;
-	rdf:rest rdf:nil .
 _:b7ce27b54e568 a owl:Restriction ;
 	owl:allValuesFrom _:b811ec5f26e76 ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionHeightValue .
-_:b7d5713d5ce96 rdf:first _:b83d278fe83c6_4 ;
-	rdf:rest rdf:nil .
 _:b7d67b681470d a rdfs:Datatype ;
-	owl:intersectionOf _:b26ef1f64b0a9 .
-_:b7f01c08909a5 owl:intersectionOf _:b26f4017298cc .
+	owl:intersectionOf _:b0031869f560a .
+_:b7f362918a4b3 rdf:first _:b268d76e5b821_24 ;
+	rdf:rest rdf:nil .
 _:b7f5d2f1456e5 rdf:first openlabel_v2:RoadUserVehicle ;
 	rdf:rest _:b0f98d54ae643 .
 _:b7f5d2f1456e5_1 rdf:first openlabel_v2:RoadUserVehicle ;
@@ -4428,159 +4590,31 @@ _:b7fdced3753eb a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:behaviourActor .
 _:b811ec5f26e76 a rdfs:Datatype ;
-	owl:intersectionOf _:b322f29f357b9 .
+	owl:intersectionOf _:bd3b83cc409d3 .
+_:b8123aa207d30 rdf:first _:b268d76e5b821_19 ;
+	rdf:rest rdf:nil .
 _:b81810a4bbc70 rdf:first _:b97c68427e591 ;
 	rdf:rest rdf:nil .
 _:b8232e611546e a rdfs:Datatype ;
-	owl:intersectionOf _:be43436d30dc6 .
+	owl:intersectionOf _:b5d1de36eb1b1 .
 _:b82361e6ca5d8 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioDefinitionLanguageURI .
-_:b827e831a2116 rdf:first _:b078e0c6c5ab1_1 ;
-	rdf:rest rdf:nil .
 _:b82b59e4cef48 rdf:first openlabel_v2:RoadUserHorseRider ;
 	rdf:rest rdf:nil .
 _:b82b59e4cef48_1 rdf:first openlabel_v2:RoadUserHorseRider ;
 	rdf:rest rdf:nil .
+_:b82f4a79a6815 rdf:first xsd:decimal ;
+	rdf:rest _:bf77945b6618c .
 _:b8327f7d979d1 a rdfs:Datatype ;
-	owl:intersectionOf _:b14d3398f0122 .
+	owl:intersectionOf _:ba5308f09989e .
 _:b83b9decfdb2e rdf:first "FireEngine" ;
 	rdf:rest rdf:nil .
-_:b83d278fe83c6 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae .
-_:b83d278fe83c6_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_1 .
-_:b83d278fe83c6_10 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_10 .
-_:b83d278fe83c6_11 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_11 .
-_:b83d278fe83c6_12 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_12 .
-_:b83d278fe83c6_13 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_13 .
-_:b83d278fe83c6_14 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_14 .
-_:b83d278fe83c6_15 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_15 .
-_:b83d278fe83c6_16 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_16 .
-_:b83d278fe83c6_17 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_17 .
-_:b83d278fe83c6_18 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_18 .
-_:b83d278fe83c6_19 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_19 .
-_:b83d278fe83c6_2 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_2 .
-_:b83d278fe83c6_20 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_20 .
-_:b83d278fe83c6_21 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_21 .
-_:b83d278fe83c6_22 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_22 .
-_:b83d278fe83c6_23 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_23 .
-_:b83d278fe83c6_24 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_24 .
-_:b83d278fe83c6_25 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_25 .
-_:b83d278fe83c6_26 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_26 .
-_:b83d278fe83c6_27 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_27 .
-_:b83d278fe83c6_28 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_28 .
-_:b83d278fe83c6_29 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_29 .
-_:b83d278fe83c6_3 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_3 .
-_:b83d278fe83c6_30 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_30 .
-_:b83d278fe83c6_31 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_31 .
-_:b83d278fe83c6_32 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_32 .
-_:b83d278fe83c6_33 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_33 .
-_:b83d278fe83c6_34 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_34 .
-_:b83d278fe83c6_35 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_35 .
-_:b83d278fe83c6_36 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_36 .
-_:b83d278fe83c6_37 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_37 .
-_:b83d278fe83c6_38 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_38 .
-_:b83d278fe83c6_39 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_39 .
-_:b83d278fe83c6_4 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_4 .
-_:b83d278fe83c6_40 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_40 .
-_:b83d278fe83c6_41 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_41 .
-_:b83d278fe83c6_42 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_42 .
-_:b83d278fe83c6_43 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_43 .
-_:b83d278fe83c6_5 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_5 .
-_:b83d278fe83c6_6 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_6 .
-_:b83d278fe83c6_7 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_7 .
-_:b83d278fe83c6_8 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_8 .
-_:b83d278fe83c6_9 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_9 .
 _:b84e7c431cc75 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:laneSpecificationDimensionsValue .
+_:b858664d5defd rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_22 .
 _:b85f9cdb282d3 a rdfs:Datatype ;
 	owl:oneOf _:bae41bbfcee6b .
 _:b863761debbe2 a owl:Restriction ;
@@ -4590,7 +4624,7 @@ _:b868158583788 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:scenarioDefinitionLanguageURI .
 _:b869a3cbe511c a rdfs:Datatype ;
-	owl:intersectionOf _:b4dc37425636a .
+	owl:intersectionOf _:b607851b3b8af .
 _:b86a942b7de27 a owl:Restriction ;
 	owl:allValuesFrom _:b15392b004947 ;
 	owl:onProperty openlabel_v2:trafficSpecialVehicleValue .
@@ -4601,30 +4635,26 @@ _:b8849918cea0a a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:ownerURL .
 _:b884fcd8c0c54 a rdfs:Datatype ;
-	owl:intersectionOf _:bcf084fbfd214 .
-_:b898058ff4c29 rdf:first _:b83d278fe83c6_14 ;
+	owl:intersectionOf _:b2768ec178048 .
+_:b8898be5a4012 rdf:first _:b268d76e5b821_33 ;
 	rdf:rest rdf:nil .
 _:b8a265eea8304 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioDefinition .
 _:b8aa7f9de066e a rdfs:Datatype ;
-	owl:intersectionOf _:b454e41acc99d .
+	owl:intersectionOf _:beb76633dbde4 .
+_:b8afec2e210f4 rdf:first _:b268d76e5b821_21 ;
+	rdf:rest rdf:nil .
 _:b8bf586812a7e a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:scenarioDefinition .
 _:b8bfaba0cf068 rdf:first "TrafficManagement" ;
 	rdf:rest _:b5b9a0e865b4d .
-_:b8c3ac9908e44 rdf:first _:b6165ccdf2dbd ;
-	rdf:rest rdf:nil .
 _:b8cd22072f337 rdf:first xsd:string ;
 	rdf:rest _:b0d1da1913479 .
 _:b8d01f80255e2 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:ownerEmail .
-_:b8d5ac0823f3a rdf:first _:be20abc439a49 ;
-	rdf:rest rdf:nil .
-_:b8d5ac0823f3a_1 rdf:first _:be20abc439a49_1 ;
-	rdf:rest rdf:nil .
 _:b8df0d5f7c7b8 rdf:first _:b08e9ab2f7d51 ;
 	rdf:rest _:b81810a4bbc70 .
 _:b90450398f453 a owl:Restriction ;
@@ -4642,24 +4672,70 @@ _:b93515aacc09d a owl:Restriction ;
 _:b93a9f53c5dba a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficVolumeValue .
+_:b94b0d39d9946 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_1 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_10 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_11 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_12 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_13 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_14 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_15 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_16 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_17 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_18 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_19 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_2 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_20 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_21 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_22 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_23 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_24 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_25 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_26 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_27 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_28 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_29 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_3 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_30 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_31 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_32 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_33 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_34 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_35 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_36 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_37 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_38 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_39 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_4 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_40 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_41 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_42 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_43 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_44 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_45 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_5 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_6 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_7 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_8 xsd:minInclusive "0"^^xsd:decimal .
+_:b94b0d39d9946_9 xsd:minInclusive "0"^^xsd:decimal .
 _:b94e97f6946e9 a rdfs:Datatype ;
-	owl:intersectionOf _:b46c216c2c3df .
+	owl:intersectionOf _:b59f939b3e426 .
 _:b95672de9631e a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:behaviourActor .
 _:b95810c073a0f a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:subjectVehicleSpeedValue .
-_:b959552117d1d rdf:first xsd:decimal ;
-	rdf:rest _:ba4418d5c90d0 .
 _:b95c2e6a1a59c a rdfs:Datatype ;
-	owl:intersectionOf _:b22ba7905d81b .
-_:b96f890572977 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_19 .
+	owl:intersectionOf _:b5513125c4bae .
 _:b97c68427e591 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel_v2:maxValue .
-_:b9a21d3ba9af7 rdf:first _:b83d278fe83c6_28 ;
+_:b98fb2d77d5b6 rdf:first xsd:decimal ;
+	rdf:rest _:b8123aa207d30 .
+_:b99509779ff46 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_8 .
+_:b99bab57e3b71 rdf:first _:b268d76e5b821_13 ;
 	rdf:rest rdf:nil .
 _:b9a84803a8840 a owl:Restriction ;
 	owl:minCardinality 0 ;
@@ -4670,24 +4746,64 @@ _:b9b64ffcf4618 a owl:Restriction ;
 _:b9d1c06269c36 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioUniqueReference .
-_:b9d22337e6476 rdf:first _:bc7e2c760e5b4 ;
-	rdf:rest rdf:nil .
-_:b9d22337e6476_1 rdf:first _:bc7e2c760e5b4_1 ;
-	rdf:rest rdf:nil .
 _:b9d78b1fa680d owl:unionOf _:b6126918dd4db .
 _:b9dd5ef61bd34 owl:unionOf _:b7f5d2f1456e5_1 .
 _:ba2d679cdbf43 a rdfs:Datatype ;
 	owl:oneOf _:bdae1ef9d1d2e .
+_:ba303afa1709a rdf:first _:b268d76e5b821_1 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_1 rdf:first _:b268d76e5b821_3 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_10 rdf:first _:b268d76e5b821_23 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_11 rdf:first _:b268d76e5b821_29 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_12 rdf:first _:b268d76e5b821_30 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_13 rdf:first _:b268d76e5b821_32 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_14 rdf:first _:b268d76e5b821_34 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_15 rdf:first _:b268d76e5b821_35 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_16 rdf:first _:b268d76e5b821_36 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_17 rdf:first _:b268d76e5b821_38 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_18 rdf:first _:b268d76e5b821_39 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_19 rdf:first _:b268d76e5b821_40 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_2 rdf:first _:b268d76e5b821_5 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_20 rdf:first _:b268d76e5b821_41 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_21 rdf:first _:b268d76e5b821_43 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_22 rdf:first _:b7952348b5831 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_3 rdf:first _:b268d76e5b821_9 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_4 rdf:first _:b268d76e5b821_10 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_5 rdf:first _:b268d76e5b821_11 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_6 rdf:first _:b268d76e5b821_12 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_7 rdf:first _:b268d76e5b821_15 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_8 rdf:first _:b268d76e5b821_17 ;
+	rdf:rest rdf:nil .
+_:ba303afa1709a_9 rdf:first _:b268d76e5b821_20 ;
+	rdf:rest rdf:nil .
 _:ba37f1955fe4e a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:subjectVehicleSpeedRange .
 _:ba3f42728fb82 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:laneSpecificationSpeedLimitValue .
-_:ba4418d5c90d0 rdf:first _:b83d278fe83c6_32 ;
-	rdf:rest rdf:nil .
-_:ba49117be811a rdf:first xsd:integer ;
-	rdf:rest _:bc07fe9f2c417 .
+_:ba5308f09989e rdf:first xsd:decimal ;
+	rdf:rest _:bef3106a250cf .
 _:ba53dac2f9482 a owl:Restriction ;
 	owl:allValuesFrom _:b8aa7f9de066e ;
 	owl:onProperty openlabel_v2:motionAccelerateValue .
@@ -4695,9 +4811,7 @@ _:ba8fe6824fed3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:weatherWindValue .
 _:ba9709a6c9f8f a rdfs:Datatype ;
-	owl:intersectionOf _:b7c6a88380d17 .
-_:ba97e5c59232f rdf:first xsd:decimal ;
-	rdf:rest _:bdfce16522669 .
+	owl:intersectionOf _:b82f4a79a6815 .
 _:ba9f9e9f73d10 rdf:first "TrafficManagement" ;
 	rdf:rest _:b83b9decfdb2e .
 _:baaac0e631dec a owl:Restriction ;
@@ -4711,35 +4825,41 @@ _:bab30bb509d14 a owl:Restriction ;
 	owl:onProperty openlabel_v2:weatherWindRange .
 _:bac7d94cf8499 rdf:first openlabel_v2:MotionNonVehicleSlide ;
 	rdf:rest _:b4114d6dbbf1a .
-_:bad371ae9ce3f rdf:first xsd:decimal ;
-	rdf:rest _:bdab13875ba35 .
+_:bad1ac5466dfa rdf:first _:b268d76e5b821_22 ;
+	rdf:rest rdf:nil .
+_:bad3573452fdb a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b1183dfede4c2 .
+_:bad3573452fdb_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b1183dfede4c2_1 .
 _:bad6c4dc11ce3 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioVersion .
+_:bad72f4c0f6e1 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a .
 _:bae0317a4522f a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:motionDecelerateValue .
+_:bae1654f94eca rdf:first _:bb32f81e75852_1 ;
+	rdf:rest _:be26cb4d46b72_3 .
 _:bae41bbfcee6b rdf:first "SubjectVehicle" ;
 	rdf:rest _:b0c516657c905 .
-_:baf46abd9d6b6 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_21 .
 _:baffd6d6018dc a rdfs:Datatype ;
-	owl:intersectionOf _:b3403ea5ceb94 .
+	owl:intersectionOf _:b385caa314b09 .
+_:bb32f81e75852 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b48539172b2f0 .
+_:bb32f81e75852_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:b48539172b2f0_1 .
 _:bb36fc46b8d31 rdf:first openlabel_v2:AdminTag ;
 	rdf:rest _:b457889bcfda8 .
 _:bb3a481d947ed a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:drivableAreaSpeedLimitRange .
-_:bb3ade7776edd a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:be7aaa22ff3c2 .
-_:bb3ade7776edd_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:be7aaa22ff3c2_1 .
-_:bb42678073f3e rdf:first xsd:decimal ;
-	rdf:rest _:b1ff75da9ee47 .
 _:bb434eddaf802 a rdfs:Datatype ;
-	owl:intersectionOf _:bb7c5e5a53f86 .
+	owl:intersectionOf _:b5327ff893ea8 .
 _:bb59c4ee244e8 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:scenarioDescription .
@@ -4749,47 +4869,39 @@ _:bb5b5bc6dabc3 a owl:Restriction ;
 _:bb6f776e5ea23 a owl:Restriction ;
 	owl:allValuesFrom _:b6b559bcf9b23 ;
 	owl:onProperty openlabel_v2:longitudinalUpSlopeValue .
+_:bb7139470e64e rdf:first xsd:decimal ;
+	rdf:rest _:bcb2f5d70d2c1 .
 _:bb77bbe3a4b12 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:scenarioDescription .
-_:bb7c5e5a53f86 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_10 .
-_:bb90ab13ee7b2 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_9 .
 _:bb91bbd7fb793 a rdfs:Datatype ;
-	owl:intersectionOf _:bcefa285a13c8 .
+	owl:intersectionOf _:bd5a9f11939d1 .
 _:bb98875709dbc rdf:first xsd:string ;
 	rdf:rest _:b24f1f2b0ec6e .
 _:bba39ad9ed0f4 owl:intersectionOf _:b7210c889bbab .
 _:bba5002461059 a rdfs:Datatype ;
-	owl:intersectionOf _:b5c29a9e7c958 .
-_:bba8aea0e8649 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b9d22337e6476 .
-_:bba8aea0e8649_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b9d22337e6476_1 .
+	owl:intersectionOf _:bb7139470e64e .
+_:bbd4c004a8cdc rdf:first _:bad3573452fdb_1 ;
+	rdf:rest _:be26cb4d46b72_1 .
 _:bbdc8aae0ba49 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel_v2:scenarioDefinition .
 _:bbead693a67b3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:laneSpecificationUsageValue .
-_:bbfd1a36cf8ff rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_13 .
-_:bbfd6620caa96 rdf:first xsd:decimal ;
-	rdf:rest _:b9a21d3ba9af7 .
+_:bbf5b96cc0d48 rdf:first xsd:decimal ;
+	rdf:rest _:b50f2c7eb2a22_1 .
 _:bbffc10b5fa20 a rdfs:Datatype ;
 	owl:intersectionOf _:b8cd22072f337 .
-_:bc07fe9f2c417 rdf:first _:bed447026b00c ;
-	rdf:rest rdf:nil .
 _:bc12fdc674b41 a rdfs:Datatype ;
-	owl:intersectionOf _:bf438a69aba44 .
+	owl:intersectionOf _:b98fb2d77d5b6 .
 _:bc158987deb8f a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:horizontalCurvesValue .
 _:bc2a0fdf2eec0 a rdfs:Datatype ;
-	owl:intersectionOf _:b6d721c10d8f3 .
+	owl:intersectionOf _:b67d46e450f45 .
+_:bc3c3bf069a48 rdf:first xsd:decimal ;
+	rdf:rest _:bbd4c004a8cdc .
 _:bc52d33344dc5 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:scenarioName .
@@ -4798,17 +4910,21 @@ _:bc54ccbed194a rdf:first openlabel_v2:RoadUserHuman ;
 _:bc54ccbed194a_1 rdf:first openlabel_v2:RoadUserHuman ;
 	rdf:rest _:bddac36c6bad9_1 .
 _:bc553c5f2ee2f a rdfs:Datatype ;
-	owl:intersectionOf _:bd2dce76ac384 .
+	owl:intersectionOf _:bf4bdecf9d008 .
 _:bc6e5e8bb8536 a rdfs:Datatype ;
-	owl:intersectionOf _:b55bce576fcc2 .
+	owl:intersectionOf _:b7b3e3d3a05ad .
+_:bc7ceb4509e6b rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_18 .
 _:bc7de5cf248c8 rdf:first "WorkVehicle" ;
 	rdf:rest _:ba9f9e9f73d10 .
-_:bc7e2c760e5b4 xsd:maxInclusive 90 .
-_:bc7e2c760e5b4_1 xsd:maxInclusive 90 .
+_:bc8091ede7d52 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_16 .
 _:bc98a76284007 a rdfs:Datatype ;
-	owl:intersectionOf _:b08f614f9ae14 .
+	owl:intersectionOf _:b5635a08c5cdb .
 _:bca278a49bbee a rdfs:Datatype ;
-	owl:intersectionOf _:b42116d9379f9 .
+	owl:intersectionOf _:b35cbc39605d4 .
+_:bcb2f5d70d2c1 rdf:first _:b7952348b5831_1 ;
+	rdf:rest rdf:nil .
 _:bcbd9f55394d0 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:trafficFlowRateRange .
@@ -4825,18 +4941,16 @@ _:bce128ee7b2b1 a owl:Restriction ;
 	owl:onProperty openlabel_v2:laneSpecificationLaneCountValue .
 _:bce294749d820 rdf:first openlabel_v2:MotionNonVehicleJump ;
 	rdf:rest _:bdc9b868fe401 .
-_:bcefa285a13c8 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_17 .
-_:bcf084fbfd214 rdf:first xsd:decimal ;
-	rdf:rest _:bd055554d9b55 .
 _:bcfa425e37a31 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:unitText .
+_:bcfaf0ccce482 rdf:first _:b19d69e474c4c ;
+	rdf:rest rdf:nil .
+_:bcfaf0ccce482_1 rdf:first _:b19d69e474c4c_1 ;
+	rdf:rest rdf:nil .
 _:bd021cc9140ec a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:weatherRainValue .
-_:bd055554d9b55 rdf:first _:b83d278fe83c6_39 ;
-	rdf:rest rdf:nil .
 _:bd07fbc0abe5f a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:behaviourActor .
@@ -4857,126 +4971,30 @@ _:bd1aa71170bb0 rdf:first "SubjectVehicle" ;
 _:bd217ae79f579 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:subjectVehicleSpeedRange .
-_:bd2dce76ac384 rdf:first xsd:decimal ;
-	rdf:rest _:b0947da80914f .
 _:bd2f834192341 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel_v2:maxValue .
+_:bd3b83cc409d3 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_17 .
 _:bd4fa73b0df87 a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:laneSpecificationDimensionsRange .
-_:bd6427cb2d7ba rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_14 .
-_:bd8e57bf26e48 rdf:first _:bba8aea0e8649 ;
-	rdf:rest rdf:nil .
-_:bd8e57bf26e48_1 rdf:first _:bba8aea0e8649_1 ;
-	rdf:rest rdf:nil .
-_:bd8e57bf26e48_2 rdf:first _:b6aee8d4f29eb ;
-	rdf:rest rdf:nil .
-_:bd8e57bf26e48_3 rdf:first _:b6aee8d4f29eb_1 ;
+_:bd5a9f11939d1 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_20 .
+_:bd8b77e19ff5d rdf:first _:b268d76e5b821_6 ;
 	rdf:rest rdf:nil .
 _:bd90eb94bd4a2 a rdfs:Datatype ;
-	owl:intersectionOf _:bb42678073f3e .
+	owl:intersectionOf _:b4eca9099d418 .
 _:bd97c440c9432 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficAgentDensityValue .
+_:bda4d98f7dcfb rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_2 .
 _:bda9d60fa8f22 a rdfs:Datatype ;
-	owl:intersectionOf _:b52048c8f05fd .
-_:bdab13875ba35 rdf:first _:b83d278fe83c6_6 ;
-	rdf:rest rdf:nil .
+	owl:intersectionOf _:b042b7b7cd9e9 .
 _:bdabfbda65835 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel_v2:maxValue .
-_:bdac8876900ae rdf:first _:b435a4a7c4d39_2 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_1 rdf:first _:b435a4a7c4d39_3 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_10 rdf:first _:b435a4a7c4d39_12 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_11 rdf:first _:b435a4a7c4d39_13 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_12 rdf:first _:b435a4a7c4d39_14 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_13 rdf:first _:b435a4a7c4d39_15 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_14 rdf:first _:b435a4a7c4d39_16 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_15 rdf:first _:b435a4a7c4d39_17 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_16 rdf:first _:b435a4a7c4d39_18 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_17 rdf:first _:b435a4a7c4d39_19 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_18 rdf:first _:b435a4a7c4d39_20 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_19 rdf:first _:b435a4a7c4d39_21 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_2 rdf:first _:b435a4a7c4d39_4 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_20 rdf:first _:b435a4a7c4d39_22 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_21 rdf:first _:b435a4a7c4d39_23 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_22 rdf:first _:b435a4a7c4d39_24 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_23 rdf:first _:b435a4a7c4d39_25 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_24 rdf:first _:b435a4a7c4d39_26 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_25 rdf:first _:b435a4a7c4d39_27 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_26 rdf:first _:b435a4a7c4d39_28 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_27 rdf:first _:b435a4a7c4d39_29 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_28 rdf:first _:b435a4a7c4d39_30 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_29 rdf:first _:b435a4a7c4d39_31 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_3 rdf:first _:b435a4a7c4d39_5 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_30 rdf:first _:b435a4a7c4d39_32 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_31 rdf:first _:b435a4a7c4d39_33 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_32 rdf:first _:b435a4a7c4d39_34 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_33 rdf:first _:b435a4a7c4d39_35 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_34 rdf:first _:b435a4a7c4d39_36 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_35 rdf:first _:b435a4a7c4d39_37 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_36 rdf:first _:b435a4a7c4d39_38 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_37 rdf:first _:b435a4a7c4d39_39 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_38 rdf:first _:b435a4a7c4d39_40 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_39 rdf:first _:b435a4a7c4d39_41 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_4 rdf:first _:b435a4a7c4d39_6 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_40 rdf:first _:b435a4a7c4d39_42 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_41 rdf:first _:b435a4a7c4d39_43 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_42 rdf:first _:b435a4a7c4d39_44 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_43 rdf:first _:b435a4a7c4d39_45 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_44 rdf:first _:b435a4a7c4d39_46 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_5 rdf:first _:b435a4a7c4d39_7 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_6 rdf:first _:b435a4a7c4d39_8 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_7 rdf:first _:b435a4a7c4d39_9 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_8 rdf:first _:b435a4a7c4d39_10 ;
-	rdf:rest rdf:nil .
-_:bdac8876900ae_9 rdf:first _:b435a4a7c4d39_11 ;
-	rdf:rest rdf:nil .
 _:bdae1ef9d1d2e rdf:first "TrafficAgent" ;
 	rdf:rest rdf:nil .
 _:bdc0979a96f85 rdf:first openlabel_v2:MotionNonVehicleJog ;
@@ -4984,7 +5002,7 @@ _:bdc0979a96f85 rdf:first openlabel_v2:MotionNonVehicleJog ;
 _:bdc9b868fe401 rdf:first openlabel_v2:MotionNonVehicleRun ;
 	rdf:rest _:bac7d94cf8499 .
 _:bdca56a4088e8 a rdfs:Datatype ;
-	owl:intersectionOf _:bad371ae9ce3f .
+	owl:intersectionOf _:b4377ac6ace25 .
 _:bddac36c6bad9 rdf:first openlabel_v2:RoadUserOccupant ;
 	rdf:rest _:bf085818eda4c .
 _:bddac36c6bad9_1 rdf:first openlabel_v2:RoadUserOccupant ;
@@ -4998,21 +5016,29 @@ _:bdf930f65a1f1 a owl:Restriction ;
 _:bdfc8ba36d531 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:ownerURL .
-_:bdfce16522669 rdf:first _:bf4bf226d0d4b ;
-	rdf:rest _:bd8e57bf26e48_2 .
 _:be09d8a227cdb a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:particulatesIntensityRange .
-_:be20abc439a49 xsd:maxInclusive 8 .
-_:be20abc439a49_1 xsd:maxInclusive 8 .
+_:be0cc87ce4963 rdf:first xsd:decimal ;
+	rdf:rest _:b49183547d20d .
 _:be239b3dba4c6 a owl:Restriction ;
 	owl:allValuesFrom _:bfd466602cef0 ;
 	owl:onProperty openlabel_v2:laneSpecificationDimensionsValue .
+_:be26cb4d46b72 rdf:first _:b3c2ba245eb65 ;
+	rdf:rest rdf:nil .
+_:be26cb4d46b72_1 rdf:first _:b3c2ba245eb65_1 ;
+	rdf:rest rdf:nil .
+_:be26cb4d46b72_2 rdf:first _:bed00f31b0994 ;
+	rdf:rest rdf:nil .
+_:be26cb4d46b72_3 rdf:first _:bed00f31b0994_1 ;
+	rdf:rest rdf:nil .
+_:be27a7459548e rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_4 .
+_:be2ccf2c14771 rdf:first _:b268d76e5b821_37 ;
+	rdf:rest rdf:nil .
 _:be2f9d5a5911e a owl:Restriction ;
 	owl:allValuesFrom _:b5d1f256f166e ;
 	owl:onProperty openlabel_v2:weatherSnowValue .
-_:be43436d30dc6 rdf:first xsd:decimal ;
-	rdf:rest _:b293e3e02258b .
 _:be4879c44484a a owl:Restriction ;
 	owl:allValuesFrom _:b70970068ef5e ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionWidthValue .
@@ -5021,15 +5047,11 @@ _:be5c459993506 a owl:Restriction ;
 	owl:onProperty openlabel_v2:horizontalCurvesRange .
 _:be6cd68e6a076 rdf:first _:b362b27733c7c ;
 	rdf:rest rdf:nil .
+_:be6e0b5c25389 rdf:first xsd:decimal ;
+	rdf:rest _:b6ec6c46ea805 .
 _:be79c0a4a7e9c a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:laneSpecificationSpeedLimitRange .
-_:be7aaa22ff3c2 rdf:first _:b6e37163cb3f4 ;
-	rdf:rest rdf:nil .
-_:be7aaa22ff3c2_1 rdf:first _:b6e37163cb3f4_1 ;
-	rdf:rest rdf:nil .
-_:be7ce1ec74346 rdf:first _:b83d278fe83c6_13 ;
-	rdf:rest rdf:nil .
 _:be83d715c9d69 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:ownerName .
@@ -5040,24 +5062,27 @@ _:beaf34eb75156 a owl:Restriction ;
 	owl:onProperty openlabel_v2:daySunElevationValue .
 _:beb5c28a1b535 rdf:first openlabel_v2:MotionNonVehicleWalk ;
 	rdf:rest rdf:nil .
+_:beb76633dbde4 rdf:first xsd:decimal ;
+	rdf:rest _:ba303afa1709a_10 .
 _:bec2afe52a97d a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:daySunElevationRange .
 _:bec391a7805d0 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:particulatesSizeRange .
-_:becea4a2d1364 rdf:first xsd:decimal ;
-	rdf:rest _:bfab4759829ec_16 .
-_:bed447026b00c a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae_44 .
+_:bed00f31b0994 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:bcfaf0ccce482 .
+_:bed00f31b0994_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:decimal ;
+	owl:withRestrictions _:bcfaf0ccce482_1 .
 _:bedac96f3c1d3 rdf:first "TrafficAgent" ;
-	rdf:rest rdf:nil .
-_:bee171ddc6715 rdf:first _:b83d278fe83c6_11 ;
 	rdf:rest rdf:nil .
 _:beed2e7311950 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:laneSpecificationDimensionsRange .
+_:bef3106a250cf rdf:first _:b268d76e5b821_16 ;
+	rdf:rest rdf:nil .
 _:bef6d2dca5575 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionWidthValue .
@@ -5082,21 +5107,17 @@ _:bf343fb72e5c1 a owl:Restriction ;
 _:bf41f74fb99ee a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
 	owl:onProperty openlabel_v2:specialStructuresDimensionLengthRange .
-_:bf438a69aba44 rdf:first xsd:decimal ;
-	rdf:rest _:bf8682c6347a2 .
 _:bf43ea41432d3 a owl:Restriction ;
 	owl:allValuesFrom _:ba2d679cdbf43 ;
 	owl:onProperty openlabel_v2:behaviourActor .
-_:bf4bf226d0d4b a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b3c4b92dbccb0 .
-_:bf4bf226d0d4b_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b3c4b92dbccb0_1 .
+_:bf4bdecf9d008 rdf:first xsd:decimal ;
+	rdf:rest _:bd8b77e19ff5d .
 _:bf4f1f0b637a8 a rdfs:Datatype ;
 	owl:intersectionOf _:b58f8e35a65e0 .
 _:bf50c23f418c9 a rdfs:Datatype ;
-	owl:intersectionOf _:b3e8a030d8fda .
+	owl:intersectionOf _:b1e853d20fcd5 .
+_:bf513bfe68644 rdf:first _:b268d76e5b821_18 ;
+	rdf:rest rdf:nil .
 _:bf5ee702b3f17 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:trafficVolumeRange .
@@ -5105,9 +5126,9 @@ _:bf60af64c073b a owl:Restriction ;
 	owl:onProperty openlabel_v2:illuminationCloudinessValue .
 _:bf63467769911 rdf:first "Ambulance" ;
 	rdf:rest _:bfeea89923ba5 .
-_:bf637d6ff352b rdf:first _:b83d278fe83c6_36 ;
+_:bf653c90bbb23 rdf:first _:b268d76e5b821_31 ;
 	rdf:rest rdf:nil .
-_:bf8682c6347a2 rdf:first _:b83d278fe83c6_22 ;
+_:bf77945b6618c rdf:first _:b268d76e5b821_7 ;
 	rdf:rest rdf:nil .
 _:bf8d43321e55d a owl:Restriction ;
 	owl:allValuesFrom openlabel_v2:QuantitativeValue ;
@@ -5121,61 +5142,17 @@ _:bf91c8538f5d2 a owl:Restriction ;
 _:bf923afee26b8 rdf:first "Police" ;
 	rdf:rest _:b007590422409 .
 _:bfa7550d7b384 a rdfs:Datatype ;
-	owl:intersectionOf _:b2b8c9f87d1bf .
+	owl:intersectionOf _:be6e0b5c25389 .
 _:bfa86c6e8bbc9 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel_v2:minValue .
-_:bfab4759829ec rdf:first _:b83d278fe83c6 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_1 rdf:first _:b83d278fe83c6_2 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_10 rdf:first _:b83d278fe83c6_24 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_11 rdf:first _:b83d278fe83c6_25 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_12 rdf:first _:b83d278fe83c6_26 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_13 rdf:first _:b83d278fe83c6_29 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_14 rdf:first _:b83d278fe83c6_31 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_15 rdf:first _:b83d278fe83c6_34 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_16 rdf:first _:b83d278fe83c6_35 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_17 rdf:first _:b83d278fe83c6_38 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_18 rdf:first _:b83d278fe83c6_40 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_19 rdf:first _:b83d278fe83c6_41 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_2 rdf:first _:b83d278fe83c6_3 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_20 rdf:first _:b83d278fe83c6_42 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_21 rdf:first _:b83d278fe83c6_43 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_3 rdf:first _:b83d278fe83c6_5 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_4 rdf:first _:b83d278fe83c6_10 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_5 rdf:first _:b83d278fe83c6_12 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_6 rdf:first _:b83d278fe83c6_17 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_7 rdf:first _:b83d278fe83c6_18 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_8 rdf:first _:b83d278fe83c6_20 ;
-	rdf:rest rdf:nil .
-_:bfab4759829ec_9 rdf:first _:b83d278fe83c6_21 ;
-	rdf:rest rdf:nil .
 _:bfb2b12b53cdc a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel_v2:weatherSnowValue .
-_:bfd466602cef0 a rdfs:Datatype ;
-	owl:intersectionOf _:b52017399795a .
-_:bfe095252bcd6 rdf:first _:b83d278fe83c6_37 ;
+_:bfc16334b38bd rdf:first _:b268d76e5b821_4 ;
 	rdf:rest rdf:nil .
+_:bfd466602cef0 a rdfs:Datatype ;
+	owl:intersectionOf _:bc8091ede7d52 .
 _:bfeea89923ba5 rdf:first "Police" ;
 	rdf:rest _:bc7de5cf248c8 .
 _:bff31118a4c6a a owl:Restriction ;

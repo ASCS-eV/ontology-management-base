@@ -11,7 +11,8 @@ import pytest
 import rdflib
 import yaml
 from rdflib import Literal, URIRef
-from rdflib.namespace import OWL, RDF, RDFS, SH, SKOS
+from rdflib.collection import Collection
+from rdflib.namespace import OWL, RDF, RDFS, SH, SKOS, XSD
 
 from omb.api import (
     ReturnCodes,
@@ -307,12 +308,103 @@ class TestOpenlabelV2Ontology:
         assert (ont, RDF.type, OWL.Ontology) in v2_owl
         assert str(v2_owl.value(ont, PAV_VERSION)) == "2.0.0-alpha"
 
+        assert (
+            V2_NS.trafficVolumeValue,
+            SKOS.exactMatch,
+            URIRef(f"{V1_NS}trafficVolumeValue"),
+        ) in v2_owl
+        assert (
+            V2_NS.trafficVolumeValue,
+            SKOS.closeMatch,
+            URIRef("https://openlabel.asam.net/V1-0-0/ontologies/trafficVolumeValue"),
+        ) in v2_owl
+
+    def test_owl_datatype_restrictions_match_slot_ranges(
+        self, v2_owl: rdflib.Graph, v2_yaml: dict
+    ) -> None:
+        # OWL 2 §9.4 forbids owl:equivalentClass on built-in XSD datatypes.
+        for builtin in (XSD.positiveInteger, XSD.nonNegativeInteger, XSD.decimal):
+            assert list(v2_owl.objects(builtin, OWL.equivalentClass)) == []
+
+        type_to_xsd = {
+            "decimal": XSD.decimal,
+            "integer": XSD.integer,
+            "nonNegativeInteger": XSD.nonNegativeInteger,
+            "positiveInteger": XSD.positiveInteger,
+            "string": XSD.string,
+        }
+        all_on_datatypes = set(v2_owl.objects(None, OWL.onDatatype))
+        assert XSD.float not in all_on_datatypes
+        assert XSD.double not in all_on_datatypes
+        assert XSD.decimal in all_on_datatypes
+
+        checked_decimal_slots = 0
+        for slot_name, sdef in v2_yaml["slots"].items():
+            if sdef.get("minimum_value") is None and sdef.get("maximum_value") is None:
+                continue
+            expected_dt = type_to_xsd[sdef["range"]]
+            slot_uri = V2_NS[slot_name]
+            # Walk blank nodes reachable from slot rdfs:range
+            seen: set[rdflib.term.Node] = set()
+            stack = list(v2_owl.objects(slot_uri, RDFS.range))
+            found: list[tuple[URIRef, URIRef, URIRef | None]] = []
+            while stack:
+                node = stack.pop()
+                if node in seen:
+                    continue
+                seen.add(node)
+                dt = v2_owl.value(node, OWL.onDatatype)
+                wr = v2_owl.value(node, OWL.withRestrictions)
+                if isinstance(dt, URIRef) and wr is not None:
+                    for item in Collection(v2_owl, wr):
+                        for p, o in v2_owl.predicate_objects(item):
+                            if isinstance(p, URIRef) and isinstance(o, Literal):
+                                found.append((dt, p, o.datatype))
+                for _, obj in v2_owl.predicate_objects(node):
+                    if isinstance(obj, rdflib.BNode):
+                        stack.append(obj)
+            assert found, f"Slot {slot_name} missing OWL datatype restriction"
+            for dt, _, lit_dt in found:
+                assert dt == expected_dt, (
+                    f"{slot_name}: owl:onDatatype {dt} != expected {expected_dt}"
+                )
+                assert lit_dt == expected_dt, (
+                    f"{slot_name}: facet literal datatype {lit_dt} != expected {expected_dt}"
+                )
+            if expected_dt == XSD.decimal:
+                checked_decimal_slots += 1
+        assert checked_decimal_slots >= 25
+
     def test_every_bounded_value_slot_matches_its_range_bounds_in_shacl(
         self, v2_yaml: dict
     ) -> None:
         vocab_g = rdflib.Graph().parse(V2_VOCAB_SHACL, format="turtle")
         slots = v2_yaml["slots"]
         types = v2_yaml.get("types", {})
+
+        # QuantitativeValueBoundsShape must target every *Range property via sh:targetObjectsOf (not sh:targetClass).
+        expected_range_slots = {
+            V2_NS[k] for k, v in slots.items() if v.get("range") == "QuantitativeValue"
+        }
+        qv_targets = set(
+            vocab_g.objects(V2_NS.QuantitativeValueBoundsShape, SH.targetObjectsOf)
+        )
+        assert (
+            list(vocab_g.objects(V2_NS.QuantitativeValueBoundsShape, SH.targetClass))
+            == []
+        )
+        assert qv_targets == expected_range_slots
+
+        # TagConcreteTypeConstraint abstract exclusion list must match abstract: true classes in openlabel-v2.yaml.
+        expected_abstract = {
+            f"{V2_BASE}/{k}" for k, v in v2_yaml["classes"].items() if v.get("abstract")
+        }
+        tag_select = str(vocab_g.value(V2_NS.TagConcreteTypeConstraint, SH.select))
+        select_iris = {
+            m for m in re.findall(rf"<({re.escape(V2_BASE)}/[^>\s]+)>", tag_select)
+        }
+        assert select_iris == expected_abstract
+
         for rname in sorted(slots):
             if not rname.endswith("Range"):
                 continue
@@ -375,8 +467,11 @@ class TestOpenlabelV2Validation:
         swapped_path = _write_doc(tmp_path, "v1_swapped.json", swapped)
         swapped_res = rdfs_strict_session.validate([swapped_path])
         assert not swapped_res.conforms
-        assert len(swapped_res.violations) == 1
-        assert swapped_res.violations[0].value == str(V2_NS.MotorwayManaged)
+        undeclared = [
+            v for v in swapped_res.violations if "is not a class" in v.message
+        ]
+        assert len(undeclared) == 1
+        assert undeclared[0].value == str(V2_NS.MotorwayManaged)
 
         migrated = json.loads(json.dumps(swapped))
         for tag in migrated["hasTag"]:
@@ -480,11 +575,15 @@ class TestOpenlabelV2Validation:
             "urn:v2:hash-pred": "is not a property",
             "urn:v2:query-pred": "is not a property",
             "urn:v2:query-type": "is not a class",
-            "urn:v2:empty-tag": "concrete Tag subclass",
-            "urn:v2:abstract-tag": "concrete Tag subclass",
-            "urn:v2:abstract-admintag": "concrete Tag subclass",
-            "urn:v2:abstract-motion-non-vehicle": "concrete Tag subclass",
-            "urn:v2:v1-curie-tag": "concrete Tag subclass",
+            "urn:v2:empty-tag": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:abstract-tag": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:abstract-admintag": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:abstract-motion-non-vehicle": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:v1-curie-tag": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:v1-typed-tag": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:asam-typed-tag": "concrete openlabel_v2:Tag subclass",
+            "urn:v2:tv-val-no-period": "trafficVolumeTimePeriod",
+            "urn:v2:tv-range-no-period": "trafficVolumeTimePeriod",
             "urn:v2:bare-actor": "behaviourActor",
             "urn:v2:empty-actor": "behaviourActor",
             "urn:v2:roaduser-specveh": "trafficSpecialVehicleValue",
@@ -524,6 +623,21 @@ class TestOpenlabelV2Validation:
                         "@type": "MotionNonVehicle",
                     },
                     {"@id": "urn:v2:v1-curie-tag"},
+                    {"@id": "urn:v2:v1-typed-tag", "@type": "openlabel_v1:WeatherRain"},
+                    {
+                        "@id": "urn:v2:asam-typed-tag",
+                        "@type": "asam_openlabel:WeatherRain",
+                    },
+                    {
+                        "@id": "urn:v2:tv-val-no-period",
+                        "@type": "TrafficVolume",
+                        "trafficVolumeValue": [300],
+                    },
+                    {
+                        "@id": "urn:v2:tv-range-no-period",
+                        "@type": "TrafficVolume",
+                        "trafficVolumeRange": [{"minValue": 200, "maxValue": 400}],
+                    },
                     "openlabel_v1:WeatherRain",
                     {
                         "@id": "urn:v2:bare-actor",
@@ -602,11 +716,58 @@ class TestOpenlabelV2Validation:
                             {"minValue": 2, "maxValue": 4}
                         ],
                     },
+                    {"@type": "TrafficVolume"},
+                    {
+                        "@type": "TrafficVolume",
+                        "trafficVolumeValue": [300],
+                        "trafficVolumeTimePeriod": "PT15M",
+                    },
                 ],
             },
         )
         ok_res = rdfs_strict_session.validate([valid_ergo])
         assert ok_res.conforms, ok_res.report_text
+
+        # Point 2: QuantitativeValueBoundsShape must fire even with inference="none".
+        inverted_probe = _write_doc(
+            tmp_path,
+            "inverted_no_inf.json",
+            json.loads(
+                (V2_TEST_DATA / "invalid" / "fail11_inverted_range.json").read_text(
+                    encoding="utf-8"
+                )
+            ),
+        )
+        no_inf_res = validate_data(
+            [inverted_probe],
+            inference_mode="none",
+            strict=False,
+            root_dir=ROOT_DIR,
+        )
+        assert not no_inf_res.conforms
+        assert any(
+            "minValue must be less than or equal to maxValue" in v.message
+            for v in no_inf_res.violations
+        )
+
+        # Point 3: JSON float in a range must report CONFORMANCE_ERROR (210), never crash with TypeError.
+        float_probe = _write_doc(
+            tmp_path,
+            "float_in_range.json",
+            json.loads(
+                (
+                    V2_TEST_DATA / "invalid" / "fail23_json_float_in_range.json"
+                ).read_text(encoding="utf-8")
+            ),
+        )
+        float_res = rdfs_strict_session.validate([float_probe])
+        assert not float_res.conforms
+        assert float_res.return_code in (
+            ReturnCodes.CONFORMANCE_ERROR,
+            ReturnCodes.SHACL_VIOLATION,
+        )
+        assert any(v.path == "minValue" for v in float_res.violations)
+        assert any(v.path == "maxValue" for v in float_res.violations)
 
         bad_ids = [
             "urn:b:inverted-qv",

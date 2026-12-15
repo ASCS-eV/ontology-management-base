@@ -11,10 +11,8 @@
 dcterms:license a owl:AnnotationProperty .
 dcterms:title a owl:AnnotationProperty .
 pav:version a owl:AnnotationProperty .
-xsd:nonNegativeInteger a rdfs:Datatype ;
-	owl:equivalentClass _:b7b2faec843a5 .
-xsd:positiveInteger a rdfs:Datatype ;
-	owl:equivalentClass _:b7f01c08909a5 .
+xsd:nonNegativeInteger a rdfs:Datatype .
+xsd:positiveInteger a rdfs:Datatype .
 skos:altLabel a owl:AnnotationProperty .
 skos:definition a owl:AnnotationProperty .
 skos:editorialNote a owl:AnnotationProperty .
@@ -2364,8 +2362,6 @@ _:b00f513623493 a owl:Restriction ;
 _:b019596ebdfcf a owl:Restriction ;
 	owl:allValuesFrom openlabel:Tag ;
 	owl:onProperty openlabel:hasTag .
-_:b01f33f964a7f rdf:first _:b758862792a51 ;
-	rdf:rest rdf:nil .
 _:b0406e185d4f1 a owl:Restriction ;
 	owl:allValuesFrom xsd:nonNegativeInteger ;
 	owl:onProperty openlabel:trafficVolumeValue .
@@ -2420,8 +2416,6 @@ _:b23651ebb9148 a owl:Restriction ;
 _:b24ccb2d6a187 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel:trafficAgentDensityRange .
-_:b26f4017298cc rdf:first xsd:integer ;
-	rdf:rest _:b01f33f964a7f .
 _:b29c8ef816ed4 a owl:Restriction ;
 	owl:allValuesFrom xsd:dateTime ;
 	owl:onProperty openlabel:scenarioCreatedDate .
@@ -2457,7 +2451,6 @@ _:b401bbb5e1d68 a owl:Restriction ;
 	owl:onProperty openlabel:licenseURI .
 _:b4029d07dce78 rdf:first openlabel:AdminTag ;
 	rdf:rest _:b8497bd6e3bfc .
-_:b435a4a7c4d39 xsd:minInclusive 0 .
 _:b4733212d102c a owl:Restriction ;
 	owl:allValuesFrom openlabel:QuantitativeValue ;
 	owl:onProperty openlabel:motionAccelerateRange .
@@ -2524,7 +2517,6 @@ _:b6024aca3f146 a owl:Restriction ;
 _:b613982c8f0d7 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel:illuminationCloudinessRange .
-_:b6165ccdf2dbd xsd:minInclusive 1 .
 _:b659a60fb5da3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel:daySunElevationRange .
@@ -2560,16 +2552,12 @@ _:b74285237805a a owl:Restriction ;
 _:b757bdeea30a5 a owl:Restriction ;
 	owl:allValuesFrom xsd:nonNegativeInteger ;
 	owl:onProperty openlabel:subjectVehicleSpeedValue .
-_:b758862792a51 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:b8c3ac9908e44 .
 _:b7863a4b9360d a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel:motionAccelerateRange .
 _:b7a6eb82acca3 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel:ownerEmail .
-_:b7b2faec843a5 owl:intersectionOf _:ba49117be811a .
 _:b7bcb8dd5c35a a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:maxValue .
@@ -2579,7 +2567,6 @@ _:b7bd7a70312d5 a owl:Restriction ;
 _:b7ccbf315ded0 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioUniqueReference .
-_:b7f01c08909a5 owl:intersectionOf _:b26f4017298cc .
 _:b7fd19c6d2478 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel:laneSpecificationDimensionsValue .
@@ -2600,8 +2587,6 @@ _:b87e4b79aeac1 a owl:Restriction ;
 _:b8b3dee24f0f4 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel:scenarioName .
-_:b8c3ac9908e44 rdf:first _:b6165ccdf2dbd ;
-	rdf:rest rdf:nil .
 _:b8c8fddb6b394 owl:unionOf _:be245a294e14a .
 _:b900eecac95a2 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
@@ -2636,8 +2621,6 @@ _:b9b253df20e9d a owl:Restriction ;
 _:ba2af1620d919 a owl:Restriction ;
 	owl:allValuesFrom xsd:positiveInteger ;
 	owl:onProperty openlabel:laneSpecificationLaneCountValue .
-_:ba49117be811a rdf:first xsd:integer ;
-	rdf:rest _:bc07fe9f2c417 .
 _:ba769f84c2d99 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel:motionDriveValue .
@@ -2665,8 +2648,6 @@ _:bbdb94cd9203c a owl:Restriction ;
 _:bbf5c4e409429 a owl:Restriction ;
 	owl:allValuesFrom xsd:decimal ;
 	owl:onProperty openlabel:motionDecelerateValue .
-_:bc07fe9f2c417 rdf:first _:bed447026b00c ;
-	rdf:rest rdf:nil .
 _:bc347b29f6049 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioCreatedDate .
@@ -2697,8 +2678,6 @@ _:bd73f19f74fd3 a owl:Restriction ;
 _:bd93620a2bb1f a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty openlabel:scenarioVersion .
-_:bdac8876900ae rdf:first _:b435a4a7c4d39 ;
-	rdf:rest rdf:nil .
 _:bdc327e35ca62 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty openlabel:subjectVehicleSpeedValue .
@@ -2723,9 +2702,6 @@ _:bebcc36482934 a owl:Restriction ;
 	owl:allValuesFrom openlabel:QuantitativeValue ;
 	owl:onProperty openlabel:motionDriveRange .
 _:bed3c6c6e1c5d owl:unionOf _:b4029d07dce78 .
-_:bed447026b00c a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:bdac8876900ae .
 _:bedc246aafbac a owl:Restriction ;
 	owl:allValuesFrom openlabel:QuantitativeValue ;
 	owl:onProperty openlabel:weatherWindRange .

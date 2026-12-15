@@ -16,6 +16,8 @@ Publishing notes:
 - W3ID `.../openlabel/latest/` stays on `openlabel` (`v1.1.0-alpha`) while `openlabel-v2` is prerelease (`2.0.0-alpha`).
 - `openlabel-v2` ships only the RDF semantic model (OWL, SHACL, JSON-LD context) and no structural JSON Schema (`openlabel.schema.json` belongs to `openlabel` `v1.1.0-alpha`).
 - `openlabel-v2` omits `owl:priorVersion` because it intentionally breaks compatibility with `v1.1.0-alpha` and ASAM V1.0.0. Class and slot equivalence is recorded individually via `skos:exactMatch`, `skos:broadMatch`, `skos:narrowMatch`, and `skos:closeMatch`.
+- **Naming convention (`rdfs:label` = identifier).** Following `openlabel` (`v1.1.0-alpha`) and ASAM OpenLABEL V1.0.0, classes and slots omit LinkML `title` so `rdfs:label` equals the PascalCase or camelCase vocabulary identifier (for example `MotionCutAcross`), while prose meanings live in `skos:definition` and former released identifiers live in `skos:altLabel`.
+- **RDFS validation and JSON-LD decimal serialization.** Compact `openlabel-v2` JSON-LD documents omit nested `@type` on monomorphic `*Range` (`QuantitativeValue`) objects and rely on `rdfs:range` entailment, so validate them with RDFS inference (`inference="rdfs"`). Serialize fractional `xsd:decimal` values (including `minValue` and `maxValue`) as JSON strings (for example `"0.5"`), because unquoted JSON floats expand to `xsd:double` in JSON-LD 1.1 and fail `sh:datatype xsd:decimal`.
 
 Tags describe conditions and behaviours present in a scenario under open-world semantics (ISO 34504:2024, 4.4.4 to 4.4.7 and 4.4.9). An absent tag is unstated. In the ASAM OpenLABEL V1.0.0 JSON layer (Section 8.2.2), `boundary_list` and `boundary_mode` define the closed-world subset where absent tags inside the subset are negated while tags outside remain open-world. "Subject vehicle" denotes the ego or host vehicle (ISO 34501:2022, Term 3.3). Behaviour descriptions use "actor" (ISO 34501:2022, Term 3.16).
 
@@ -66,7 +68,7 @@ Every renamed class keeps its former released identifier in `skos:altLabel` (`al
 | `ownerName` | Widened to multivalued (`string` list) to support co-owned assets. |
 | `subjectVehicleSpeedValue` | Widened from `xsd:nonNegativeInteger` to non-negative `xsd:decimal`. |
 | `trafficAgentDensityValue`, `trafficFlowRateValue` | Widened from `xsd:nonNegativeInteger` to non-negative `xsd:decimal`. |
-| `trafficVolumeValue` | Changed from distance-weighted volume (`vehicle km`) to agents passing a reference point during `trafficVolumeTimePeriod` (`skos:closeMatch`). |
+| `trafficVolumeValue` | ASAM OpenLABEL V1.0.0 defined distance-weighted volume (`vehicle km`), so `asam_openlabel:trafficVolumeValue` is a `skos:closeMatch`. `v1.1.0-alpha` already adopted ISO 34503:2023's count of agents passing a reference point (`skos:exactMatch`; `v1.1.0-alpha`'s `exactMatch` to ASAM should change to `closeMatch` in a v1.1 follow-up). `v2.0.0-alpha` requires `trafficVolumeTimePeriod` whenever `trafficVolumeValue` or `trafficVolumeRange` is present (ISO 34503:2023, 11.1 `shall`). |
 | `unitText` | Added on `QuantitativeValue`, `ParticulatesIntensity`, and `ParticulatesSize` so specifiers can state units. |
 
 ## Not modelled and tracked follow-ups
@@ -82,7 +84,7 @@ Every renamed class keeps its former released identifier in `skos:altLabel` (`al
   - `10.3` per-particulate intensity and size binding to a specific particulate species.
   - `10.4` quantitative natural illuminance in lux, qualitative cloudiness bands, humidity, pressure, hail, freezing rain, and solar flares.
   - `10.5` communication signal strength, numeric latency, and throughput.
-  - `11.1` mandatory `trafficVolumeTimePeriod` enforcement (`shall`), stationary versus moving agent state, and relative position.
+  - `11.1` stationary versus moving agent state and relative position (mandatory `trafficVolumeTimePeriod` enforcement is implemented in `v2.0.0-alpha` via `TrafficVolumeTimePeriodShape`; `v1.1.0-alpha`'s `trafficVolumeValue` `exactMatch` to ASAM should be narrowed to `closeMatch` in a v1.1 follow-up).
   - `11.2` pre-defined routes and vehicle weight.
 - **ISO 34504:2024 and BSI Flex 1891 follow-ups (by clause):**
   - `4.4.4.1` granular vehicle/pedestrian/cyclist/animal sub-tags and `e)` inanimate obstacles.
