@@ -1,0 +1,54 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [W3C-SPARQL11]
+#   W3C Recommendation - SPARQL 1.1 Query Language (2013-03-21)
+#   https://www.w3.org/TR/sparql11-query/
+#   Clauses: Section 13.3 (Specifying RDF Datasets / GRAPH),
+#            Section 16.2 (CONSTRUCT), Section 17.4.1.3 (COALESCE)
+#
+# [W3C-SKOS]
+#   W3C Recommendation - SKOS Simple Knowledge Organization System Reference
+#   (2009-08-18)
+#   https://www.w3.org/TR/skos-reference/
+#   Clause: Section 10 (Mapping Properties: skos:exactMatch, skos:closeMatch,
+#           skos:broadMatch, skos:narrowMatch)
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Named graph separation (<urn:omb:data> vs <urn:omb:mappings>):
+#    Keeps TBox mapping triples completely isolated from ABox data triples so
+#    CONSTRUCT emits ONLY migrated data statements with zero TBox leakage.
+# 2. Lossless-by-default semantics:
+#    Rewrites IRIs linked by skos:exactMatch (or caller-selected SKOS mapping
+#    predicates normalized into <urn:omb:mappings> under <urn:omb:mapTo>).
+#    Unmapped IRIs remain intact so downstream SHACL validation (e.g.
+#    UndeclaredClassShape) reports every breaking term explicitly.
+# ============================================================================
+
+CONSTRUCT {
+    ?s_out ?p_out ?o_out .
+}
+WHERE {
+    GRAPH <urn:omb:data> {
+        ?s ?p ?o .
+    }
+    OPTIONAL {
+        GRAPH <urn:omb:mappings> {
+            ?s <urn:omb:mapTo> ?s_mapped .
+        }
+    }
+    OPTIONAL {
+        GRAPH <urn:omb:mappings> {
+            ?p <urn:omb:mapTo> ?p_mapped .
+        }
+    }
+    OPTIONAL {
+        GRAPH <urn:omb:mappings> {
+            ?o <urn:omb:mapTo> ?o_mapped .
+        }
+    }
+    BIND(COALESCE(?s_mapped, ?s) AS ?s_out)
+    BIND(COALESCE(?p_mapped, ?p) AS ?p_out)
+    BIND(COALESCE(?o_mapped, ?o) AS ?o_out)
+}

@@ -256,6 +256,29 @@ Resolvers, loaders, validator classes and CLI implementation modules are interna
 See the [consumer contract](consumer-contract.md) for defaults, failure modes, input
 discovery and the feature-to-test matrix.
 
+## Lifting raw ASAM OpenLABEL V1.0.0 JSON and migrating versions
+
+Raw ASAM OpenLABEL V1.0.0 JSON files (`{"openlabel": ...}`) can be lifted on the fly
+into RDF via the W3C RML-Core mapping (`mappings/openlabel/openlabel-v1-lifting.rml.ttl`),
+optionally migrated across ontology versions via W3C SPARQL 1.1 + SKOS
+(`mappings/sparql/skos-migrate.rq`), and validated in memory with `validate_graph`:
+
+```python
+from omb.api import lift_openlabel, migrate_graph, validate_graph
+
+lifted = lift_openlabel("scenario.openlabel.json", target_domain="openlabel")
+result = validate_graph(lifted.graph, label="scenario.openlabel.json")
+assert result.conforms, result.report_text
+
+# Export compact JSON-LD (no nested @type on QuantitativeValue)
+compact_doc = lifted.to_compact_jsonld()
+```
+
+Pass `migrate_to="<target-domain-or-owl-path>"` to `lift_openlabel(...)`, or call
+`migrate_graph(graph, target_owl)` directly on any RDF graph whose target ontology
+declares W3C SKOS mapping annotations (`skos:exactMatch`, plus opt-in `include_close` /
+`include_approximate`).
+
 ## Equivalent CLI
 
 Everything above is also available from the command line — see
@@ -265,6 +288,8 @@ Everything above is also available from the command line — see
 onto-validate --run check-data-conformance --data-paths tests/data/valid --artifacts artifacts --strict --offline
 onto-validate --run check-failing-tests   --data-paths tests/data/invalid --artifacts artifacts --offline
 onto-validate --run check-failing-tests   --data-paths tests/data/invalid --artifacts artifacts --offline --update-expected
+onto-validate --data-paths scenario.openlabel.json --lift --offline
+onto-lift scenario.openlabel.json -o scenario.jsonld
 ```
 
 The CLI's exit code is the return code (`0`, `210`, …), so it drops straight into CI.

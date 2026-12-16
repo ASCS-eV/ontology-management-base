@@ -161,6 +161,33 @@ node is an `rdfs:Resource` and change no SHACL verdict. Use `owlrl` (or `both`)
 when you need a complete entailment regime — inference is then handed to
 pySHACL/OWL-RL.
 
+## Lifting and Migrating on the Fly (`--lift`, `--migrate-to`)
+
+Pass `--lift` with `--data-paths` to lift raw ASAM OpenLABEL V1.0.0 JSON files
+(`{"openlabel": ...}`) into RDF using OMB's declarative W3C RML-Core mapping
+(`mappings/openlabel/openlabel-v1-lifting.rml.ttl`) and validate them directly against
+SHACL shapes without writing intermediate files:
+
+```bash
+onto-validate --data-paths scenario.openlabel.json --lift --offline
+```
+
+Add `--migrate-to <domain-or-owl-path>` to rewrite vocabulary IRIs via W3C SPARQL 1.1
++ SKOS (`mappings/sparql/skos-migrate.rq`) before SHACL validation (exact matches by
+default; pass `--include-close` or `--include-approximate` to opt in to non-exact SKOS
+matches):
+
+```bash
+onto-validate --data-paths scenario.openlabel.json --lift --migrate-to openlabel --offline
+```
+
+To export lifted compact JSON-LD or Turtle to a file or stdout, use `onto-lift`:
+
+```bash
+onto-lift scenario.openlabel.json -o scenario.jsonld
+onto-lift scenario.openlabel.json --format turtle
+```
+
 ## Check Types
 
 - `check-syntax`: JSON/Turtle well-formedness

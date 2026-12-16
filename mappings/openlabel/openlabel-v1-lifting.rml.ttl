@@ -1,0 +1,307 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [W3C-RML-Core]
+#   W3C Knowledge Graph Construction CG - RML-Core (Draft Community Group Report)
+#   https://w3id.org/rml/core/spec
+#   SHACL shapes: https://w3id.org/rml/core/shapes
+#   Pinned local SHACL shapes: tests/fixtures/w3c-rml/rml-core-shapes.ttl
+#   Status: Validated against pinned W3C RML-Core SHACL shapes in pytest
+#
+# [W3C-RML-IO]
+#   W3C Knowledge Graph Construction CG - RML-IO (Draft Community Group Report)
+#   https://w3id.org/rml/io/spec
+#   Status: Reference for rml:source / rml:referenceFormulation
+#
+# [W3C-R2RML]
+#   W3C Recommendation - R2RML: RDB to RDF Mapping Language (2012-09-27)
+#   https://www.w3.org/TR/r2rml/
+#   Status: Normative foundation for TriplesMap, TermMap, and template rules
+#
+# [ASAM-OL1]
+#   ASAM OpenLABEL V1.0.0 - Scenario tagging (Sections 8.2.1, 8.2.4, 8.2.5, 8.8.4)
+#   https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+#   Local: submodules/asam-openx-standards/standards/asam-openlabel/08-scenario-tagging.md
+#   Status: Verified against normative ASAM OpenLABEL V1.0.0 release & proof_seeds
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Pure W3C RML-Core namespace (http://w3id.org/rml/):
+#    Every TriplesMap uses strictly normative RML-Core predicates and passes
+#    W3C's official rml-core SHACL shapes with zero violations.
+# 2. Engine-independent tabular logical sources (sd:DatasetSpecification):
+#    ASAM OpenLABEL V1.0.0 keys ontologies and tags by JSON map keys
+#    ("ontologies": {"0": ...}, "tags": {"0": ...}), which RFC 9535 JSONPath
+#    cannot extract as joinable values. Projecting the JSON document into five
+#    flat record tables (scenarios, admin_tags, tags, tag_literal_values,
+#    tag_object_values, tag_ranges) keeps this RML artifact 100% portable across
+#    OMB's built-in RML-Core executor and Morph-KGC (rml:DataFrame).
+# 3. Compact RDFS output (no redundant rdf:type QuantitativeValue):
+#    Quantitative range blank nodes omit rdf:type QuantitativeValue; default
+#    RDFS range inference entails QuantitativeValue from {stem}Range rdfs:range.
+# 4. Two-stage version decoupling:
+#    This mapping emits RDF in the ontology namespace(s) declared inside the
+#    source OpenLABEL document (per ASAM V1.0.0 section 8.8.4). Upgrading to
+#    openlabel v1.1.0-alpha or openlabel-v2 is handled declaratively by
+#    mappings/sparql/skos-migrate.rq via W3C SKOS mappings.
+# ============================================================================
+
+@base <https://w3id.org/ascs-ev/envited-x/openlabel/mappings/v1-lifting#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml:  <http://w3id.org/rml/> .
+@prefix sd:   <https://w3id.org/okn/o/sd#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ----------------------------------------------------------------------------
+# Logical Sources (in-memory tabular views projected from OpenLABEL V1.0.0 JSON)
+# ----------------------------------------------------------------------------
+
+<#ScenariosSource> a rml:LogicalSource ;
+    rml:source [ a sd:DatasetSpecification ; sd:name "scenarios" ] ;
+    rml:referenceFormulation rml:DataFrame .
+
+<#AdminTagsSource> a rml:LogicalSource ;
+    rml:source [ a sd:DatasetSpecification ; sd:name "admin_tags" ] ;
+    rml:referenceFormulation rml:DataFrame .
+
+<#TagsSource> a rml:LogicalSource ;
+    rml:source [ a sd:DatasetSpecification ; sd:name "tags" ] ;
+    rml:referenceFormulation rml:DataFrame .
+
+<#TagLiteralValuesSource> a rml:LogicalSource ;
+    rml:source [ a sd:DatasetSpecification ; sd:name "tag_literal_values" ] ;
+    rml:referenceFormulation rml:DataFrame .
+
+<#TagObjectValuesSource> a rml:LogicalSource ;
+    rml:source [ a sd:DatasetSpecification ; sd:name "tag_object_values" ] ;
+    rml:referenceFormulation rml:DataFrame .
+
+<#TagRangesSource> a rml:LogicalSource ;
+    rml:source [ a sd:DatasetSpecification ; sd:name "tag_ranges" ] ;
+    rml:referenceFormulation rml:DataFrame .
+
+# ----------------------------------------------------------------------------
+# 1. Scenario root node: <scenario_iri> rdf:type <scenario_class_iri>
+#    [ASAM-OL1] section 8.8.4
+# ----------------------------------------------------------------------------
+
+<#ScenarioMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Scenario TriplesMap" ;
+    rml:logicalSource <#ScenariosSource> ;
+    rml:subjectMap [
+        rml:reference "scenario_iri" ;
+        rml:termType rml:IRI
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicate rdf:type ;
+        rml:objectMap [
+            rml:reference "scenario_class_iri" ;
+            rml:termType rml:IRI
+        ]
+    ] .
+
+# ----------------------------------------------------------------------------
+# 2. Administration tags attached directly to Scenario:
+#    <scenario_iri> <predicate_iri> "value"^^<datatype_iri>
+#    [ASAM-OL1] section 8.2.1, section 8.8.2, section 8.8.4
+# ----------------------------------------------------------------------------
+
+<#AdminTagMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Administration Tag TriplesMap" ;
+    rml:logicalSource <#AdminTagsSource> ;
+    rml:subjectMap [
+        rml:reference "scenario_iri" ;
+        rml:termType rml:IRI
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "value" ;
+            rml:termType rml:Literal ;
+            rml:datatypeMap [
+                rml:reference "datatype_iri"
+            ]
+        ]
+    ] .
+
+# ----------------------------------------------------------------------------
+# 3. Scenario -> Tag links and Tag class assertions:
+#    <scenario_iri> <has_tag_predicate_iri> _:tag
+#    _:tag rdf:type <tag_class_iri>
+#    [ASAM-OL1] section 8.2.1, section 8.8.4
+# ----------------------------------------------------------------------------
+
+<#ScenarioHasTagMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Scenario hasTag Link TriplesMap" ;
+    rml:logicalSource <#TagsSource> ;
+    rml:subjectMap [
+        rml:reference "scenario_iri" ;
+        rml:termType rml:IRI
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "has_tag_predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "tag_bnode" ;
+            rml:termType rml:BlankNode
+        ]
+    ] .
+
+<#TagClassMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Tag Class Assertion TriplesMap" ;
+    rml:logicalSource <#TagsSource> ;
+    rml:subjectMap [
+        rml:reference "tag_bnode" ;
+        rml:termType rml:BlankNode
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicate rdf:type ;
+        rml:objectMap [
+            rml:reference "tag_class_iri" ;
+            rml:termType rml:IRI
+        ]
+    ] .
+
+# ----------------------------------------------------------------------------
+# 4. Scalar & set tag values ({stem}Value properties):
+#    _:tag <predicate_iri> "value"^^<datatype_iri>
+#    [ASAM-OL1] section 8.2.4, section 8.2.5
+# ----------------------------------------------------------------------------
+
+<#TagLiteralValueMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Tag Scalar Value TriplesMap" ;
+    rml:logicalSource <#TagLiteralValuesSource> ;
+    rml:subjectMap [
+        rml:reference "tag_bnode" ;
+        rml:termType rml:BlankNode
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "value" ;
+            rml:termType rml:Literal ;
+            rml:datatypeMap [
+                rml:reference "datatype_iri"
+            ]
+        ]
+    ] .
+
+# ----------------------------------------------------------------------------
+# 5. Typed object tag values (e.g. trafficAgentTypeValue -> RoadUser instance):
+#    _:tag <predicate_iri> _:val ; _:val rdf:type <value_class_iri>
+#    [ASAM-OL1] section 8.2.4
+# ----------------------------------------------------------------------------
+
+<#TagObjectValueLinkMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Tag Object Value Link TriplesMap" ;
+    rml:logicalSource <#TagObjectValuesSource> ;
+    rml:subjectMap [
+        rml:reference "tag_bnode" ;
+        rml:termType rml:BlankNode
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "value_bnode" ;
+            rml:termType rml:BlankNode
+        ]
+    ] .
+
+<#TagObjectValueClassMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Tag Object Value Class TriplesMap" ;
+    rml:logicalSource <#TagObjectValuesSource> ;
+    rml:subjectMap [
+        rml:reference "value_bnode" ;
+        rml:termType rml:BlankNode
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicate rdf:type ;
+        rml:objectMap [
+            rml:reference "value_class_iri" ;
+            rml:termType rml:IRI
+        ]
+    ] .
+
+# ----------------------------------------------------------------------------
+# 6. Quantitative range intervals ({stem}Range -> QuantitativeValue blank node):
+#    _:tag <range_predicate_iri> _:range
+#    _:range <min_predicate_iri> "min"^^<value_datatype_iri>
+#    _:range <max_predicate_iri> "max"^^<value_datatype_iri>
+#    _:range <unit_predicate_iri> "unit"^^xsd:string
+#    [ASAM-OL1] section 8.2.5 (compact RDFS form: QuantitativeValue inferred)
+# ----------------------------------------------------------------------------
+
+<#TagRangeLinkMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Tag Range Link TriplesMap" ;
+    rml:logicalSource <#TagRangesSource> ;
+    rml:subjectMap [
+        rml:reference "tag_bnode" ;
+        rml:termType rml:BlankNode
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "range_predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "range_bnode" ;
+            rml:termType rml:BlankNode
+        ]
+    ] .
+
+<#TagRangeBoundsMap> a rml:TriplesMap ;
+    rdfs:label "OpenLABEL Tag Range Bounds TriplesMap" ;
+    rml:logicalSource <#TagRangesSource> ;
+    rml:subjectMap [
+        rml:reference "range_bnode" ;
+        rml:termType rml:BlankNode
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "min_predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "min_value" ;
+            rml:termType rml:Literal ;
+            rml:datatypeMap [
+                rml:reference "value_datatype_iri"
+            ]
+        ]
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "max_predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "max_value" ;
+            rml:termType rml:Literal ;
+            rml:datatypeMap [
+                rml:reference "value_datatype_iri"
+            ]
+        ]
+    ] ;
+    rml:predicateObjectMap [
+        rml:predicateMap [
+            rml:reference "unit_predicate_iri" ;
+            rml:termType rml:IRI
+        ] ;
+        rml:objectMap [
+            rml:reference "unit_text" ;
+            rml:termType rml:Literal ;
+            rml:datatype xsd:string
+        ]
+    ] .

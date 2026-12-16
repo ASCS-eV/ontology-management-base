@@ -7,8 +7,9 @@ Single canonical instructions file for human contributors and AI agents working 
 - `linkml/` — LinkML source models (`openlabel` and domains migrating to LinkML)
 - `artifacts/` — Domain OWL ontologies (`.owl.ttl`), SHACL shapes (`.shacl.ttl`), JSON-LD contexts (`.context.jsonld`), JSON Schemas (`.schema.json`), `PROPERTIES.md`, and `artifacts/catalog-v001.xml`
 - `imports/` — Base vocabularies (RDF, RDFS, OWL, SKOS) and verbatim ASAM standard imports (`imports/catalog-v001.xml`)
+- `mappings/` — Declarative W3C RML-Core lifting (`mappings/openlabel/openlabel-v1-lifting.rml.ttl`) and W3C SPARQL 1.1 SKOS migration (`mappings/sparql/skos-*.rq`) artifacts
 - `omb/` — Layered Python package:
-  - `api.py` — Supported public Python API (`validate_data`, `ValidationSession`, `check_negative_fixtures`, `FixtureReport`, `FixtureOutcome`)
+  - `api.py` — Supported public Python API (`validate_data`, `validate_graph`, `ValidationSession`, `check_negative_fixtures`, `lift_openlabel`, `migrate_graph`, `LiftingResult`, `MigrationResult`, `FixtureReport`, `FixtureOutcome`)
   - `core/` — Foundations (`constants`, `logging`, `result`, `iri_utils`, `paths`, `negative_fixtures`); no upward imports
   - `utils/` — Catalog I/O (`registry_updater`, `registry_resolver`, `file_collector`), graph loading, context/doc generators (`class_model`, `class_page_generator`, `properties_updater`, `doc_helpers`); depends on `core/`
   - `validators/` — Validation CLI and `shacl/` internals (`ShaclValidator`, schema discovery, inference); depends on `core/` + `utils/`
@@ -34,7 +35,7 @@ just format                     # ruff check --fix + ruff format on omb/
 DOCS_SITE_URL=http://127.0.0.1:8000/ontology-management-base just docs-serve
 ```
 
-Installed console entry points: `onto-validate`, `onto-check-conformance`, `onto-check-coherence`, `onto-generate-docs`, `onto-generate-context`.
+Installed console entry points: `onto-validate`, `onto-check-conformance`, `onto-check-coherence`, `onto-generate-docs`, `onto-generate-context`, `onto-lift`.
 
 ## Architecture & Catalog Rules
 

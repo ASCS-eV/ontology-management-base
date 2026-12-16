@@ -686,12 +686,16 @@ class RegistryResolver:
         files_by_ext: Dict[str, List[Path]] = {}
         domains_set = set(domains) if domains else None
 
+        extensions_lower = (
+            {e.lower() for e in extensions} if extensions is not None else None
+        )
+
         def add_file(file_path: Path) -> None:
             """Helper to add a file to the appropriate extension list."""
             if not file_path.exists():
                 return
-            ext = file_path.suffix
-            if extensions is None or ext in extensions:
+            ext = file_path.suffix.lower()
+            if extensions_lower is None or ext in extensions_lower:
                 if ext not in files_by_ext:
                     files_by_ext[ext] = []
                 files_by_ext[ext].append(file_path)

@@ -1,0 +1,77 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [W3C-SPARQL11]
+#   W3C Recommendation - SPARQL 1.1 Query Language (2013-03-21)
+#   https://www.w3.org/TR/sparql11-query/
+#
+# [W3C-SKOS]
+#   W3C Recommendation - SKOS Simple Knowledge Organization System Reference
+#   (2009-08-18)
+#   https://www.w3.org/TR/skos-reference/
+#   Clause: Section 10 (Mapping Properties)
+#
+# DESIGN DECISIONS
+# ============================================================================
+# Classifies every IRI in <urn:omb:data> by syntactic role ("vocab" for
+# rdf:type classes and predicates; "entity" for subject and non-rdf:type object
+# IRIs) against the target ontology's SKOS mapping relations in
+# <urn:omb:target_owl>, including symmetric skos:exactMatch / skos:closeMatch
+# per W3C SKOS Reference Section 10.6.1.
+# ============================================================================
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?source_term ?role ?relation ?target_term ?direction
+WHERE {
+    GRAPH <urn:omb:data> {
+        {
+            ?s rdf:type ?source_term .
+            BIND("vocab" AS ?role)
+        }
+        UNION
+        {
+            ?s ?source_term ?o .
+            FILTER(?source_term != rdf:type)
+            BIND("vocab" AS ?role)
+        }
+        UNION
+        {
+            ?source_term ?p ?o .
+            BIND("entity" AS ?role)
+        }
+        UNION
+        {
+            ?s ?p ?source_term .
+            FILTER(?p != rdf:type)
+            BIND("entity" AS ?role)
+        }
+        FILTER(isIRI(?source_term))
+    }
+    OPTIONAL {
+        GRAPH <urn:omb:target_owl> {
+            {
+                ?target_term ?relation ?source_term .
+                VALUES ?relation {
+                    skos:exactMatch
+                    skos:closeMatch
+                    skos:broadMatch
+                    skos:narrowMatch
+                }
+                BIND("forward" AS ?direction)
+            }
+            UNION
+            {
+                ?source_term ?relation ?target_term .
+                VALUES ?relation {
+                    skos:exactMatch
+                    skos:closeMatch
+                }
+                BIND("reverse" AS ?direction)
+            }
+            FILTER(isIRI(?target_term) && ?target_term != ?source_term)
+        }
+    }
+}
+ORDER BY ?source_term ?role ?relation ?target_term ?direction

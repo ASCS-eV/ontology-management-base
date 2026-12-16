@@ -90,14 +90,15 @@ COPY --chown=omb:omb pyproject.toml uv.lock README.md ./
 # an artifact edit.
 RUN uv sync --frozen --no-install-project --group dev
 
-# The project installs itself, and its wheel force-includes artifacts/, imports/ and
-# docs/registry.json (pyproject.toml [tool.hatch.build.targets.wheel.force-include]), so
-# hatchling needs all of them present or the build fails on a missing forced include.
+# The project installs itself, and its wheel force-includes artifacts/, imports/, mappings/
+# and docs/registry.json (pyproject.toml [tool.hatch.build.targets.wheel.force-include]),
+# so hatchling needs all of them present or the build fails on a missing forced include.
 # They arrive after the dependency sync so that changing an artifact re-runs only the
 # project install below, not the resolution above.
 COPY --chown=omb:omb omb ./omb
 COPY --chown=omb:omb artifacts ./artifacts
 COPY --chown=omb:omb imports ./imports
+COPY --chown=omb:omb mappings ./mappings
 COPY --chown=omb:omb docs/registry.json ./docs/registry.json
 
 # Installs the project alone; the dependencies are already present. Doing it at build time

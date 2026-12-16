@@ -53,6 +53,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
+from rdflib import Graph
+
 from omb.core.negative_fixtures import (
     collect_negative_fixtures,
     expected_snapshot_path,
@@ -60,15 +62,22 @@ from omb.core.negative_fixtures import (
 )
 from omb.core.result import ReturnCodes, ValidationResult
 from omb.utils.file_collector import discover_data_hierarchy
+from omb.utils.openlabel_lifter import LiftingResult, lift_openlabel
 from omb.utils.print_formatter import normalize_text
 from omb.utils.registry_resolver import RegistryResolver
+from omb.utils.skos_migrator import MigrationResult, migrate_graph
 from omb.validators.shacl.validator import SchemaCache, ShaclValidator
 from omb.validators.validation_suite import ROOT_DIR
 
 __all__ = [
     "validate_data",
+    "validate_graph",
     "ValidationSession",
     "check_negative_fixtures",
+    "lift_openlabel",
+    "migrate_graph",
+    "LiftingResult",
+    "MigrationResult",
     "FixtureOutcome",
     "FixtureReport",
     "ValidationResult",
@@ -296,6 +305,63 @@ def validate_data(
     )
 
 
+def _validate_graph_impl(
+    data_graph: Graph,
+    *,
+    artifacts: Optional[Sequence[str | Path]] = None,
+    inference_mode: str = "rdfs",
+    strict: bool = True,
+    allow_online: bool = False,
+    enable_http: bool = False,
+    root_dir: Optional[Path] = None,
+    schema_cache: Optional[dict] = None,
+    label: str = "<graph>",
+) -> ValidationResult:
+    active_root = root_dir or ROOT_DIR
+    resolver = _build_resolver(active_root, enable_http, {}, artifacts)
+    validator = ShaclValidator(
+        active_root,
+        inference_mode=inference_mode,
+        verbose=False,
+        resolver=resolver,
+        strict=strict,
+        allow_online=allow_online,
+        schema_cache=schema_cache,
+    )
+    try:
+        return validator.validate_graph(data_graph, label=label)
+    except (RuntimeError, ValueError) as error:
+        return _error_result(str(error))
+
+
+def validate_graph(
+    data_graph: Graph,
+    *,
+    artifacts: Optional[Sequence[str | Path]] = None,
+    inference_mode: str = "rdfs",
+    strict: bool = True,
+    allow_online: bool = False,
+    enable_http: bool = False,
+    root_dir: Optional[Path] = None,
+    label: str = "<graph>",
+) -> ValidationResult:
+    """Validate an in-memory ``rdflib.Graph`` and return a ValidationResult.
+
+    Pairs directly with :func:`lift_openlabel` and :func:`migrate_graph` for
+    on-the-fly RDF/SHACL validation without writing intermediate files.
+    """
+    return _validate_graph_impl(
+        data_graph,
+        artifacts=artifacts,
+        inference_mode=inference_mode,
+        strict=strict,
+        allow_online=allow_online,
+        enable_http=enable_http,
+        root_dir=root_dir,
+        label=label,
+    )
+
+
 class ValidationSession:
     """Reusable validation context that parses the shapes only once.
 
@@ -416,6 +482,25 @@ class ValidationSession:
             enable_http=self._enable_http,
             root_dir=self._root_dir,
             schema_cache=self._schema_cache,
+        )
+
+    def validate_graph(
+        self,
+        data_graph: Graph,
+        *,
+        label: str = "<graph>",
+    ) -> ValidationResult:
+        """Validate an in-memory ``rdflib.Graph`` reusing cached schemas."""
+        return _validate_graph_impl(
+            data_graph,
+            artifacts=self._artifacts,
+            inference_mode=self._inference_mode,
+            strict=self._strict,
+            allow_online=self._allow_online,
+            enable_http=self._enable_http,
+            root_dir=self._root_dir,
+            schema_cache=self._schema_cache,
+            label=label,
         )
 
     def clear_cache(self) -> None:
