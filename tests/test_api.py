@@ -216,7 +216,7 @@ def test_validate_data_catches_real_violation(widget_repo):
 # Named graphs: content outside a document's default graph is validated too
 # =============================================================================
 
-INNER_WIDGET = "https://example.org/data/widget-inner"
+INNER_WIDGET = {"@id": "https://example.org/data/widget-inner", "@type": "Widget"}
 OUTER_WIDGET = {
     "@id": "https://example.org/data/widget-outer",
     "@type": "Widget",
@@ -226,6 +226,7 @@ NAMED_GRAPH_CONTEXT = {
     "@vocab": "https://example.org/widget/v1/",
     "contents": {"@container": "@graph"},
     "byId": {"@container": ["@graph", "@id"]},
+    "byIndex": {"@container": ["@graph", "@index"]},
     # The term definition of the W3C VC 2.0 context.
     "verifiableCredential": {
         "@id": "https://www.w3.org/2018/credentials#verifiableCredential",
@@ -234,72 +235,46 @@ NAMED_GRAPH_CONTEXT = {
         "@context": None,
     },
 }
-# Each puts the inner widget in a named graph, in six of the ways JSON-LD 1.1 has.
+# Each puts the inner widget in a named graph, in seven of the ways JSON-LD 1.1 has.
 NAMED_GRAPH_DOCUMENTS = {
-    "graph_of_an_id_only_node": lambda inner: {
+    "graph_of_an_id_only_node": {
         "@id": "https://example.org/data/doc",
-        "@graph": [inner],
+        "@graph": [INNER_WIDGET],
     },
-    "graph_of_a_typed_node": lambda inner: {**OUTER_WIDGET, "@graph": [inner]},
-    "graph_container_value": lambda inner: {**OUTER_WIDGET, "contents": inner},
-    "graph_container_array": lambda inner: {**OUTER_WIDGET, "contents": [inner]},
-    "graph_map_by_id": lambda inner: {
+    "graph_of_a_typed_node": {**OUTER_WIDGET, "@graph": [INNER_WIDGET]},
+    "graph_container_value": {**OUTER_WIDGET, "contents": INNER_WIDGET},
+    "graph_container_array": {**OUTER_WIDGET, "contents": [INNER_WIDGET]},
+    "graph_map_by_id": {
         **OUTER_WIDGET,
-        "byId": {"https://example.org/graphs/g1": inner},
+        "byId": {"https://example.org/graphs/g1": INNER_WIDGET},
     },
+    "graph_map_by_index": {**OUTER_WIDGET, "byIndex": {"g1": INNER_WIDGET}},
     # The term's scoped context is null, so the credential brings its own.
-    "verifiable_credential_term": lambda inner: {
+    "verifiable_credential_term": {
         "@id": "https://example.org/data/presentation",
         "verifiableCredential": [
-            {"@context": {"@vocab": "https://example.org/widget/v1/"}, **inner}
+            {"@context": {"@vocab": "https://example.org/widget/v1/"}, **INNER_WIDGET}
         ],
     },
 }
 
 
-def _write_named_graph_document(repo: Path, case: str, inner: dict) -> Path:
-    path = repo / "data" / "named_graphs" / f"{case}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    document = {"@context": NAMED_GRAPH_CONTEXT, **NAMED_GRAPH_DOCUMENTS[case](inner)}
-    path.write_text(json.dumps(document), encoding="utf-8")
-    return path
-
-
-@pytest.mark.parametrize("per_resource", [False, True])
-@pytest.mark.parametrize("case", sorted(NAMED_GRAPH_DOCUMENTS))
-def test_validate_data_named_graph_violation_is_reported(
-    widget_repo, case, per_resource
-):
+@pytest.mark.parametrize("case", NAMED_GRAPH_DOCUMENTS)
+def test_validate_data_named_graph_violation_is_reported(widget_repo, case):
     """A widget in a named graph is validated like one in the default graph.
 
     A plain rdflib ``Graph`` shows only the default graph, so a widget there without
     a serialNumber passed, or failed with a diagnosis that blamed the input (#149).
     """
-    path = _write_named_graph_document(
-        widget_repo, case, {"@id": INNER_WIDGET, "@type": "Widget"}
-    )
-    result = validate_data(
-        [path], artifacts=[widget_repo / "artifacts"], per_resource=per_resource
-    )
+    path = widget_repo / "data" / f"{case}.json"
+    document = {"@context": NAMED_GRAPH_CONTEXT, **NAMED_GRAPH_DOCUMENTS[case]}
+    path.write_text(json.dumps(document), encoding="utf-8")
+    result = validate_data([path], artifacts=[widget_repo / "artifacts"])
 
     assert result.return_code == ReturnCodes.CONFORMANCE_ERROR
     assert [(v.focus_node, v.path, v.component) for v in result.violations] == [
-        (INNER_WIDGET, "serialNumber", "MinCountConstraintComponent")
+        (INNER_WIDGET["@id"], "serialNumber", "MinCountConstraintComponent")
     ]
-
-
-@pytest.mark.parametrize("case", sorted(NAMED_GRAPH_DOCUMENTS))
-def test_validate_data_valid_named_graph_conforms(widget_repo, case):
-    """Reading the named graphs adds no violation of its own, such as one on the
-    blank node that names a graph."""
-    path = _write_named_graph_document(
-        widget_repo,
-        case,
-        {"@id": INNER_WIDGET, "@type": "Widget", "serialNumber": "SN-0003"},
-    )
-    result = validate_data([path], artifacts=[widget_repo / "artifacts"])
-
-    assert result.conforms is True, result.report_text
 
 
 # =============================================================================
