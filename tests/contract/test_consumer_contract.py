@@ -256,6 +256,15 @@ def test_violations_name_the_file_they_were_found_in(consumer, per_resource):
     ]
 
 
+def test_blank_node_labels_stay_in_their_file(consumer):
+    """A blank node label is local to its document (#151): merged, the second
+    file's ``_:x`` gave the first file's widget its serial."""
+    first = write_data(consumer, "first", valid=False, identifier="_:x")
+    second = write_data(consumer, "second", identifier="_:x")
+    result = validate_data([first, second], artifacts=[consumer / "artifacts"])
+    assert [Path(v.file).name for v in result.violations] == ["first.json"]
+
+
 @pytest.mark.parametrize("mode", ["none", "rdfs", "owlrl", "both"])
 @pytest.mark.parametrize("per_resource", [False, True])
 def test_subclass_target_coverage(consumer, mode, per_resource):
