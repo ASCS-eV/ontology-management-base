@@ -72,14 +72,14 @@ import argparse
 import json
 import re
 import sys
-from collections import deque
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 import rdflib
-from rdflib import XSD, Dataset, Graph, Literal
+from rdflib import XSD, BNode, Dataset, Graph, Literal
 
 from omb.core.constants import FAST_STORE
 from omb.core.iri_utils import did_web_to_url, is_did_web
@@ -102,7 +102,7 @@ __all__ = [
 ]
 
 
-# shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3756, #3757): drop the literal rebuild once pyproject.toml requires rdflib>=8.0; keep the Dataset parse.
+# shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3671, #3756, #3757): drop the blank node map and the literal rebuild once pyproject.toml requires rdflib>=8.0; keep the Dataset parse.
 def _parse_jsonld_as_written(
     graph: Graph, source: Optional[str] = None, **kwargs: str
 ) -> None:
@@ -127,15 +127,26 @@ def _parse_jsonld_as_written(
     ``graph`` must not be an Oxigraph graph, which stores every type derived from
     ``xsd:integer`` as ``xsd:integer``.
 
+    rdflib also names a blank node after its label in the file, so ``_:b0`` in two
+    files became one node when both went into one graph. A blank node label is local
+    to its document (RDF 1.1 Concepts, section 3.4), so the copy gives each
+    document's blank nodes fresh names, as an RDF merge does.
+
     The rebuild can go once a released rdflib has RDFLib/rdflib#3756, which fixes the
-    numbers, and RDFLib/rdflib#3757, which fixes the strings.
+    numbers, and RDFLib/rdflib#3757, which fixes the strings; the blank node map once
+    it has RDFLib/rdflib#3671.
     """
     parsed = Dataset()
     parsed.parse(source, format="json-ld", **kwargs)
     for prefix, namespace in parsed.namespaces():
         graph.bind(prefix, namespace)
+    blank_nodes = defaultdict(BNode)
     for s, p, o, _ in parsed.quads():
-        if isinstance(o, Literal) and o.language is None and o.ill_typed is None:
+        if isinstance(s, BNode):
+            s = blank_nodes[s]
+        if isinstance(o, BNode):
+            o = blank_nodes[o]
+        elif isinstance(o, Literal) and o.language is None and o.ill_typed is None:
             o = Literal(str(o), datatype=o.datatype or XSD.string)
         graph.add((s, p, o))
 

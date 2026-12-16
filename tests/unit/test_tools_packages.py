@@ -88,8 +88,8 @@ def _check_rdflib_workarounds_retired(pyproject: dict) -> None:
     from omb.utils import graph_loader
 
     assert not hasattr(graph_loader, "_parse_jsonld_as_written"), (
-        "rdflib>=8.0 is required: once that release has RDFLib/rdflib#3756 and #3757, "
-        "drop the literal rebuild from "
+        "rdflib>=8.0 is required: once that release has RDFLib/rdflib#3671, #3756 and "
+        "#3757, drop the blank node map and the literal rebuild from "
         "omb/utils/graph_loader.py:_parse_jsonld_as_written and rename it. Keep its "
         "Dataset parse: a Graph shows only the default graph (#149)."
     )
