@@ -79,7 +79,7 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 import rdflib
-from rdflib import XSD, Graph, Literal
+from rdflib import XSD, Dataset, Graph, Literal
 
 from omb.core.constants import FAST_STORE
 from omb.core.iri_utils import did_web_to_url, is_did_web
@@ -102,17 +102,26 @@ __all__ = [
 ]
 
 
-# shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3756, #3757): delete once pyproject.toml requires rdflib>=8.0.
+# shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3756, #3757): drop the literal rebuild once pyproject.toml requires rdflib>=8.0; keep the Dataset parse.
 def _parse_jsonld_as_written(
     graph: Graph, source: Optional[str] = None, **kwargs: str
 ) -> None:
-    """rdflib builds the literal for a JSON number from the number itself, whatever
+    """Parse JSON-LD into ``graph``: every named graph of it, literals as written.
+
+    JSON-LD 1.1 puts the content of a node's ``@graph``, and each value of a
+    ``@container: @graph`` term such as ``proof`` and ``verifiableCredential`` in the
+    VC context, in a named graph. A ``Graph`` shows only the default graph, so the
+    parse goes to a ``Dataset``, and ``graph`` gets the union of all its graphs:
+    validation covers the whole file. A node described in several graphs is
+    validated as one node, as pySHACL does when it is given a ``Dataset``.
+
+    rdflib builds the literal for a JSON number from the number itself, whatever
     datatype the context gives it, and never checks it against that datatype:
     pySHACL then rejects ``12.5`` as an ``xsd:decimal`` and accepts ``2.5`` as an
     ``xsd:positiveInteger``. rdflib also leaves a string without a datatype
     untyped. RDF 1.1 makes it an ``xsd:string``, as Oxigraph does for the shapes,
     and rdflib compares the two forms unequal, so ``sh:in`` would never match it.
-    The parse goes to a scratch graph and is copied, because removing a literal
+    The parse goes to a scratch dataset and is copied, because removing a literal
     from rdflib's memory store leaves it in the predicate index.
 
     ``graph`` must not be an Oxigraph graph, which stores every type derived from
@@ -121,10 +130,11 @@ def _parse_jsonld_as_written(
     The rebuild can go once a released rdflib has RDFLib/rdflib#3756, which fixes the
     numbers, and RDFLib/rdflib#3757, which fixes the strings.
     """
-    parsed = Graph().parse(source, format="json-ld", **kwargs)
+    parsed = Dataset()
+    parsed.parse(source, format="json-ld", **kwargs)
     for prefix, namespace in parsed.namespaces():
         graph.bind(prefix, namespace)
-    for s, p, o in parsed:
+    for s, p, o, _ in parsed.quads():
         if isinstance(o, Literal) and o.language is None and o.ill_typed is None:
             o = Literal(str(o), datatype=o.datatype or XSD.string)
         graph.add((s, p, o))
