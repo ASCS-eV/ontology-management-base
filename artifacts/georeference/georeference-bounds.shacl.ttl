@@ -1,0 +1,22 @@
+@prefix georeference: <https://w3id.org/ascs-ev/envited-x/georeference/v6/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<https://w3id.org/ascs-ev/envited-x/georeference/v6/shapes/bounds>
+    a owl:Ontology ;
+    owl:imports <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+
+# Pure W3C SHACL Core cross-slot ordering constraints that LinkML's metamodel
+# cannot express natively (linkml/GAPS.md G20): xMin <= xMax and yMin <= yMax.
+georeference:BoundingBoxOrderingShape a sh:NodeShape ;
+    sh:targetClass georeference:BoundingBox ;
+    sh:property [
+        sh:path georeference:xMin ;
+        sh:lessThanOrEquals georeference:xMax ;
+        sh:message "xMin (BoundingBox): minimum x-coordinate must be less than or equal to xMax."@en ;
+    ] ;
+    sh:property [
+        sh:path georeference:yMin ;
+        sh:lessThanOrEquals georeference:yMax ;
+        sh:message "yMin (BoundingBox): minimum y-coordinate must be less than or equal to yMax."@en ;
+    ] .

@@ -8,11 +8,12 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set
 
 import rdflib
-from rdflib import OWL, RDF, RDFS, URIRef
+from rdflib import RDFS, URIRef
 
 from omb.core.iri_utils import VERSION_SEGMENT, get_local_name, get_namespace
 from omb.core.logging import get_logger
 from omb.utils.doc_helpers import best_literal, extract_description
+from omb.utils.properties_updater import described_classes
 from omb.utils.registry_resolver import RegistryResolver
 
 logger = get_logger(__name__)
@@ -164,13 +165,9 @@ def parse_turtle_file(turtle_file: Path) -> rdflib.Graph:
 
 def extract_classes(owl_graph: rdflib.Graph, domain: str) -> Dict[str, ClassInfo]:
     classes: Dict[str, ClassInfo] = {}
-    class_iris: Set[URIRef] = set()
-    for class_type in (OWL.Class, RDFS.Class):
-        for subject in owl_graph.subjects(RDF.type, class_type):
-            if isinstance(subject, URIRef):
-                class_iris.add(subject)
 
-    for class_iri in class_iris:
+    # A class the ontology only declares belongs to the ontology that defines it.
+    for class_iri in described_classes(owl_graph):
         iri_str = str(class_iri)
         label = best_literal(
             owl_graph.objects(class_iri, RDFS.label)

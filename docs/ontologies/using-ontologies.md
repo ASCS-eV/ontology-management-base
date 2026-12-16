@@ -32,13 +32,13 @@ W3ID IRIs use [HTTP content negotiation](https://www.w3.org/TR/cooluris/) to ser
 
 ```bash
 # OWL ontology as Turtle
-curl -L -H "Accept: text/turtle" https://w3id.org/ascs-ev/envited-x/manifest/v5/
+curl -L -H "Accept: text/turtle" https://w3id.org/ascs-ev/envited-x/manifest/v6/
 
 # JSON-LD context via Accept header or /context sub-path
-curl -L https://w3id.org/ascs-ev/envited-x/manifest/v5/context
+curl -L https://w3id.org/ascs-ev/envited-x/manifest/v6/context
 
 # SHACL shapes
-curl -L -H "Accept: text/turtle" https://w3id.org/ascs-ev/envited-x/manifest/v5/shapes
+curl -L -H "Accept: text/turtle" https://w3id.org/ascs-ev/envited-x/manifest/v6/shapes
 
 # JSON Schema (OpenLABEL v1.1.0-alpha)
 curl -L https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/schema
@@ -50,7 +50,7 @@ curl -L https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/schema
 import requests
 
 response = requests.get(
-    "https://w3id.org/ascs-ev/envited-x/manifest/v5/",
+    "https://w3id.org/ascs-ev/envited-x/manifest/v6/",
     headers={"Accept": "text/turtle"},
     allow_redirects=True,
 )

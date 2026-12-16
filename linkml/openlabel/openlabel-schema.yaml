@@ -237,6 +237,9 @@ classes:
       boundary_list:
         range: string
         multivalued: true
+        # A tagging boundary lists at least one tag name (spec 8.2.2); omit the
+        # key for no boundary. Keeps empty [] from bypassing the boundary_mode rule.
+        minimum_cardinality: 1
         description: >-
           List of tag names that define the tagging boundary. Used with
           boundary_mode to specify which subset of ontology tags is relevant.

@@ -1,0 +1,569 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [EVES-003]
+#   ENVITED Ecosystem Specification (EVES-003) - Asset & Manifest Metadata
+#   https://ascs-ev.github.io/EVES/
+#   Status: Verified against ENVITED-X ecosystem specifications
+#
+# [RFC 3986]
+#   Uniform Resource Identifier (URI): Generic Syntax (2005-01)
+#   https://www.rfc-editor.org/rfc/rfc3986
+#   Status: Verified normative IETF standard
+#
+# [RFC 2046]
+#   Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types
+#   https://www.rfc-editor.org/rfc/rfc2046
+#   Status: Verified normative IETF standard
+#
+# [IPFS CIDv1]
+#   Content Identifiers (CIDs) Specification - Multiformats
+#   https://github.com/multiformats/cid
+#   Status: Verified against CIDv1 multibase encodings (b/B/z/F)
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Standalone root schema (zero runtime metadata imports):
+#    manifest sits at the bottom of the ENVITED-X stack and imports only
+#    linkml:types, so standard LinkML tooling (SchemaView, linkml-lint) loads
+#    it directly offline without an import map.
+# 2. Native LinkML ontology header (zero custom generator hacks):
+#    Uses LinkML's standard metamodel header slots: version (pav:version
+#    untagged), license (dcterms:license untagged literal per linkml#3546),
+#    source (repo IRI), created_by (ASCS e.V. IRI via pav:createdBy),
+#    contributors (dcterms:contributor IRIs), and see_also (SHACL shapes +
+#    EVES IRIs), plus owl:priorVersion (W3C OWL 2 ontology IRI) and historical
+#    dcterms:creator. Release tags live in docs/registry.json.
+# 3. Flat closed string choices via equals_string_in (0 #-fragment enums):
+#    unit uses range: string + equals_string_in so OWL emits a valid
+#    owl:DatatypeProperty with an owl:oneOf data range matching SHACL sh:in.
+# 4. Canonical open named-individual vocabularies (R5 resolved):
+#    AccessRole and Category stay open OWL classes; ManifestAccessRoleEnum and
+#    ManifestCategoryEnum (implements: [owl:NamedIndividual]) mint the four
+#    canonical base individuals (manifest:isPublic, manifest:isLicense,
+#    manifest:isManifest, manifest:isMiscellaneous) reused by envited-x v4.
+# 5. URI references vs resource IRIs (D5):
+#    filePath holds relative or remote archive paths ('./manifest.json',
+#    'ipfs://...') as xsd:anyURI literals (UriReference) so JSON-LD never
+#    resolves relative paths against a local document base; iri and
+#    sh:conformsTo are RDF IRI nodes (range: uri).
+# 6. Strictly positive dimensions (G8):
+#    Dimensions combines minimum_value: 0 on width/height/depth with class
+#    none_of exclusions for maximum_value: 0, enforcing > 0 in SHACL while
+#    leaving optional depth exempt when omitted.
+# 7. Structural exemption for JSON-LD artifact metadata:
+#    The JSON-LD metadata rule (iri, skos:note, sh:conformsTo required when
+#    mimeType == application/ld+json) applies on ArtifactLink and the three
+#    artifact link properties (hasLicense, hasArtifacts, hasReferencedArtifacts),
+#    leaving hasManifestReference exempt by structure.
+# ============================================================================
+
+id: https://w3id.org/ascs-ev/envited-x/manifest/v6
+name: manifest
+title: Ontology definition for manifest
+description: >-
+  An ontology with common classes to describe the structure as list of
+  contents of a domain specific asset using a manifest.json e.g. in an
+  archive.
+version: v6
+license: https://www.eclipse.org/legal/epl-2.0/
+source: https://github.com/ASCS-eV/ontology-management-base
+created_by: https://www.asc-s.de/
+contributors:
+  - https://github.com/jtdemer
+  - https://github.com/jdsika
+  - https://github.com/MircoNierenz
+  - https://github.com/konierik
+see_also:
+  - https://w3id.org/ascs-ev/envited-x/manifest/v6/shapes
+  - https://ascs-ev.github.io/EVES/
+
+annotations:
+  owl:priorVersion: https://w3id.org/ascs-ev/envited-x/manifest/v5
+  dcterms:creator: The GAIA-X 4 PLC AAD Project Team
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  manifest: https://w3id.org/ascs-ev/envited-x/manifest/v6/
+  skos: http://www.w3.org/2004/02/skos/core#
+  sh: http://www.w3.org/ns/shacl#
+  owl: http://www.w3.org/2002/07/owl#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  dcterms: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+default_prefix: manifest
+default_range: string
+
+imports:
+  - linkml:types
+
+# ============================================================================
+# CUSTOM SCALAR TYPES
+# ============================================================================
+types:
+
+  UriReference:
+    typeof: string
+    uri: xsd:anyURI
+    description: >-
+      An absolute or relative URI reference kept as an xsd:anyURI literal so
+      JSON-LD processors do not resolve relative archive paths against a
+      machine-specific document base.
+    comments:
+      - "[RFC 3986] 4.1 (URI Reference)"
+    see_also:
+      - https://www.rfc-editor.org/rfc/rfc3986
+
+# ============================================================================
+# CLASSES
+# ============================================================================
+classes:
+
+  Manifest:
+    description: >-
+      Defines the structure of an asset (e.g. simulation asset) as list of
+      contents using a manifest.json, listing explicitly included artifacts,
+      referenced artifacts and license information as linked properties.
+      Typically used for archives.
+    comments:
+      - "[EVES-003] Asset Manifest Structure"
+    see_also:
+      - https://ascs-ev.github.io/EVES/
+    slots:
+      - hasManifestReference
+      - hasLicense
+      - hasArtifacts
+      - hasReferencedArtifacts
+    slot_usage:
+      hasManifestReference:
+        required: true
+        multivalued: false
+      hasLicense:
+        required: true
+        multivalued: false
+      hasArtifacts:
+        required: true
+        multivalued: true
+      hasReferencedArtifacts:
+        required: false
+        multivalued: true
+
+  Link:
+    description: >-
+      Defines a Link instance that connects to data and mandatory metadata
+      within an asset or related published simulation assets; can include web
+      references.
+    slots:
+      - iri
+      - note
+      - shapesConformsTo
+      - hasAccessRole
+      - hasCategory
+      - hasFileMetadata
+    slot_usage:
+      hasAccessRole:
+        required: true
+        multivalued: false
+      hasCategory:
+        required: true
+        multivalued: false
+      hasFileMetadata:
+        required: true
+        multivalued: false
+
+  ArtifactLink:
+    is_a: Link
+    description: >-
+      A Link to an artifact of a manifest: its content, license or a
+      referenced artifact. JSON-LD artifacts must state an IRI, a note and
+      ontology conformance.
+    any_of:
+      - none_of:
+          - slot_conditions:
+              hasFileMetadata:
+                required: true
+                range_expression:
+                  slot_conditions:
+                    mimeType:
+                      required: true
+                      equals_string: application/ld+json
+      - slot_conditions:
+          iri:
+            required: true
+          note:
+            required: true
+          shapesConformsTo:
+            required: true
+
+  LicenseLink:
+    is_a: ArtifactLink
+    description: A Link used for the license of a manifest.
+    slot_usage:
+      hasCategory:
+        range: LicenseCategory
+        required: true
+
+  ManifestLink:
+    is_a: Link
+    description: A Link used for the self-reference of a manifest.
+    slot_usage:
+      hasCategory:
+        range: ManifestCategory
+        required: true
+
+  FileMetadata:
+    description: Represents the properties of a data file referenced within a Link instance.
+    slots:
+      - filePath
+      - mimeType
+      - cid
+      - manifestFileSize
+      - filename
+      - timestamp
+      - hasDimensions
+    slot_usage:
+      filePath:
+        required: true
+        multivalued: false
+      mimeType:
+        required: true
+        multivalued: false
+      hasDimensions:
+        required: false
+        multivalued: false
+
+  Dimensions:
+    description: >-
+      General class for defining the dimensions of a data file, e.g., of type
+      image or video, referenced inside a manifest:FileMetadata.
+    slots:
+      - unit
+      - width
+      - height
+      - depth
+    slot_usage:
+      unit:
+        required: true
+        multivalued: false
+      width:
+        required: true
+        multivalued: false
+      height:
+        required: true
+        multivalued: false
+      depth:
+        required: false
+        multivalued: false
+    # Enforce strictly positive (> 0) dimensions alongside minimum_value: 0 (G8).
+    none_of:
+      - slot_conditions:
+          width:
+            maximum_value: 0
+      - slot_conditions:
+          height:
+            maximum_value: 0
+      - slot_conditions:
+          depth:
+            maximum_value: 0
+
+  # Open vocabulary classes for named individuals contributed by manifest and
+  # importing domains (e.g. envited-x).
+  AccessRole:
+    description: A class representing different access roles of artifacts in a manifest.
+
+  Category:
+    description: A class representing different categories of artifacts in a manifest.
+
+  LicenseCategory:
+    is_a: Category
+    description: Category for license artifacts.
+
+  ManifestCategory:
+    is_a: Category
+    description: Category for manifest self-reference and external manifest links.
+
+  MiscellaneousCategory:
+    is_a: Category
+    description: Category for miscellaneous artifacts.
+
+# ============================================================================
+# SLOTS
+# ============================================================================
+slots:
+
+  hasLink:
+    slot_uri: manifest:hasLink
+    description: States that a subject has a Link instance.
+    range: Link
+
+  hasManifestReference:
+    slot_uri: manifest:hasManifestReference
+    is_a: hasLink
+    description: >-
+      Links a Manifest to its corresponding manifest reference file, defining
+      the structure and contents of a digital asset; only applicable within
+      Manifest instances.
+    range: Link
+    range_expression:
+      slot_conditions:
+        hasCategory:
+          required: true
+          range: ManifestCategory
+
+  hasLicense:
+    slot_uri: manifest:hasLicense
+    description: >-
+      Associates a Manifest instance with its corresponding license; only
+      applicable within Manifest instances.
+    range: Link
+    range_expression:
+      any_of:
+        - none_of:
+            - slot_conditions:
+                hasFileMetadata:
+                  required: true
+                  range_expression:
+                    slot_conditions:
+                      mimeType:
+                        required: true
+                        equals_string: application/ld+json
+        - slot_conditions:
+            iri:
+              required: true
+            note:
+              required: true
+            shapesConformsTo:
+              required: true
+      slot_conditions:
+        hasCategory:
+          required: true
+          range: LicenseCategory
+
+  hasArtifacts:
+    slot_uri: manifest:hasArtifacts
+    is_a: hasLink
+    description: >-
+      Associates a Manifest instance with its artifacts, represented as Link
+      instances; only applicable within Manifest instances.
+    range: Link
+    range_expression:
+      any_of:
+        - none_of:
+            - slot_conditions:
+                hasFileMetadata:
+                  required: true
+                  range_expression:
+                    slot_conditions:
+                      mimeType:
+                        required: true
+                        equals_string: application/ld+json
+        - slot_conditions:
+            iri:
+              required: true
+            note:
+              required: true
+            shapesConformsTo:
+              required: true
+
+  hasReferencedArtifacts:
+    slot_uri: manifest:hasReferencedArtifacts
+    is_a: hasLink
+    description: >-
+      Associates a Manifest instance with its referenced artifacts,
+      represented as Link instances; only applicable within Manifest instances.
+    range: Link
+    range_expression:
+      any_of:
+        - none_of:
+            - slot_conditions:
+                hasFileMetadata:
+                  required: true
+                  range_expression:
+                    slot_conditions:
+                      mimeType:
+                        required: true
+                        equals_string: application/ld+json
+        - slot_conditions:
+            iri:
+              required: true
+            note:
+              required: true
+            shapesConformsTo:
+              required: true
+
+  hasFileMetadata:
+    slot_uri: manifest:hasFileMetadata
+    description: >-
+      Associates a FileMetadata instance with its corresponding Link; only
+      applicable within Link instances.
+    range: FileMetadata
+
+  hasDimensions:
+    slot_uri: manifest:hasDimensions
+    description: >-
+      Links a Dimensions instance to its associated FileMetadata, defining
+      the size and scale of the data file; applicable only within
+      FileMetadata instances.
+    range: Dimensions
+
+  hasAccessRole:
+    slot_uri: manifest:hasAccessRole
+    description: General property to indicate the access role of an artifact.
+    range: AccessRole
+
+  hasCategory:
+    slot_uri: manifest:hasCategory
+    description: General property to indicate the category of an artifact.
+    range: Category
+
+  iri:
+    slot_uri: manifest:iri
+    description: IRI required if the file is RDF/JSON-LD.
+    range: uri
+
+  note:
+    slot_uri: skos:note
+    description: Additional information about the linked artifact.
+    range: string
+
+  # Unique LinkML names to avoid colliding with Gaia-X `conformsTo` and
+  # `fileSize` in importing closures; alias preserves the JSON-LD term.
+  shapesConformsTo:
+    alias: conformsTo
+    slot_uri: sh:conformsTo
+    description: Specifies ontology conformance.
+    range: uri
+    multivalued: true
+
+  filePath:
+    slot_uri: manifest:filePath
+    description: >-
+      A local or remote path/URL from which the file can be retrieved (e.g.
+      './manifest_reference.json', 'ipfs://...', 's3://...', 'https://...').
+    range: UriReference
+    comments:
+      - "[RFC 3986] 4.1 (URI Reference)"
+    see_also:
+      - https://www.rfc-editor.org/rfc/rfc3986
+    examples:
+      - value: ./metadata/gxMetadata.json
+
+  mimeType:
+    slot_uri: manifest:mimeType
+    description: Defines the MIME type of the file.
+    range: string
+    pattern: "^(application|audio|font|example|image|message|model|multipart|text|video)/[a-zA-Z0-9!#$&^_.+-]+$|^x-[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+$"
+    comments:
+      - "[RFC 2046] Media Type syntax"
+    see_also:
+      - https://www.rfc-editor.org/rfc/rfc2046
+    examples:
+      - value: application/pdf
+
+  cid:
+    slot_uri: manifest:cid
+    description: Defines the IPFS CIDv1 identifier of the file.
+    range: string
+    pattern: "^(b[A-Za-z2-7]{58,}|B[A-Z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|F[0-9A-F]{50,})$"
+    comments:
+      - "[IPFS CIDv1] Multibase base32 (b/B), base58btc (z), or base16 (F); CIDv0 ('Qm...') excluded"
+    see_also:
+      - https://github.com/multiformats/cid
+    examples:
+      - value: bafkreic6xmosvgr4a5735itquknu2ljf4fon7wohrzlmabepwkkxtih6um
+
+  manifestFileSize:
+    alias: fileSize
+    slot_uri: manifest:fileSize
+    description: Specifies the file size in bytes.
+    range: integer
+    minimum_value: 0
+    examples:
+      - value: "1048576"
+
+  filename:
+    slot_uri: manifest:filename
+    description: Specifies the file name (excluding the path) along with its extension.
+    range: string
+    pattern: "^([\\w,\\s-]+(?:\\.[\\w,\\s-]+)*)\\.([A-Za-z0-9]+)$"
+    examples:
+      - value: example.txt
+
+  timestamp:
+    slot_uri: manifest:timestamp
+    description: >-
+      Represents a date or time associated with the file, such as recording
+      time or creation time.
+    range: datetime
+    examples:
+      - value: "2022-04-01T00:00:00"
+
+  unit:
+    slot_uri: manifest:unit
+    description: Specifies the unit of measurement (e.g., metres, inches, pixels).
+    range: string
+    equals_string_in:
+      - metres
+      - inches
+      - pixels
+    examples:
+      - value: metres
+
+  width:
+    slot_uri: manifest:width
+    description: Specifies the width (x-axis) of the item in appropriate units (strictly positive).
+    range: float
+    minimum_value: 0
+    examples:
+      - value: "1920.0"
+
+  height:
+    slot_uri: manifest:height
+    description: Specifies the height (y-axis) of the item in appropriate units (strictly positive).
+    range: float
+    minimum_value: 0
+    examples:
+      - value: "1080.0"
+
+  depth:
+    slot_uri: manifest:depth
+    description: Specifies the depth (z-axis) of the item in appropriate units (strictly positive).
+    range: float
+    minimum_value: 0
+    examples:
+      - value: "0.5"
+
+# ============================================================================
+# NAMED INDIVIDUAL VOCABULARIES (OWL 2 NamedIndividuals)
+# ============================================================================
+enums:
+
+  ManifestAccessRoleEnum:
+    implements: [owl:NamedIndividual]
+    description: Canonical base access roles defined by manifest.
+    permissible_values:
+      isPublic:
+        meaning: manifest:isPublic
+        instantiates: [manifest:AccessRole]
+        title: Public Access Role
+        description: Indicates that the artifact access role is public.
+
+  ManifestCategoryEnum:
+    implements: [owl:NamedIndividual]
+    description: Canonical base artifact categories defined by manifest.
+    permissible_values:
+      isLicense:
+        meaning: manifest:isLicense
+        instantiates: [manifest:LicenseCategory]
+        title: License Category
+        description: Indicates that the artifact category is a license.
+      isManifest:
+        meaning: manifest:isManifest
+        instantiates: [manifest:ManifestCategory]
+        title: Manifest Category
+        description: Indicates that the artifact category is a manifest.
+      isMiscellaneous:
+        meaning: manifest:isMiscellaneous
+        instantiates: [manifest:MiscellaneousCategory]
+        title: Miscellaneous Category
+        description: Indicates that the artifact category is miscellaneous.

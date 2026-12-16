@@ -71,7 +71,7 @@ The key insight: **the closed GX shape only fires on the Layer 1 node**, which c
 The `ascs-ev/envited-x` IRI namespace (`https://w3id.org/ascs-ev/envited-x/`) acts as the **single coupling point** between ENVITED-X domain ontologies and the Gaia-X ecosystem. Domain ontologies never directly subclass or reference GX types — they only interact with GX through the envited-x wrapper layer:
 
 ```
-Domain Ontology  ──imports──►  envited-x/v3  ──imports──►  gx:development#
+Domain Ontology  ──imports──►  envited-x/v4  ──imports──►  gx:development#
      (Layer 3)                  (Layer 2)                    (Layer 1)
 ```
 
@@ -389,4 +389,4 @@ Current domain assignments:
 | `simulated-sensor` | `v2` | `simulated-sensor:SimulatedSensor` | Direct `gx:VirtualResource` (nested component) |
 | `tzip21` | `v1` | `tzip21:Asset` | Direct `gx:VirtualResource` (NFT metadata) |
 
-Non-asset supporting vocabularies (`manifest`, `georeference`, `openlabel-v1.0.0`, `openlabel`, `description`, `example`) do not represent standalone GX assets and therefore do not use a wrapper. The legacy `general` ontology (`artifacts/general/`) is marked `owl:deprecated true` and superseded by `envited-x/v3` and `manifest/v5`.
+Non-asset supporting vocabularies (`manifest`, `georeference`, `openlabel-v1.0.0`, `openlabel`, `description`, `example`) do not represent standalone GX assets and therefore do not use a wrapper. The legacy `general` ontology (`artifacts/general/`) is marked `owl:deprecated true` and superseded by `envited-x/v4` and `manifest/v6`.
