@@ -100,16 +100,17 @@ def road(tmp_path):
     return tmp_path
 
 
-def write_road(root, lane_count):
+def write_road(root, lane_count, named_graph=False):
     path = root / "road.json"
     data = {
-        "@context": ROAD_CONTEXT,
         "@id": "https://example.org/road/1",
         "@type": "Road",
         "laneCount": lane_count,
         "width": "3.5",
     }
-    path.write_text(json.dumps(data), encoding="utf-8")
+    if named_graph:  # JSON-LD 1.1: a node's @graph is a named graph
+        data = {"@id": "https://example.org/roads", "@graph": [data]}
+    path.write_text(json.dumps({"@context": ROAD_CONTEXT, **data}), encoding="utf-8")
     return path
 
 
@@ -283,9 +284,12 @@ def test_typed_json_numbers_conform_to_sh_datatype(road, mode, per_resource):
 
 @pytest.mark.parametrize("mode", ["none", "rdfs", "owlrl"])
 @pytest.mark.parametrize("per_resource", [False, True])
-def test_fractional_positive_integer_violates_sh_datatype(road, mode, per_resource):
+@pytest.mark.parametrize("named_graph", [False, True])
+def test_fractional_positive_integer_violates_sh_datatype(
+    road, mode, per_resource, named_graph
+):
     result = validate_data(
-        [write_road(road, 2.5)],
+        [write_road(road, 2.5, named_graph)],
         artifacts=[road / "artifacts"],
         inference_mode=mode,
         per_resource=per_resource,
