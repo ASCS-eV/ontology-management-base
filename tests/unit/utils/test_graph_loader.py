@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 import pytest
+import rdflib
 from rdflib import Graph, URIRef
 
 from omb.utils import graph_loader
@@ -29,6 +30,16 @@ def test_load_graph_auto_detects_jsonld(temp_dir: Path):
     g = graph_loader.load_graph(jsonld_file)
     assert isinstance(g, Graph)
     assert len(g) >= 1
+
+
+@pytest.mark.skipif(
+    int(rdflib.__version__.split(".")[0]) < 8,
+    reason="rdflib 7 puts @container: @graph values in the default graph",
+)
+def test_rdflib_8_splits_a_document_into_its_graphs():
+    """The per-graph tests skip on an rdflib that puts @container: @graph values in
+    the default graph. rdflib 8, as the locked fork, is to carry RDFLib/rdflib#3835."""
+    assert graph_loader.jsonld_graph_containers_supported()
 
 
 def test_load_graphs_combines_files(temp_dir: Path):

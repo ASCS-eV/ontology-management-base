@@ -147,6 +147,7 @@ def _validate_data_impl(
     inference_mode: str = "rdfs",
     strict: bool = True,
     per_resource: bool = False,
+    per_graph: bool = False,
     allow_online: bool = False,
     enable_http: bool = False,
     root_dir: Optional[Path] = None,
@@ -240,12 +241,14 @@ def _validate_data_impl(
     )
 
     try:
-        if per_resource:
+        if per_resource or per_graph:
             files = [
                 Path(file_path)
                 for file_path in resolver.get_test_files(temp_domain, test_type="valid")
             ]
-            result = _aggregate_results(validator, validator.validate_each(files))
+            result = _aggregate_results(
+                validator, validator.validate_each(files, per_graph=per_graph)
+            )
         else:
             result = validator.validate_from_catalog(temp_domain, test_type="valid")
     except (RuntimeError, ValueError) as error:
@@ -262,6 +265,7 @@ def validate_data(
     inference_mode: str = "rdfs",
     strict: bool = True,
     per_resource: bool = False,
+    per_graph: bool = False,
     allow_online: bool = False,
     enable_http: bool = False,
     root_dir: Optional[Path] = None,
@@ -286,6 +290,9 @@ def validate_data(
         per_resource: Validate each file against its own shape subset rather
             than merging everything into one graph. Slower, but pinpoints which
             file a violation came from.
+        per_graph: Like ``per_resource``, and also validate the default graph
+            and each named graph of a JSON-LD document on its own, such as each
+            credential of a presentation. Needs RDFLib/rdflib#3835.
         allow_online: Permit HTTP resolution of IRIs missing from the catalogs.
         enable_http: Bootstrap the catalogs over HTTP when none are local.
         root_dir: Repository root; defaults to the installed OMB root.
@@ -299,6 +306,7 @@ def validate_data(
         inference_mode=inference_mode,
         strict=strict,
         per_resource=per_resource,
+        per_graph=per_graph,
         allow_online=allow_online,
         enable_http=enable_http,
         root_dir=root_dir,
@@ -460,6 +468,7 @@ class ValidationSession:
         data_paths: Sequence[str | Path],
         *,
         per_resource: bool = False,
+        per_graph: bool = False,
     ) -> ValidationResult:
         """Validate ``data_paths`` reusing any schemas already parsed.
 
@@ -467,6 +476,8 @@ class ValidationSession:
             data_paths: Files or directories to validate, as in
                 :func:`validate_data`.
             per_resource: Validate each file separately instead of merging.
+            per_graph: Validate each graph of a document separately, as in
+                :func:`validate_data`.
 
         Returns:
             ValidationResult: Identical to the equivalent
@@ -478,6 +489,7 @@ class ValidationSession:
             inference_mode=self._inference_mode,
             strict=self._strict,
             per_resource=per_resource,
+            per_graph=per_graph,
             allow_online=self._allow_online,
             enable_http=self._enable_http,
             root_dir=self._root_dir,

@@ -73,6 +73,7 @@ import json
 import re
 import sys
 from collections import defaultdict, deque
+from functools import cache
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.error import HTTPError
@@ -80,6 +81,7 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 
 import rdflib
 from rdflib import XSD, BNode, Dataset, Graph, Literal
+from rdflib.graph import DATASET_DEFAULT_GRAPH_ID
 
 from omb.core.constants import FAST_STORE
 from omb.core.iri_utils import did_web_to_url, is_did_web
@@ -113,7 +115,8 @@ def _parse_jsonld_as_written(
     VC context, in a named graph. A ``Graph`` shows only the default graph, so the
     parse goes to a ``Dataset``, and ``graph`` gets the union of all its graphs:
     validation covers the whole file. A node described in several graphs is
-    validated as one node, as pySHACL does when it is given a ``Dataset``.
+    validated as one node, as pySHACL does when it is given a ``Dataset``. A
+    ``Dataset`` given as ``graph`` keeps each triple in its graph instead.
 
     rdflib builds the literal for a JSON number from the number itself, whatever
     datatype the context gives it, and never checks it against that datatype:
@@ -141,14 +144,37 @@ def _parse_jsonld_as_written(
     for prefix, namespace in parsed.namespaces():
         graph.bind(prefix, namespace)
     blank_nodes = defaultdict(BNode)
-    for s, p, o, _ in parsed.quads():
-        if isinstance(s, BNode):
-            s = blank_nodes[s]
-        if isinstance(o, BNode):
-            o = blank_nodes[o]
-        elif isinstance(o, Literal) and o.language is None and o.ill_typed is None:
+
+    def local(term):
+        return blank_nodes[term] if isinstance(term, BNode) else term
+
+    keep_graphs = isinstance(graph, Dataset)
+    for s, p, o, g in parsed.quads():
+        if isinstance(o, Literal) and o.language is None and o.ill_typed is None:
             o = Literal(str(o), datatype=o.datatype or XSD.string)
-        graph.add((s, p, o))
+        triple = (local(s), p, local(o))
+        graph.add((*triple, local(g)) if keep_graphs else triple)
+
+
+# shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3835): drop once pyproject.toml requires rdflib>=8.0.
+@cache
+def jsonld_graph_containers_supported() -> bool:
+    """Whether rdflib puts a ``@container: @graph`` value in a named graph.
+
+    JSON-LD 1.1 puts each value of such a term, such as ``verifiableCredential`` in
+    the VC context, in a graph of its own. rdflib 7.6 puts it in the default graph,
+    so a document cannot be split into its graphs; RDFLib/rdflib#3835 fixes it.
+    """
+    probe = Dataset().parse(
+        data=json.dumps(
+            {
+                "@context": {"g": {"@id": "urn:x:g", "@container": "@graph"}},
+                "g": {"@id": "urn:x:s", "urn:x:p": "o"},
+            }
+        ),
+        format="json-ld",
+    )
+    return any(g != DATASET_DEFAULT_GRAPH_ID for *_, g in probe.quads())
 
 
 def load_graph(
@@ -232,6 +258,7 @@ def load_jsonld_files(
     files: List[Path],
     root_dir: Path,
     context_url_map: Optional[Dict[str, Path]] = None,
+    graph: Optional[Graph] = None,
 ) -> Tuple[Graph, Dict[str, str]]:
     """
     Load JSON-LD files into a graph with prefix extraction.
@@ -245,11 +272,13 @@ def load_jsonld_files(
         root_dir: Repository root directory for path normalization
         context_url_map: Optional mapping of context URL → local file path.
             When provided, contexts are inlined before rdflib parsing.
+        graph: Graph to load into, a new one if omitted. A ``Dataset`` keeps each
+            named graph of the files apart.
 
     Returns:
         Tuple of (graph, prefixes) where prefixes is a dict of prefix->namespace
     """
-    graph = Graph()
+    graph = Graph() if graph is None else graph
     prefixes: Dict[str, str] = {}
 
     for json_file in files:

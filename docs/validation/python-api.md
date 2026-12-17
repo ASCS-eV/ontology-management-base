@@ -130,7 +130,7 @@ for document in documents:
 
 The constructor takes everything that decides *which* schemas load (`artifacts`,
 `inference_mode`, `strict`, `allow_online`, `enable_http`, `root_dir`); only the data —
-and `per_resource` — varies per call. `session.validate(...)` returns exactly what the
+and `per_resource` and `per_graph` — vary per call. `session.validate(...)` returns exactly what the
 equivalent `validate_data(...)` returns, including the vacuity guard.
 
 `artifacts` and `root_dir` are resolved to absolute paths when the session is built, so a

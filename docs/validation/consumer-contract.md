@@ -69,6 +69,36 @@ contribute at least one RDF term targeted by an active shape. Empty documents an
 with no applicable target fail with 210. Targets and inferred classes follow pySHACL;
 property shapes and implicitly declared node shapes are supported.
 
+`per_graph=True` / `--per-graph` also splits each JSON-LD document into its graphs. The
+default graph and each named graph, such as each credential of a presentation, are
+validated as separate data graphs, and each file still gets one result and one SHACL
+validation report. Merged, a subject that two credentials describe is checked against both
+at once, so one credential can supply a required value that another lacks. VC Data Model
+2.0 keeps each credential of a presentation in its own graph (§5.12) and secures it on its
+own (§5.13). Coverage stays per document, so a presentation's default graph may hold only
+the links to its credentials.
+
+Each graph resolves its own external references, so a node that another graph describes
+still gets its fixture in a graph that only links to it. The exception is the document's
+own top-level node: a graph never resolves an IRI whose local fixture file has that node
+as its top-level node, however either file writes the `@id`. Such a file is the document,
+a copy of it, or another description of the node the document describes at its top level.
+A document without a single top-level node, such as an array or a document in flattened
+form, has none to compare. Online resolution is resolution of an external reference, so
+a graph that names a key of the document's own did:web DID, which only another graph
+describes, fetches the published DID document, as any other graph's reference would.
+Without a fixture, a node that another graph describes is a bare IRI there, as a blank
+node always is. A shape that follows the link sees none of its properties, so `sh:class`
+on a node that another graph types fails, and so does a shape that targets a class
+inferred for it, such as from the `rdfs:range` of the link. Strict mode does not count
+such a node as unresolved, because the document describes it. Use per-graph validation
+when the graphs are meant to stand alone, as credentials are.
+
+Per-graph validation needs an rdflib whose JSON-LD parser puts each `@container: @graph`
+value in a named graph (RDFLib/rdflib#3835, in the rdflib fork that OMB locks). With
+rdflib 7.6, or with `--migrate-to`, it fails each file with 99 and says why, rather than
+validating the union.
+
 This coverage check does **not** mean that every RDF triple or property is constrained.
 The supplied shapes define that policy (for example, `sh:closed` rejects extra
 properties). `shapes_loaded` counts discovered node and property shapes; it is diagnostic
