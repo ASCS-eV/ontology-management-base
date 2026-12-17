@@ -1,0 +1,2125 @@
+@prefix openlabel: <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+openlabel:MixedTypesShape a sh:NodeShape ;
+    sh:sparql openlabel:MixedTypesConstraint ;
+    sh:target openlabel:MixedTypesTarget .
+
+openlabel:TermAsInstanceShape a sh:NodeShape ;
+    sh:sparql openlabel:TermAsInstanceConstraint ;
+    sh:target openlabel:TermAsInstanceTarget .
+
+openlabel:UndeclaredClassShape a sh:NodeShape ;
+    sh:sparql openlabel:UndeclaredClassConstraint ;
+    sh:target openlabel:UndeclaredClassTarget .
+
+openlabel:UndeclaredPropertyShape a sh:NodeShape ;
+    sh:sparql openlabel:UndeclaredPropertyConstraint ;
+    sh:target openlabel:UndeclaredPropertyTarget .
+
+<https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/shapes/vocabulary> a owl:Ontology ;
+    owl:imports <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
+
+openlabel:AdminTag a sh:NodeShape ;
+    rdfs:comment "The base tag to use when extending the Administration tags with new classes."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:AdminTag .
+
+openlabel:ArtificialStreetLighting a sh:NodeShape ;
+    rdfs:comment "Streetlights."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ArtificialStreetLighting .
+
+openlabel:ArtificialVehicleLighting a sh:NodeShape ;
+    rdfs:comment "Oncoming vehicle lights."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ArtificialVehicleLighting .
+
+openlabel:Behaviour a sh:NodeShape ;
+    rdfs:comment "An activity performed by a road user."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:motionAccelerateRange openlabel:motionAccelerateValue openlabel:motionDecelerateRange openlabel:motionDecelerateValue openlabel:motionDriveRange openlabel:motionDriveValue ) ;
+    sh:targetClass openlabel:Behaviour .
+
+openlabel:BehaviourCommunication a sh:NodeShape ;
+    rdfs:comment "Communication type of road user behaviour."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:BehaviourCommunication .
+
+openlabel:BehaviourMotion a sh:NodeShape ;
+    rdfs:comment "An activity in which the road user changes position, velocity or direction."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:motionAccelerateRange openlabel:motionAccelerateValue openlabel:motionDecelerateRange openlabel:motionDecelerateValue openlabel:motionDriveRange openlabel:motionDriveValue ) ;
+    sh:targetClass openlabel:BehaviourMotion .
+
+openlabel:CommunicationHeadlightFlash a sh:NodeShape ;
+    rdfs:comment "Flash headlight."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationHeadlightFlash .
+
+openlabel:CommunicationHorn a sh:NodeShape ;
+    rdfs:comment "Sound horn."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationHorn .
+
+openlabel:CommunicationSignalEmergency a sh:NodeShape ;
+    rdfs:comment "Signal emergency."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationSignalEmergency .
+
+openlabel:CommunicationSignalHazard a sh:NodeShape ;
+    rdfs:comment "Signal hazard."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationSignalHazard .
+
+openlabel:CommunicationSignalLeft a sh:NodeShape ;
+    rdfs:comment "Signal left."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationSignalLeft .
+
+openlabel:CommunicationSignalRight a sh:NodeShape ;
+    rdfs:comment "Signal right."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationSignalRight .
+
+openlabel:CommunicationSignalSlowing a sh:NodeShape ;
+    rdfs:comment "Signal slowing."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationSignalSlowing .
+
+openlabel:CommunicationV2i a sh:NodeShape ;
+    rdfs:comment "Vehicle to infrastructure communication (V2I)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationV2i .
+
+openlabel:CommunicationV2v a sh:NodeShape ;
+    rdfs:comment "Vehicle to vehicle communication (V2V)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationV2v .
+
+openlabel:CommunicationWave a sh:NodeShape ;
+    rdfs:comment "Wave."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:CommunicationWave .
+
+openlabel:ConnectivityCommunication a sh:NodeShape ;
+    rdfs:comment "Type of communication connectivity."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ConnectivityCommunication .
+
+openlabel:ConnectivityPositioning a sh:NodeShape ;
+    rdfs:comment "Type of positioning system."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ConnectivityPositioning .
+
+openlabel:DaySunElevation a sh:NodeShape ;
+    rdfs:comment "Presence of a specified sun elevation above the horizon."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Sun elevation in degrees."@en ;
+            sh:message "daySunElevationValue (DaySunElevation): Sun elevation in degrees. ISO 34503:2023, 10.4 d)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:daySunElevationValue ],
+        [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Sun elevation in degrees, given as a range."@en ;
+            sh:message "daySunElevationRange (DaySunElevation): Sun elevation in degrees, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:daySunElevationRange ] ;
+    sh:targetClass openlabel:DaySunElevation .
+
+openlabel:DaySunPosition a sh:NodeShape ;
+    rdfs:comment "Position of the sun relative to the direction of travel."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DaySunPosition .
+
+openlabel:DrivableAreaEdge a sh:NodeShape ;
+    rdfs:comment "Type of drivable area edge."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaEdge .
+
+openlabel:DrivableAreaGeometry a sh:NodeShape ;
+    rdfs:comment "Drivable area geometry."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:horizontalCurvesRange openlabel:horizontalCurvesValue openlabel:longitudinalDownSlopeRange openlabel:longitudinalDownSlopeValue openlabel:longitudinalUpSlopeRange openlabel:longitudinalUpSlopeValue ) ;
+    sh:targetClass openlabel:DrivableAreaGeometry .
+
+openlabel:DrivableAreaLaneSpecification a sh:NodeShape ;
+    rdfs:comment "Drivable area lane specification."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:laneSpecificationDimensionsRange openlabel:laneSpecificationDimensionsValue openlabel:laneSpecificationLaneCountRange openlabel:laneSpecificationLaneCountValue ) ;
+    sh:targetClass openlabel:DrivableAreaLaneSpecification .
+
+openlabel:DrivableAreaSigns a sh:NodeShape ;
+    rdfs:comment "Drivable area signs."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaSigns .
+
+openlabel:DrivableAreaSurface a sh:NodeShape ;
+    rdfs:comment "Drivable area surface."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaSurface .
+
+openlabel:DrivableAreaSurfaceCondition a sh:NodeShape ;
+    rdfs:comment "Type of drivable area surface condition."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaSurfaceCondition .
+
+openlabel:DrivableAreaSurfaceFeature a sh:NodeShape ;
+    rdfs:comment "Type of drivable area surface feature."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaSurfaceFeature .
+
+openlabel:DrivableAreaSurfaceType a sh:NodeShape ;
+    rdfs:comment "Type of drivable area surface."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaSurfaceType .
+
+openlabel:DrivableAreaType a sh:NodeShape ;
+    rdfs:comment "Type of drivable area."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:DrivableAreaType .
+
+openlabel:DynamicElementsSubjectVehicle a sh:NodeShape ;
+    rdfs:comment "Subject vehicle dynamic element."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:subjectVehicleSpeedRange openlabel:subjectVehicleSpeedValue ) ;
+    sh:targetClass openlabel:DynamicElementsSubjectVehicle .
+
+openlabel:DynamicElementsTraffic a sh:NodeShape ;
+    rdfs:comment "Traffic dynamic elements."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:trafficAgentDensityRange openlabel:trafficAgentDensityValue openlabel:trafficAgentTypeValue openlabel:trafficFlowRateRange openlabel:trafficFlowRateValue openlabel:trafficVolumeRange openlabel:trafficVolumeValue ) ;
+    sh:targetClass openlabel:DynamicElementsTraffic .
+
+openlabel:EdgeLineMarkers a sh:NodeShape ;
+    rdfs:comment "Line markers."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EdgeLineMarkers .
+
+openlabel:EdgeNone a sh:NodeShape ;
+    rdfs:comment "None."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EdgeNone .
+
+openlabel:EdgeShoulderGrass a sh:NodeShape ;
+    rdfs:comment "Shoulder (grass)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EdgeShoulderGrass .
+
+openlabel:EdgeShoulderPavedOrGravel a sh:NodeShape ;
+    rdfs:comment "Shoulder (paved or gravel)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EdgeShoulderPavedOrGravel .
+
+openlabel:EdgeSolidBarriers a sh:NodeShape ;
+    rdfs:comment "Solid barriers (e.g. grating, rails, curb, cones)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EdgeSolidBarriers .
+
+openlabel:EdgeTemporaryLineMarkers a sh:NodeShape ;
+    rdfs:comment "Temporary line markers."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EdgeTemporaryLineMarkers .
+
+openlabel:EnvironmentConnectivity a sh:NodeShape ;
+    rdfs:comment "Connectivity conditions."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:EnvironmentConnectivity .
+
+openlabel:EnvironmentIllumination a sh:NodeShape ;
+    rdfs:comment "Illumination conditions."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:daySunElevationRange openlabel:daySunElevationValue openlabel:illuminationCloudinessRange openlabel:illuminationCloudinessValue ) ;
+    sh:targetClass openlabel:EnvironmentIllumination .
+
+openlabel:EnvironmentParticulates a sh:NodeShape ;
+    rdfs:comment "Type of particulates present in the environment."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:particulatesWaterRange openlabel:particulatesWaterValue ) ;
+    sh:targetClass openlabel:EnvironmentParticulates .
+
+openlabel:EnvironmentWeather a sh:NodeShape ;
+    rdfs:comment "Weather conditions."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:weatherRainRange openlabel:weatherRainValue openlabel:weatherSnowRange openlabel:weatherSnowValue openlabel:weatherWindRange openlabel:weatherWindValue ) ;
+    sh:targetClass openlabel:EnvironmentWeather .
+
+openlabel:FixedStructureBuilding a sh:NodeShape ;
+    rdfs:comment "Buildings."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:FixedStructureBuilding .
+
+openlabel:FixedStructureStreetFurniture a sh:NodeShape ;
+    rdfs:comment "Street furniture (e.g. bollards)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:FixedStructureStreetFurniture .
+
+openlabel:FixedStructureStreetlight a sh:NodeShape ;
+    rdfs:comment "Street lights."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:FixedStructureStreetlight .
+
+openlabel:FixedStructureVegetation a sh:NodeShape ;
+    rdfs:comment "Vegetation."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:FixedStructureVegetation .
+
+openlabel:GeometryHorizontal a sh:NodeShape ;
+    rdfs:comment "Horizontal plane geometry of the drivable area."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:horizontalCurvesRange openlabel:horizontalCurvesValue ) ;
+    sh:targetClass openlabel:GeometryHorizontal .
+
+openlabel:GeometryLongitudinal a sh:NodeShape ;
+    rdfs:comment "Longitudinal plane geometry of the drivable area."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:longitudinalDownSlopeRange openlabel:longitudinalDownSlopeValue openlabel:longitudinalUpSlopeRange openlabel:longitudinalUpSlopeValue ) ;
+    sh:targetClass openlabel:GeometryLongitudinal .
+
+openlabel:GeometryTransverse a sh:NodeShape ;
+    rdfs:comment "Type of transverse geometry."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:GeometryTransverse .
+
+openlabel:HorizontalCurves a sh:NodeShape ;
+    rdfs:comment "Presence of curved roadway geometry."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Curve radius in metres, given as a range."@en ;
+            sh:message "horizontalCurvesRange (HorizontalCurves): Curve radius in metres, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:horizontalCurvesRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Curve radius in metres."@en ;
+            sh:message "horizontalCurvesValue (HorizontalCurves): Curve radius in metres. ISO 34503:2023, 9.3.3 a) 2)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:horizontalCurvesValue ] ;
+    sh:targetClass openlabel:HorizontalCurves .
+
+openlabel:HorizontalStraights a sh:NodeShape ;
+    rdfs:comment "Presence of straight roadway geometry."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HorizontalStraights .
+
+openlabel:HumanAnimalRider a sh:NodeShape ;
+    rdfs:comment "Animal rider (e.g. horse rider)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanAnimalRider .
+
+openlabel:HumanCyclist a sh:NodeShape ;
+    rdfs:comment "Cyclist."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanCyclist .
+
+openlabel:HumanDriver a sh:NodeShape ;
+    rdfs:comment "Driver."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanDriver .
+
+openlabel:HumanMotorcyclist a sh:NodeShape ;
+    rdfs:comment "Motorcyclist."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanMotorcyclist .
+
+openlabel:HumanPassenger a sh:NodeShape ;
+    rdfs:comment "Passenger."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanPassenger .
+
+openlabel:HumanPedestrian a sh:NodeShape ;
+    rdfs:comment "Pedestrian."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanPedestrian .
+
+openlabel:HumanWheelchairUser a sh:NodeShape ;
+    rdfs:comment "Wheelchair user."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:HumanWheelchairUser .
+
+openlabel:IlluminationArtificial a sh:NodeShape ;
+    rdfs:comment "Type of artificial illumination."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IlluminationArtificial .
+
+openlabel:IlluminationCloudiness a sh:NodeShape ;
+    rdfs:comment "Presence of cloudiness."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Cloud cover in okta, given as a range."@en ;
+            sh:message "illuminationCloudinessRange (IlluminationCloudiness): Cloud cover in okta, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:illuminationCloudinessRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Cloud cover in okta."@en ;
+            sh:message "illuminationCloudinessValue (IlluminationCloudiness): Cloud cover in okta. ISO 34503:2023, 10.4 c)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:illuminationCloudinessValue ] ;
+    sh:targetClass openlabel:IlluminationCloudiness .
+
+openlabel:IlluminationDay a sh:NodeShape ;
+    rdfs:comment "Daytime illumination."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:daySunElevationRange openlabel:daySunElevationValue ) ;
+    sh:targetClass openlabel:IlluminationDay .
+
+openlabel:IlluminationLowLight a sh:NodeShape ;
+    rdfs:comment "Type of low-light condition."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IlluminationLowLight .
+
+openlabel:InformationSignsUniform a sh:NodeShape ;
+    rdfs:comment "Uniform (full-time/temporary unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:InformationSignsUniform .
+
+openlabel:InformationSignsUniformFullTime a sh:NodeShape ;
+    rdfs:comment "Uniform full-time."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:InformationSignsUniformFullTime .
+
+openlabel:InformationSignsUniformTemporary a sh:NodeShape ;
+    rdfs:comment "Uniform temporary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:InformationSignsUniformTemporary .
+
+openlabel:InformationSignsVariable a sh:NodeShape ;
+    rdfs:comment "Variable (full-time/temporary unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:InformationSignsVariable .
+
+openlabel:InformationSignsVariableFullTime a sh:NodeShape ;
+    rdfs:comment "Variable full-time."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:InformationSignsVariableFullTime .
+
+openlabel:InformationSignsVariableTemporary a sh:NodeShape ;
+    rdfs:comment "Variable temporary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:InformationSignsVariableTemporary .
+
+openlabel:IntersectionCrossroad a sh:NodeShape ;
+    rdfs:comment "Crossroads."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IntersectionCrossroad .
+
+openlabel:IntersectionGradeSeperated a sh:NodeShape ;
+    rdfs:comment "Grade separated."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IntersectionGradeSeperated .
+
+openlabel:IntersectionStaggered a sh:NodeShape ;
+    rdfs:comment "Staggered."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IntersectionStaggered .
+
+openlabel:IntersectionTJunction a sh:NodeShape ;
+    rdfs:comment "T-Junctions."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IntersectionTJunction .
+
+openlabel:IntersectionYJunction a sh:NodeShape ;
+    rdfs:comment "Y-Junction."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:IntersectionYJunction .
+
+openlabel:JunctionIntersection a sh:NodeShape ;
+    rdfs:comment "Type of intersection."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:JunctionIntersection .
+
+openlabel:JunctionRoundabout a sh:NodeShape ;
+    rdfs:comment "Type of roundabout."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:JunctionRoundabout .
+
+openlabel:LaneSpecificationDimensions a sh:NodeShape ;
+    rdfs:comment "Presence of specified lane dimensions."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Lane width in metres."@en ;
+            sh:message "laneSpecificationDimensionsValue (LaneSpecificationDimensions): Lane width in metres. ISO 34503:2023, 9.3.4 a)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:laneSpecificationDimensionsValue ],
+        [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Lane width in metres, given as a range."@en ;
+            sh:message "laneSpecificationDimensionsRange (LaneSpecificationDimensions): Lane width in metres, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:laneSpecificationDimensionsRange ] ;
+    sh:targetClass openlabel:LaneSpecificationDimensions .
+
+openlabel:LaneSpecificationLaneCount a sh:NodeShape ;
+    rdfs:comment "Presence of a specified lane count."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Number of lanes, given as a range."@en ;
+            sh:message "laneSpecificationLaneCountRange (LaneSpecificationLaneCount): Number of lanes, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:laneSpecificationLaneCountRange ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:description "Number of lanes."@en ;
+            sh:message "laneSpecificationLaneCountValue (LaneSpecificationLaneCount): Number of lanes. ISO 34503:2023, 9.3.4"@en ;
+            sh:minInclusive "1"^^xsd:positiveInteger ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:laneSpecificationLaneCountValue ] ;
+    sh:targetClass openlabel:LaneSpecificationLaneCount .
+
+openlabel:LaneSpecificationMarking a sh:NodeShape ;
+    rdfs:comment "Presence of lane markings."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneSpecificationMarking .
+
+openlabel:LaneSpecificationTravelDirection a sh:NodeShape ;
+    rdfs:comment "Direction of travel."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneSpecificationTravelDirection .
+
+openlabel:LaneSpecificationType a sh:NodeShape ;
+    rdfs:comment "Type of lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneSpecificationType .
+
+openlabel:LaneTypeBus a sh:NodeShape ;
+    rdfs:comment "Bus lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneTypeBus .
+
+openlabel:LaneTypeCycle a sh:NodeShape ;
+    rdfs:comment "Cycle lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneTypeCycle .
+
+openlabel:LaneTypeEmergency a sh:NodeShape ;
+    rdfs:comment "Emergency lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneTypeEmergency .
+
+openlabel:LaneTypeSpecial a sh:NodeShape ;
+    rdfs:comment "Special purpose lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneTypeSpecial .
+
+openlabel:LaneTypeTraffic a sh:NodeShape ;
+    rdfs:comment "Traffic lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneTypeTraffic .
+
+openlabel:LaneTypeTram a sh:NodeShape ;
+    rdfs:comment "Tram lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LaneTypeTram .
+
+openlabel:LongitudinalDownSlope a sh:NodeShape ;
+    rdfs:comment "Presence of a downhill gradient."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Downward gradient as a percentage."@en ;
+            sh:message "longitudinalDownSlopeValue (LongitudinalDownSlope): Downward gradient as a percentage. ISO 34503:2023, 9.3.3 c) 2)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:longitudinalDownSlopeValue ],
+        [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Downward gradient as a percentage, given as a range."@en ;
+            sh:message "longitudinalDownSlopeRange (LongitudinalDownSlope): Downward gradient as a percentage, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:longitudinalDownSlopeRange ] ;
+    sh:targetClass openlabel:LongitudinalDownSlope .
+
+openlabel:LongitudinalLevelPlane a sh:NodeShape ;
+    rdfs:comment "Presence of a level longitudinal plane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LongitudinalLevelPlane .
+
+openlabel:LongitudinalUpSlope a sh:NodeShape ;
+    rdfs:comment "Presence of an uphill gradient."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Upward gradient as a percentage, given as a range."@en ;
+            sh:message "longitudinalUpSlopeRange (LongitudinalUpSlope): Upward gradient as a percentage, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:longitudinalUpSlopeRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Upward gradient as a percentage."@en ;
+            sh:message "longitudinalUpSlopeValue (LongitudinalUpSlope): Upward gradient as a percentage. ISO 34503:2023, 9.3.3 c) 1)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:longitudinalUpSlopeValue ] ;
+    sh:targetClass openlabel:LongitudinalUpSlope .
+
+openlabel:LowLightAmbient a sh:NodeShape ;
+    rdfs:comment "Low ambient lighting."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LowLightAmbient .
+
+openlabel:LowLightNight a sh:NodeShape ;
+    rdfs:comment "Night."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:LowLightNight .
+
+openlabel:MixedTypesConstraint a sh:SPARQLConstraint ;
+    sh:message "The node has types {?other} and {?value}, and neither is a subclass of the other." ;
+    sh:select """
+        SELECT DISTINCT $this ?other ?value WHERE {
+            $this a ?other , ?value .
+            FILTER(STRSTARTS(STR(?other), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/") && STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+            FILTER(STR(?other) < STR(?value))
+            FILTER NOT EXISTS { ?other (<http://www.w3.org/2000/01/rdf-schema#subClassOf>+|^<http://www.w3.org/2000/01/rdf-schema#subClassOf>+) ?value }
+            FILTER EXISTS {
+                ?other a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+            FILTER EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+            FILTER NOT EXISTS {
+                $this a ?subOther .
+                ?subOther <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?other .
+                FILTER(?subOther != ?other && STRSTARTS(STR(?subOther), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                FILTER NOT EXISTS { ?other <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?subOther }
+                FILTER EXISTS {
+                    ?subOther a <http://www.w3.org/2002/07/owl#Class> ;
+                        <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                    FILTER NOT EXISTS { ?subOther a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                    FILTER NOT EXISTS { ?subOther a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+                }
+            }
+            FILTER NOT EXISTS {
+                $this a ?subValue .
+                ?subValue <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?value .
+                FILTER(?subValue != ?value && STRSTARTS(STR(?subValue), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                FILTER NOT EXISTS { ?value <http://www.w3.org/2000/01/rdf-schema#subClassOf>+ ?subValue }
+                FILTER EXISTS {
+                    ?subValue a <http://www.w3.org/2002/07/owl#Class> ;
+                        <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                    FILTER NOT EXISTS { ?subValue a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                    FILTER NOT EXISTS { ?subValue a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+                }
+            }
+        }""" .
+
+openlabel:MixedTypesTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                SELECT DISTINCT ?this ?other ?value WHERE {
+                    ?this a ?other , ?value .
+                    FILTER(STRSTARTS(STR(?other), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/") && STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                    FILTER(STR(?other) < STR(?value))
+                }
+            }
+            FILTER NOT EXISTS { ?other (<http://www.w3.org/2000/01/rdf-schema#subClassOf>+|^<http://www.w3.org/2000/01/rdf-schema#subClassOf>+) ?value }
+            FILTER EXISTS {
+                ?other a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?other a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+            FILTER EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+        }""" .
+
+openlabel:MotionAccelerate a sh:NodeShape ;
+    rdfs:comment "An activity where the road user increases their velocity."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rate of acceleration in metres per second squared, given as a range."@en ;
+            sh:message "motionAccelerateRange (MotionAccelerate): Rate of acceleration in metres per second squared, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:motionAccelerateRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Rate of acceleration in metres per second squared."@en ;
+            sh:message "motionAccelerateValue (MotionAccelerate): Rate of acceleration in metres per second squared. ISO 34504:2024, 4.4.4.2 (Longitudinal action — accelerating, quantification)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:motionAccelerateValue ] ;
+    sh:targetClass openlabel:MotionAccelerate .
+
+openlabel:MotionAway a sh:NodeShape ;
+    rdfs:comment "An activity where the road user is further away from the object by the end."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionAway .
+
+openlabel:MotionCross a sh:NodeShape ;
+    rdfs:comment "An activity where the trajectory of the road user crosses the trajectory of the object."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionCross .
+
+openlabel:MotionCutIn a sh:NodeShape ;
+    rdfs:comment "An activity where the subject vehicle ends up directly in front of the object vehicle."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionCutIn .
+
+openlabel:MotionCutOut a sh:NodeShape ;
+    rdfs:comment "An activity where the object vehicle suddenly moves out of the lane."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionCutOut .
+
+openlabel:MotionDecelerate a sh:NodeShape ;
+    rdfs:comment "An activity where the road user decreases their velocity."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Rate of deceleration in metres per second squared."@en ;
+            sh:message "motionDecelerateValue (MotionDecelerate): Rate of deceleration in metres per second squared. ISO 34504:2024, 4.4.4.2 (Longitudinal action — decelerating, quantification)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:motionDecelerateValue ],
+        [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rate of deceleration in metres per second squared, given as a range."@en ;
+            sh:message "motionDecelerateRange (MotionDecelerate): Rate of deceleration in metres per second squared, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:motionDecelerateRange ] ;
+    sh:targetClass openlabel:MotionDecelerate .
+
+openlabel:MotionDrive a sh:NodeShape ;
+    rdfs:comment "An activity where the subject vehicle is moving in the direction it is facing."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Speed (km/h), given as a range."@en ;
+            sh:message "motionDriveRange (MotionDrive): Speed (km/h), given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:motionDriveRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Speed (km/h)."@en ;
+            sh:message "motionDriveValue (MotionDrive): Speed (km/h). ASAM OpenLABEL V1.0.0, 8.2.5; ISO 34504:2024, 4.4.4.2 (Longitudinal action — driving forward)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:motionDriveValue ] ;
+    sh:targetClass openlabel:MotionDrive .
+
+openlabel:MotionLaneChangeLeft a sh:NodeShape ;
+    rdfs:comment "An activity where the subject vehicle is in a lane left of the original."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionLaneChangeLeft .
+
+openlabel:MotionLaneChangeRight a sh:NodeShape ;
+    rdfs:comment "An activity where the subject vehicle is in a lane right of the original."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionLaneChangeRight .
+
+openlabel:MotionOvertake a sh:NodeShape ;
+    rdfs:comment "An activity where the subject starts behind and ends up in front by changing lanes."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionOvertake .
+
+openlabel:MotionReverse a sh:NodeShape ;
+    rdfs:comment "An activity where the subject vehicle is moving in the opposite direction to which it is facing."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionReverse .
+
+openlabel:MotionRun a sh:NodeShape ;
+    rdfs:comment "Locomotion mode where at a specific point no foot touches the ground."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionRun .
+
+openlabel:MotionSlide a sh:NodeShape ;
+    rdfs:comment "An activity where a pedestrian is slipping/sliding on the road."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionSlide .
+
+openlabel:MotionStop a sh:NodeShape ;
+    rdfs:comment "An activity where the road user is stationary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionStop .
+
+openlabel:MotionTowards a sh:NodeShape ;
+    rdfs:comment "An activity where the road user is closer to the object by the end."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionTowards .
+
+openlabel:MotionTurn a sh:NodeShape ;
+    rdfs:comment "An activity where the road user changes their heading."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionTurn .
+
+openlabel:MotionTurnLeft a sh:NodeShape ;
+    rdfs:comment "Subject exits the intersection on a road to the left of the original."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionTurnLeft .
+
+openlabel:MotionTurnRight a sh:NodeShape ;
+    rdfs:comment "Subject exits the intersection on a road to the right of the original."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionTurnRight .
+
+openlabel:MotionUTurn a sh:NodeShape ;
+    rdfs:comment "Subject performs a turn resulting in heading in the opposite direction."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionUTurn .
+
+openlabel:MotionWalk a sh:NodeShape ;
+    rdfs:comment "Locomotion mode where at least one foot is always on the ground."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotionWalk .
+
+openlabel:MotorwayManaged a sh:NodeShape ;
+    rdfs:comment "Managed motorways."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotorwayManaged .
+
+openlabel:MotorwayUnmanaged a sh:NodeShape ;
+    rdfs:comment "Unmanaged motorways."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:MotorwayUnmanaged .
+
+openlabel:Odd a sh:NodeShape ;
+    rdfs:comment "Operational design domain."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:daySunElevationRange openlabel:daySunElevationValue openlabel:horizontalCurvesRange openlabel:horizontalCurvesValue openlabel:illuminationCloudinessRange openlabel:illuminationCloudinessValue openlabel:laneSpecificationDimensionsRange openlabel:laneSpecificationDimensionsValue openlabel:laneSpecificationLaneCountRange openlabel:laneSpecificationLaneCountValue openlabel:longitudinalDownSlopeRange openlabel:longitudinalDownSlopeValue openlabel:longitudinalUpSlopeRange openlabel:longitudinalUpSlopeValue openlabel:particulatesWaterRange openlabel:particulatesWaterValue openlabel:subjectVehicleSpeedRange openlabel:subjectVehicleSpeedValue openlabel:trafficAgentDensityRange openlabel:trafficAgentDensityValue openlabel:trafficAgentTypeValue openlabel:trafficFlowRateRange openlabel:trafficFlowRateValue openlabel:trafficVolumeRange openlabel:trafficVolumeValue openlabel:weatherRainRange openlabel:weatherRainValue openlabel:weatherSnowRange openlabel:weatherSnowValue openlabel:weatherWindRange openlabel:weatherWindValue ) ;
+    sh:targetClass openlabel:Odd .
+
+openlabel:OddDynamicElements a sh:NodeShape ;
+    rdfs:comment "Dynamic elements subset of the operational design domain."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:subjectVehicleSpeedRange openlabel:subjectVehicleSpeedValue openlabel:trafficAgentDensityRange openlabel:trafficAgentDensityValue openlabel:trafficAgentTypeValue openlabel:trafficFlowRateRange openlabel:trafficFlowRateValue openlabel:trafficVolumeRange openlabel:trafficVolumeValue ) ;
+    sh:targetClass openlabel:OddDynamicElements .
+
+openlabel:OddEnvironment a sh:NodeShape ;
+    rdfs:comment "Environment-related subset of the operational design domain."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:daySunElevationRange openlabel:daySunElevationValue openlabel:illuminationCloudinessRange openlabel:illuminationCloudinessValue openlabel:particulatesWaterRange openlabel:particulatesWaterValue openlabel:weatherRainRange openlabel:weatherRainValue openlabel:weatherSnowRange openlabel:weatherSnowValue openlabel:weatherWindRange openlabel:weatherWindValue ) ;
+    sh:targetClass openlabel:OddEnvironment .
+
+openlabel:OddScenery a sh:NodeShape ;
+    rdfs:comment "Scenery-related subset of the operational design domain."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:horizontalCurvesRange openlabel:horizontalCurvesValue openlabel:laneSpecificationDimensionsRange openlabel:laneSpecificationDimensionsValue openlabel:laneSpecificationLaneCountRange openlabel:laneSpecificationLaneCountValue openlabel:longitudinalDownSlopeRange openlabel:longitudinalDownSlopeValue openlabel:longitudinalUpSlopeRange openlabel:longitudinalUpSlopeValue ) ;
+    sh:targetClass openlabel:OddScenery .
+
+openlabel:ParticulatesDust a sh:NodeShape ;
+    rdfs:comment "Presence of sand or dust particulates."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ParticulatesDust .
+
+openlabel:ParticulatesMarine a sh:NodeShape ;
+    rdfs:comment "Presence of marine spray in coastal areas."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ParticulatesMarine .
+
+openlabel:ParticulatesPollution a sh:NodeShape ;
+    rdfs:comment "Presence of smoke or pollution particulates."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ParticulatesPollution .
+
+openlabel:ParticulatesVolcanic a sh:NodeShape ;
+    rdfs:comment "Presence of volcanic ash particulates."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ParticulatesVolcanic .
+
+openlabel:ParticulatesWater a sh:NodeShape ;
+    rdfs:comment "Presence of non-precipitating water droplets or ice crystals."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Meteorological optical range in metres, given as a range."@en ;
+            sh:message "particulatesWaterRange (ParticulatesWater): Meteorological optical range in metres, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:particulatesWaterRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Meteorological optical range in metres."@en ;
+            sh:message "particulatesWaterValue (ParticulatesWater): Meteorological optical range in metres. ISO 34503:2023, 10.3 (meteorological optical range)"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:particulatesWaterValue ] ;
+    sh:targetClass openlabel:ParticulatesWater .
+
+openlabel:PositioningGalileo a sh:NodeShape ;
+    rdfs:comment "Galileo."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:PositioningGalileo .
+
+openlabel:PositioningGlonass a sh:NodeShape ;
+    rdfs:comment "GLObal NAvigation Satellite System (GLONASS)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:PositioningGlonass .
+
+openlabel:PositioningGps a sh:NodeShape ;
+    rdfs:comment "Global Positioning System (GPS)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:PositioningGps .
+
+openlabel:RainType a sh:NodeShape ;
+    rdfs:comment "Type of rainfall."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rainfall intensity in millimetres per hour, given as a range."@en ;
+            sh:message "weatherRainRange (RainType): Rainfall intensity in millimetres per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherRainRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Rainfall intensity in millimetres per hour."@en ;
+            sh:message "weatherRainValue (RainType): Rainfall intensity in millimetres per hour. ISO 34503:2023, 10.2.4"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherRainValue ] ;
+    sh:targetClass openlabel:RainType .
+
+openlabel:RainTypeConvective a sh:NodeShape ;
+    rdfs:comment "Convective."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rainfall intensity in millimetres per hour, given as a range."@en ;
+            sh:message "weatherRainRange (RainTypeConvective): Rainfall intensity in millimetres per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherRainRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Rainfall intensity in millimetres per hour."@en ;
+            sh:message "weatherRainValue (RainTypeConvective): Rainfall intensity in millimetres per hour. ISO 34503:2023, 10.2.4"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherRainValue ] ;
+    sh:targetClass openlabel:RainTypeConvective .
+
+openlabel:RainTypeDynamic a sh:NodeShape ;
+    rdfs:comment "Dynamic."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rainfall intensity in millimetres per hour, given as a range."@en ;
+            sh:message "weatherRainRange (RainTypeDynamic): Rainfall intensity in millimetres per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherRainRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Rainfall intensity in millimetres per hour."@en ;
+            sh:message "weatherRainValue (RainTypeDynamic): Rainfall intensity in millimetres per hour. ISO 34503:2023, 10.2.4"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherRainValue ] ;
+    sh:targetClass openlabel:RainTypeDynamic .
+
+openlabel:RainTypeOrographic a sh:NodeShape ;
+    rdfs:comment "Orographic."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rainfall intensity in millimetres per hour, given as a range."@en ;
+            sh:message "weatherRainRange (RainTypeOrographic): Rainfall intensity in millimetres per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherRainRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Rainfall intensity in millimetres per hour."@en ;
+            sh:message "weatherRainValue (RainTypeOrographic): Rainfall intensity in millimetres per hour. ISO 34503:2023, 10.2.4"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherRainValue ] ;
+    sh:targetClass openlabel:RainTypeOrographic .
+
+openlabel:RegulatorySignsUniform a sh:NodeShape ;
+    rdfs:comment "Uniform (full-time/temporary unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RegulatorySignsUniform .
+
+openlabel:RegulatorySignsUniformFullTime a sh:NodeShape ;
+    rdfs:comment "Uniform full-time."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RegulatorySignsUniformFullTime .
+
+openlabel:RegulatorySignsUniformTemporary a sh:NodeShape ;
+    rdfs:comment "Uniform temporary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RegulatorySignsUniformTemporary .
+
+openlabel:RegulatorySignsVariable a sh:NodeShape ;
+    rdfs:comment "Variable (full-time/temporary unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RegulatorySignsVariable .
+
+openlabel:RegulatorySignsVariableFullTime a sh:NodeShape ;
+    rdfs:comment "Variable full-time."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RegulatorySignsVariableFullTime .
+
+openlabel:RegulatorySignsVariableTemporary a sh:NodeShape ;
+    rdfs:comment "Variable temporary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RegulatorySignsVariableTemporary .
+
+openlabel:RoadTypeDistributor a sh:NodeShape ;
+    rdfs:comment "Distributor roads."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeDistributor .
+
+openlabel:RoadTypeMinor a sh:NodeShape ;
+    rdfs:comment "Minor roads."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeMinor .
+
+openlabel:RoadTypeMotorway a sh:NodeShape ;
+    rdfs:comment "Motorways."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeMotorway .
+
+openlabel:RoadTypeParking a sh:NodeShape ;
+    rdfs:comment "Parking."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeParking .
+
+openlabel:RoadTypeRadial a sh:NodeShape ;
+    rdfs:comment "Radial roads."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeRadial .
+
+openlabel:RoadTypeShared a sh:NodeShape ;
+    rdfs:comment "Shared space."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeShared .
+
+openlabel:RoadTypeSlip a sh:NodeShape ;
+    rdfs:comment "Slip roads."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadTypeSlip .
+
+openlabel:RoadUserAnimal a sh:NodeShape ;
+    rdfs:comment "Animal road user."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadUserAnimal .
+
+openlabel:RoadUserHuman a sh:NodeShape ;
+    rdfs:comment "Human road user type."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadUserHuman .
+
+openlabel:RoadUserVehicle a sh:NodeShape ;
+    rdfs:comment "Vehicle type."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadUserVehicle .
+
+openlabel:RoundaboutCompact a sh:NodeShape ;
+    rdfs:comment "Compact (signalisation unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutCompact .
+
+openlabel:RoundaboutCompactNosignal a sh:NodeShape ;
+    rdfs:comment "Compact non-signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutCompactNosignal .
+
+openlabel:RoundaboutCompactSignal a sh:NodeShape ;
+    rdfs:comment "Compact signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutCompactSignal .
+
+openlabel:RoundaboutDouble a sh:NodeShape ;
+    rdfs:comment "Double (signalisation unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutDouble .
+
+openlabel:RoundaboutDoubleNosignal a sh:NodeShape ;
+    rdfs:comment "Double non-signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutDoubleNosignal .
+
+openlabel:RoundaboutDoubleSignal a sh:NodeShape ;
+    rdfs:comment "Double signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutDoubleSignal .
+
+openlabel:RoundaboutLarge a sh:NodeShape ;
+    rdfs:comment "Large (signalisation unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutLarge .
+
+openlabel:RoundaboutLargeNosignal a sh:NodeShape ;
+    rdfs:comment "Large non-signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutLargeNosignal .
+
+openlabel:RoundaboutLargeSignal a sh:NodeShape ;
+    rdfs:comment "Large signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutLargeSignal .
+
+openlabel:RoundaboutMini a sh:NodeShape ;
+    rdfs:comment "Mini (signalisation unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutMini .
+
+openlabel:RoundaboutMiniNosignal a sh:NodeShape ;
+    rdfs:comment "Mini non-signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutMiniNosignal .
+
+openlabel:RoundaboutMiniSignal a sh:NodeShape ;
+    rdfs:comment "Mini signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutMiniSignal .
+
+openlabel:RoundaboutNormal a sh:NodeShape ;
+    rdfs:comment "Normal (signalisation unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutNormal .
+
+openlabel:RoundaboutNormalNosignal a sh:NodeShape ;
+    rdfs:comment "Normal non-signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutNormalNosignal .
+
+openlabel:RoundaboutNormalSignal a sh:NodeShape ;
+    rdfs:comment "Normal signalised."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoundaboutNormalSignal .
+
+openlabel:Scenario a sh:NodeShape ;
+    rdfs:comment "A scenario that can be tagged with OpenLABEL tags."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "SDL definition of the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioDefinition (Scenario): SDL definition of the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path openlabel:scenarioDefinition ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name of the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioName (Scenario): The name of the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path openlabel:scenarioName ],
+        [ sh:datatype xsd:string ;
+            sh:description "The version number of the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioVersion (Scenario): The version number of the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path openlabel:scenarioVersion ],
+        [ sh:datatype xsd:string ;
+            sh:description "The type of license which governs usage of the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "licenseURI (Scenario): The type of license which governs usage of the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path openlabel:licenseURI ],
+        [ sh:datatype xsd:string ;
+            sh:description "The email address of the legal entity who owns the rights to the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "ownerEmail (Scenario): The email address of the legal entity who owns the rights to the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path openlabel:ownerEmail ],
+        [ sh:datatype xsd:string ;
+            sh:description "Relative or absolute URL of a static image or animation of the scenario to allow users to easily see what the scenario represents."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioVisualisationURL (Scenario): Relative or absolute URL of a static image or animation of the scenario to allow users to easily see what the scenario represents."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 13 ;
+            sh:path openlabel:scenarioVisualisationURL ],
+        [ sh:datatype xsd:string ;
+            sh:description "A description of the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioDescription (Scenario): A description of the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path openlabel:scenarioDescription ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name of the legal entity who owns the rights to the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "ownerName (Scenario): The name of the legal entity who owns the rights to the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path openlabel:ownerName ],
+        [ sh:datatype xsd:string ;
+            sh:description "The URL of the legal entity who owns the rights to the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "ownerURL (Scenario): The URL of the legal entity who owns the rights to the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path openlabel:ownerURL ],
+        [ sh:datatype xsd:string ;
+            sh:description "Universally unique identifier (UUID) assigned to the scenario which allows the scenario to be identified."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioUniqueReference (Scenario): Universally unique identifier (UUID) assigned to the scenario which allows the scenario to be identified."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 11 ;
+            sh:path openlabel:scenarioUniqueReference ],
+        [ sh:datatype xsd:string ;
+            sh:description "Universally unique identifier (UUID) which identifies the scenario which this one has been derived from."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioParentReference (Scenario): Universally unique identifier (UUID) which identifies the scenario which this one has been derived from."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path openlabel:scenarioParentReference ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "The date that the scenario was created/published."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioCreatedDate (Scenario): The date that the scenario was created/published."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path openlabel:scenarioCreatedDate ],
+        [ sh:class openlabel:Tag ;
+            sh:description "A tag associated with a scenario."@en ;
+            sh:message "hasTag (Scenario): A tag associated with a scenario."@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path openlabel:hasTag ],
+        [ sh:datatype xsd:string ;
+            sh:description "URI of SDL language used for the definition of the scenario."@en ;
+            sh:maxCount 1 ;
+            sh:message "scenarioDefinitionLanguageURI (Scenario): URI of SDL language used for the definition of the scenario."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path openlabel:scenarioDefinitionLanguageURI ] ;
+    sh:targetClass openlabel:Scenario .
+
+openlabel:SceneryDrivableArea a sh:NodeShape ;
+    rdfs:comment "Drivable area of the scenery."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:horizontalCurvesRange openlabel:horizontalCurvesValue openlabel:laneSpecificationDimensionsRange openlabel:laneSpecificationDimensionsValue openlabel:laneSpecificationLaneCountRange openlabel:laneSpecificationLaneCountValue openlabel:longitudinalDownSlopeRange openlabel:longitudinalDownSlopeValue openlabel:longitudinalUpSlopeRange openlabel:longitudinalUpSlopeValue ) ;
+    sh:targetClass openlabel:SceneryDrivableArea .
+
+openlabel:SceneryFixedStructure a sh:NodeShape ;
+    rdfs:comment "Type of basic road structure present in the scenery."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SceneryFixedStructure .
+
+openlabel:SceneryJunction a sh:NodeShape ;
+    rdfs:comment "Junctions present in the scenery."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SceneryJunction .
+
+openlabel:ScenerySpecialStructure a sh:NodeShape ;
+    rdfs:comment "Type of special structure present in the scenery."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ScenerySpecialStructure .
+
+openlabel:SceneryTemporaryStructure a sh:NodeShape ;
+    rdfs:comment "Type of temporary drivable area structure present in the scenery."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SceneryTemporaryStructure .
+
+openlabel:SceneryZone a sh:NodeShape ;
+    rdfs:comment "Type of zone."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SceneryZone .
+
+openlabel:SignsInformation a sh:NodeShape ;
+    rdfs:comment "Type of information sign."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SignsInformation .
+
+openlabel:SignsRegulatory a sh:NodeShape ;
+    rdfs:comment "Type of regulatory sign."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SignsRegulatory .
+
+openlabel:SignsWarning a sh:NodeShape ;
+    rdfs:comment "Type of warning sign."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SignsWarning .
+
+openlabel:SpecialStructureAutoAccess a sh:NodeShape ;
+    rdfs:comment "Automatic access control."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SpecialStructureAutoAccess .
+
+openlabel:SpecialStructureBridge a sh:NodeShape ;
+    rdfs:comment "Bridges."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SpecialStructureBridge .
+
+openlabel:SpecialStructurePedestrianCrossing a sh:NodeShape ;
+    rdfs:comment "Pedestrian crossings."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SpecialStructurePedestrianCrossing .
+
+openlabel:SpecialStructureRailCrossing a sh:NodeShape ;
+    rdfs:comment "Rail crossings."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SpecialStructureRailCrossing .
+
+openlabel:SpecialStructureTollPlaza a sh:NodeShape ;
+    rdfs:comment "Toll plaza."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SpecialStructureTollPlaza .
+
+openlabel:SpecialStructureTunnel a sh:NodeShape ;
+    rdfs:comment "Tunnels."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SpecialStructureTunnel .
+
+openlabel:SubjectVehicleSpeed a sh:NodeShape ;
+    rdfs:comment "Presence of a specified subject vehicle speed."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Subject vehicle speed in kilometres per hour, given as a range."@en ;
+            sh:message "subjectVehicleSpeedRange (SubjectVehicleSpeed): Subject vehicle speed in kilometres per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:subjectVehicleSpeedRange ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Subject vehicle speed in kilometres per hour."@en ;
+            sh:message "subjectVehicleSpeedValue (SubjectVehicleSpeed): Subject vehicle speed in kilometres per hour. ISO 34503:2023, 11.2"@en ;
+            sh:minInclusive "0"^^xsd:nonNegativeInteger ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:subjectVehicleSpeedValue ] ;
+    sh:targetClass openlabel:SubjectVehicleSpeed .
+
+openlabel:SunPositionBehind a sh:NodeShape ;
+    rdfs:comment "Sun behind."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SunPositionBehind .
+
+openlabel:SunPositionFront a sh:NodeShape ;
+    rdfs:comment "Sun in front."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SunPositionFront .
+
+openlabel:SunPositionLeft a sh:NodeShape ;
+    rdfs:comment "Sun on the left."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SunPositionLeft .
+
+openlabel:SunPositionRight a sh:NodeShape ;
+    rdfs:comment "Sun on the right."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SunPositionRight .
+
+openlabel:SurfaceConditionContamination a sh:NodeShape ;
+    rdfs:comment "Surface contamination."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionContamination .
+
+openlabel:SurfaceConditionFlooded a sh:NodeShape ;
+    rdfs:comment "Flooded roadways."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionFlooded .
+
+openlabel:SurfaceConditionIcy a sh:NodeShape ;
+    rdfs:comment "Icy."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionIcy .
+
+openlabel:SurfaceConditionMirage a sh:NodeShape ;
+    rdfs:comment "Mirage effect on the drivable area surface."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionMirage .
+
+openlabel:SurfaceConditionSnow a sh:NodeShape ;
+    rdfs:comment "Snow on drivable area."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionSnow .
+
+openlabel:SurfaceConditionStandingWater a sh:NodeShape ;
+    rdfs:comment "Standing water."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionStandingWater .
+
+openlabel:SurfaceConditionWet a sh:NodeShape ;
+    rdfs:comment "Wet road."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceConditionWet .
+
+openlabel:SurfaceFeatureCrack a sh:NodeShape ;
+    rdfs:comment "Cracks."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceFeatureCrack .
+
+openlabel:SurfaceFeaturePothole a sh:NodeShape ;
+    rdfs:comment "Potholes."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceFeaturePothole .
+
+openlabel:SurfaceFeatureRut a sh:NodeShape ;
+    rdfs:comment "Ruts."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceFeatureRut .
+
+openlabel:SurfaceFeatureSwell a sh:NodeShape ;
+    rdfs:comment "Swells."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceFeatureSwell .
+
+openlabel:SurfaceTypeLoose a sh:NodeShape ;
+    rdfs:comment "Loose (e.g. gravel, earth, sand)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceTypeLoose .
+
+openlabel:SurfaceTypeSegmented a sh:NodeShape ;
+    rdfs:comment "Segmented (e.g. concrete slabs, granite setts, cobblestones)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceTypeSegmented .
+
+openlabel:SurfaceTypeUniform a sh:NodeShape ;
+    rdfs:comment "Uniform (e.g. asphalt)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:SurfaceTypeUniform .
+
+openlabel:TemporaryStructureConstructionDetour a sh:NodeShape ;
+    rdfs:comment "Construction site detours."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TemporaryStructureConstructionDetour .
+
+openlabel:TemporaryStructureRefuseCollection a sh:NodeShape ;
+    rdfs:comment "Refuse collection."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TemporaryStructureRefuseCollection .
+
+openlabel:TemporaryStructureRoadSignage a sh:NodeShape ;
+    rdfs:comment "Road signage."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TemporaryStructureRoadSignage .
+
+openlabel:TemporaryStructureRoadWorks a sh:NodeShape ;
+    rdfs:comment "Road works."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TemporaryStructureRoadWorks .
+
+openlabel:TermAsInstanceConstraint a sh:SPARQLConstraint ;
+    sh:message "A term of the OpenLABEL tagging vocabulary is used as an instance." ;
+    sh:select """
+        SELECT DISTINCT $this WHERE {
+            {
+                $this a ?type .
+                FILTER(
+                    STR(?type) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            }
+            UNION {
+                $this ?p ?o .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            }
+            UNION {
+                ?s ?p $this .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            }
+            FILTER(
+                isIRI($this)
+                && (
+                    STR($this) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR($this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            )
+        }""" .
+
+openlabel:TermAsInstanceTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                ?this a ?type .
+                FILTER(
+                    STR(?type) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?type), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            }
+            UNION {
+                ?this ?p ?o .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            }
+            UNION {
+                ?s ?p ?this .
+                FILTER(
+                    STR(?p) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?p), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            }
+            FILTER(
+                isIRI(?this)
+                && (
+                    STR(?this) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                    || STRSTARTS(STR(?this), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                )
+            )
+        }""" .
+
+openlabel:TrafficAgentDensity a sh:NodeShape ;
+    rdfs:comment "Presence of a specified traffic agent density."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Traffic agent density in agents per kilometre, given as a range."@en ;
+            sh:message "trafficAgentDensityRange (TrafficAgentDensity): Traffic agent density in agents per kilometre, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:trafficAgentDensityRange ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Traffic agent density in agents per kilometre."@en ;
+            sh:message "trafficAgentDensityValue (TrafficAgentDensity): Traffic agent density in agents per kilometre. ISO 34503:2023, 11.1 (traffic agent density)"@en ;
+            sh:minInclusive "0"^^xsd:nonNegativeInteger ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:trafficAgentDensityValue ] ;
+    sh:targetClass openlabel:TrafficAgentDensity .
+
+openlabel:TrafficAgentType a sh:NodeShape ;
+    rdfs:comment "Presence of a specified traffic agent type."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:RoadUser ;
+            sh:description "Types of traffic agents present."@en ;
+            sh:message "trafficAgentTypeValue (TrafficAgentType): Types of traffic agents present. ISO 34503:2023, 11.1 a)"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path openlabel:trafficAgentTypeValue ] ;
+    sh:targetClass openlabel:TrafficAgentType .
+
+openlabel:TrafficFlowRate a sh:NodeShape ;
+    rdfs:comment "Presence of a specified traffic flow rate."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Traffic flow rate in agents per hour, given as a range."@en ;
+            sh:message "trafficFlowRateRange (TrafficFlowRate): Traffic flow rate in agents per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:trafficFlowRateRange ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Traffic flow rate in agents per hour."@en ;
+            sh:message "trafficFlowRateValue (TrafficFlowRate): Traffic flow rate in agents per hour. ISO 34503:2023, 11.1 (traffic flow rate)"@en ;
+            sh:minInclusive "0"^^xsd:nonNegativeInteger ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:trafficFlowRateValue ] ;
+    sh:targetClass openlabel:TrafficFlowRate .
+
+openlabel:TrafficSpecialVehicle a sh:NodeShape ;
+    rdfs:comment "Presence of special vehicles."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TrafficSpecialVehicle .
+
+openlabel:TrafficVolume a sh:NodeShape ;
+    rdfs:comment "Presence of a specified traffic volume."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Number of traffic agents passing a reference point during a specified period of time, given as a range."@en ;
+            sh:message "trafficVolumeRange (TrafficVolume): Number of traffic agents passing a reference point during a specified period of time, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:trafficVolumeRange ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Number of traffic agents passing a reference point during a specified period of time."@en ;
+            sh:message "trafficVolumeValue (TrafficVolume): Number of traffic agents passing a reference point during a specified period of time. ISO 34503:2023, 11.1 (traffic volume)"@en ;
+            sh:minInclusive "0"^^xsd:nonNegativeInteger ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:trafficVolumeValue ] ;
+    sh:targetClass openlabel:TrafficVolume .
+
+openlabel:TransverseBarriers a sh:NodeShape ;
+    rdfs:comment "Barriers on edges."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TransverseBarriers .
+
+openlabel:TransverseDivided a sh:NodeShape ;
+    rdfs:comment "Divided."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TransverseDivided .
+
+openlabel:TransverseLanesTogether a sh:NodeShape ;
+    rdfs:comment "Types of lanes together."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TransverseLanesTogether .
+
+openlabel:TransversePavements a sh:NodeShape ;
+    rdfs:comment "Pavements."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TransversePavements .
+
+openlabel:TransverseUndivided a sh:NodeShape ;
+    rdfs:comment "Undivided."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TransverseUndivided .
+
+openlabel:TravelDirectionLeft a sh:NodeShape ;
+    rdfs:comment "Left."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TravelDirectionLeft .
+
+openlabel:TravelDirectionRight a sh:NodeShape ;
+    rdfs:comment "Right."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:TravelDirectionRight .
+
+openlabel:UndeclaredClassConstraint a sh:SPARQLConstraint ;
+    sh:message "{?value} is not a class of the OpenLABEL tagging vocabulary." ;
+    sh:select """
+        SELECT DISTINCT $this ?value WHERE {
+            $this a ?value .
+            FILTER(
+                STR(?value) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+            )
+            FILTER NOT EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+        }""" .
+
+openlabel:UndeclaredClassTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                SELECT DISTINCT ?this ?value WHERE {
+                    ?this a ?value .
+                    FILTER(
+                        STR(?value) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                        || STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                    )
+                }
+            }
+            FILTER NOT EXISTS {
+                ?value a <http://www.w3.org/2002/07/owl#Class> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?value), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#ObjectProperty> }
+                FILTER NOT EXISTS { ?value a <http://www.w3.org/2002/07/owl#DatatypeProperty> }
+            }
+        }""" .
+
+openlabel:UndeclaredPropertyConstraint a sh:SPARQLConstraint ;
+    sh:message "{?path} is not a property of the OpenLABEL tagging vocabulary." ;
+    sh:select """
+        SELECT DISTINCT $this ?path ?value WHERE {
+            $this ?path ?value .
+            FILTER(
+                STR(?path) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+            )
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#ObjectProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+            }
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#DatatypeProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+            }
+        }""" .
+
+openlabel:UndeclaredPropertyTarget a sh:SPARQLTarget ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            {
+                SELECT DISTINCT ?this ?path WHERE {
+                    ?this ?path ?value .
+                    FILTER(
+                        STR(?path) = "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha"
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/")
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha#")
+                        || STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha?")
+                    )
+                }
+            }
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#ObjectProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+            }
+            FILTER NOT EXISTS {
+                ?path a <http://www.w3.org/2002/07/owl#DatatypeProperty> ;
+                    <http://www.w3.org/2000/01/rdf-schema#label> ?_label .
+                FILTER(STRSTARTS(STR(?path), "https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/"))
+            }
+        }""" .
+
+openlabel:V2iCellular a sh:NodeShape ;
+    rdfs:comment "V2I via cellular network."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:V2iCellular .
+
+openlabel:V2iSatellite a sh:NodeShape ;
+    rdfs:comment "V2I via satellite."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:V2iSatellite .
+
+openlabel:V2iWifi a sh:NodeShape ;
+    rdfs:comment "V2I via WiFi."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:V2iWifi .
+
+openlabel:V2vCellular a sh:NodeShape ;
+    rdfs:comment "V2V via cellular network."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:V2vCellular .
+
+openlabel:V2vSatellite a sh:NodeShape ;
+    rdfs:comment "V2V via satellite."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:V2vSatellite .
+
+openlabel:V2vWifi a sh:NodeShape ;
+    rdfs:comment "V2V via WiFi."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:V2vWifi .
+
+openlabel:VehicleAgricultural a sh:NodeShape ;
+    rdfs:comment "Agricultural vehicle."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleAgricultural .
+
+openlabel:VehicleBus a sh:NodeShape ;
+    rdfs:comment "Bus."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleBus .
+
+openlabel:VehicleCar a sh:NodeShape ;
+    rdfs:comment "Car."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleCar .
+
+openlabel:VehicleConstruction a sh:NodeShape ;
+    rdfs:comment "Construction vehicle."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleConstruction .
+
+openlabel:VehicleCycle a sh:NodeShape ;
+    rdfs:comment "Cycle."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleCycle .
+
+openlabel:VehicleEmergency a sh:NodeShape ;
+    rdfs:comment "Emergency vehicle."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleEmergency .
+
+openlabel:VehicleMotorcycle a sh:NodeShape ;
+    rdfs:comment "Motorcycle."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleMotorcycle .
+
+openlabel:VehicleTrailer a sh:NodeShape ;
+    rdfs:comment "Trailer."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleTrailer .
+
+openlabel:VehicleTruck a sh:NodeShape ;
+    rdfs:comment "Truck."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleTruck .
+
+openlabel:VehicleVan a sh:NodeShape ;
+    rdfs:comment "Van."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleVan .
+
+openlabel:VehicleWheelchair a sh:NodeShape ;
+    rdfs:comment "Wheelchair."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:VehicleWheelchair .
+
+openlabel:WarningSignsUniform a sh:NodeShape ;
+    rdfs:comment "Uniform."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:WarningSignsUniform .
+
+openlabel:WarningSignsUniformFullTime a sh:NodeShape ;
+    rdfs:comment "Uniform full-time."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:WarningSignsUniformFullTime .
+
+openlabel:WarningSignsUniformTemporary a sh:NodeShape ;
+    rdfs:comment "Uniform temporary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:WarningSignsUniformTemporary .
+
+openlabel:WarningSignsVariable a sh:NodeShape ;
+    rdfs:comment "Variable (full-time/temporary unspecified)."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:WarningSignsVariable .
+
+openlabel:WarningSignsVariableFullTime a sh:NodeShape ;
+    rdfs:comment "Variable full-time."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:WarningSignsVariableFullTime .
+
+openlabel:WarningSignsVariableTemporary a sh:NodeShape ;
+    rdfs:comment "Variable temporary."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:WarningSignsVariableTemporary .
+
+openlabel:WeatherRain a sh:NodeShape ;
+    rdfs:comment "Presence of rainfall."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Rainfall intensity in millimetres per hour."@en ;
+            sh:message "weatherRainValue (WeatherRain): Rainfall intensity in millimetres per hour. ISO 34503:2023, 10.2.4"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherRainValue ],
+        [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Rainfall intensity in millimetres per hour, given as a range."@en ;
+            sh:message "weatherRainRange (WeatherRain): Rainfall intensity in millimetres per hour, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherRainRange ] ;
+    sh:targetClass openlabel:WeatherRain .
+
+openlabel:WeatherSnow a sh:NodeShape ;
+    rdfs:comment "Presence of snowfall."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Visibility in kilometres."@en ;
+            sh:message "weatherSnowValue (WeatherSnow): Visibility in kilometres. ISO 34503:2023, 10.2.5"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherSnowValue ],
+        [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Visibility in kilometres, given as a range."@en ;
+            sh:message "weatherSnowRange (WeatherSnow): Visibility in kilometres, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherSnowRange ] ;
+    sh:targetClass openlabel:WeatherSnow .
+
+openlabel:WeatherWind a sh:NodeShape ;
+    rdfs:comment "Presence of wind."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class openlabel:QuantitativeValue ;
+            sh:description "Wind speed in metres per second, given as a range."@en ;
+            sh:message "weatherWindRange (WeatherWind): Wind speed in metres per second, given as a range. ASAM OpenLABEL V1.0.0, 8.2.5"@en ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path openlabel:weatherWindRange ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Wind speed in metres per second."@en ;
+            sh:message "weatherWindValue (WeatherWind): Wind speed in metres per second. ISO 34503:2023, 10.2.3"@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:weatherWindValue ] ;
+    sh:targetClass openlabel:WeatherWind .
+
+openlabel:ZoneGeoFenced a sh:NodeShape ;
+    rdfs:comment "GeoFenced areas."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ZoneGeoFenced .
+
+openlabel:ZoneInterference a sh:NodeShape ;
+    rdfs:comment "Interference zones."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ZoneInterference .
+
+openlabel:ZoneRegion a sh:NodeShape ;
+    rdfs:comment "Regions or states."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ZoneRegion .
+
+openlabel:ZoneSchool a sh:NodeShape ;
+    rdfs:comment "School zones."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ZoneSchool .
+
+openlabel:ZoneTrafficManagement a sh:NodeShape ;
+    rdfs:comment "Traffic management zones."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:ZoneTrafficManagement .
+
+openlabel:RoadUser a sh:NodeShape ;
+    rdfs:comment "A road user participating in the scenario."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass openlabel:RoadUser .
+
+openlabel:Tag a sh:NodeShape ;
+    rdfs:comment "The base tag."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type openlabel:daySunElevationRange openlabel:daySunElevationValue openlabel:horizontalCurvesRange openlabel:horizontalCurvesValue openlabel:illuminationCloudinessRange openlabel:illuminationCloudinessValue openlabel:laneSpecificationDimensionsRange openlabel:laneSpecificationDimensionsValue openlabel:laneSpecificationLaneCountRange openlabel:laneSpecificationLaneCountValue openlabel:longitudinalDownSlopeRange openlabel:longitudinalDownSlopeValue openlabel:longitudinalUpSlopeRange openlabel:longitudinalUpSlopeValue openlabel:motionAccelerateRange openlabel:motionAccelerateValue openlabel:motionDecelerateRange openlabel:motionDecelerateValue openlabel:motionDriveRange openlabel:motionDriveValue openlabel:particulatesWaterRange openlabel:particulatesWaterValue openlabel:subjectVehicleSpeedRange openlabel:subjectVehicleSpeedValue openlabel:trafficAgentDensityRange openlabel:trafficAgentDensityValue openlabel:trafficAgentTypeValue openlabel:trafficFlowRateRange openlabel:trafficFlowRateValue openlabel:trafficVolumeRange openlabel:trafficVolumeValue openlabel:weatherRainRange openlabel:weatherRainValue openlabel:weatherSnowRange openlabel:weatherSnowValue openlabel:weatherWindRange openlabel:weatherWindValue ) ;
+    sh:targetClass openlabel:Tag .
+
+openlabel:QuantitativeValue a sh:NodeShape ;
+    rdfs:comment "A closed or one-sided interval for a quantitative tag value. At least one of minValue and maxValue is required."@en ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:path openlabel:minValue ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path openlabel:maxValue ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:description "Maximum value of the range."@en ;
+            sh:maxCount 1 ;
+            sh:message "maxValue (QuantitativeValue): Maximum value of the range."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path openlabel:maxValue ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "Minimum value of the range."@en ;
+            sh:maxCount 1 ;
+            sh:message "minValue (QuantitativeValue): Minimum value of the range."@en ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path openlabel:minValue ] ;
+    sh:targetClass openlabel:QuantitativeValue .
+
