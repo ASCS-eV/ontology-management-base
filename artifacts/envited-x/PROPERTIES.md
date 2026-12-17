@@ -111,6 +111,7 @@ EnvitedXManifest <|-- SimulationManifest
 
 ### SHACL Properties
 
+#### <code>envited-x:hasManifest/manifest:iri</code> {: #prop-envited-x-hasmanifest-manifest-iri-7c82761c .property-anchor }
 #### envited-x:hasCodeArtifact {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hascodeartifact .property-anchor }
 #### envited-x:hasContent {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hascontent .property-anchor }
 #### envited-x:hasDataSource {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdatasource .property-anchor }
@@ -158,7 +159,6 @@ EnvitedXManifest <|-- SimulationManifest
 #### manifest:hasManifestReference {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasmanifestreference .property-anchor }
 #### manifest:hasReferencedArtifacts {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasreferencedartifacts .property-anchor }
 #### manifest:iri {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-iri .property-anchor }
-#### nd16ce10aed3a42aa99866545d1d7ad04b2 {: #prop-nd16ce10aed3a42aa99866545d1d7ad04b2 .property-anchor }
 #### rdfs:label {: #prop-http---www-w3-org-2000-01-rdf-schema-label .property-anchor }
 #### schema:description {: #prop-https---schema-org-description .property-anchor }
 #### schema:name {: #prop-https---schema-org-name .property-anchor }
@@ -167,7 +167,7 @@ EnvitedXManifest <|-- SimulationManifest
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
-|SimulationAssetExternalManifestShape||<a id="prop-nd16ce10aed3a42aa99866545d1d7ad04b2"></a>nd16ce10aed3a42aa99866545d1d7ad04b2|||||envited-x-constraints.shacl.ttl|
+|SimulationAssetExternalManifestShape||<a id="prop-envited-x-hasmanifest-manifest-iri-7c82761c"></a><code>envited-x:hasManifest/manifest:iri</code>|||||envited-x-constraints.shacl.ttl|
 |CodeArtifactBaseShape|schema|<a id="prop-https---schema-org-description"></a>description||1||<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |CodeArtifactBaseShape|gx|<a id="prop-https---w3id-org-gaia-x-development-license"></a>license|1||A list of SPDX identifiers or URL to document.||envited-x.shacl.ttl|
 |CodeArtifactBaseShape|gx|<a id="prop-https---w3id-org-gaia-x-development-aggregationofresources"></a>aggregationOfResources|||A resolvable link of resources related to the resource and that can exist independently of it.||envited-x.shacl.ttl|

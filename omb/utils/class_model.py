@@ -12,7 +12,12 @@ from rdflib import RDFS, URIRef
 
 from omb.core.iri_utils import VERSION_SEGMENT, get_local_name, get_namespace
 from omb.core.logging import get_logger
-from omb.utils.doc_helpers import best_literal, extract_description
+from omb.utils.doc_helpers import (
+    best_literal,
+    extract_description,
+    markdown_code_cell,
+    shacl_path_text,
+)
 from omb.utils.properties_updater import described_classes
 from omb.utils.registry_resolver import RegistryResolver
 
@@ -237,10 +242,17 @@ def extract_properties(
         )
         if not target_class or target_class not in classes:
             continue
+        path = shacl_path_text(shacl_graph, row.path)
+        if row.name:
+            name = str(row.name)
+        elif isinstance(row.path, URIRef):
+            name = get_local_name(path)
+        else:
+            name = markdown_code_cell(path)
         classes[target_class].properties.append(
             PropertyInfo(
-                path=str(row.path),
-                name=str(row.name) if row.name else get_local_name(str(row.path)),
+                path=path,
+                name=name,
                 min_count=str(row.minCount) if row.minCount else None,
                 max_count=str(row.maxCount) if row.maxCount else None,
                 description=str(row.description) if row.description else None,

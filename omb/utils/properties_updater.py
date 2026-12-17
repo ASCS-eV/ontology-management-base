@@ -43,6 +43,7 @@ NOTES:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 from dataclasses import dataclass
@@ -62,7 +63,9 @@ from omb.utils.doc_helpers import (
     extract_description,
     extract_ontology_description,
     extract_version_info,
+    markdown_code_cell as _markdown_code_cell,
     normalize_version_info as _normalize_version_info,
+    shacl_path_text as _shacl_path_text,
 )
 from omb.utils.print_formatter import ensure_utf8_output
 
@@ -109,6 +112,8 @@ class ShaclProperty:
     datatype: Optional[str]
     node_kind: Optional[str]
     filename: str
+    is_predicate: bool = True
+    """False when ``path`` is a SPARQL property path, not the IRI of one property."""
 
 
 def parse_graph(file_path: Path, fmt: str) -> rdflib.Graph:
@@ -418,7 +423,7 @@ def extract_shacl_properties(graph: rdflib.Graph, filename: str) -> List[ShaclPr
         properties.append(
             ShaclProperty(
                 shape=str(row.shape),
-                path=str(row.path),
+                path=_shacl_path_text(graph, row.path),
                 min_count=str(row.minCount) if row.minCount is not None else None,
                 max_count=str(row.maxCount) if row.maxCount is not None else None,
                 description=(
@@ -427,6 +432,7 @@ def extract_shacl_properties(graph: rdflib.Graph, filename: str) -> List[ShaclPr
                 datatype=str(row.datatype) if row.datatype is not None else None,
                 node_kind=str(row.nodeKind) if row.nodeKind is not None else None,
                 filename=filename,
+                is_predicate=isinstance(row.path, URIRef),
             )
         )
     return properties
@@ -446,6 +452,29 @@ def _replace_with_prefix(uri: str, prefixes: Dict[str, str]) -> Tuple[str, str]:
     return "", uri
 
 
+def _property_prefix_and_name(
+    prop: ShaclProperty, prefixes: Dict[str, str]
+) -> Tuple[str, str]:
+    """Prefix and name of a property; a property path has no prefix of its own."""
+    if not prop.is_predicate:
+        return "", _markdown_code_cell(prop.path)
+    return _replace_with_prefix(prop.path, prefixes)
+
+
+def _property_anchor(prop: ShaclProperty) -> str:
+    """Anchor of a property; a property path adds a digest of itself.
+
+    Paths that differ only in their operators (``a/b``, ``a|b``) share every letter
+    and digit, which is all an anchor keeps. An underscore is not kept either:
+    Markdown reads ``__init__`` in a heading's attribute list as emphasis.
+    """
+    anchor = _anchor_id(prop.path)
+    if prop.is_predicate:
+        return anchor
+    digest = hashlib.sha256(prop.path.encode("utf-8")).hexdigest()[:8]
+    return f"{anchor.replace('_', '-')}-{digest}"
+
+
 def render_properties_table(
     properties: List[ShaclProperty], prefixes: Dict[str, str]
 ) -> str:
@@ -461,7 +490,7 @@ def render_properties_table(
     seen_props = set()
     for prop in properties:
         shape_prefix, shape_name = _replace_with_prefix(prop.shape, prefixes)
-        prop_prefix, prop_name = _replace_with_prefix(prop.path, prefixes)
+        prop_prefix, prop_name = _property_prefix_and_name(prop, prefixes)
         datatype_or_nodekind = ""
         if prop.datatype:
             datatype_or_nodekind = f"<{prop.datatype}>"
@@ -471,7 +500,7 @@ def render_properties_table(
         prop_cell = prop_name
         if prop.path not in seen_props:
             seen_props.add(prop.path)
-            prop_cell = f'<a id="prop-{_anchor_id(prop.path)}"></a>{prop_name}'
+            prop_cell = f'<a id="prop-{_property_anchor(prop)}"></a>{prop_name}'
 
         rows.append(
             "|"
@@ -500,20 +529,21 @@ def render_property_anchor_headings(
     if not properties:
         return []
 
-    unique: Dict[str, str] = {}
+    unique: Dict[str, Tuple[str, str]] = {}
     for prop in properties:
         if prop.path in unique:
             continue
-        prop_prefix, prop_name = _replace_with_prefix(prop.path, prefixes)
+        prop_prefix, prop_name = _property_prefix_and_name(prop, prefixes)
         if prop_prefix:
             display = f"{prop_prefix}:{prop_name}"
-        else:
+        elif prop.is_predicate:
             display = _display_name(prop.path, None)
-        unique[prop.path] = display
+        else:
+            display = prop_name
+        unique[prop.path] = (display, _property_anchor(prop))
 
     lines: List[str] = []
-    for path, display in sorted(unique.items(), key=lambda item: item[1].lower()):
-        anchor = _anchor_id(path)
+    for display, anchor in sorted(unique.values(), key=lambda item: item[0].lower()):
         lines.append(f"#### {display} {{: #prop-{anchor} .property-anchor }}")
 
     return lines

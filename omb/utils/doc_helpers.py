@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import html
 import re
 from typing import Iterable, Optional
 
 import rdflib
 from rdflib import OWL, RDF, RDFS, SKOS, Namespace, URIRef
+from rdflib.extras.shacl import parse_shacl_path
 
 from omb.core.iri_utils import VERSION_SEGMENT
 
@@ -54,6 +56,33 @@ def anchor_id(value: str) -> str:
     cleaned = "".join(ch if ch.isalnum() or ch in "-_" else "-" for ch in value)
     cleaned = cleaned.strip("-_").lower()
     return cleaned or "property"
+
+
+def shacl_path_text(graph: rdflib.Graph, path: rdflib.term.Node) -> str:
+    """Return a SHACL property path as text that is the same on every run.
+
+    A predicate path is its IRI. Every other path (sequence, alternative, inverse,
+    repetition) is headed by a blank node, whose label changes with every parse, so
+    it is written as the SPARQL property path it stands for, with the graph's
+    prefixes.
+    """
+    if isinstance(path, URIRef):
+        return str(path)
+    return parse_shacl_path(graph, path).n3(graph.namespace_manager)
+
+
+_MARKDOWN_ACTIVE = str.maketrans({ch: f"&#{ord(ch)};" for ch in "|*_`[]\\"})
+
+
+def markdown_code_cell(text: str) -> str:
+    """Return *text* as inline code that is safe inside a Markdown table cell.
+
+    GitHub ends a table cell at a pipe even inside backticks, and Python-Markdown
+    prints the backslash of an escaped one. Markdown also stays active inside HTML
+    code: the ``*`` of a repeated path would start emphasis. So the code is HTML and
+    every character Markdown reads is a character reference.
+    """
+    return f"<code>{html.escape(text, quote=False).translate(_MARKDOWN_ACTIVE)}</code>"
 
 
 def best_literal(values: Iterable[object]) -> Optional[str]:
