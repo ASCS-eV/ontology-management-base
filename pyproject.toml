@@ -57,7 +57,8 @@ dev = [
     # Requires-Dist — PyPI forbids direct-URL deps in uploaded metadata. The
     # diff-stable extra provides diffable-rdf, which the generators' --diff-stable needs.
     # shortcut: upstream(linkml fork pin): drop git URL once ASCS-eV generator fixes release on PyPI.
-    "linkml[diff-stable] @ git+https://github.com/ASCS-eV/linkml.git@envited-x/2026.12.03#subdirectory=packages/linkml",
+    "linkml-runtime @ git+https://github.com/ASCS-eV/linkml.git@envited-x/2026.12.15#subdirectory=packages/linkml_runtime",
+    "linkml[diff-stable] @ git+https://github.com/ASCS-eV/linkml.git@envited-x/2026.12.15#subdirectory=packages/linkml",
     "pre-commit==4.5.1",
     "mkdocs-material>=9.5.0",
     "mkdocs-awesome-pages-plugin>=2.9.3",
@@ -78,13 +79,17 @@ dev = [
 ]
 
 [tool.uv]
-# Dev/CI fork pin for unreleased JSON-LD 1.1, SPARQL, and XSD 1.1 xsd:decimal fixes
-# (RDFLib/rdflib#3756, #3833-#3838, #3861). Uses override-dependencies because RDFLib
-# main carries 8.0.0a0 while oxrdflib==0.5.0 caps rdflib<8.0. Hatchling ignores
-# [tool.uv], so published wheels and sdists keep clean Requires-Dist ("rdflib>=7.6.0").
+# Dev/CI fork pins for unreleased JSON-LD 1.1, SPARQL, XSD 1.1 xsd:decimal, and
+# SHACL literal ordering fixes (RDFLib/rdflib#3756, #3833-#3838, #3861;
+# RDFLib/pySHACL#349). Uses override-dependencies because RDFLib main carries
+# 8.0.0a0 while oxrdflib==0.5.0 caps rdflib<8.0. Hatchling ignores [tool.uv], so
+# published wheels and sdists keep clean Requires-Dist ("rdflib>=7.6.0",
+# "pyshacl>=0.31.0,<0.41").
 # shortcut: upstream(rdflib<8.0, RDFLib/rdflib#3756, #3833-#3838, #3861): remove override once rdflib>=8.0 is on PyPI.
+# shortcut: upstream(RDFLib/pySHACL#349): remove override once pyshacl release includes SPARQL literal ordering fix.
 override-dependencies = [
-    "rdflib @ git+https://github.com/ASCS-eV/rdflib.git@envited-x/2026.12.13",
+    "rdflib @ git+https://github.com/ASCS-eV/rdflib.git@envited-x/2026.12.15",
+    "pyshacl @ git+https://github.com/ASCS-eV/pySHACL.git@envited-x/2026.12.15",
 ]
 
 [project.urls]

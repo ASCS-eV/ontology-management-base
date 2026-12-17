@@ -389,4 +389,4 @@ Current domain assignments:
 | `simulated-sensor` | `v2` | `simulated-sensor:SimulatedSensor` | Direct `gx:VirtualResource` (nested component) |
 | `tzip21` | `v1` | `tzip21:Asset` | Direct `gx:VirtualResource` (NFT metadata) |
 
-Non-asset supporting vocabularies (`manifest`, `georeference`, `openlabel-v1.0.0`, `openlabel`, `description`, `example`) do not represent standalone GX assets and therefore do not use a wrapper. The legacy `general` ontology (`artifacts/general/`) is marked `owl:deprecated true` and superseded by `envited-x/v3` and `manifest/v5`.
+Non-asset supporting vocabularies (`manifest`, `georeference`, `openlabel-v1.0.0`, `openlabel`, `openlabel-v2`, `description`, `example`) do not represent standalone GX assets and therefore do not use a wrapper. The legacy `general` ontology (`artifacts/general/`) is marked `owl:deprecated true` and superseded by `envited-x/v3` and `manifest/v5`.

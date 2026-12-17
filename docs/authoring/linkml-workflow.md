@@ -1,6 +1,6 @@
 # Authoring ontologies with LinkML
 
-LinkML is the active single source of truth for `openlabel` (`v1.1.0-alpha`), and migration of the remaining ENVITED-X domain ontologies is underway. Domains not yet migrated remain hand-authored Turtle files under `artifacts/<domain>/`.
+LinkML is the active single source of truth for `openlabel` (`v1.1.0-alpha`) and `openlabel-v2` (`v2.0.0-alpha`), and migration of the remaining ENVITED-X domain ontologies is underway. Domains not yet migrated remain hand-authored Turtle files under `artifacts/<domain>/`.
 
 ## Directory layout for a LinkML domain
 
@@ -27,7 +27,7 @@ Register each LinkML domain in `LINKML_DOMAINS` in `justfile`.
 Regenerate one domain:
 
 ```bash
-just generate-domain openlabel
+just generate-domain openlabel-v2
 ```
 
 Regenerate all LinkML domains:
@@ -59,7 +59,7 @@ just lint
 
 ## Open shapes and vocabulary guards
 
-Open-world tagging ontologies (such as `openlabel`) pass `--non-closed` in `shacl.genopts` so downstream users can attach custom extension properties and subclasses without breaking SHACL validation. Because open shapes do not reject typos on their own, those domains ship a companion `<domain>-vocabulary.shacl.ttl` file containing SHACL-AF checks for undeclared classes, undeclared properties, mixed unrelated types, and vocabulary terms used as instances.
+Open-world tagging ontologies (`openlabel`, `openlabel-v2`) pass `--non-closed` in `shacl.genopts` so downstream users can attach custom extension properties and subclasses without breaking SHACL validation. Because open shapes do not reject typos on their own, those domains ship a companion `<domain>-vocabulary.shacl.ttl` file containing SHACL-AF checks for undeclared classes, undeclared properties, mixed unrelated types, vocabulary terms used as instances, and native SHACL Core range bounds.
 
 ## CI enforcement
 

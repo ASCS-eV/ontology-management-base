@@ -4,7 +4,7 @@ Single canonical instructions file for human contributors and AI agents working 
 
 ## Project Structure
 
-- `linkml/` — LinkML source models (`openlabel` and domains migrating to LinkML)
+- `linkml/` — LinkML source models (`openlabel`, `openlabel-v2`, and domains migrating to LinkML)
 - `artifacts/` — Domain OWL ontologies (`.owl.ttl`), SHACL shapes (`.shacl.ttl`), JSON-LD contexts (`.context.jsonld`), JSON Schemas (`.schema.json`), `PROPERTIES.md`, and `artifacts/catalog-v001.xml`
 - `imports/` — Base vocabularies (RDF, RDFS, OWL, SKOS) and verbatim ASAM standard imports (`imports/catalog-v001.xml`)
 - `mappings/` — Declarative W3C RML-Core lifting (`mappings/openlabel/openlabel-v1-lifting.rml.ttl`) and W3C SPARQL 1.1 SKOS migration (`mappings/sparql/skos-*.rq`) artifacts
@@ -23,11 +23,11 @@ Single canonical instructions file for human contributors and AI agents working 
 ```bash
 just setup                      # Create .venv, install dev deps, install pre-commit hooks
 just generate                   # Regenerate LinkML artifacts (LINKML_DOMAINS in justfile)
-just generate-domain openlabel
+just generate-domain openlabel-v2
 just registry-update            # Refresh docs/registry.json, XML catalogs, config/ontoenv.toml
 just docs-generate              # Refresh PROPERTIES.md and docs/ontologies/catalog.md
 just test                       # Full validation suite (syntax, coherence, conformance, failing)
-just test-domain openlabel      # Validate one domain
+just test-domain openlabel-v2   # Validate one domain
 just test-unit                  # pytest tests/ -q (with --extra publish)
 just test-contract              # Installed-consumer contract tests
 just lint                       # pre-commit run --all-files
@@ -43,13 +43,13 @@ Installed console entry points: `onto-validate`, `onto-check-conformance`, `onto
 2. **Fail fast:** Raise specific exceptions on missing catalog entries or invalid input; no silent `None` fallbacks.
 3. **Validation pipeline:** `check-syntax` -> `check-artifact-coherence` (domain mode only) -> `check-data-conformance` -> `check-failing-tests` (works in both domain mode and `--data-paths` mode; a file is a negative fixture iff a `.expected` snapshot sits beside it; `--update-expected` records snapshots).
 4. **Coverage & TBox boundary:** Every validated document must contribute an RDF term targeted by an active SHACL shape. Data documents may extend external namespaces, but may not declare TBox axioms on subjects inside catalog-owned ontology namespaces.
-5. **Native LinkML generation:** Use `gen-owl`, `gen-shacl`, `gen-jsonld-context`, and `gen-json-schema` natively via `just generate-domain` (no custom pre/post-processing scripts). `.gitattributes` (`eol=lf`) and `justfile` normalize LF line endings automatically across Windows and Linux.
+5. **Native LinkML generation & style:** Use `gen-owl`, `gen-shacl`, `gen-jsonld-context`, and `gen-json-schema` natively via `just generate-domain` (no custom pre/post-processing scripts). `.gitattributes` (`eol=lf`) and `justfile` normalize LF line endings automatically across Windows and Linux. Author LinkML schemas per `docs/authoring/linkml-modelling-guidelines.md`: top-of-file `# SPECIFICATION REFERENCES` (with verification status) and `# DESIGN DECISIONS` blocks, section headers, pure prose `description:`, bracketed `[Standard Edition] clause` entries in `comments:` (one per standard), and uniform `see_also:` URLs matching every cited standard. Keep JSON-LD compact: omit nested `@type` on monomorphic objects (rely on RDFS `rdfs:range` inference), use `range: string` + `equals_string_in:` (`sh:in`) for flat non-hierarchical choices in semantic models, and reserve nested `@type` for polymorphic OWL class hierarchies.
 
 ## W3ID Namespaces & OpenLABEL Family
 
-- **ASCS-eV:** `w3id.org/ascs-ev/envited-x/{domain}/v{n}` or SemVer prereleases (`.../openlabel/v1.1.0-alpha`); supports `/context`, `/shapes`, `/schema`, and `/latest`.
+- **ASCS-eV:** `w3id.org/ascs-ev/envited-x/{domain}/v{n}` or SemVer prereleases (`.../openlabel/v1.1.0-alpha`, `/v2.0.0-alpha`); supports `/context`, `/shapes`, `/schema`, and `/latest`.
 - **Legacy Gaia-X4PLC-AAD:** `w3id.org/gaia-x4plcaad/ontologies/{domain}/v{n}`; migrate to `ascs-ev/envited-x/{domain}/v{n+1}` with `owl:priorVersion` on version bump.
-- **OpenLABEL domains:** `imports/openlabel/` (verbatim ASAM V1.0.0), `artifacts/openlabel-v1.0.0/` (legacy wrapper still used by `hdmap/v6` and `scenario/v6`), and `artifacts/openlabel/` (`v1.1.0-alpha`, LinkML ASAM-compatible + `openlabel.schema.json`, owns `/openlabel/latest`).
+- **OpenLABEL domains:** `imports/openlabel/` (verbatim ASAM V1.0.0), `artifacts/openlabel-v1.0.0/` (legacy wrapper still used by `hdmap/v6` and `scenario/v6`), `artifacts/openlabel/` (`v1.1.0-alpha`, LinkML ASAM-compatible + `openlabel.schema.json`, owns `/openlabel/latest`), and `artifacts/openlabel-v2/` (`v2.0.0-alpha`, breaking ISO 34503 / PAS 1883:2025 / BSI Flex 1891 / ISO 34504 evolution).
 
 ## Coding & Testing Conventions
 

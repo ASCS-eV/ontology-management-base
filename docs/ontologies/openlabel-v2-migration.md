@@ -1,0 +1,1 @@
+--8<-- "linkml/openlabel-v2/MIGRATION_AND_GAP_ANALYSIS.md"

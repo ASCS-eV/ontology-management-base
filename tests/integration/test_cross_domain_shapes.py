@@ -27,6 +27,7 @@ def test_validate_data_openlabel_family_together_conforms():
     paths = [
         DATA_DIR / "openlabel" / "valid" / "openlabel_instance.json",
         DATA_DIR / "openlabel-v1.0.0" / "valid" / "openlabel-v1.0.0_instance.json",
+        DATA_DIR / "openlabel-v2" / "valid" / "openlabel-v2_instance.json",
         DATA_DIR / "scenario" / "valid" / "scenario_instance.json",
         DATA_DIR / "hdmap" / "valid" / "hdmap_instance.json",
     ]

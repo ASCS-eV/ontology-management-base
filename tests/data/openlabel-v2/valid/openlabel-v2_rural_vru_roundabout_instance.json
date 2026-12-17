@@ -1,0 +1,264 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/context",
+   "@id": "did:web:test.openlabel-v2.net:Scenario:rural_vru_roundabout_dusk",
+   "@type": "Scenario",
+   "scenarioName": "rural_vru_roundabout_dusk",
+   "scenarioDescription": "Dusk rural-to-urban transition with VRUs, animal, occupants, non-motor vehicles, roundabout, one-sided intervals, units, and multiple co-owners.",
+   "ownerName": [
+      "ASCS e.V.",
+      "ENVITED-X Working Group"
+   ],
+   "scenarioCreatedDate": "2026-06-15T19:45:00",
+   "scenarioVersion": "2.0.0",
+   "hasTag": [
+      {
+         "@type": "IlluminationLowAmbient"
+      },
+      {
+         "@type": "ArtificialVehicleLighting"
+      },
+      {
+         "@type": "RainTypeConvective"
+      },
+      {
+         "@type": "WeatherRain",
+         "weatherRainRange": [
+            {
+               "maxValue": "7.6",
+               "unitText": "mm/h"
+            }
+         ]
+      },
+      {
+         "@type": "DrivableAreaSpeedLimit",
+         "drivableAreaSpeedLimitRange": [
+            {
+               "minValue": "50.0",
+               "unitText": "km/h"
+            }
+         ]
+      },
+      {
+         "@type": "ParticulatesIntensity",
+         "particulatesIntensityValue": [
+            "18.5"
+         ],
+         "unitText": "ug/m3"
+      },
+      {
+         "@type": "ParticulatesSize",
+         "particulatesSizeValue": [
+            "10.0"
+         ],
+         "unitText": "um"
+      },
+      {
+         "@type": "RoadTypeDistributorManaged"
+      },
+      {
+         "@type": "RoadTypeMinorUnmanaged"
+      },
+      {
+         "@type": "RoundaboutNormalNonSignalisedWithYielding"
+      },
+      {
+         "@type": "IntersectionStaggeredNonSignalised"
+      },
+      {
+         "@type": "IntersectionYJunctionNonSignalised"
+      },
+      {
+         "@type": "EdgeShoulderGrass"
+      },
+      {
+         "@type": "FixedStructureVegetation"
+      },
+      {
+         "@type": "FixedStructureBuilding"
+      },
+      {
+         "@type": "FixedStructureStreetFurniture"
+      },
+      {
+         "@type": "FixedStructureStreetlight"
+      },
+      {
+         "@type": "LaneTypeCycle"
+      },
+      {
+         "@type": "LaneTypeBus"
+      },
+      {
+         "@type": "TravelDirectionRight"
+      },
+      {
+         "@type": "TransverseUndivided"
+      },
+      {
+         "@type": "WarningSignsUniformFullTime"
+      },
+      {
+         "@type": "InformationSignsUniformFullTime"
+      },
+      {
+         "@type": "RegulatorySignsUniformFullTime"
+      },
+      {
+         "@type": "SpecialStructureBridge"
+      },
+      {
+         "@type": "SpecialStructureTunnel"
+      },
+      {
+         "@type": "SpecialStructureRailCrossing"
+      },
+      {
+         "@type": "SpecialStructureTollPlaza"
+      },
+      {
+         "@type": "SpecialStructureAutoAccess"
+      },
+      {
+         "@type": "SpecialStructurePedestrianCrossing"
+      },
+      {
+         "@type": "TemporaryStructureRoadWorks"
+      },
+      {
+         "@type": "TemporaryStructureConstructionDetour"
+      },
+      {
+         "@type": "TemporaryStructureRoadSignage"
+      },
+      {
+         "@type": "TemporaryStructureRefuseCollection"
+      },
+      {
+         "@type": "PositioningGps"
+      },
+      {
+         "@type": "PositioningGalileo"
+      },
+      {
+         "@type": "PositioningGlonass"
+      },
+      {
+         "@type": "RoadUserAnimal"
+      },
+      {
+         "@type": "RoadUserHorseRider"
+      },
+      {
+         "@type": "HumanCyclist"
+      },
+      {
+         "@type": "HumanMotorcycle"
+      },
+      {
+         "@type": "HumanWheelchair"
+      },
+      {
+         "@type": "HumanDriver"
+      },
+      {
+         "@type": "HumanPassenger"
+      },
+      {
+         "@type": "VehicleCycle"
+      },
+      {
+         "@type": "VehicleTrailer"
+      },
+      {
+         "@type": "VehicleAgricultural"
+      },
+      {
+         "@type": "VehicleBus"
+      },
+      {
+         "@type": "VehicleConstruction"
+      },
+      {
+         "@type": "VehicleEmergency"
+      },
+      {
+         "@type": "VehicleVan"
+      },
+      {
+         "@type": "TrafficAgentType",
+         "trafficAgentTypeValue": [
+            {
+               "@type": "RoadUserAnimal"
+            },
+            {
+               "@type": "HumanCyclist"
+            },
+            {
+               "@type": "VehicleBus"
+            },
+            {
+               "@type": "VehicleCycle"
+            },
+            {
+               "@type": "HumanDriver"
+            }
+         ]
+      },
+      {
+         "@type": "MotionOvertake",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "MotionCutOut",
+         "behaviourActor": "TrafficAgent"
+      },
+      {
+         "@type": "MotionLaneChangeRight",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "MotionStop",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "MotionReverse",
+         "behaviourActor": "TrafficAgent"
+      },
+      {
+         "@type": "MotionTurnLeftSignalised",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "MotionTurnLeftNonSignalised",
+         "behaviourActor": "TrafficAgent"
+      },
+      {
+         "@type": "MotionTurnRightNonSignalised",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "MotionTurnRightUnprotected",
+         "behaviourActor": "TrafficAgent"
+      },
+      {
+         "@type": "CommunicationSignalRight",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "CommunicationSignalSlowing",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "CommunicationHorn",
+         "behaviourActor": "TrafficAgent"
+      },
+      {
+         "@type": "InternalIntentSignalling",
+         "behaviourActor": "SubjectVehicle"
+      },
+      {
+         "@type": "PostmanoeuvrePositioning",
+         "behaviourActor": "SubjectVehicle"
+      }
+   ]
+}

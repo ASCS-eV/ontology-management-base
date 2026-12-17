@@ -1,6 +1,6 @@
 # Legacy OpenLABEL v1.0.0 Ontology and SHACL Validation
 
-> **Legacy domain:** This directory holds the hand-maintained ASAM OpenLABEL V1.0.0 boolean-flag wrapper still imported by `hdmap/v6` and `scenario/v6`. For new scenario tagging use [`artifacts/openlabel/`](../openlabel/) (`v1.1.0-alpha`, ASAM V1.0.0-compatible LinkML model). See [OpenLABEL Tagging (v1.0, v1.1)](../../docs/ontologies/openlabel.md).
+> **Legacy domain:** This directory holds the hand-maintained ASAM OpenLABEL V1.0.0 boolean-flag wrapper still imported by `hdmap/v6` and `scenario/v6`. For new scenario tagging use [`artifacts/openlabel/`](../openlabel/) (`v1.1.0-alpha`, ASAM V1.0.0-compatible LinkML model) or [`artifacts/openlabel-v2/`](../openlabel-v2/) (`v2.0.0-alpha`, ISO 34503 / PAS 1883:2025 / BSI Flex 1891 / ISO 34504). See [OpenLABEL Tagging (v1.0, v1.1, v2)](../../docs/ontologies/openlabel.md).
 
 ## Contents
 

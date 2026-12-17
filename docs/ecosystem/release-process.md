@@ -166,4 +166,4 @@ After the workflow completes, verify:
 - [GitHub Release](https://github.com/ASCS-eV/ontology-management-base/releases) exists with correct notes
 - `docs/registry.json` on `main` reflects the new tag
 - [Documentation site](https://ascs-ev.github.io/ontology-management-base/) is updated
-- W3ID IRIs resolve for integer versions (`.../envited-x/{domain}/v{n}`), SemVer prereleases (`.../openlabel/v1.1.0-alpha`), `/latest`, `/context`, `/shapes`, and `/schema`
+- W3ID IRIs resolve for integer versions (`.../envited-x/{domain}/v{n}`), SemVer prereleases (`.../openlabel/v1.1.0-alpha`, `/v2.0.0-alpha`), `/latest`, `/context`, `/shapes`, and `/schema`

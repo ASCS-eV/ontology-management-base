@@ -9,12 +9,12 @@ W3ID provides persistent identifiers that redirect to the current location of th
 Example patterns:
 
 - ENVITED-X (integer versions): `https://w3id.org/ascs-ev/envited-x/{domain}/v{n}`
-- ENVITED-X (SemVer and prereleases): `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha` and `/latest`
+- ENVITED-X (SemVer and prereleases): `https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha`, `https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha`, and `/latest`
 - Legacy Gaia-X4PLC-AAD: `https://w3id.org/gaia-x4plcaad/ontologies/{domain}/v{n}`
 - Gaia-X development: `https://w3id.org/gaia-x/development#`
 - Legacy ASAM OpenLABEL V1.0.0: `https://openlabel.asam.net/V1-0-0/ontologies/`
 
-For the OpenLABEL domains and how `/openlabel/latest` resolves, see [OpenLABEL Tagging (v1.0, v1.1)](openlabel.md).
+For the three OpenLABEL domains and how `/openlabel/latest` resolves, see [OpenLABEL Tagging (v1.0, v1.1, v2)](openlabel.md).
 
 ## Content Negotiation
 

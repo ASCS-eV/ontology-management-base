@@ -1,0 +1,5181 @@
+id: https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha
+name: openlabel-v2
+title: ENVITED-X Scenario Tagging Ontology (OpenLABEL v2)
+description: Scenario tagging ontology aligned with ISO 34503:2023 (ODD taxonomy), PAS 1883:2025 (attribute
+  extensions), BSI Flex 1891 v1.0:2025-01 (partial behaviour alignment, draft citations pending verification
+  against published BSI Flex 1891 text; optional behaviourActor role, full per-actor dynamic entity grouping
+  and relative target links deferred), and ISO 34504:2024 (scenario categorization). Intentionally breaks
+  with ASAM OpenLABEL V1.0.0 (use openlabel v1.1.0-alpha for ASAM V1.0.0 compatibility). Tags describe
+  conditions present in a scenario, not an ODD specification. "Subject vehicle" denotes the ego or host
+  vehicle (ISO 34501:2022, Term 3.3); behaviour descriptions use "actor" (ISO 34501:2022, Term 3.16).
+version: 2.0.0-alpha
+license: https://www.eclipse.org/legal/epl-2.0/
+
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [ISO 34503:2023]
+#   ISO 34503:2023 - Road Vehicles - Test scenarios for automated driving
+#   systems - Specification for operational design domain
+#   https://www.iso.org/standard/78952.html
+#   Status: Verified against ISO/FDIS 34503:2023 (Approval PDF)
+#
+# [PAS 1883:2025]
+#   PAS 1883:2025 - Operational design domain - Implementation of
+#   BS ISO 34503:2023 - Guide (2025-03-31)
+#   https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+#   Status: Verified against published PAS 1883:2025 PDF
+#
+# [BSI Flex 1891 v1.0:2025-01, draft]
+#   BSI Flex 1891 v1.0:2025-01 - Behaviour taxonomy for automated driving
+#   system (ADS) applications - Specification (2025-01-31)
+#   https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+#   Status: UNVERIFIED DRAFT - pending clause-by-clause check against
+#           published BSI Flex 1891 text; every per-term citation carries
+#           the ", draft" tag until verified.
+#
+# [ISO 34504:2024]
+#   ISO 34504:2024 - Road vehicles - Scenario categorization
+#   https://www.iso.org/standard/78953.html
+#   Status: Verified against ISO/DIS and FDIS-stage v3 draft (final published
+#           2024 PDF pending)
+#
+# [ISO 34501:2022]
+#   ISO 34501:2022 - Road vehicles - Test scenarios for automated driving
+#   systems - Vocabulary
+#   https://www.iso.org/standard/78950.html
+#   Status: Verified against ISO 34501 FDIS draft
+#
+# [ASAM OpenLABEL V1.0.0]
+#   ASAM OpenLABEL V1.0.0 - Annotation format and scenario tagging (2021-11-12)
+#   https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+#   Local: submodules/asam-openx-standards/standards/asam-openlabel/
+#   Status: Verified against normative V1.0.0 release and imports/openlabel/
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Single-parent OWL class taxonomy (0 enums):
+#    Tag concepts are classes under Tag so RDFS child-to-parent entailment
+#    works for semantic search and independent tags combine cleanly on hasTag.
+# 2. Local IRIs + truthful SKOS mappings (issue #138):
+#    Every class and slot lives in openlabel_v2: so SHACL shapes and rdfs:domain
+#    never leak onto external namespaces (schema.org, openlabel_v1:, asam_openlabel:).
+#    Cross-version lineage is recorded individually with exact/broad/narrow/close
+#    mappings; owl:priorVersion is intentionally omitted because v2 breaks ASAM V1.0.0.
+# 3. Prefix isolation:
+#    Mapping prefix is openlabel_v1: (never openlabel:) so gen-jsonld-context
+#    does not bind openlabel: to v1.1 inside v2 compact JSON-LD documents.
+# 4. Flat closed string choices & concrete any_of unions:
+#    Flat, non-hierarchical closed value sets (behaviourActor: SubjectVehicle /
+#    TrafficAgent; trafficSpecialVehicleValue: the 5 ISO 34503 11.1 b) special
+#    vehicle types) use range: string + equals_string_in (and equals_string on
+#    MotionNonVehicle slot_usage). This emits valid OWL 2 DL DatatypeProperties
+#    and SHACL sh:in without nested objects or nested @type wrappers.
+#    Polymorphic class-ranged object slot trafficAgentTypeValue uses native
+#    LinkML any_of over concrete RoadUser subclasses so RDFS range entailment
+#    cannot let empty objects or bare strings pass sh:class.
+# 5. Compact JSON-LD (no redundant nested @type) & RDFS validation requirement:
+#    Monomorphic object properties (*Range -> QuantitativeValue) omit nested
+#    @type in instances; default RDFS inference entails QuantitativeValue from
+#    rdfs:range. Only polymorphic OWL class hierarchies (hasTag,
+#    trafficAgentTypeValue) carry nested @type. Consequently, compact v2 data
+#    must be validated with RDFS inference (inference="rdfs").
+# 6. Pure W3C SHACL Core range bounds & ISO 34503 conditional requirements in
+#    openlabel-v2-vocabulary.shacl.ttl:
+#    LinkML range_expression on QuantitativeValue slots generates 183 anonymous
+#    owl:intersectionOf blank nodes that slow OWL-RL validation ~4x. Shared
+#    QuantitativeValue bounds, minValue <= maxValue (via sh:targetObjectsOf over
+#    all 27 *Range properties so interval checks fire even without RDFS), and
+#    TrafficVolumeTimePeriodShape (ISO 34503:2023 11.1 shall) live as SHACL Core
+#    shapes in openlabel-v2-vocabulary.shacl.ttl alongside SHACL-AF vocabulary
+#    guards C1a-C3 and positive TagInstanceShape.
+# 7. W3C JSON-LD 1.1 decimal serialization:
+#    Fractional xsd:decimal values in JSON-LD instances must be serialized as
+#    JSON strings ("3.5") per JSON-LD 1.1 section 8.2.2 + XSD 1.1 section 3.3.3.
+#    Unquoted JSON floats expand to xsd:double and fail sh:datatype xsd:decimal.
+# 8. rdfs:label = identifier convention:
+#    Following openlabel v1.1.0-alpha and ASAM OpenLABEL V1.0.0, classes and
+#    slots omit LinkML title so rdfs:label equals the PascalCase/camelCase
+#    vocabulary identifier (for example "MotionCutAcross"), while prose meanings
+#    live in skos:definition and former released identifiers in skos:altLabel.
+# ============================================================================
+
+prefixes:
+  xsd: http://www.w3.org/2001/XMLSchema#
+  linkml: https://w3id.org/linkml/
+  openlabel_v2: https://w3id.org/ascs-ev/envited-x/openlabel/v2.0.0-alpha/
+  openlabel_v1: https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha/
+  sdo: https://schema.org/
+  asam_openlabel: https://openlabel.asam.net/V1-0-0/ontologies/
+default_prefix: openlabel_v2
+default_range: string
+imports:
+- linkml:types
+
+# ============================================================================
+# CUSTOM SCALAR TYPES
+# ============================================================================
+types:
+  positiveInteger:
+    typeof: integer
+    uri: xsd:positiveInteger
+    minimum_value: 1
+    description: An integer of 1 or more.
+  nonNegativeInteger:
+    typeof: integer
+    uri: xsd:nonNegativeInteger
+    minimum_value: 0
+    description: An integer of 0 or more.
+
+classes:
+  # ==========================================================================
+  # 1. CORE STRUCTURE (Scenario, Tag, QuantitativeValue, AdminTag)
+  # ==========================================================================
+  Scenario:
+    description: 'A scenario categorized by OpenLABEL tags under open-world semantics: a present tag states
+      that the condition or behaviour occurs in the scenario and an absent tag is unstated (may or may not
+      occur). In the ASAM JSON layer (Section 8.2.2), boundary_list and boundary_mode define a closed-world
+      subset where absent tags inside the subset are negated while tags outside remain open-world.'
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1, 8.2.2'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:Scenario
+    - asam_openlabel:Scenario
+    slots:
+    - hasTag
+    - licenseURI
+    - ownerEmail
+    - ownerName
+    - ownerURL
+    - scenarioCreatedDate
+    - scenarioDefinition
+    - scenarioDefinitionLanguageURI
+    - scenarioDescription
+    - scenarioName
+    - scenarioParentReference
+    - scenarioUniqueReference
+    - scenarioVersion
+    - scenarioVisualisationURL
+  Tag:
+    abstract: true
+    description: The base tag.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[ISO 34501:2022] Term 3.20 (tag)'
+    see_also:
+    - https://www.iso.org/standard/78950.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:Tag
+    - asam_openlabel:Tag
+  # DESIGN DECISION: Local IRI linked via exact_mappings to sdo:QuantitativeValue
+  # (avoids cross-domain shape leakage, issue #138). any_of requires minValue or
+  # maxValue; minValue <= maxValue and per-slot range bounds live in SHACL Core
+  # (openlabel-v2-vocabulary.shacl.ttl) to avoid OWL-RL intersectionOf blowup.
+  QuantitativeValue:
+    description: A closed or one-sided interval for a quantitative tag value. At least one of minValue and
+      maxValue is required.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - sdo:QuantitativeValue
+    - openlabel_v1:QuantitativeValue
+    slots:
+    - minValue
+    - maxValue
+    - unitText
+    any_of:
+    - slot_conditions:
+        minValue:
+          required: true
+    - slot_conditions:
+        maxValue:
+          required: true
+  AdminTag:
+    is_a: Tag
+    abstract: true
+    description: The base tag to use when extending the Administration tags with new classes.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:AdminTag
+    - asam_openlabel:AdminTag
+  # ==========================================================================
+  # 2. BEHAVIOUR TAXONOMY (BSI Flex 1891 draft / ISO 34504:2024, 4.4.4)
+  # ==========================================================================
+  Behaviour:
+    is_a: Tag
+    description: An activity performed by an actor (subject vehicle or traffic agent).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 3.1, 4.2, Clause 5'
+    - '[ISO 34504:2024] 4.4.4 b)-d) (Tags for a dynamic entity - longitudinal, lateral, and mixed actions)'
+    - '[ISO 34501:2022] Term 3.15 (action/activity)'
+    - '[ISO 34501:2022] Term 3.18 (manoeuvre)'
+    notes:
+    - BSI Flex 1891 v1.0:2025-01 Clause 5 structures behaviour into signalling, positioning, and motion.
+      Optional behaviourActor identifies whether the actor is the subject vehicle or a traffic agent (Clause
+      4.2).
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.iso.org/standard/78950.html
+    exact_mappings:
+    - openlabel_v1:Behaviour
+    - asam_openlabel:Behaviour
+    slots:
+    - behaviourActor
+  BehaviourSignalling:
+    is_a: Behaviour
+    description: Signalling behaviour indicating the current or future intent of an actor.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2'
+    - '[ISO 34504:2024] 4.4.4.7 (related: enhancing conspicuity - light, sound, gesture)'
+    aliases:
+    - BehaviourCommunication
+    notes:
+    - Replaces v1 BehaviourCommunication with the BSI Flex 1891 v1.0:2025-01, 5.2 external/internal signalling
+      hierarchy while retaining the ASAM OpenLABEL / ISO 34504:2024, 4.4.4.7 conspicuity classes under ExternalWarningSignalling,
+      ExternalIntentSignalling, and ExternalEmergencySignalling.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    narrow_mappings:
+    - openlabel_v1:BehaviourCommunication
+    - asam_openlabel:BehaviourCommunication
+  ExternalSignalling:
+    is_a: BehaviourSignalling
+    description: External signalling; indicates the actor's state or intent to other actors in its vicinity.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  ExternalWarningSignalling:
+    is_a: ExternalSignalling
+    description: External warning signalling (e.g. hazard lights, horn).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 a)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  CommunicationHeadlightFlash:
+    is_a: ExternalWarningSignalling
+    description: Flash headlight.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 a)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationHeadlightFlash
+    - asam_openlabel:CommunicationHeadlightFlash
+  CommunicationHorn:
+    is_a: ExternalWarningSignalling
+    description: Sound horn.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 a)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationHorn
+    - asam_openlabel:CommunicationHorn
+  CommunicationSignalHazard:
+    is_a: ExternalWarningSignalling
+    description: Signal hazard.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 a)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationSignalHazard
+    - asam_openlabel:CommunicationSignalHazard
+  ExternalIntentSignalling:
+    is_a: ExternalSignalling
+    description: External intent signalling (e.g. turning indicators, turn-hand gestures).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  CommunicationSignalLeft:
+    is_a: ExternalIntentSignalling
+    description: Signal left.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationSignalLeft
+    - asam_openlabel:CommunicationSignalLeft
+  CommunicationSignalRight:
+    is_a: ExternalIntentSignalling
+    description: Signal right.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationSignalRight
+    - asam_openlabel:CommunicationSignalRight
+  CommunicationSignalSlowing:
+    is_a: ExternalIntentSignalling
+    description: Signal slowing.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationSignalSlowing
+    - asam_openlabel:CommunicationSignalSlowing
+  CommunicationWave:
+    is_a: ExternalIntentSignalling
+    description: Wave.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationWave
+    - asam_openlabel:CommunicationWave
+  ExternalEmergencySignalling:
+    is_a: ExternalSignalling
+    description: External emergency signalling (e.g. police or ambulance sirens, police officer's gestures).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 c)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  CommunicationSignalEmergency:
+    is_a: ExternalEmergencySignalling
+    description: Signal emergency.
+    comments:
+    - '[ISO 34504:2024] 4.4.4.7 (enhancing conspicuity)'
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.2 c)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:CommunicationSignalEmergency
+    - asam_openlabel:CommunicationSignalEmergency
+  InternalSignalling:
+    is_a: BehaviourSignalling
+    description: Internal signalling; indicates the vehicle's state or intent to its occupants.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.3'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  InternalWarningSignalling:
+    is_a: InternalSignalling
+    description: Internal warning signalling (e.g. low tyre pressure, engine warning light).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.3 a)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  InternalIntentSignalling:
+    is_a: InternalSignalling
+    description: Internal intent signalling (e.g. turning indicators, HMI message for no-user-in-charge
+      vehicles).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.3 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  InternalEmergencySignalling:
+    is_a: InternalSignalling
+    description: Internal emergency signalling (e.g. forward collision warning, handover request).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.2.3 c)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  BehaviourPositioning:
+    is_a: Behaviour
+    description: Positioning of the actor before or after the execution of a manoeuvre.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.3'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  PremanoeuvrePositioning:
+    is_a: BehaviourPositioning
+    description: Pre-manoeuvre positioning of the actor before the execution of a manoeuvre.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.3 a)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  PostmanoeuvrePositioning:
+    is_a: BehaviourPositioning
+    description: Post-manoeuvre positioning of the actor after the execution of a manoeuvre.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.3 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  BehaviourMotion:
+    is_a: Behaviour
+    description: An activity in which an actor changes position, velocity or direction.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4'
+    - '[ISO 34504:2024] 4.4.4 (Tags for a dynamic entity - longitudinal, lateral, and mixed actions)'
+    - '[ISO 34501:2022] Term 3.18 (manoeuvre)'
+    notes:
+    - 'v1 label: "Motion"; v1 had no normative reference and was attributed solely to ASAM OpenLABEL. ISO
+      34504:2024 Section 4.4.4 defines the same motion/action taxonomy.'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.iso.org/standard/78950.html
+    exact_mappings:
+    - openlabel_v1:BehaviourMotion
+    - asam_openlabel:BehaviourMotion
+  MotionAccelerate:
+    is_a: BehaviourMotion
+    description: Accelerate; the vehicle's velocity gradient is positive.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.3.2'
+    - '[ISO 34504:2024] 4.4.4.2 (Longitudinal action - accelerating, a sub-tag of driving forward and reversing)'
+    notes:
+    - Use behaviourActor on Behaviour to distinguish subject vehicle ("SubjectVehicle") from traffic agent
+      ("TrafficAgent") acceleration.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionAccelerate
+    - asam_openlabel:MotionAccelerate
+    slots:
+    - motionAccelerateValue
+    - motionAccelerateRange
+  MotionDecelerate:
+    is_a: BehaviourMotion
+    description: Decelerate; the vehicle's velocity gradient is negative.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.3.3'
+    - '[ISO 34504:2024] 4.4.4.2 (Longitudinal action - decelerating, a sub-tag of driving forward and reversing)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionDecelerate
+    - asam_openlabel:MotionDecelerate
+    slots:
+    - motionDecelerateValue
+    - motionDecelerateRange
+  MotionDrive:
+    is_a: BehaviourMotion
+    description: Drive in-lane; the vehicle remains in its lane (physically demarcated or virtual lanes).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.2'
+    - '[ISO 34504:2024] 4.4.4.3 a) (Lateral action - following lane)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    close_mappings:
+    - openlabel_v1:MotionDrive
+    - asam_openlabel:MotionDrive
+    slots:
+    - motionDriveValue
+    - motionDriveRange
+  MotionReverse:
+    is_a: BehaviourMotion
+    description: Reverse; the vehicle moves in the reverse or opposite direction.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.6'
+    - '[ISO 34504:2024] 4.4.4.2 c) (Longitudinal action - reversing)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionReverse
+    - asam_openlabel:MotionReverse
+  MotionStop:
+    is_a: BehaviourMotion
+    description: Stop position; the vehicle reaches zero velocity and maintains its position.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.7'
+    - '[ISO 34504:2024] 4.4.4.2 a) (Longitudinal action - standing still)'
+    notes:
+    - ISO 34504 describes the state (standing still); BSI Flex 1891 describes the manoeuvre that ends in
+      standstill.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionStop
+    - asam_openlabel:MotionStop
+  MotionTurnabout:
+    is_a: BehaviourMotion
+    description: Turnabout; the vehicle changes its direction of travel by 180 degrees (e.g. U-turn, three-point
+      turn, K-turn).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.8'
+    - '[ISO 34504:2024] 4.4.4.3 c) (related: Lateral action - left U-turn / right U-turn; a U-turn is one
+      kind of turnabout)'
+    aliases:
+    - MotionUTurn
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    narrow_mappings:
+    - openlabel_v1:MotionUTurn
+    - asam_openlabel:MotionUTurn
+  MotionParkingManoeuvre:
+    is_a: BehaviourMotion
+    description: Parking manoeuvre; the vehicle moves into a demarcated or non-demarcated parking area,
+      ending stopped.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.9'
+    - '[ISO 34504:2024] 4.4.4.4 a) (Mixed action - parking manoeuvre)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+  MotionLaneChange:
+    is_a: BehaviourMotion
+    description: Lane change; the vehicle moves from its current lane of travel to an adjacent lane.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.5'
+    - '[ISO 34504:2024] 4.4.4.3 b) (Lateral action - changing lane)'
+    notes:
+    - ISO 34504:2024, 4.4.4.3 also has double lane change left / right; these are not modelled.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+  MotionLaneChangeLeft:
+    is_a: MotionLaneChange
+    description: Lane change to the left.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.5 NOTE 2'
+    - '[ISO 34504:2024] 4.4.4.3 b) (Lateral action - changing lane left)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionLaneChangeLeft
+    - asam_openlabel:MotionLaneChangeLeft
+  MotionLaneChangeRight:
+    is_a: MotionLaneChange
+    description: Lane change to the right.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.5 NOTE 2'
+    - '[ISO 34504:2024] 4.4.4.3 b) (Lateral action - changing lane right)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionLaneChangeRight
+    - asam_openlabel:MotionLaneChangeRight
+  MotionTurnLeft:
+    is_a: BehaviourMotion
+    description: Turn left; the vehicle's trajectory changes its forward direction toward the left where
+      the road layout allows a turn.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.4'
+    - '[ISO 34504:2024] 4.4.4.3 c) (Lateral action - turning left)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionTurnLeft
+    - asam_openlabel:MotionTurnLeft
+  MotionTurnLeftSignalised:
+    is_a: MotionTurnLeft
+    description: Turn left with working traffic signal infrastructure for aid.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.4 (signalised)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionTurnLeftNonSignalised:
+    is_a: MotionTurnLeft
+    description: Turn left without working traffic signal infrastructure for aid.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.4 (non-signalised)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionTurnLeftUnprotected:
+    is_a: MotionTurnLeft
+    description: Unprotected turn left; working traffic infrastructure for aid may or may not be present,
+      but the turn is still permitted.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.4 (unprotected)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionTurnRight:
+    is_a: BehaviourMotion
+    description: Turn right; the vehicle's trajectory changes its forward direction toward the right where
+      the road layout allows a turn.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.3'
+    - '[ISO 34504:2024] 4.4.4.3 c) (Lateral action - turning right)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionTurnRight
+    - asam_openlabel:MotionTurnRight
+  MotionTurnRightSignalised:
+    is_a: MotionTurnRight
+    description: Turn right with working traffic signal infrastructure for aid.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.3 (signalised)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionTurnRightNonSignalised:
+    is_a: MotionTurnRight
+    description: Turn right without working traffic signal infrastructure for aid.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.3 (non-signalised)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionTurnRightUnprotected:
+    is_a: MotionTurnRight
+    description: Unprotected turn right; working traffic infrastructure for aid may or may not be present,
+      but the turn is still permitted.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.3 (unprotected)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionOvertake:
+    is_a: BehaviourMotion
+    description: Overtake; the actor moves from behind to in front of another actor in the same lane.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.3.2'
+    - '[ISO 34504:2024] 4.4.4.3 b) (Lateral action - changing lane)'
+    - '[ISO 34504:2024] 4.4.4.5 a), b) (longitudinal and lateral position, partial correspondence)'
+    notes:
+    - Overtake is a composite action combining longitudinal and lateral motion. ISO 34504 models this as
+      a combination of 'changing lane' tags.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionOvertake
+    - asam_openlabel:MotionOvertake
+  MotionCutIn:
+    is_a: BehaviourMotion
+    description: Cut-in; the actor moves in front of another actor by a lane change.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.3.3'
+    - '[ISO 34504:2024] 4.4.4.3 b) (Lateral action - changing lane)'
+    - '[ISO 34504:2024] 4.4.4.5 a), b) (longitudinal and lateral position, partial correspondence)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:MotionCutIn
+    - asam_openlabel:MotionCutIn
+  MotionCutOut:
+    is_a: BehaviourMotion
+    description: Cut-out; the actor changes lane to move away from an actor it is in front of.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.3.4'
+    - '[ISO 34504:2024] 4.4.4.3 b) (Lateral action - changing lane)'
+    - '[ISO 34504:2024] 4.4.4.5 a), b) (longitudinal and lateral position, partial correspondence)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    close_mappings:
+    - openlabel_v1:MotionCutOut
+    - asam_openlabel:MotionCutOut
+  MotionCutAcross:
+    is_a: BehaviourMotion
+    description: Cut across; the trajectory of the actor is perpendicular to another actor trajectory.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.3.5'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionYield:
+    is_a: BehaviourMotion
+    description: Yield; the actor stops and waits in reaction to another actor or road feature.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.3.6'
+    - '[ISO 34504:2024] 4.4.4.6 c) (related: role - yielding; the other entity is prioritized)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+  MotionPass:
+    is_a: BehaviourMotion
+    description: Pass; the actor moves in front of another actor in an adjacent lane.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.3.7'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  # DESIGN DECISION: slot_usage restricts behaviourActor to TrafficAgent so the
+  # ego/subject vehicle cannot be tagged with non-vehicle motions (walk, run).
+  MotionNonVehicle:
+    is_a: BehaviourMotion
+    abstract: true
+    description: Motion performed by a non-vehicle actor (such as a pedestrian or animal); behaviourActor
+      is restricted to traffic agents.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    slot_usage:
+      behaviourActor:
+        equals_string: TrafficAgent
+  MotionNonVehicleTurnRight:
+    is_a: MotionNonVehicle
+    description: Turn right by a non-vehicle actor (e.g. pedestrian, animal).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.2 a)'
+    - '[ISO 34504:2024] 4.4.4.3 c) (related: Lateral action - turning right, applies to every dynamic entity)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+  MotionNonVehicleTurnLeft:
+    is_a: MotionNonVehicle
+    description: Turn left by a non-vehicle actor (e.g. pedestrian, animal).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.2 b)'
+    - '[ISO 34504:2024] 4.4.4.3 c) (related: Lateral action - turning left, applies to every dynamic entity)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+  MotionNonVehicleCross:
+    is_a: MotionNonVehicle
+    description: Cross the road at a demarcated or non-demarcated point (non-vehicle actor).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.2 c)'
+    - '[ISO 34504:2024] 4.4.4.5 c) (related: direction - crossing; ISO describes the direction relative
+      to the subject vehicle)'
+    aliases:
+    - MotionCross
+    notes:
+    - ISO 34504 models 'crossing' as a direction state tag (4.4.4.5), not as a lateral action. ASAM OpenLABEL
+      treats it as an activity for scenario tagging. The semantic intent aligns with ISO 34504's 'crossing'
+      direction tag.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    broad_mappings:
+    - openlabel_v1:MotionCross
+    - asam_openlabel:MotionCross
+  MotionNonVehicleWait:
+    is_a: MotionNonVehicle
+    description: Wait (non-vehicle actor).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.2 d)'
+    - '[ISO 34504:2024] 4.4.4.2 a) (related: Longitudinal action - standing still, applies to every dynamic
+      entity)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+  MotionNonVehicleWalk:
+    is_a: MotionNonVehicle
+    description: Walk or slow speed (under 4 km/h).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.3 a)'
+    aliases:
+    - MotionWalk
+    notes:
+    - Pedestrian locomotion mode not explicitly tagged in ISO 34504; retained from ASAM OpenLABEL for pedestrian
+      scenario fidelity.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    close_mappings:
+    - openlabel_v1:MotionWalk
+    - asam_openlabel:MotionWalk
+  MotionNonVehicleJog:
+    is_a: MotionNonVehicle
+    description: Jog or moderate speed (over 4 km/h but under 6 km/h).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.3 b)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  MotionNonVehicleRun:
+    is_a: MotionNonVehicle
+    description: Run or fast speed (over 6 km/h).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.3 c)'
+    aliases:
+    - MotionRun
+    notes:
+    - Pedestrian locomotion mode not explicitly tagged in ISO 34504; retained from ASAM OpenLABEL for pedestrian
+      scenario fidelity.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    close_mappings:
+    - openlabel_v1:MotionRun
+    - asam_openlabel:MotionRun
+  MotionNonVehicleSlide:
+    is_a: MotionNonVehicle
+    description: Slide; unintentional movement such as tripping, falling or skidding.
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.3 d)'
+    aliases:
+    - MotionSlide
+    notes:
+    - Not covered by ISO 34504 action tags; retained from ASAM OpenLABEL for pedestrian scenario fidelity.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    close_mappings:
+    - openlabel_v1:MotionSlide
+    - asam_openlabel:MotionSlide
+  MotionNonVehicleJump:
+    is_a: MotionNonVehicle
+    description: Jump (non-vehicle actor).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.4.3 e)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+  # ==========================================================================
+  # 3. ROAD USERS (ISO 34503:2023, 11.1 a) / PAS 1883:2025, 5.1-5.2)
+  # ==========================================================================
+  RoadUser:
+    is_a: Tag
+    description: A road user participating in the scenario.
+    comments:
+    - '[ISO 34503:2023] 11.1 a)'
+    - '[ISO 34504:2024] 4.4.4.1 (Road user type)'
+    notes:
+    - ISO 34503 Section 11.1 a) classifies traffic agent types (motor vehicle, non-motor vehicle, vulnerable
+      road users, animals, horse riders); 11.1 b) special vehicle categories are modelled as flat string
+      values on trafficSpecialVehicleValue. ISO 34504 Section 4.4.4.1 provides the detailed road user type
+      taxonomy. ISO 34501 Term 3.16 defines 'actor' as 'traffic participant with the capability to act and
+      react'.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:RoadUser
+    - asam_openlabel:RoadUser
+  RoadUserVehicle:
+    is_a: RoadUser
+    description: Motor vehicle road user.
+    comments:
+    - '[ISO 34503:2023] 11.1 a) 1) (motor vehicle)'
+    - '[ISO 34504:2024] 4.4.4.1 (Road user type - vehicle)'
+    notes:
+    - 'ISO 34504 lists: passenger car, bus, school bus, truck, tram, goods vehicle, dangerous goods vehicle,
+      long/large vehicle, agricultural vehicle, fire truck, ambulance, police vehicle, rescue vehicle, crane/NRMM,
+      disabled vehicle, etc. Non-motor vehicles moved to RoadUserNonMotorVehicle in v2.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    broad_mappings:
+    - openlabel_v1:RoadUserVehicle
+    - asam_openlabel:RoadUserVehicle
+  VehicleAgricultural:
+    is_a: RoadUserVehicle
+    description: Agricultural vehicle.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleAgricultural
+    - asam_openlabel:VehicleAgricultural
+  VehicleBus:
+    is_a: RoadUserVehicle
+    description: Bus.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleBus
+    - asam_openlabel:VehicleBus
+  VehicleCar:
+    is_a: RoadUserVehicle
+    description: Car.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleCar
+    - asam_openlabel:VehicleCar
+  VehicleConstruction:
+    is_a: RoadUserVehicle
+    description: Construction vehicle.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleConstruction
+    - asam_openlabel:VehicleConstruction
+  VehicleEmergency:
+    is_a: RoadUserVehicle
+    description: Emergency vehicle.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    notes:
+    - Overlaps with the ISO 34503:2023, 11.1 b) special vehicles ambulance, police vehicle and fire engine
+      (trafficSpecialVehicleValue). VehicleEmergency states that emergency vehicles are among the agent
+      types; trafficSpecialVehicleValue states which kinds of special vehicles are present.
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleEmergency
+    - asam_openlabel:VehicleEmergency
+  VehicleTram:
+    is_a: RoadUserVehicle
+    description: Tram train.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  VehicleTruck:
+    is_a: RoadUserVehicle
+    description: Truck.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleTruck
+    - asam_openlabel:VehicleTruck
+  VehicleVan:
+    is_a: RoadUserVehicle
+    description: Van.
+    comments:
+    - '[PAS 1883:2025] 5.1'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:VehicleVan
+    - asam_openlabel:VehicleVan
+  VehicleCycle:
+    is_a: RoadUserNonMotorVehicle
+    description: Cycle.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[ISO 34503:2023] 11.1 a) 2)'
+    - '[ISO 34504:2024] 4.4.4.1 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:VehicleCycle
+    - asam_openlabel:VehicleCycle
+  VehicleTrailer:
+    is_a: RoadUserNonMotorVehicle
+    description: Trailer.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    - '[ISO 34503:2023] 11.1 a) 2)'
+    - '[ISO 34504:2024] 4.4.4.1 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:VehicleTrailer
+    - asam_openlabel:VehicleTrailer
+  RoadUserNonMotorVehicle:
+    is_a: RoadUser
+    description: Non-motor vehicle.
+    comments:
+    - '[ISO 34503:2023] 11.1 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  # DESIGN DECISION: Restricted strictly to vulnerable road users (VRUs) per
+  # ISO 34503:2023 3.5 & 11.1 a) 3) and PAS 1883:2025 5.2 (incl. HumanMotorcycle
+  # and HumanWheelchair as composite equipment+rider). In-cabin occupants live
+  # under sibling RoadUserOccupant so VRU queries never match vehicle occupants.
+  RoadUserHuman:
+    is_a: RoadUser
+    description: Vulnerable road user (non-protected road user per ISO 34503:2023, 3.5 and PAS 1883:2025,
+      5.2).
+    comments:
+    - '[ISO 34503:2023] 3.5, 11.1 a) 3) (vulnerable road users)'
+    - '[ISO 34504:2024] 4.4.4.1 (Road user type - pedestrian, cyclist)'
+    notes:
+    - Contains vulnerable road users only. Protected vehicle occupants (HumanDriver, HumanPassenger) sit
+      under RoadUserOccupant so VRU queries do not return in-cabin occupants.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    broad_mappings:
+    - openlabel_v1:RoadUserHuman
+    - asam_openlabel:RoadUserHuman
+  HumanCyclist:
+    is_a: RoadUserHuman
+    description: Bicycle (equipment and its rider).
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    close_mappings:
+    - openlabel_v1:HumanCyclist
+    - asam_openlabel:HumanCyclist
+  HumanEscooter:
+    is_a: RoadUserHuman
+    description: E-scooter (equipment and its rider).
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  HumanMotorcycle:
+    is_a: RoadUserHuman
+    description: Motorcycle (equipment and its rider).
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    - '[ISO 34504:2024] 4.4.4.1 c)'
+    aliases:
+    - HumanMotorcyclist
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    - https://www.iso.org/standard/78953.html
+    close_mappings:
+    - openlabel_v1:HumanMotorcyclist
+    - asam_openlabel:HumanMotorcyclist
+    - openlabel_v1:VehicleMotorcycle
+    - asam_openlabel:VehicleMotorcycle
+  HumanPedestrian:
+    is_a: RoadUserHuman
+    description: Pedestrian.
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    exact_mappings:
+    - openlabel_v1:HumanPedestrian
+    - asam_openlabel:HumanPedestrian
+  HumanPersonalTransporter:
+    is_a: RoadUserHuman
+    description: Personal transporter (equipment and its rider).
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  HumanStroller:
+    is_a: RoadUserHuman
+    description: Stroller (equipment and the person pushing it).
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  HumanWheelchair:
+    is_a: RoadUserHuman
+    description: Wheelchair (equipment and its user).
+    comments:
+    - '[PAS 1883:2025] 5.2'
+    aliases:
+    - HumanWheelchairUser
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+    close_mappings:
+    - openlabel_v1:HumanWheelchairUser
+    - asam_openlabel:HumanWheelchairUser
+    - openlabel_v1:VehicleWheelchair
+    - asam_openlabel:VehicleWheelchair
+  # DESIGN DECISION: Sibling of RoadUserHuman (VRUs) for protected in-cabin
+  # vehicle occupants (HumanDriver, HumanPassenger).
+  RoadUserOccupant:
+    is_a: RoadUser
+    description: Protected in-vehicle human occupant (driver or passenger; not a vulnerable road user).
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+  HumanDriver:
+    is_a: RoadUserOccupant
+    description: Driver.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:HumanDriver
+    - asam_openlabel:HumanDriver
+  HumanPassenger:
+    is_a: RoadUserOccupant
+    description: Passenger.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:HumanPassenger
+    - asam_openlabel:HumanPassenger
+  RoadUserAnimal:
+    is_a: RoadUser
+    description: Animal road user.
+    comments:
+    - '[ISO 34503:2023] 11.1 a) 4)'
+    - '[ISO 34504:2024] 4.4.4.1 (Road user type - animal)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:RoadUserAnimal
+    - asam_openlabel:RoadUserAnimal
+  RoadUserHorseRider:
+    is_a: RoadUser
+    description: Horse riders.
+    comments:
+    - '[ISO 34503:2023] 11.1 a) 5)'
+    aliases:
+    - HumanAnimalRider
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    broad_mappings:
+    - openlabel_v1:HumanAnimalRider
+    - asam_openlabel:HumanAnimalRider
+  # ==========================================================================
+  # 4. ODD DYNAMIC ELEMENTS (ISO 34503:2023, Clause 11)
+  # ==========================================================================
+  Odd:
+    is_a: Tag
+    description: Operational Design Domain tag.
+    comments:
+    - '[ISO 34503:2023] Clauses 8-11'
+    notes:
+    - 'v1 label: "ODD".'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:Odd
+    - asam_openlabel:Odd
+  OddDynamicElements:
+    is_a: Odd
+    description: Dynamic elements subset of the operational design domain.
+    comments:
+    - '[ISO 34503:2023] Clause 11'
+    notes:
+    - 'v1 label: "Dynamic elements" (PAS 1883:2020, Section 5.1.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:OddDynamicElements
+    - asam_openlabel:OddDynamicElements
+  DynamicElementsSubjectVehicle:
+    is_a: OddDynamicElements
+    description: Subject vehicle dynamic element.
+    comments:
+    - '[ISO 34503:2023] 11.2'
+    notes:
+    - 'v1 label: "Subject vehicle" (PAS 1883:2020, Section 5.4.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DynamicElementsSubjectVehicle
+    - asam_openlabel:DynamicElementsSubjectVehicle
+  SubjectVehicleSpeed:
+    is_a: DynamicElementsSubjectVehicle
+    description: Presence of a specified subject vehicle speed.
+    comments:
+    - '[ISO 34503:2023] 11.2'
+    notes:
+    - 'v1 label: "Speed" (PAS 1883:2020, Section 5.4.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SubjectVehicleSpeed
+    - asam_openlabel:SubjectVehicleSpeed
+    slots:
+    - subjectVehicleSpeedValue
+    - subjectVehicleSpeedRange
+  DynamicElementsTraffic:
+    is_a: OddDynamicElements
+    description: Traffic dynamic elements.
+    comments:
+    - '[ISO 34503:2023] 11.1'
+    notes:
+    - 'v1 label: "Traffic" (PAS 1883:2020, Section 5.4.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DynamicElementsTraffic
+    - asam_openlabel:DynamicElementsTraffic
+  TrafficAgentDensity:
+    is_a: DynamicElementsTraffic
+    description: Presence of a specified traffic agent density.
+    comments:
+    - '[ISO 34503:2023] 11.1 i)'
+    notes:
+    - 'v1 label: "Density of agents" (PAS 1883:2020, Section 5.4.a.1).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TrafficAgentDensity
+    - asam_openlabel:TrafficAgentDensity
+    slots:
+    - trafficAgentDensityValue
+    - trafficAgentDensityRange
+  TrafficAgentType:
+    is_a: DynamicElementsTraffic
+    description: Presence of a specified traffic agent type.
+    comments:
+    - '[ISO 34503:2023] 11.1 a)'
+    notes:
+    - 'v1 label: "Agent type" (PAS 1883:2020, Section 5.4.a.4).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TrafficAgentType
+    - asam_openlabel:TrafficAgentType
+    slots:
+    - trafficAgentTypeValue
+  TrafficFlowRate:
+    is_a: DynamicElementsTraffic
+    description: Presence of a specified traffic flow rate.
+    comments:
+    - '[ISO 34503:2023] 11.1 iii)'
+    notes:
+    - 'v1 label: "Flow rate" (PAS 1883:2020, Section 5.4.a.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TrafficFlowRate
+    - asam_openlabel:TrafficFlowRate
+    slots:
+    - trafficFlowRateValue
+    - trafficFlowRateRange
+  TrafficSpecialVehicle:
+    is_a: DynamicElementsTraffic
+    description: Presence of special vehicles.
+    comments:
+    - '[ISO 34503:2023] 11.1 b)'
+    notes:
+    - 'v1 label: "Presence of special vehicles (e.g. ambulances or police vehicles)." (PAS 1883:2020, Section
+      5.4.a.5).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TrafficSpecialVehicle
+    - asam_openlabel:TrafficSpecialVehicle
+    slots:
+    - trafficSpecialVehicleValue
+  TrafficVolume:
+    is_a: DynamicElementsTraffic
+    description: Presence of a specified traffic volume.
+    comments:
+    - '[ISO 34503:2023] 11.1 ii)'
+    notes:
+    - 'v1 label: "Volume of traffic" (PAS 1883:2020, Section 5.4.a.2).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TrafficVolume
+    - asam_openlabel:TrafficVolume
+    slots:
+    - trafficVolumeValue
+    - trafficVolumeRange
+    - trafficVolumeTimePeriod
+  # ==========================================================================
+  # 5. ODD ENVIRONMENT (ISO 34503:2023, Clause 10 / PAS 1883:2025, 5.4)
+  # ==========================================================================
+  OddEnvironment:
+    is_a: Odd
+    description: Environment-related subset of the operational design domain.
+    comments:
+    - '[ISO 34503:2023] Clause 10'
+    notes:
+    - 'v1 label: "Environmental Conditions" (PAS 1883:2020, Section 5.1.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:OddEnvironment
+    - asam_openlabel:OddEnvironment
+  EnvironmentConnectivity:
+    is_a: OddEnvironment
+    description: Connectivity conditions.
+    comments:
+    - '[ISO 34503:2023] 10.5'
+    notes:
+    - 'v1 label: "Connectivity" (PAS 1883:2020, Section 5.3.4).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EnvironmentConnectivity
+    - asam_openlabel:EnvironmentConnectivity
+  ConnectivityCommunication:
+    is_a: EnvironmentConnectivity
+    description: 'Communication connectivity attributes: communication type, technology, and downlink/uplink
+      characteristics.'
+    comments:
+    - '[ISO 34503:2023] 10.5 a)'
+    notes:
+    - 'v1 label: "Communication" (PAS 1883:2020, Section 5.3.4.a). ISO 34503:2023, 10.5 a) separates communication
+      into orthogonal CommunicationType, CommunicationTechnology, CommunicationDownlink, and CommunicationUplink
+      branches; combine tags across branches instead of the removed v1 combined V2i*/V2v* classes.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ConnectivityCommunication
+    - asam_openlabel:ConnectivityCommunication
+  CommunicationType:
+    is_a: ConnectivityCommunication
+    description: Type of communication connectivity.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTypeFleetManagement:
+    is_a: CommunicationType
+    description: Fleet management.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTypeTrafficManagement:
+    is_a: CommunicationType
+    description: Traffic management.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTypeV2X:
+    is_a: CommunicationType
+    description: Vehicle to everything communication (V2X).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationV2I:
+    is_a: CommunicationTypeV2X
+    description: Vehicle to infrastructure communication (V2I).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1) (V2X)'
+    aliases:
+    - CommunicationV2i
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:CommunicationV2i
+    - asam_openlabel:CommunicationV2i
+  CommunicationV2V:
+    is_a: CommunicationTypeV2X
+    description: Vehicle to vehicle communication (V2V).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1) (V2X)'
+    aliases:
+    - CommunicationV2v
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:CommunicationV2v
+    - asam_openlabel:CommunicationV2v
+  CommunicationV2N:
+    is_a: CommunicationTypeV2X
+    description: Vehicle to network communication (V2N).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1) (V2X)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationV2P:
+    is_a: CommunicationTypeV2X
+    description: Vehicle to pedestrian communication (V2P).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 1) (V2X)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnology:
+    is_a: ConnectivityCommunication
+    description: Communication connectivity technology.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnologyCellular:
+    is_a: CommunicationTechnology
+    description: Cellular (e.g. 2G, 2.5G, 3G, 4G, 5G).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnologyDSRC:
+    is_a: CommunicationTechnology
+    description: Dedicated short-range communications (DSRC).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnologyITSG5:
+    is_a: CommunicationTechnology
+    description: Intelligent transport systems (ITS-G5).
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnologySatellite:
+    is_a: CommunicationTechnology
+    description: Satellite.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnologySidelinkPC5:
+    is_a: CommunicationTechnology
+    description: Sidelink PC5.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationTechnologyWLAN:
+    is_a: CommunicationTechnology
+    description: WLAN.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationDownlink:
+    is_a: ConnectivityCommunication
+    description: Downlink communication characteristics.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationDownlinkLatency:
+    is_a: CommunicationDownlink
+    description: Downlink latency.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationDownlinkThroughput:
+    is_a: CommunicationDownlink
+    description: Downlink throughput.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationUplink:
+    is_a: ConnectivityCommunication
+    description: Uplink communication characteristics.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 4)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationUplinkLatency:
+    is_a: CommunicationUplink
+    description: Uplink latency.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 4)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  CommunicationUplinkThroughput:
+    is_a: CommunicationUplink
+    description: Uplink throughput.
+    comments:
+    - '[ISO 34503:2023] 10.5 a) 4)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ConnectivityPositioning:
+    is_a: EnvironmentConnectivity
+    description: Type of positioning system.
+    comments:
+    - '[ISO 34503:2023] 10.5 b)'
+    notes:
+    - 'v1 label: "Positioning" (PAS 1883:2020, Section 5.3.4.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ConnectivityPositioning
+    - asam_openlabel:ConnectivityPositioning
+  PositioningSatellite:
+    is_a: ConnectivityPositioning
+    description: Satellite based global positioning.
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  PositioningGalileo:
+    is_a: PositioningSatellite
+    description: Galileo.
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 1) i)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:PositioningGalileo
+    - asam_openlabel:PositioningGalileo
+  PositioningGlonass:
+    is_a: PositioningSatellite
+    description: GLObal NAvigation Satellite System (GLONASS).
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 1) ii)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:PositioningGlonass
+    - asam_openlabel:PositioningGlonass
+  PositioningGps:
+    is_a: PositioningSatellite
+    description: Global Positioning System (GPS).
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 1) iii)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:PositioningGps
+    - asam_openlabel:PositioningGps
+  PositioningSatelliteRTK:
+    is_a: PositioningSatellite
+    description: Real-time kinematic positioning (RTK).
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 1) iv)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  PositioningSatelliteBeiDou:
+    is_a: PositioningSatellite
+    description: BeiDou.
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 1) v)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  PositioningLocal:
+    is_a: ConnectivityPositioning
+    description: Local positioning.
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  PositioningLocalNavIC:
+    is_a: PositioningLocal
+    description: NavIC.
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 2) i)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  PositioningLocalQZSS:
+    is_a: PositioningLocal
+    description: Quasi-Zenith Satellite System (QZSS).
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 2) ii)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  PositioningLocalIRNSS:
+    is_a: PositioningLocal
+    description: Indian Regional Navigation Satellite System (IRNSS).
+    comments:
+    - '[ISO 34503:2023] 10.5 b) 2) iii)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ConnectivityRTKCorrection:
+    is_a: EnvironmentConnectivity
+    description: Type of real-time kinematic (RTK) correction service.
+    comments:
+    - '[ISO 34503:2023] 10.5 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ConnectivityRTKCorrectionCountrySpecific:
+    is_a: ConnectivityRTKCorrection
+    description: Country specific.
+    comments:
+    - '[ISO 34503:2023] 10.5 c) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ConnectivityRTKCorrectionSiteSpecific:
+    is_a: ConnectivityRTKCorrection
+    description: Site specific.
+    comments:
+    - '[ISO 34503:2023] 10.5 c) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ConnectivityRTKCorrectionGlobalSpecific:
+    is_a: ConnectivityRTKCorrection
+    description: Global specific (NovAtel satellite).
+    comments:
+    - '[ISO 34503:2023] 10.5 c) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  EnvironmentIllumination:
+    is_a: OddEnvironment
+    description: Illumination conditions.
+    comments:
+    - '[ISO 34503:2023] 10.4'
+    notes:
+    - 'v1 label: "Illumination" (PAS 1883:2020, Section 5.3.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EnvironmentIllumination
+    - asam_openlabel:EnvironmentIllumination
+  IlluminationArtificial:
+    is_a: EnvironmentIllumination
+    description: Type of artificial illumination.
+    comments:
+    - '[ISO 34503:2023] 10.4 b)'
+    notes:
+    - 'v1 label: "Artificial illumination" (PAS 1883:2020, Section 5.3.3.d).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IlluminationArtificial
+    - asam_openlabel:IlluminationArtificial
+  ArtificialStreetLighting:
+    is_a: IlluminationArtificial
+    description: Streetlights.
+    comments:
+    - '[ISO 34503:2023] 10.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ArtificialStreetLighting
+    - asam_openlabel:ArtificialStreetLighting
+  ArtificialVehicleLighting:
+    is_a: IlluminationArtificial
+    description: Oncoming vehicle lights.
+    comments:
+    - '[ISO 34503:2023] 10.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ArtificialVehicleLighting
+    - asam_openlabel:ArtificialVehicleLighting
+  ArtificialIndoorLights:
+    is_a: IlluminationArtificial
+    description: Indoor lights (e.g. parking facilities).
+    comments:
+    - '[ISO 34503:2023] 10.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IlluminationCloudiness:
+    is_a: EnvironmentIllumination
+    description: Presence of cloudiness.
+    comments:
+    - '[ISO 34503:2023] 10.4 c)'
+    notes:
+    - 'v1 label: "Cloudiness" (PAS 1883:2020, Section 5.3.3.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IlluminationCloudiness
+    - asam_openlabel:IlluminationCloudiness
+    slots:
+    - illuminationCloudinessValue
+    - illuminationCloudinessRange
+  IlluminationNatural:
+    is_a: EnvironmentIllumination
+    description: Type of natural illumination (daytime, night time or low-ambient lighting).
+    comments:
+    - '[ISO 34503:2023] 10.4 a)'
+    notes:
+    - Groups ISO 34503:2023, 10.4 a) natural illumination subclasses (IlluminationDaytime, IlluminationNightTime,
+      IlluminationLowAmbient). DaySunPosition is a subclass of IlluminationDaytime (10.4 a) 1)); DaySunElevation
+      is a direct subclass of EnvironmentIllumination (10.4 d)).
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IlluminationDaytime:
+    is_a: IlluminationNatural
+    description: Daytime (ambient illuminance greater than 2 000 lx).
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 1)'
+    aliases:
+    - IlluminationDay
+    notes:
+    - 'v1 label: "Day" (PAS 1883:2020, Section 5.3.3.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IlluminationDay
+    - asam_openlabel:IlluminationDay
+  # DESIGN DECISION: Placed under EnvironmentIllumination (not IlluminationDaytime)
+  # because solar elevation spans [-90, 90] deg including twilight/night.
+  DaySunElevation:
+    is_a: EnvironmentIllumination
+    description: Presence of a specified sun elevation above the horizon.
+    comments:
+    - '[ISO 34503:2023] 10.4 d)'
+    notes:
+    - 'v1 label: "Elevation of the sun above the horizon" (PAS 1883:2020, Section 5.3.3.a.1).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DaySunElevation
+    - asam_openlabel:DaySunElevation
+    slots:
+    - daySunElevationValue
+    - daySunElevationRange
+  DaySunPosition:
+    is_a: IlluminationDaytime
+    description: Position of the sun relative to the direction of travel.
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 1)'
+    notes:
+    - 'v1 label: "Position of the sun" (PAS 1883:2020, Section 5.3.3.a.2).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DaySunPosition
+    - asam_openlabel:DaySunPosition
+  SunPositionBehind:
+    is_a: DaySunPosition
+    description: Sun behind.
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SunPositionBehind
+    - asam_openlabel:SunPositionBehind
+  SunPositionFront:
+    is_a: DaySunPosition
+    description: Sun in front.
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SunPositionFront
+    - asam_openlabel:SunPositionFront
+  SunPositionLeft:
+    is_a: DaySunPosition
+    description: Sun on the left.
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SunPositionLeft
+    - asam_openlabel:SunPositionLeft
+  SunPositionRight:
+    is_a: DaySunPosition
+    description: Sun on the right.
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SunPositionRight
+    - asam_openlabel:SunPositionRight
+  IlluminationNightTime:
+    is_a: IlluminationNatural
+    description: Night time (ambient illuminance less than 1 lx).
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 2)'
+    aliases:
+    - LowLightNight
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LowLightNight
+    - asam_openlabel:LowLightNight
+    broad_mappings:
+    - openlabel_v1:IlluminationLowLight
+    - asam_openlabel:IlluminationLowLight
+  IlluminationLowAmbient:
+    is_a: IlluminationNatural
+    description: Low-ambient lighting condition (between daytime and night time).
+    comments:
+    - '[ISO 34503:2023] 10.4 a) 2)'
+    - '[ISO 34504:2024] 4.4.6.3 a) 3)'
+    aliases:
+    - LowLightAmbient
+    notes:
+    - v1 IlluminationLowLight ("Night or lowAmbient lighting condition") was split into sibling classes
+      IlluminationNightTime and IlluminationLowAmbient under IlluminationNatural; both carry skos:broadMatch
+      to v1 IlluminationLowLight.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:LowLightAmbient
+    - asam_openlabel:LowLightAmbient
+    broad_mappings:
+    - openlabel_v1:IlluminationLowLight
+    - asam_openlabel:IlluminationLowLight
+  EnvironmentParticulates:
+    is_a: OddEnvironment
+    description: Type of particulates present in the environment.
+    comments:
+    - '[ISO 34503:2023] 10.3'
+    notes:
+    - 'v1 label: "Particulates (obscuration by nonPrecipitating water droplets and other particulates)"
+      (PAS 1883:2020, Section 5.3.2). The PAS 1883:2020 class ParticulatesMarine was removed as it is absent
+      from ISO 34503:2023.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EnvironmentParticulates
+    - asam_openlabel:EnvironmentParticulates
+  ParticulatesBlowingDebris:
+    is_a: EnvironmentParticulates
+    description: Blowing debris.
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    - '[ISO 34504:2024] 4.4.6.2 f)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  ParticulatesDust:
+    is_a: EnvironmentParticulates
+    description: Dust.
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    notes:
+    - 'v1 label: "Sand and dust" (PAS 1883:2020, Section 5.3.2.c). ISO 34503:2023 lists sand and dust separately;
+      both ParticulatesDust and ParticulatesSand carry skos:broadMatch to v1 ParticulatesDust.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    broad_mappings:
+    - openlabel_v1:ParticulatesDust
+    - asam_openlabel:ParticulatesDust
+  ParticulatesInsectSwarms:
+    is_a: EnvironmentParticulates
+    description: Insect swarms (e.g. periodic emergence of locusts).
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 10.3 a))'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  ParticulatesPollution:
+    is_a: EnvironmentParticulates
+    description: Smoke and pollution.
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    notes:
+    - 'v1 label: "Smoke and pollution" (PAS 1883:2020, Section 5.3.2.d).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ParticulatesPollution
+    - asam_openlabel:ParticulatesPollution
+  ParticulatesSand:
+    is_a: EnvironmentParticulates
+    description: Sand.
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    broad_mappings:
+    - openlabel_v1:ParticulatesDust
+    - asam_openlabel:ParticulatesDust
+  ParticulatesVolcanic:
+    is_a: EnvironmentParticulates
+    description: Volcanic ash.
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    notes:
+    - 'v1 label: "Volcanic ash" (PAS 1883:2020, Section 5.3.2.e).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ParticulatesVolcanic
+    - asam_openlabel:ParticulatesVolcanic
+  ParticulatesWater:
+    is_a: EnvironmentParticulates
+    description: Non-precipitating water droplets (i.e. mist/fog).
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    notes:
+    - 'v1 label: "Non-precipitating water droplets or ice crystals (i.e. mist/fog)" (PAS 1883:2020, Section
+      5.3.2.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ParticulatesWater
+    - asam_openlabel:ParticulatesWater
+    slots:
+    - particulatesWaterValue
+    - particulatesWaterRange
+  ParticulatesWaterSpray:
+    is_a: EnvironmentParticulates
+    description: Water spray.
+    comments:
+    - '[ISO 34503:2023] 10.3 a)'
+    - '[ISO 34504:2024] 4.4.6.2 e)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  ParticulatesIntensity:
+    is_a: EnvironmentParticulates
+    description: Presence of a specified particulates intensity.
+    comments:
+    - '[ISO 34503:2023] 10.3 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - particulatesIntensityValue
+    - particulatesIntensityRange
+    - unitText
+  ParticulatesSize:
+    is_a: EnvironmentParticulates
+    description: Presence of a specified particulates size.
+    comments:
+    - '[ISO 34503:2023] 10.3 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - particulatesSizeValue
+    - particulatesSizeRange
+    - unitText
+  EnvironmentWeather:
+    is_a: OddEnvironment
+    description: Weather conditions.
+    comments:
+    - '[ISO 34503:2023] 10.2'
+    notes:
+    - 'v1 label: "Weather" (PAS 1883:2020, Section 5.3.1).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EnvironmentWeather
+    - asam_openlabel:EnvironmentWeather
+  WeatherAmbientAirTemperature:
+    is_a: EnvironmentWeather
+    description: Presence of a specified ambient air temperature.
+    comments:
+    - '[ISO 34503:2023] 10.2.2'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - weatherAmbientAirTemperatureValue
+    - weatherAmbientAirTemperatureRange
+  WeatherRain:
+    is_a: EnvironmentWeather
+    description: Presence of rainfall.
+    comments:
+    - '[ISO 34503:2023] 10.2.4'
+    notes:
+    - 'v1 label: "Rainfall" (PAS 1883:2020, Section 5.3.1.2).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WeatherRain
+    - asam_openlabel:WeatherRain
+    slots:
+    - weatherRainValue
+    - weatherRainRange
+  RainType:
+    is_a: WeatherRain
+    description: Type of rainfall.
+    comments:
+    - '[ISO 34503:2023] 10.2.4'
+    notes:
+    - 'v1 label: "Rainfall type" (PAS 1883:2020, Section 5.3.1.2).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RainType
+    - asam_openlabel:RainType
+  RainTypeConvective:
+    is_a: RainType
+    description: Convective.
+    comments:
+    - '[ISO 34503:2023] 10.2.4 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RainTypeConvective
+    - asam_openlabel:RainTypeConvective
+  RainTypeDynamic:
+    is_a: RainType
+    description: Dynamic.
+    comments:
+    - '[ISO 34503:2023] 10.2.4 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RainTypeDynamic
+    - asam_openlabel:RainTypeDynamic
+  RainTypeOrographic:
+    is_a: RainType
+    description: Orographic.
+    comments:
+    - '[ISO 34503:2023] 10.2.4 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RainTypeOrographic
+    - asam_openlabel:RainTypeOrographic
+  WeatherSnow:
+    is_a: EnvironmentWeather
+    description: Presence of snowfall.
+    comments:
+    - '[ISO 34503:2023] 10.2.5'
+    notes:
+    - 'v1 label: "Snowfall" (PAS 1883:2020, Section 5.3.1.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WeatherSnow
+    - asam_openlabel:WeatherSnow
+    slots:
+    - weatherSnowValue
+    - weatherSnowRange
+  WeatherWind:
+    is_a: EnvironmentWeather
+    description: Presence of wind.
+    comments:
+    - '[ISO 34503:2023] 10.2.3'
+    notes:
+    - 'v1 label: "Wind" (PAS 1883:2020, Section 5.3.1.1).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WeatherWind
+    - asam_openlabel:WeatherWind
+    slots:
+    - weatherWindValue
+    - weatherWindRange
+  # ==========================================================================
+  # 6. ODD SCENERY (ISO 34503:2023, Clause 9 / PAS 1883:2025, 5.4)
+  # ==========================================================================
+  OddScenery:
+    is_a: Odd
+    description: Scenery-related subset of the operational design domain.
+    comments:
+    - '[ISO 34503:2023] Clause 9'
+    notes:
+    - 'v1 label: "Scenery" (PAS 1883:2020, Section 5.1.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:OddScenery
+    - asam_openlabel:OddScenery
+  SceneryDrivableArea:
+    is_a: OddScenery
+    description: Drivable area of the scenery.
+    comments:
+    - '[ISO 34503:2023] 9.3'
+    notes:
+    - 'v1 label: "Drivable area" (PAS 1883:2020, Section 5.2.1.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SceneryDrivableArea
+    - asam_openlabel:SceneryDrivableArea
+  DrivableAreaEdge:
+    is_a: SceneryDrivableArea
+    description: Type of drivable area edge.
+    comments:
+    - '[ISO 34503:2023] 9.3.6'
+    notes:
+    - 'v1 label: "Drivable area edge" (PAS 1883:2020, Section 5.2.3.1.e).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaEdge
+    - asam_openlabel:DrivableAreaEdge
+  EdgeBurningMaterials:
+    is_a: DrivableAreaEdge
+    description: Burning materials at the roadside.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.6)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  EdgeLineMarkers:
+    is_a: DrivableAreaEdge
+    description: Line markers.
+    comments:
+    - '[ISO 34503:2023] 9.3.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EdgeLineMarkers
+    - asam_openlabel:EdgeLineMarkers
+  EdgeNone:
+    is_a: DrivableAreaEdge
+    description: None.
+    comments:
+    - '[ISO 34503:2023] 9.3.6 f)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EdgeNone
+    - asam_openlabel:EdgeNone
+  EdgeSheerDrop:
+    is_a: DrivableAreaEdge
+    description: Sheer drop.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.6)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  EdgeShoulder:
+    is_a: DrivableAreaEdge
+    description: Shoulder.
+    comments:
+    - '[ISO 34503:2023] 9.3.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  EdgeShoulderGrass:
+    is_a: EdgeShoulder
+    description: Shoulder (grass).
+    comments:
+    - '[ISO 34503:2023] 9.3.6 b) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EdgeShoulderGrass
+    - asam_openlabel:EdgeShoulderGrass
+  EdgeShoulderPavedOrGravel:
+    is_a: EdgeShoulder
+    description: Shoulder (paved or gravel).
+    comments:
+    - '[ISO 34503:2023] 9.3.6 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EdgeShoulderPavedOrGravel
+    - asam_openlabel:EdgeShoulderPavedOrGravel
+  EdgeSnowbanks:
+    is_a: DrivableAreaEdge
+    description: Snowbanks.
+    comments:
+    - '[ISO 34503:2023] 9.3.6 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  EdgeSolidBarriers:
+    is_a: DrivableAreaEdge
+    description: Solid barriers (e.g. grating, rails, curb, cones).
+    comments:
+    - '[ISO 34503:2023] 9.3.6 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EdgeSolidBarriers
+    - asam_openlabel:EdgeSolidBarriers
+  EdgeTemporaryLineMarkers:
+    is_a: DrivableAreaEdge
+    description: Temporary line markers.
+    comments:
+    - '[ISO 34503:2023] 9.3.6 e)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:EdgeTemporaryLineMarkers
+    - asam_openlabel:EdgeTemporaryLineMarkers
+  EdgeWaterOnRoadside:
+    is_a: DrivableAreaEdge
+    description: Water on the roadside.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.6)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  DrivableAreaGeometry:
+    is_a: SceneryDrivableArea
+    description: Drivable area geometry.
+    comments:
+    - '[ISO 34503:2023] 9.3.3'
+    notes:
+    - 'v1 label: "Drivable area geometry" (PAS 1883:2020, Section 5.2.3.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaGeometry
+    - asam_openlabel:DrivableAreaGeometry
+  GeometryHorizontal:
+    is_a: DrivableAreaGeometry
+    description: Horizontal plane geometry of the drivable area.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 a)'
+    notes:
+    - 'v1 label: "Horizontal plane" (PAS 1883:2020, Section 5.2.3.3.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:GeometryHorizontal
+    - asam_openlabel:GeometryHorizontal
+  HorizontalCurves:
+    is_a: GeometryHorizontal
+    description: Presence of curved roadway geometry.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 a) 2) (horizontal plane - curves)'
+    notes:
+    - 'v1 label: "Curves" (PAS 1883:2020, Section 5.2.3.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:HorizontalCurves
+    - asam_openlabel:HorizontalCurves
+    slots:
+    - horizontalCurvesValue
+    - horizontalCurvesRange
+  HorizontalStraights:
+    is_a: GeometryHorizontal
+    description: Presence of straight roadway geometry.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 a) 1) (horizontal plane - straight lines)'
+    notes:
+    - 'v1 label: "Straight lines" (PAS 1883:2020, Section 5.2.3.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:HorizontalStraights
+    - asam_openlabel:HorizontalStraights
+  GeometryLongitudinal:
+    is_a: DrivableAreaGeometry
+    description: Longitudinal plane geometry of the drivable area.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 c)'
+    notes:
+    - 'v1 label: "Longitudinal plane" (PAS 1883:2020, Section 5.2.3.3.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:GeometryLongitudinal
+    - asam_openlabel:GeometryLongitudinal
+  LongitudinalDownSlope:
+    is_a: GeometryLongitudinal
+    description: Presence of a downhill gradient.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 c) 2) (longitudinal plane - down-slope)'
+    notes:
+    - 'v1 label: "Dow-slope (negativeGradient)" (PAS 1883:2020, Section 5.2.3.3.ii).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LongitudinalDownSlope
+    - asam_openlabel:LongitudinalDownSlope
+    slots:
+    - longitudinalDownSlopeValue
+    - longitudinalDownSlopeRange
+  LongitudinalLevelPlane:
+    is_a: GeometryLongitudinal
+    description: Presence of a level longitudinal plane.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 c) 3) (longitudinal plane - level plane)'
+    notes:
+    - 'v1 label: "Level plane" (PAS 1883:2020, Section 5.2.3.3.iii).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LongitudinalLevelPlane
+    - asam_openlabel:LongitudinalLevelPlane
+  LongitudinalUpSlope:
+    is_a: GeometryLongitudinal
+    description: Presence of an uphill gradient.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 c) 1) (longitudinal plane - up-slope)'
+    notes:
+    - 'v1 label: "Up-slope (positive gradient)" (PAS 1883:2020, Section 5.2.3.3.i).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LongitudinalUpSlope
+    - asam_openlabel:LongitudinalUpSlope
+    slots:
+    - longitudinalUpSlopeValue
+    - longitudinalUpSlopeRange
+  GeometryTransverse:
+    is_a: DrivableAreaGeometry
+    description: Type of transverse geometry.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b)'
+    notes:
+    - 'v1 label: "Transverse plane" (PAS 1883:2020, Section 5.2.3.3.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:GeometryTransverse
+    - asam_openlabel:GeometryTransverse
+  TransverseBarriers:
+    is_a: GeometryTransverse
+    description: Barriers on edges.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b) ii)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TransverseBarriers
+    - asam_openlabel:TransverseBarriers
+  TransverseDivided:
+    is_a: GeometryTransverse
+    description: Divided.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b) i)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TransverseDivided
+    - asam_openlabel:TransverseDivided
+  TransverseLanesTogether:
+    is_a: GeometryTransverse
+    description: Types of lanes together.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b) v)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TransverseLanesTogether
+    - asam_openlabel:TransverseLanesTogether
+  TransversePavements:
+    is_a: GeometryTransverse
+    description: Pavements.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b) i)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TransversePavements
+    - asam_openlabel:TransversePavements
+  TransverseSuperelevationBanking:
+    is_a: GeometryTransverse
+    description: Superelevation / banking.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b) vi)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  TransverseUndivided:
+    is_a: GeometryTransverse
+    description: Undivided.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 b) i)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TransverseUndivided
+    - asam_openlabel:TransverseUndivided
+  DrivableAreaLaneSpecification:
+    is_a: SceneryDrivableArea
+    description: Drivable area lane specification.
+    comments:
+    - '[ISO 34503:2023] 9.3.4'
+    notes:
+    - 'v1 label: "Drivable area lane specification" (PAS 1883:2020, Section 5.2.3.1.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaLaneSpecification
+    - asam_openlabel:DrivableAreaLaneSpecification
+  LaneSpecificationDimensions:
+    is_a: DrivableAreaLaneSpecification
+    description: Presence of specified lane dimensions.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 a)'
+    notes:
+    - 'v1 label: "Lane dimensions" (PAS 1883:2020, Section 5.2.3.4.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneSpecificationDimensions
+    - asam_openlabel:LaneSpecificationDimensions
+    slots:
+    - laneSpecificationDimensionsValue
+    - laneSpecificationDimensionsRange
+  LaneSpecificationLaneCount:
+    is_a: DrivableAreaLaneSpecification
+    description: Number of lanes of the tagged road or drivable area.
+    comments:
+    - '[ISO 34504:2024] 4.4.5.3 b)'
+    notes:
+    - 'v1 label: "Number of lanes" (PAS 1883:2020, Section 5.2.3.4.d).'
+    see_also:
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:LaneSpecificationLaneCount
+    - asam_openlabel:LaneSpecificationLaneCount
+    slots:
+    - laneSpecificationLaneCountValue
+    - laneSpecificationLaneCountRange
+  LaneSpecificationMarking:
+    is_a: DrivableAreaLaneSpecification
+    description: Type of lane marking.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 b)'
+    notes:
+    - 'v1 label: "Lane marking" (PAS 1883:2020, Section 5.2.3.4.b). Extended in v2 with ISO 34503:2023,
+      9.3.4 b) subclasses (ClearLaneMarking, BlurredLaneMarking, NoLaneMarking, TemporaryLaneMarking).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneSpecificationMarking
+    - asam_openlabel:LaneSpecificationMarking
+  BlurredLaneMarking:
+    is_a: LaneSpecificationMarking
+    description: Blurred lane marking.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ClearLaneMarking:
+    is_a: LaneSpecificationMarking
+    description: Clear lane marking.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  NoLaneMarking:
+    is_a: LaneSpecificationMarking
+    description: No lane marking.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  TemporaryLaneMarking:
+    is_a: LaneSpecificationMarking
+    description: Temporary lane marking.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  LaneSpecificationSpeedLimit:
+    is_a: DrivableAreaLaneSpecification
+    description: Presence of a specified lane speed limit.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 e)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - laneSpecificationSpeedLimitValue
+    - laneSpecificationSpeedLimitRange
+  LaneSpecificationTravelDirection:
+    is_a: DrivableAreaLaneSpecification
+    description: Direction of travel.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 d)'
+    notes:
+    - 'v1 label: "Direction of travel" (PAS 1883:2020, Section 5.2.3.4.e).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneSpecificationTravelDirection
+    - asam_openlabel:LaneSpecificationTravelDirection
+  TravelDirectionLeft:
+    is_a: LaneSpecificationTravelDirection
+    description: Left.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TravelDirectionLeft
+    - asam_openlabel:TravelDirectionLeft
+  TravelDirectionRight:
+    is_a: LaneSpecificationTravelDirection
+    description: Right.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TravelDirectionRight
+    - asam_openlabel:TravelDirectionRight
+  LaneSpecificationType:
+    is_a: DrivableAreaLaneSpecification
+    description: Type of lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    notes:
+    - 'v1 label: "Lane type" (PAS 1883:2020, Section 5.2.3.4.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneSpecificationType
+    - asam_openlabel:LaneSpecificationType
+  LaneTypeBus:
+    is_a: LaneSpecificationType
+    description: Bus lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneTypeBus
+    - asam_openlabel:LaneTypeBus
+  LaneTypeCycle:
+    is_a: LaneSpecificationType
+    description: Cycle lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneTypeCycle
+    - asam_openlabel:LaneTypeCycle
+  LaneTypeEmergency:
+    is_a: LaneSpecificationType
+    description: Emergency lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneTypeEmergency
+    - asam_openlabel:LaneTypeEmergency
+  LaneTypeShared:
+    is_a: LaneSpecificationType
+    description: Shared lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  LaneTypeSpecial:
+    is_a: LaneSpecificationType
+    description: Special purpose lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneTypeSpecial
+    - asam_openlabel:LaneTypeSpecial
+  LaneTypeTraffic:
+    is_a: LaneSpecificationType
+    description: Traffic lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneTypeTraffic
+    - asam_openlabel:LaneTypeTraffic
+  LaneTypeTram:
+    is_a: LaneSpecificationType
+    description: Tram lane.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:LaneTypeTram
+    - asam_openlabel:LaneTypeTram
+  LaneSpecificationUsage:
+    is_a: DrivableAreaLaneSpecification
+    description: Presence of a specified lane usage.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 f)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - laneSpecificationUsageValue
+  DrivableAreaSigns:
+    is_a: SceneryDrivableArea
+    description: Drivable area signs.
+    comments:
+    - '[ISO 34503:2023] 9.3.5'
+    notes:
+    - 'v1 label: "Drivable area signs" (PAS 1883:2020, Section 5.2.3.1.d).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaSigns
+    - asam_openlabel:DrivableAreaSigns
+  SignsInformation:
+    is_a: DrivableAreaSigns
+    description: Type of information sign.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a)'
+    notes:
+    - 'v1 label: "Information signs" (PAS 1883:2020, Section 5.2.3.5.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SignsInformation
+    - asam_openlabel:SignsInformation
+  InformationSignsUniform:
+    is_a: SignsInformation
+    description: Uniform messaging.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:InformationSignsUniform
+    - asam_openlabel:InformationSignsUniform
+  InformationSignsUniformFullTime:
+    is_a: InformationSignsUniform
+    description: Uniform full-time.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging, full-time)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:InformationSignsUniformFullTime
+    - asam_openlabel:InformationSignsUniformFullTime
+  InformationSignsUniformTemporary:
+    is_a: InformationSignsUniform
+    description: Uniform temporary.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging, temporary)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:InformationSignsUniformTemporary
+    - asam_openlabel:InformationSignsUniformTemporary
+  InformationSignsVariable:
+    is_a: SignsInformation
+    description: Variable messaging.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:InformationSignsVariable
+    - asam_openlabel:InformationSignsVariable
+  InformationSignsVariableFullTime:
+    is_a: InformationSignsVariable
+    description: Variable full-time.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging, full-time)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:InformationSignsVariableFullTime
+    - asam_openlabel:InformationSignsVariableFullTime
+  InformationSignsVariableTemporary:
+    is_a: InformationSignsVariable
+    description: Variable temporary.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging, temporary)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:InformationSignsVariableTemporary
+    - asam_openlabel:InformationSignsVariableTemporary
+  SignsRegulatory:
+    is_a: DrivableAreaSigns
+    description: Type of regulatory sign.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a)'
+    notes:
+    - 'v1 label: "Regulatory signs" (PAS 1883:2020, Section 5.2.3.5.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SignsRegulatory
+    - asam_openlabel:SignsRegulatory
+  RegulatorySignsUniform:
+    is_a: SignsRegulatory
+    description: Uniform messaging.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RegulatorySignsUniform
+    - asam_openlabel:RegulatorySignsUniform
+  RegulatorySignsUniformFullTime:
+    is_a: RegulatorySignsUniform
+    description: Uniform full-time.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging, full-time)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RegulatorySignsUniformFullTime
+    - asam_openlabel:RegulatorySignsUniformFullTime
+  RegulatorySignsUniformTemporary:
+    is_a: RegulatorySignsUniform
+    description: Uniform temporary.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging, temporary)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RegulatorySignsUniformTemporary
+    - asam_openlabel:RegulatorySignsUniformTemporary
+  RegulatorySignsVariable:
+    is_a: SignsRegulatory
+    description: Variable messaging.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RegulatorySignsVariable
+    - asam_openlabel:RegulatorySignsVariable
+  RegulatorySignsVariableFullTime:
+    is_a: RegulatorySignsVariable
+    description: Variable full-time.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging, full-time)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RegulatorySignsVariableFullTime
+    - asam_openlabel:RegulatorySignsVariableFullTime
+  RegulatorySignsVariableTemporary:
+    is_a: RegulatorySignsVariable
+    description: Variable temporary.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging, temporary)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RegulatorySignsVariableTemporary
+    - asam_openlabel:RegulatorySignsVariableTemporary
+  SignsWarning:
+    is_a: DrivableAreaSigns
+    description: Type of warning sign.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a)'
+    notes:
+    - 'v1 label: "Warning signs" (PAS 1883:2020, Section 5.2.3.5.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SignsWarning
+    - asam_openlabel:SignsWarning
+  WarningSignsUniform:
+    is_a: SignsWarning
+    description: Uniform messaging.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WarningSignsUniform
+    - asam_openlabel:WarningSignsUniform
+  WarningSignsUniformFullTime:
+    is_a: WarningSignsUniform
+    description: Uniform full-time.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging, full-time)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WarningSignsUniformFullTime
+    - asam_openlabel:WarningSignsUniformFullTime
+  WarningSignsUniformTemporary:
+    is_a: WarningSignsUniform
+    description: Uniform temporary.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (uniform messaging, temporary)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WarningSignsUniformTemporary
+    - asam_openlabel:WarningSignsUniformTemporary
+  WarningSignsVariable:
+    is_a: SignsWarning
+    description: Variable messaging.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WarningSignsVariable
+    - asam_openlabel:WarningSignsVariable
+  WarningSignsVariableFullTime:
+    is_a: WarningSignsVariable
+    description: Variable full-time.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging, full-time)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WarningSignsVariableFullTime
+    - asam_openlabel:WarningSignsVariableFullTime
+  WarningSignsVariableTemporary:
+    is_a: WarningSignsVariable
+    description: Variable temporary.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 a) (variable messaging, temporary)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:WarningSignsVariableTemporary
+    - asam_openlabel:WarningSignsVariableTemporary
+  SignFeature:
+    is_a: DrivableAreaSigns
+    description: Sign feature (fixed or movable).
+    comments:
+    - '[ISO 34503:2023] 9.3.5 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  FixedSigns:
+    is_a: SignFeature
+    description: Fixed signs.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  MovableSigns:
+    is_a: SignFeature
+    description: Movable signs.
+    comments:
+    - '[ISO 34503:2023] 9.3.5 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  DrivableAreaSpeedLimit:
+    is_a: SceneryDrivableArea
+    description: Presence of a specified speed limit for the drivable area type.
+    comments:
+    - '[ISO 34503:2023] 9.3.2'
+    notes:
+    - 'ISO 34503:2023, 9.3.2: each drivable area type should have associated speed limit(s). The lane speed
+      limit (9.3.4 e)) is LaneSpecificationSpeedLimit.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - drivableAreaSpeedLimitValue
+    - drivableAreaSpeedLimitRange
+  DrivableAreaSurface:
+    is_a: SceneryDrivableArea
+    description: Drivable area surface.
+    comments:
+    - '[ISO 34503:2023] 9.3.7'
+    notes:
+    - 'v1 label: "Drivable area surface" (PAS 1883:2020, Section 5.2.3.1.f).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaSurface
+    - asam_openlabel:DrivableAreaSurface
+  DrivableAreaSurfaceCondition:
+    is_a: DrivableAreaSurface
+    description: Type of drivable area surface condition.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c)'
+    notes:
+    - 'v1 label: "Road surface condition" (PAS 1883:2020, Section 5.2.3.7.c). ISO 34503:2023 uses the term
+      "drivable area surface condition".'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaSurfaceCondition
+    - asam_openlabel:DrivableAreaSurfaceCondition
+  SurfaceConditionContamination:
+    is_a: DrivableAreaSurfaceCondition
+    description: Surface contamination.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c) 6)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceConditionContamination
+    - asam_openlabel:SurfaceConditionContamination
+  SurfaceConditionContaminationLava:
+    is_a: SurfaceConditionContamination
+    description: Lava/burning liquid.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 6) surface contamination)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionContaminationSandSilt:
+    is_a: SurfaceConditionContamination
+    description: Sand/silt.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 6) surface contamination)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionContaminationSettledAsh:
+    is_a: SurfaceConditionContamination
+    description: Settled ash.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 6) surface contamination)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionFlooded:
+    is_a: DrivableAreaSurfaceCondition
+    description: Flooded roadways.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceConditionFlooded
+    - asam_openlabel:SurfaceConditionFlooded
+  SurfaceConditionFloodedFlowingWater:
+    is_a: SurfaceConditionFlooded
+    description: Flowing water.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 2) flooded)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionIcy:
+    is_a: DrivableAreaSurfaceCondition
+    description: Icy.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceConditionIcy
+    - asam_openlabel:SurfaceConditionIcy
+  SurfaceConditionIcyBlack:
+    is_a: SurfaceConditionIcy
+    description: Black ice.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 1) icy)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionIcyPacked:
+    is_a: SurfaceConditionIcy
+    description: Packed snow/ice.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 1) icy)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionSnow:
+    is_a: DrivableAreaSurfaceCondition
+    description: Snow on drivable area.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c) 4)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceConditionSnow
+    - asam_openlabel:SurfaceConditionSnow
+  SurfaceConditionStandingWater:
+    is_a: DrivableAreaSurfaceCondition
+    description: Standing water.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceConditionStandingWater
+    - asam_openlabel:SurfaceConditionStandingWater
+  SurfaceConditionStandingWaterStill:
+    is_a: SurfaceConditionStandingWater
+    description: Still water.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 c) 3) standing water)'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceConditionWet:
+    is_a: DrivableAreaSurfaceCondition
+    description: Wet road.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 c) 5)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceConditionWet
+    - asam_openlabel:SurfaceConditionWet
+  DrivableAreaSurfaceFeature:
+    is_a: DrivableAreaSurface
+    description: Type of drivable area surface feature.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    notes:
+    - 'v1 label: "Road surface feature" (PAS 1883:2020, Section 5.2.3.7.b). ISO 34503:2023 uses the term
+      "drivable area surface feature".'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaSurfaceFeature
+    - asam_openlabel:DrivableAreaSurfaceFeature
+  SurfaceFeatureArtificial:
+    is_a: DrivableAreaSurfaceFeature
+    description: Artificial surface features (e.g. speed bumps and intentional speed reduction obstacles).
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceFeatureSpeedBump:
+    is_a: SurfaceFeatureArtificial
+    description: Speed bump.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceFeatureSpeedReductionObstacle:
+    is_a: SurfaceFeatureArtificial
+    description: Intentional speed reduction obstacle (e.g. chicane, speed cushion, raised table, rumble
+      strip).
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceFeatureCrack:
+    is_a: DrivableAreaSurfaceFeature
+    description: Cracks.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceFeatureCrack
+    - asam_openlabel:SurfaceFeatureCrack
+  SurfaceFeatureCutRoadSurface:
+    is_a: DrivableAreaSurfaceFeature
+    description: Cut road surface.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 b))'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceFeatureEarthquake:
+    is_a: DrivableAreaSurfaceFeature
+    description: Earthquake induced road dislocation.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 b))'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceFeatureEarthquakeHorizontal:
+    is_a: SurfaceFeatureEarthquake
+    description: Earthquake induced horizontal road dislocation.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 b))'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceFeatureEarthquakeVertical:
+    is_a: SurfaceFeatureEarthquake
+    description: Earthquake induced vertical road dislocation.
+    comments:
+    - '[PAS 1883:2025] 5.4 (extends ISO 34503:2023, 9.3.7 b))'
+    see_also:
+    - https://knowledge.bsigroup.com/products/operational-design-domain-implementation-of-bs-iso-34503-2023-guide
+  SurfaceFeaturePothole:
+    is_a: DrivableAreaSurfaceFeature
+    description: Potholes.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceFeaturePothole
+    - asam_openlabel:SurfaceFeaturePothole
+  SurfaceFeatureRut:
+    is_a: DrivableAreaSurfaceFeature
+    description: Ruts.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceFeatureRut
+    - asam_openlabel:SurfaceFeatureRut
+  SurfaceFeatureSwell:
+    is_a: DrivableAreaSurfaceFeature
+    description: Swells.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SurfaceFeatureSwell
+    - asam_openlabel:SurfaceFeatureSwell
+  DrivableAreaSurfaceType:
+    is_a: DrivableAreaSurface
+    description: Type of drivable area surface.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    notes:
+    - 'v1 label: "Road surface type" (PAS 1883:2020, Section 5.2.3.7.a). ISO 34503:2023 uses the term "drivable
+      area surface type".'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaSurfaceType
+    - asam_openlabel:DrivableAreaSurfaceType
+  SurfaceTypeLoose:
+    is_a: DrivableAreaSurfaceType
+    description: Loose surface (e.g. gravel).
+    comments:
+    - '[ISO 34504:2024] 4.4.5.7 a)'
+    notes:
+    - Parent of SurfaceTypeGravel.
+    see_also:
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:SurfaceTypeLoose
+    - asam_openlabel:SurfaceTypeLoose
+  SurfaceTypeGravel:
+    is_a: SurfaceTypeLoose
+    description: Gravel.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceTypeSegmented:
+    is_a: DrivableAreaSurfaceType
+    description: Segmented surface (e.g. concrete slabs, cobblestones, granite setts).
+    comments:
+    - '[ISO 34504:2024] 4.4.5.7 a)'
+    notes:
+    - Parent of SurfaceTypeCobblestone, SurfaceTypeGraniteSetts and SurfaceTypePavers.
+    see_also:
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:SurfaceTypeSegmented
+    - asam_openlabel:SurfaceTypeSegmented
+  SurfaceTypeCobblestone:
+    is_a: SurfaceTypeSegmented
+    description: Cobblestone.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceTypeGraniteSetts:
+    is_a: SurfaceTypeSegmented
+    description: Granite setts.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceTypePavers:
+    is_a: SurfaceTypeSegmented
+    description: Pavers.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SurfaceTypeUniform:
+    is_a: DrivableAreaSurfaceType
+    description: Uniform surface (e.g. asphalt).
+    comments:
+    - '[ISO 34504:2024] 4.4.5.7 a)'
+    notes:
+    - Parent of SurfaceTypeAsphalt. Cement concrete can be continuous or segmented slabs (ISO 34504:2024,
+      4.4.5.7 a)), so SurfaceTypeCementConcrete sits directly under DrivableAreaSurfaceType.
+    see_also:
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:SurfaceTypeUniform
+    - asam_openlabel:SurfaceTypeUniform
+  SurfaceTypeAsphalt:
+    is_a: SurfaceTypeUniform
+    description: Asphalt.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  # DESIGN DECISION: Direct subclass of DrivableAreaSurfaceType (not under
+  # SurfaceTypeUniform) because ISO 34504:2024 4.4.5.7 treats concrete
+  # slabs/panels separately from seamless uniform surfaces.
+  SurfaceTypeCementConcrete:
+    is_a: DrivableAreaSurfaceType
+    description: Cement concrete.
+    comments:
+    - '[ISO 34503:2023] 9.3.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  DrivableAreaType:
+    is_a: SceneryDrivableArea
+    description: Type of drivable area.
+    comments:
+    - '[ISO 34503:2023] 9.3.2'
+    notes:
+    - 'v1 label: "Drivable area type" (PAS 1883:2020, Section 5.2.3.2).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:DrivableAreaType
+    - asam_openlabel:DrivableAreaType
+  RoadTypeMotorway:
+    is_a: DrivableAreaType
+    description: Motorways.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeMotorway
+    - asam_openlabel:RoadTypeMotorway
+  RoadTypeMotorwayManaged:
+    is_a: RoadTypeMotorway
+    description: Motorways with active traffic management (smart motorways).
+    comments:
+    - '[ISO 34503:2023] 9.3.2 a) 1)'
+    aliases:
+    - MotorwayManaged
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:MotorwayManaged
+    - asam_openlabel:MotorwayManaged
+  RoadTypeMotorwayUnmanaged:
+    is_a: RoadTypeMotorway
+    description: Motorways without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 a) 2)'
+    aliases:
+    - MotorwayUnmanaged
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:MotorwayUnmanaged
+    - asam_openlabel:MotorwayUnmanaged
+  RoadTypePrimary:
+    is_a: DrivableAreaType
+    description: Primary roads.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypePrimaryManaged:
+    is_a: RoadTypePrimary
+    description: Primary roads with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypePrimaryUnmanaged:
+    is_a: RoadTypePrimary
+    description: Primary roads without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 b) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeRadial:
+    is_a: DrivableAreaType
+    description: Radial roads.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeRadial
+    - asam_openlabel:RoadTypeRadial
+  RoadTypeRadialManaged:
+    is_a: RoadTypeRadial
+    description: Radial roads with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 c) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeRadialUnmanaged:
+    is_a: RoadTypeRadial
+    description: Radial roads without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 c) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeDistributor:
+    is_a: DrivableAreaType
+    description: Distributor roads.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeDistributor
+    - asam_openlabel:RoadTypeDistributor
+  RoadTypeDistributorManaged:
+    is_a: RoadTypeDistributor
+    description: Distributor roads with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 d) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeDistributorUnmanaged:
+    is_a: RoadTypeDistributor
+    description: Distributor roads without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 d) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeMinor:
+    is_a: DrivableAreaType
+    description: Minor or local roads.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 e)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeMinor
+    - asam_openlabel:RoadTypeMinor
+  RoadTypeMinorManaged:
+    is_a: RoadTypeMinor
+    description: Minor or local roads with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 e) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeMinorUnmanaged:
+    is_a: RoadTypeMinor
+    description: Minor or local roads without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 e) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeSlip:
+    is_a: DrivableAreaType
+    description: Slip roads.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 f)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeSlip
+    - asam_openlabel:RoadTypeSlip
+  RoadTypeSlipManaged:
+    is_a: RoadTypeSlip
+    description: Slip roads with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 f) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeSlipUnmanaged:
+    is_a: RoadTypeSlip
+    description: Slip roads without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 f) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeParking:
+    is_a: DrivableAreaType
+    description: Parking space.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 g)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeParking
+    - asam_openlabel:RoadTypeParking
+  RoadTypeParkingManaged:
+    is_a: RoadTypeParking
+    description: Parking space with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 g) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeParkingUnmanaged:
+    is_a: RoadTypeParking
+    description: Parking space without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 g) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeShared:
+    is_a: DrivableAreaType
+    description: Shared space.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 h)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoadTypeShared
+    - asam_openlabel:RoadTypeShared
+  RoadTypeSharedManaged:
+    is_a: RoadTypeShared
+    description: Shared space with active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 h) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoadTypeSharedUnmanaged:
+    is_a: RoadTypeShared
+    description: Shared space without active traffic management.
+    comments:
+    - '[ISO 34503:2023] 9.3.2 h) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  # --- 6.2 Basic / Fixed Road Structures (ISO 34503:2023, 9.5) ---
+  SceneryFixedStructure:
+    is_a: OddScenery
+    description: Type of basic road structure present in the scenery.
+    comments:
+    - '[ISO 34503:2023] 9.5'
+    notes:
+    - 'v1 label: "Fixed road structures" (PAS 1883:2020, Section 5.2.1.e). ISO 34503:2023 renamed this category
+      to "basic road structures".'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SceneryFixedStructure
+    - asam_openlabel:SceneryFixedStructure
+  FixedStructureBuilding:
+    is_a: SceneryFixedStructure
+    description: Buildings.
+    comments:
+    - '[ISO 34503:2023] 9.5 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:FixedStructureBuilding
+    - asam_openlabel:FixedStructureBuilding
+  FixedStructureStreetFurniture:
+    is_a: SceneryFixedStructure
+    description: Street furniture (e.g. bollards).
+    comments:
+    - '[ISO 34503:2023] 9.5 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:FixedStructureStreetFurniture
+    - asam_openlabel:FixedStructureStreetFurniture
+  FixedStructureStreetlight:
+    is_a: SceneryFixedStructure
+    description: Street lights.
+    comments:
+    - '[ISO 34503:2023] 9.5 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:FixedStructureStreetlight
+    - asam_openlabel:FixedStructureStreetlight
+  FixedStructureVegetation:
+    is_a: SceneryFixedStructure
+    description: Vegetation.
+    comments:
+    - '[ISO 34503:2023] 9.5 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:FixedStructureVegetation
+    - asam_openlabel:FixedStructureVegetation
+  # --- 6.3 Junctions: Roundabouts & Intersections (ISO 34503:2023, 9.4) ---
+  SceneryJunction:
+    is_a: OddScenery
+    description: Junctions present in the scenery.
+    comments:
+    - '[ISO 34503:2023] 9.4'
+    notes:
+    - 'v1 label: "Junctions" (PAS 1883:2020, Section 5.2.1.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SceneryJunction
+    - asam_openlabel:SceneryJunction
+  JunctionIntersection:
+    is_a: SceneryJunction
+    description: Type of intersection.
+    comments:
+    - '[ISO 34503:2023] 9.4.3'
+    notes:
+    - 'v1 label: "Intersection" (PAS 1883:2020, Section 5.2.4).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:JunctionIntersection
+    - asam_openlabel:JunctionIntersection
+  IntersectionTJunction:
+    is_a: JunctionIntersection
+    description: T-Junctions.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IntersectionTJunction
+    - asam_openlabel:IntersectionTJunction
+  IntersectionTJunctionSignalised:
+    is_a: IntersectionTJunction
+    description: Signalised T-junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 a) (signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionTJunctionNonSignalised:
+    is_a: IntersectionTJunction
+    description: Non-signalised T-junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 a) (non-signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionYJunction:
+    is_a: JunctionIntersection
+    description: Y-Junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IntersectionYJunction
+    - asam_openlabel:IntersectionYJunction
+  IntersectionYJunctionSignalised:
+    is_a: IntersectionYJunction
+    description: Signalised Y-junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 b) (signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionYJunctionNonSignalised:
+    is_a: IntersectionYJunction
+    description: Non-signalised Y-junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 b) (non-signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionCrossroad:
+    is_a: JunctionIntersection
+    description: Crossroads.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IntersectionCrossroad
+    - asam_openlabel:IntersectionCrossroad
+  IntersectionCrossroadSignalised:
+    is_a: IntersectionCrossroad
+    description: Signalised crossroads.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 c) (signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionCrossroadNonSignalised:
+    is_a: IntersectionCrossroad
+    description: Non-signalised crossroads.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 c) (non-signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionStaggered:
+    is_a: JunctionIntersection
+    description: Staggered.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IntersectionStaggered
+    - asam_openlabel:IntersectionStaggered
+  IntersectionStaggeredSignalised:
+    is_a: IntersectionStaggered
+    description: Signalised staggered junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 d) (signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionStaggeredNonSignalised:
+    is_a: IntersectionStaggered
+    description: Non-signalised staggered junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 d) (non-signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionGradeSeparated:
+    is_a: JunctionIntersection
+    description: Grade separated.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 e)'
+    aliases:
+    - IntersectionGradeSeperated
+    notes:
+    - Renamed from the misspelled v1 identifier IntersectionGradeSeperated.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:IntersectionGradeSeperated
+    - asam_openlabel:IntersectionGradeSeperated
+  IntersectionGradeSeparatedSignalised:
+    is_a: IntersectionGradeSeparated
+    description: Signalised grade separated junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 e) (signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  IntersectionGradeSeparatedNonSignalised:
+    is_a: IntersectionGradeSeparated
+    description: Non-signalised grade separated junction.
+    comments:
+    - '[ISO 34503:2023] 9.4.3 e) (non-signalised)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  JunctionRoundabout:
+    is_a: SceneryJunction
+    description: Type of roundabout.
+    comments:
+    - '[ISO 34503:2023] 9.4.2'
+    notes:
+    - 'v1 label: "Roundabout" (PAS 1883:2020, Section 5.2.4).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:JunctionRoundabout
+    - asam_openlabel:JunctionRoundabout
+  RoundaboutMini:
+    is_a: JunctionRoundabout
+    description: Mini roundabout.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutMini
+    - asam_openlabel:RoundaboutMini
+  RoundaboutMiniSignalised:
+    is_a: RoundaboutMini
+    description: Mini signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 a) 1)'
+    aliases:
+    - RoundaboutMiniSignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutMiniSignal
+    - asam_openlabel:RoundaboutMiniSignal
+  RoundaboutMiniNonSignalised:
+    is_a: RoundaboutMini
+    description: Mini non-signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 a) 2)'
+    aliases:
+    - RoundaboutMiniNosignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutMiniNosignal
+    - asam_openlabel:RoundaboutMiniNosignal
+  RoundaboutMiniNonSignalisedWithYielding:
+    is_a: RoundaboutMiniNonSignalised
+    description: Mini non-signalised roundabout with yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 a) 2) i)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, modern roundabout)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutMiniNonSignalisedWithoutYielding:
+    is_a: RoundaboutMiniNonSignalised
+    description: Mini non-signalised roundabout without yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 a) 2) ii)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, nonconforming traffic circle)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutCompact:
+    is_a: JunctionRoundabout
+    description: Compact roundabout.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutCompact
+    - asam_openlabel:RoundaboutCompact
+  RoundaboutCompactSignalised:
+    is_a: RoundaboutCompact
+    description: Compact signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 b) 1)'
+    aliases:
+    - RoundaboutCompactSignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutCompactSignal
+    - asam_openlabel:RoundaboutCompactSignal
+  RoundaboutCompactNonSignalised:
+    is_a: RoundaboutCompact
+    description: Compact non-signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 b) 2)'
+    aliases:
+    - RoundaboutCompactNosignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutCompactNosignal
+    - asam_openlabel:RoundaboutCompactNosignal
+  RoundaboutCompactNonSignalisedWithYielding:
+    is_a: RoundaboutCompactNonSignalised
+    description: Compact non-signalised roundabout with yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 b) 2) i)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, modern roundabout)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutCompactNonSignalisedWithoutYielding:
+    is_a: RoundaboutCompactNonSignalised
+    description: Compact non-signalised roundabout without yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 b) 2) ii)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, nonconforming traffic circle)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutNormal:
+    is_a: JunctionRoundabout
+    description: Normal roundabout.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutNormal
+    - asam_openlabel:RoundaboutNormal
+  RoundaboutNormalSignalised:
+    is_a: RoundaboutNormal
+    description: Normal signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 c) 1)'
+    aliases:
+    - RoundaboutNormalSignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutNormalSignal
+    - asam_openlabel:RoundaboutNormalSignal
+  RoundaboutNormalNonSignalised:
+    is_a: RoundaboutNormal
+    description: Normal non-signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 c) 2)'
+    aliases:
+    - RoundaboutNormalNosignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutNormalNosignal
+    - asam_openlabel:RoundaboutNormalNosignal
+  RoundaboutNormalNonSignalisedWithYielding:
+    is_a: RoundaboutNormalNonSignalised
+    description: Normal non-signalised roundabout with yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 c) 2) i)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, modern roundabout)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutNormalNonSignalisedWithoutYielding:
+    is_a: RoundaboutNormalNonSignalised
+    description: Normal non-signalised roundabout without yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 c) 2) ii)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, nonconforming traffic circle)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutLarge:
+    is_a: JunctionRoundabout
+    description: Large roundabout.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutLarge
+    - asam_openlabel:RoundaboutLarge
+  RoundaboutLargeSignalised:
+    is_a: RoundaboutLarge
+    description: Large signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 d) 1)'
+    aliases:
+    - RoundaboutLargeSignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutLargeSignal
+    - asam_openlabel:RoundaboutLargeSignal
+  RoundaboutLargeNonSignalised:
+    is_a: RoundaboutLarge
+    description: Large non-signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 d) 2)'
+    aliases:
+    - RoundaboutLargeNosignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutLargeNosignal
+    - asam_openlabel:RoundaboutLargeNosignal
+  RoundaboutLargeNonSignalisedWithYielding:
+    is_a: RoundaboutLargeNonSignalised
+    description: Large non-signalised roundabout with yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 d) 2) i)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, modern roundabout)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutLargeNonSignalisedWithoutYielding:
+    is_a: RoundaboutLargeNonSignalised
+    description: Large non-signalised roundabout without yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 d) 2) ii)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, nonconforming traffic circle)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutDouble:
+    is_a: JunctionRoundabout
+    description: Double roundabout.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 e)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutDouble
+    - asam_openlabel:RoundaboutDouble
+  RoundaboutDoubleSignalised:
+    is_a: RoundaboutDouble
+    description: Double signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 e) 1)'
+    aliases:
+    - RoundaboutDoubleSignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutDoubleSignal
+    - asam_openlabel:RoundaboutDoubleSignal
+  RoundaboutDoubleNonSignalised:
+    is_a: RoundaboutDouble
+    description: Double non-signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 e) 2)'
+    aliases:
+    - RoundaboutDoubleNosignal
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:RoundaboutDoubleNosignal
+    - asam_openlabel:RoundaboutDoubleNosignal
+  RoundaboutDoubleNonSignalisedWithYielding:
+    is_a: RoundaboutDoubleNonSignalised
+    description: Double non-signalised roundabout with yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 e) 2) i)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, modern roundabout)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutDoubleNonSignalisedWithoutYielding:
+    is_a: RoundaboutDoubleNonSignalised
+    description: Double non-signalised roundabout without yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 e) 2) ii)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-signalised, nonconforming traffic circle)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutMultiple:
+    is_a: JunctionRoundabout
+    description: Multiple roundabout complex.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 f)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoundaboutMultipleSignalised:
+    is_a: RoundaboutMultiple
+    description: Multiple signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 f) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoundaboutMultipleNonSignalised:
+    is_a: RoundaboutMultiple
+    description: Multiple non-signalised.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 f) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  RoundaboutMultipleNonSignalisedWithYielding:
+    is_a: RoundaboutMultipleNonSignalised
+    description: Multiple non-signalised roundabout with yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 f) 2) i)'
+    - '[ISO 34504:2024] 4.4.5.8 (yielding distinction only; multiple roundabout is ISO 34503-only)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  RoundaboutMultipleNonSignalisedWithoutYielding:
+    is_a: RoundaboutMultipleNonSignalised
+    description: Multiple non-signalised roundabout without yielding traffic.
+    comments:
+    - '[ISO 34503:2023] 9.4.2 f) 2) ii)'
+    - '[ISO 34504:2024] 4.4.5.8 (non-yielding distinction only; multiple roundabout is ISO 34503-only)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://www.iso.org/standard/78953.html
+  # --- 6.4 Special Structures (ISO 34503:2023, 9.6) ---
+  ScenerySpecialStructure:
+    is_a: OddScenery
+    description: Type of special structure present in the scenery.
+    comments:
+    - '[ISO 34503:2023] 9.6'
+    notes:
+    - 'v1 label: "Special structures" (PAS 1883:2020, Section 5.2.1.d).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ScenerySpecialStructure
+    - asam_openlabel:ScenerySpecialStructure
+  SpecialStructureAutoAccess:
+    is_a: ScenerySpecialStructure
+    description: Automatic access control.
+    comments:
+    - '[ISO 34503:2023] 9.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SpecialStructureAutoAccess
+    - asam_openlabel:SpecialStructureAutoAccess
+  SpecialStructureBridge:
+    is_a: ScenerySpecialStructure
+    description: Bridges.
+    comments:
+    - '[ISO 34503:2023] 9.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SpecialStructureBridge
+    - asam_openlabel:SpecialStructureBridge
+  SpecialStructurePedestrianCrossing:
+    is_a: ScenerySpecialStructure
+    description: Pedestrian crossings.
+    comments:
+    - '[ISO 34503:2023] 9.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SpecialStructurePedestrianCrossing
+    - asam_openlabel:SpecialStructurePedestrianCrossing
+  SpecialStructureRailCrossing:
+    is_a: ScenerySpecialStructure
+    description: Rail crossings.
+    comments:
+    - '[ISO 34503:2023] 9.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SpecialStructureRailCrossing
+    - asam_openlabel:SpecialStructureRailCrossing
+  SpecialStructureTollPlaza:
+    is_a: ScenerySpecialStructure
+    description: Toll plaza.
+    comments:
+    - '[ISO 34503:2023] 9.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SpecialStructureTollPlaza
+    - asam_openlabel:SpecialStructureTollPlaza
+  SpecialStructureTunnel:
+    is_a: ScenerySpecialStructure
+    description: Tunnels.
+    comments:
+    - '[ISO 34503:2023] 9.6 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SpecialStructureTunnel
+    - asam_openlabel:SpecialStructureTunnel
+  SpecialStructuresDimension:
+    is_a: ScenerySpecialStructure
+    description: Dimension of a special structure.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SpecialStructuresDimensionHeight:
+    is_a: SpecialStructuresDimension
+    description: Presence of a specified special structure height.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - specialStructuresDimensionHeightValue
+    - specialStructuresDimensionHeightRange
+  SpecialStructuresDimensionLength:
+    is_a: SpecialStructuresDimension
+    description: Presence of a specified special structure length.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - specialStructuresDimensionLengthValue
+    - specialStructuresDimensionLengthRange
+  SpecialStructuresDimensionWidth:
+    is_a: SpecialStructuresDimension
+    description: Presence of a specified special structure width.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - specialStructuresDimensionWidthValue
+    - specialStructuresDimensionWidthRange
+  SpecialStructuresDimensionShoulderWidth:
+    is_a: SpecialStructuresDimension
+    description: Presence of a specified special structure shoulder width.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    slots:
+    - specialStructuresDimensionShoulderWidthValue
+    - specialStructuresDimensionShoulderWidthRange
+  SpecialStructuresUsage:
+    is_a: ScenerySpecialStructure
+    description: How the special structure is used by the vehicle (driving on or under it).
+    comments:
+    - '[ISO 34503:2023] 9.6 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SpecialStructuresUsageDrivingOn:
+    is_a: SpecialStructuresUsage
+    description: Driving on.
+    comments:
+    - '[ISO 34503:2023] 9.6 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  SpecialStructuresUsageDrivingUnder:
+    is_a: SpecialStructuresUsage
+    description: Driving under.
+    comments:
+    - '[ISO 34503:2023] 9.6 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  # --- 6.5 Temporary Drivable Area Structures (ISO 34503:2023, 9.7) ---
+  SceneryTemporaryStructure:
+    is_a: OddScenery
+    description: Type of temporary drivable area structure present in the scenery.
+    comments:
+    - '[ISO 34503:2023] 9.7'
+    notes:
+    - 'v1 label: "Temporary road structures" (PAS 1883:2020, Section 5.2.1.f). ISO 34503:2023 renamed this
+      category to "temporary drivable area structures".'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SceneryTemporaryStructure
+    - asam_openlabel:SceneryTemporaryStructure
+  TemporaryStructureConstructionDetour:
+    is_a: SceneryTemporaryStructure
+    description: Construction site detours.
+    comments:
+    - '[ISO 34503:2023] 9.7 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TemporaryStructureConstructionDetour
+    - asam_openlabel:TemporaryStructureConstructionDetour
+  TemporaryStructureRefuseCollection:
+    is_a: SceneryTemporaryStructure
+    description: Refuse collection.
+    comments:
+    - '[ISO 34503:2023] 9.7 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TemporaryStructureRefuseCollection
+    - asam_openlabel:TemporaryStructureRefuseCollection
+  TemporaryStructureRoadSignage:
+    is_a: SceneryTemporaryStructure
+    description: Road signage.
+    comments:
+    - '[ISO 34503:2023] 9.7 d)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TemporaryStructureRoadSignage
+    - asam_openlabel:TemporaryStructureRoadSignage
+  TemporaryStructureRoadWorks:
+    is_a: SceneryTemporaryStructure
+    description: Road works.
+    comments:
+    - '[ISO 34503:2023] 9.7 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:TemporaryStructureRoadWorks
+    - asam_openlabel:TemporaryStructureRoadWorks
+  # --- 6.6 Zones (ISO 34503:2023, 9.2) ---
+  SceneryZone:
+    is_a: OddScenery
+    description: Type of zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 a) (geo-fenced areas), b) (zone type) and c) (regions or states)'
+    notes:
+    - 'v1 label: "Zones" (PAS 1883:2020, Section 5.2.1.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:SceneryZone
+    - asam_openlabel:SceneryZone
+  ZoneGeoFenced:
+    is_a: SceneryZone
+    description: Geo-fenced areas.
+    comments:
+    - '[ISO 34503:2023] 9.2 a)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ZoneGeoFenced
+    - asam_openlabel:ZoneGeoFenced
+  ZoneRegion:
+    is_a: SceneryZone
+    description: Regions or states.
+    comments:
+    - '[ISO 34503:2023] 9.2 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ZoneRegion
+    - asam_openlabel:ZoneRegion
+  ZoneFixed:
+    is_a: SceneryZone
+    description: Fixed zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneSchool:
+    is_a: ZoneFixed
+    description: School zones.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ZoneSchool
+    - asam_openlabel:ZoneSchool
+  ZoneEnvironmental:
+    is_a: ZoneFixed
+    description: Environmental zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneIndustrial:
+    is_a: ZoneFixed
+    description: Industrial zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneParkingLot:
+    is_a: ZoneFixed
+    description: Parking lot.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 1)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneDynamic:
+    is_a: SceneryZone
+    description: Dynamic zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneTrafficManagement:
+    is_a: ZoneDynamic
+    description: Traffic management zones.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ZoneTrafficManagement
+    - asam_openlabel:ZoneTrafficManagement
+  ZoneMobileWork:
+    is_a: ZoneDynamic
+    description: Mobile work zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 2)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneInterference:
+    is_a: SceneryZone
+    description: Interference zones.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:ZoneInterference
+    - asam_openlabel:ZoneInterference
+  ZoneUrbanCanyon:
+    is_a: ZoneInterference
+    description: Urban canyon.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneOverheadWires:
+    is_a: ZoneInterference
+    description: Overhead wires.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneDenseFoliage:
+    is_a: ZoneInterference
+    description: Dense foliage.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 3)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZonePort:
+    is_a: SceneryZone
+    description: Port zone.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 4)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+  ZoneFreightDistributionCentre:
+    is_a: SceneryZone
+    description: Freight distribution centre.
+    comments:
+    - '[ISO 34503:2023] 9.2 b) 5)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+
+slots:
+  # ==========================================================================
+  # A. SCENARIO LINK & ADMINISTRATION SLOTS (ASAM OpenLABEL V1.0.0, 8.2.1)
+  # ==========================================================================
+  hasTag:
+    description: A tag associated with a scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:hasTag
+    - asam_openlabel:hasTag
+    domain: Scenario
+    range: Tag
+    multivalued: true
+  licenseURI:
+    description: The type of license which governs usage of the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:licenseURI
+    - asam_openlabel:licenseURI
+    domain: Scenario
+    range: string
+  ownerEmail:
+    description: The email address of the legal entity who owns the rights to the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:ownerEmail
+    - asam_openlabel:ownerEmail
+    domain: Scenario
+    range: string
+  # DESIGN DECISION: Widened to multivalued string (vs single-valued in v1.1)
+  # to support co-owned real-world scenario recordings.
+  ownerName:
+    description: The name of the legal entity who owns the rights to the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:ownerName
+    - asam_openlabel:ownerName
+    domain: Scenario
+    range: string
+    multivalued: true
+  ownerURL:
+    description: The URL of the legal entity who owns the rights to the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:ownerURL
+    - asam_openlabel:ownerURL
+    domain: Scenario
+    range: string
+  scenarioCreatedDate:
+    description: The date that the scenario was created/published.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioCreatedDate
+    - asam_openlabel:scenarioCreatedDate
+    domain: Scenario
+    range: datetime
+  scenarioDefinition:
+    description: SDL definition of the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioDefinition
+    - asam_openlabel:scenarioDefinition
+    domain: Scenario
+    range: string
+  scenarioDefinitionLanguageURI:
+    description: URI of SDL language used for the definition of the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioDefinitionLanguageURI
+    - asam_openlabel:scenarioDefinitionLanguageURI
+    domain: Scenario
+    range: string
+  scenarioDescription:
+    description: A description of the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioDescription
+    - asam_openlabel:scenarioDescription
+    domain: Scenario
+    range: string
+  scenarioName:
+    description: The name of the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioName
+    - asam_openlabel:scenarioName
+    domain: Scenario
+    range: string
+  scenarioParentReference:
+    description: Universally unique identifier (UUID) which identifies the scenario which this one has been
+      derived from.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioParentReference
+    - asam_openlabel:scenarioParentReference
+    domain: Scenario
+    range: string
+  scenarioUniqueReference:
+    description: Universally unique identifier (UUID) assigned to the scenario which allows the scenario
+      to be identified.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioUniqueReference
+    - asam_openlabel:scenarioUniqueReference
+    domain: Scenario
+    range: string
+  scenarioVersion:
+    description: The version number of the scenario.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioVersion
+    - asam_openlabel:scenarioVersion
+    domain: Scenario
+    range: string
+  scenarioVisualisationURL:
+    description: Relative or absolute URL of a static image or animation of the scenario to allow users
+      to easily see what the scenario represents.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.1'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:scenarioVisualisationURL
+    - asam_openlabel:scenarioVisualisationURL
+    domain: Scenario
+    range: string
+  # ==========================================================================
+  # B. BEHAVIOUR SLOTS (BSI Flex 1891 draft, 4.2)
+  # ==========================================================================
+  # DESIGN DECISION: Flat closed string value set (SubjectVehicle | TrafficAgent)
+  # rather than nested OWL classes so compact JSON-LD writes
+  # "behaviourActor": "SubjectVehicle" with zero nested @type wrapper.
+  # MotionNonVehicle narrows this via slot_usage equals_string: TrafficAgent.
+  behaviourActor:
+    description: Role of the actor performing the behaviour (SubjectVehicle or TrafficAgent).
+    comments:
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 4.2'
+    - '[ISO 34503:2023] 11.1, 11.2'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    domain: Behaviour
+    range: string
+    equals_string_in:
+    - SubjectVehicle
+    - TrafficAgent
+  # ==========================================================================
+  # C. QUANTIFIED TAG VALUE/RANGE & TYPED OBJECT SLOTS
+  #    Paired {stem}Value (scalar) + {stem}Range (QuantitativeValue).
+  #    Scalar bounds here are mirrored in openlabel-v2-vocabulary.shacl.ttl
+  #    and checked for parity by tests/unit/test_openlabel_v2.py.
+  # ==========================================================================
+  daySunElevationValue:
+    description: Sun elevation in degrees (-90 to 90).
+    comments:
+    - '[ISO 34503:2023] 10.4 d)'
+    notes:
+    - 'v1 description: "Sun elevation (degrees)" (PAS 1883:2020, Section 5.3.3.a.1).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:daySunElevationValue
+    - asam_openlabel:daySunElevationValue
+    domain: DaySunElevation
+    range: decimal
+    multivalued: true
+    minimum_value: -90
+    maximum_value: 90
+  daySunElevationRange:
+    description: Sun elevation in degrees, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:daySunElevationRange
+    domain: DaySunElevation
+    range: QuantitativeValue
+    multivalued: true
+  drivableAreaSpeedLimitValue:
+    description: Speed limit of the drivable area type in kilometres per hour.
+    comments:
+    - '[ISO 34503:2023] 9.3.2'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: DrivableAreaSpeedLimit
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  drivableAreaSpeedLimitRange:
+    description: Speed limit of the drivable area type in kilometres per hour, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: DrivableAreaSpeedLimit
+    range: QuantitativeValue
+    multivalued: true
+  horizontalCurvesValue:
+    description: Curve radius in metres.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 a) 2)'
+    notes:
+    - 'v1 description: "Curve radius (m)" (PAS 1883:2020, Section 5.2.3.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:horizontalCurvesValue
+    - asam_openlabel:horizontalCurvesValue
+    domain: HorizontalCurves
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  horizontalCurvesRange:
+    description: Curve radius in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:horizontalCurvesRange
+    domain: HorizontalCurves
+    range: QuantitativeValue
+    multivalued: true
+  illuminationCloudinessValue:
+    description: Cloud cover in okta.
+    comments:
+    - '[ISO 34503:2023] 10.4 c)'
+    notes:
+    - 'v1 description: "Cloud cover (okta)" (PAS 1883:2020, Section 5.3.3.c).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:illuminationCloudinessValue
+    - asam_openlabel:illuminationCloudinessValue
+    domain: IlluminationCloudiness
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+    maximum_value: 8
+  illuminationCloudinessRange:
+    description: Cloud cover in okta, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:illuminationCloudinessRange
+    domain: IlluminationCloudiness
+    range: QuantitativeValue
+    multivalued: true
+  laneSpecificationDimensionsValue:
+    description: Lane width in metres.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 a)'
+    notes:
+    - 'v1 description: "Lane width (m)" (PAS 1883:2020, Section 5.2.3.4.a).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:laneSpecificationDimensionsValue
+    - asam_openlabel:laneSpecificationDimensionsValue
+    domain: LaneSpecificationDimensions
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  laneSpecificationDimensionsRange:
+    description: Lane width in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:laneSpecificationDimensionsRange
+    domain: LaneSpecificationDimensions
+    range: QuantitativeValue
+    multivalued: true
+  laneSpecificationLaneCountValue:
+    description: Number of lanes of the tagged road or drivable area.
+    comments:
+    - '[ISO 34504:2024] 4.4.5.3 b)'
+    notes:
+    - 'v1 description: "Number of lanes (unit)" (PAS 1883:2020, Section 5.2.3.4.d).'
+    see_also:
+    - https://www.iso.org/standard/78953.html
+    exact_mappings:
+    - openlabel_v1:laneSpecificationLaneCountValue
+    - asam_openlabel:laneSpecificationLaneCountValue
+    domain: LaneSpecificationLaneCount
+    range: positiveInteger
+    multivalued: true
+  laneSpecificationLaneCountRange:
+    description: Number of lanes, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:laneSpecificationLaneCountRange
+    domain: LaneSpecificationLaneCount
+    range: QuantitativeValue
+    multivalued: true
+  laneSpecificationSpeedLimitValue:
+    description: Lane speed limit in kilometres per hour.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 e)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: LaneSpecificationSpeedLimit
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  laneSpecificationSpeedLimitRange:
+    description: Lane speed limit in kilometres per hour, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: LaneSpecificationSpeedLimit
+    range: QuantitativeValue
+    multivalued: true
+  laneSpecificationUsageValue:
+    description: Description of the lane usage.
+    comments:
+    - '[ISO 34503:2023] 9.3.4 f)'
+    notes:
+    - ISO 34503:2023 lists lane usage as an attribute without defining its values, so the value is free
+      text stated by the specifier.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: LaneSpecificationUsage
+    range: string
+    multivalued: true
+  longitudinalDownSlopeValue:
+    description: Downhill gradient magnitude as a non-negative percentage.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 c) 2)'
+    notes:
+    - 'v1 description: "Gradient (%)" (PAS 1883:2020, Section 5.2.3.3.ii). Encoded as a non-negative magnitude
+      matching existing OpenLABEL datasets.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:longitudinalDownSlopeValue
+    - asam_openlabel:longitudinalDownSlopeValue
+    domain: LongitudinalDownSlope
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  longitudinalDownSlopeRange:
+    description: Downhill gradient magnitude as a non-negative percentage, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:longitudinalDownSlopeRange
+    domain: LongitudinalDownSlope
+    range: QuantitativeValue
+    multivalued: true
+  longitudinalUpSlopeValue:
+    description: Uphill gradient magnitude as a non-negative percentage.
+    comments:
+    - '[ISO 34503:2023] 9.3.3 c) 1)'
+    notes:
+    - 'v1 description: "Gradient (%)" (PAS 1883:2020, Section 5.2.3.3.i).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:longitudinalUpSlopeValue
+    - asam_openlabel:longitudinalUpSlopeValue
+    domain: LongitudinalUpSlope
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  longitudinalUpSlopeRange:
+    description: Uphill gradient magnitude as a non-negative percentage, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:longitudinalUpSlopeRange
+    domain: LongitudinalUpSlope
+    range: QuantitativeValue
+    multivalued: true
+  motionAccelerateValue:
+    description: Acceleration magnitude in metres per second squared (non-negative).
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.4'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.3.2'
+    - '[ISO 34504:2024] 4.4.4.2 (Longitudinal action - accelerating, quantification)'
+    notes:
+    - 'Schema extension: neither BSI Flex 1891 nor ISO 34504 quantifies a manoeuvre.'
+    - ISO 34504 Note 2 to Section 4.4.2 acknowledges that stakeholders can specify quantification of tags
+      (e.g. acceleration rate).
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:motionAccelerateValue
+    - asam_openlabel:motionAccelerateValue
+    domain: MotionAccelerate
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  motionAccelerateRange:
+    description: Acceleration magnitude in metres per second squared (non-negative), given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:motionAccelerateRange
+    domain: MotionAccelerate
+    range: QuantitativeValue
+    multivalued: true
+  motionDecelerateValue:
+    description: Deceleration (braking) magnitude in metres per second squared (non-negative; positive values
+      represent deceleration rate).
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.4'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.3.3'
+    - '[ISO 34504:2024] 4.4.4.2 (Longitudinal action - decelerating, quantification)'
+    notes:
+    - 'Schema extension: neither BSI Flex 1891 nor ISO 34504 quantifies a manoeuvre.'
+    - ISO 34504 Note 2 to Section 4.4.2 acknowledges that stakeholders can specify quantification of tags
+      (e.g. deceleration rate). Encoded as a non-negative braking magnitude matching existing Safety Pool
+      and OpenLABEL datasets.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:motionDecelerateValue
+    - asam_openlabel:motionDecelerateValue
+    domain: MotionDecelerate
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  motionDecelerateRange:
+    description: Deceleration (braking) magnitude in metres per second squared (non-negative), given as
+      a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:motionDecelerateRange
+    domain: MotionDecelerate
+    range: QuantitativeValue
+    multivalued: true
+  motionDriveValue:
+    description: Absolute speed of the vehicle while driving in-lane, in kilometres per hour.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.4'
+    - '[BSI Flex 1891 v1.0:2025-01, draft] 5.4.2.2.2 (drive in-lane)'
+    - '[ISO 34504:2024] 4.4.4.3 a) (Lateral action - following lane)'
+    notes:
+    - 'Schema extension: neither BSI Flex 1891 nor ISO 34504 quantifies a manoeuvre.'
+    - ASAM OpenLABEL quantifies speed on MotionDrive; ISO 34504:2024, 4.4.4.5 d) relative speed is categorical
+      and relative to the subject vehicle, so it is not equivalent.
+    see_also:
+    - https://knowledge.bsigroup.com/products/behaviour-taxonomy-for-automated-driving-system-ads-applications-specification
+    - https://www.iso.org/standard/78953.html
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:motionDriveValue
+    - asam_openlabel:motionDriveValue
+    domain: MotionDrive
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  motionDriveRange:
+    description: Absolute speed of the vehicle while driving in-lane, in kilometres per hour, given as a
+      range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:motionDriveRange
+    domain: MotionDrive
+    range: QuantitativeValue
+    multivalued: true
+  particulatesIntensityValue:
+    description: Intensity of the particulates.
+    comments:
+    - '[ISO 34503:2023] 10.3 b)'
+    notes:
+    - ISO 34503:2023 defines no fixed unit for particulates intensity; the specifier states the unit.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: ParticulatesIntensity
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  particulatesIntensityRange:
+    description: Intensity of the particulates, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: ParticulatesIntensity
+    range: QuantitativeValue
+    multivalued: true
+  particulatesSizeValue:
+    description: Size of the particulates.
+    comments:
+    - '[ISO 34503:2023] 10.3 c)'
+    notes:
+    - ISO 34503:2023 defines no fixed unit for particulates size; the specifier states the unit.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: ParticulatesSize
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  particulatesSizeRange:
+    description: Size of the particulates, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: ParticulatesSize
+    range: QuantitativeValue
+    multivalued: true
+  particulatesWaterValue:
+    description: Meteorological optical range in metres.
+    comments:
+    - '[ISO 34503:2023] 10.3 (meteorological optical range)'
+    notes:
+    - 'v1 description: "Meteorological Optical Range (MOR) (m)" (PAS 1883:2020, Section 5.3.2.b).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:particulatesWaterValue
+    - asam_openlabel:particulatesWaterValue
+    domain: ParticulatesWater
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  particulatesWaterRange:
+    description: Meteorological optical range in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:particulatesWaterRange
+    domain: ParticulatesWater
+    range: QuantitativeValue
+    multivalued: true
+  specialStructuresDimensionHeightValue:
+    description: Special structure height in metres.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: SpecialStructuresDimensionHeight
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  specialStructuresDimensionHeightRange:
+    description: Special structure height in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: SpecialStructuresDimensionHeight
+    range: QuantitativeValue
+    multivalued: true
+  specialStructuresDimensionLengthValue:
+    description: Special structure length in metres.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: SpecialStructuresDimensionLength
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  specialStructuresDimensionLengthRange:
+    description: Special structure length in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: SpecialStructuresDimensionLength
+    range: QuantitativeValue
+    multivalued: true
+  specialStructuresDimensionShoulderWidthValue:
+    description: Special structure shoulder width in metres.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: SpecialStructuresDimensionShoulderWidth
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  specialStructuresDimensionShoulderWidthRange:
+    description: Special structure shoulder width in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: SpecialStructuresDimensionShoulderWidth
+    range: QuantitativeValue
+    multivalued: true
+  specialStructuresDimensionWidthValue:
+    description: Special structure width in metres.
+    comments:
+    - '[ISO 34503:2023] 9.6 b)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: SpecialStructuresDimensionWidth
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  specialStructuresDimensionWidthRange:
+    description: Special structure width in metres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: SpecialStructuresDimensionWidth
+    range: QuantitativeValue
+    multivalued: true
+  # DESIGN DECISION: Widened from xsd:nonNegativeInteger (v1.1) to non-negative
+  # xsd:decimal so fractional measured speeds (e.g. 69.5 km/h) conform.
+  subjectVehicleSpeedValue:
+    description: Subject vehicle speed in kilometres per hour.
+    comments:
+    - '[ISO 34503:2023] 11.2'
+    notes:
+    - 'v1 description: "Speed (km/h)" (PAS 1883:2020, Section 5.4.b). Widened from nonNegativeInteger in
+      v1 to non-negative decimal in v2 to accept real-world decimal speeds.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:subjectVehicleSpeedValue
+    - asam_openlabel:subjectVehicleSpeedValue
+    domain: SubjectVehicleSpeed
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  subjectVehicleSpeedRange:
+    description: Subject vehicle speed in kilometres per hour, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:subjectVehicleSpeedRange
+    domain: SubjectVehicleSpeed
+    range: QuantitativeValue
+    multivalued: true
+  trafficAgentDensityValue:
+    description: Traffic agent density in agents per kilometre.
+    comments:
+    - '[ISO 34503:2023] 11.1 i) (traffic agent density)'
+    notes:
+    - 'v1 description: "Density (vehicles/km)" (PAS 1883:2020, Section 5.4.a.1). Widened from nonNegativeInteger
+      in v1 to non-negative decimal in v2.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:trafficAgentDensityValue
+    - asam_openlabel:trafficAgentDensityValue
+    domain: TrafficAgentDensity
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  trafficAgentDensityRange:
+    description: Traffic agent density in agents per kilometre, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:trafficAgentDensityRange
+    domain: TrafficAgentDensity
+    range: QuantitativeValue
+    multivalued: true
+  trafficAgentTypeValue:
+    description: Types of traffic agents present.
+    comments:
+    - '[ISO 34503:2023] 11.1 a)'
+    notes:
+    - 'v1 description: "Agent type" (PAS 1883:2020, Section 5.4.a.4).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:trafficAgentTypeValue
+    - asam_openlabel:trafficAgentTypeValue
+    domain: TrafficAgentType
+    range: RoadUser
+    any_of:
+    - range: RoadUserVehicle
+    - range: RoadUserNonMotorVehicle
+    - range: RoadUserHuman
+    - range: RoadUserOccupant
+    - range: RoadUserAnimal
+    - range: RoadUserHorseRider
+    multivalued: true
+  # DESIGN DECISION: Flat closed string value set matching ISO 34503:2023
+  # 11.1 b) 1)-5) so compact JSON-LD writes ["Ambulance", "Police"] without
+  # nested @type wrappers and keeps 11.1 b) disjoint from 11.1 a) RoadUser.
+  trafficSpecialVehicleValue:
+    description: Types of special vehicles present (Ambulance, Police, WorkVehicle, TrafficManagement, FireEngine).
+    comments:
+    - '[ISO 34503:2023] 11.1 b) 1)-5)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: TrafficSpecialVehicle
+    range: string
+    equals_string_in:
+    - Ambulance
+    - Police
+    - WorkVehicle
+    - TrafficManagement
+    - FireEngine
+    multivalued: true
+  trafficFlowRateValue:
+    description: Traffic flow rate in agents per hour.
+    comments:
+    - '[ISO 34503:2023] 11.1 iii) (traffic flow rate)'
+    notes:
+    - 'v1 description: "Rate (vehicles/h)" (PAS 1883:2020, Section 5.4.a.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:trafficFlowRateValue
+    - asam_openlabel:trafficFlowRateValue
+    domain: TrafficFlowRate
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  trafficFlowRateRange:
+    description: Traffic flow rate in agents per hour, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:trafficFlowRateRange
+    domain: TrafficFlowRate
+    range: QuantitativeValue
+    multivalued: true
+  # DESIGN DECISION: ISO 34503:2023 11.1 ii) defines traffic volume as the count
+  # of agents passing a reference point during trafficVolumeTimePeriod (which is
+  # required whenever trafficVolumeValue or trafficVolumeRange is present).
+  # openlabel_v1 (v1.1.0-alpha) already adopted this ISO 34503 definition
+  # (exact_mappings), whereas ASAM OpenLABEL V1.0.0 defined vehicle-km
+  # (close_mappings).
+  trafficVolumeValue:
+    description: Number of traffic agents passing a reference point during a specified period of time; the
+      period must be stated via trafficVolumeTimePeriod.
+    comments:
+    - '[ISO 34503:2023] 11.1 ii) (traffic volume)'
+    notes:
+    - 'ASAM OpenLABEL V1.0.0 defined "Volume (vehicle km)" (PAS 1883:2020, Section 5.4.a.2), so
+      asam_openlabel:trafficVolumeValue is a skos:closeMatch. openlabel v1.1.0-alpha already adopted the
+      ISO 34503:2023, 11.1 count-over-period meaning (skos:exactMatch); v2 enforces mandatory
+      trafficVolumeTimePeriod via TrafficVolumeTimePeriodShape.'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:trafficVolumeValue
+    close_mappings:
+    - asam_openlabel:trafficVolumeValue
+    domain: TrafficVolume
+    range: nonNegativeInteger
+    multivalued: true
+  trafficVolumeRange:
+    description: Number of traffic agents passing a reference point during a specified period of time; the
+      period is stated by the specifier, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:trafficVolumeRange
+    domain: TrafficVolume
+    range: QuantitativeValue
+    multivalued: true
+  weatherAmbientAirTemperatureValue:
+    description: Ambient air temperature in degrees Celsius (above absolute zero, -273.15 deg C).
+    comments:
+    - '[ISO 34503:2023] 10.2.2'
+    notes:
+    - ISO 34503:2023, 10.2.2 allows deg C or deg F; this ontology uses deg C. Negative values down to -273.15
+      deg C are valid.
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: WeatherAmbientAirTemperature
+    range: decimal
+    multivalued: true
+    minimum_value: -273.15
+  weatherAmbientAirTemperatureRange:
+    description: Ambient air temperature in degrees Celsius, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    domain: WeatherAmbientAirTemperature
+    range: QuantitativeValue
+    multivalued: true
+  weatherRainValue:
+    description: Rainfall intensity in millimetres per hour.
+    comments:
+    - '[ISO 34503:2023] 10.2.4'
+    notes:
+    - 'v1 description: "Rainfall intensity (mm/h)" (PAS 1883:2020, Section 5.3.1.2).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:weatherRainValue
+    - asam_openlabel:weatherRainValue
+    domain: WeatherRain
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  weatherRainRange:
+    description: Rainfall intensity in millimetres per hour, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:weatherRainRange
+    domain: WeatherRain
+    range: QuantitativeValue
+    multivalued: true
+  weatherSnowValue:
+    description: Visibility in kilometres.
+    comments:
+    - '[ISO 34503:2023] 10.2.5'
+    notes:
+    - 'v1 description: "Visibility (km)" (PAS 1883:2020, Section 5.3.1.3).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:weatherSnowValue
+    - asam_openlabel:weatherSnowValue
+    domain: WeatherSnow
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  weatherSnowRange:
+    description: Visibility in kilometres, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:weatherSnowRange
+    domain: WeatherSnow
+    range: QuantitativeValue
+    multivalued: true
+  weatherWindValue:
+    description: Wind speed in metres per second.
+    comments:
+    - '[ISO 34503:2023] 10.2.3'
+    notes:
+    - 'v1 description: "Wind speed (m/s)" (PAS 1883:2020, Section 5.3.1.1).'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - openlabel_v1:weatherWindValue
+    - asam_openlabel:weatherWindValue
+    domain: WeatherWind
+    range: decimal
+    multivalued: true
+    minimum_value: 0
+  weatherWindRange:
+    description: Wind speed in metres per second, given as a range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:weatherWindRange
+    domain: WeatherWind
+    range: QuantitativeValue
+    multivalued: true
+  # ==========================================================================
+  # D. QUANTITATIVE INTERVAL, TIME PERIOD & UNIT SLOTS
+  # ==========================================================================
+  minValue:
+    description: Minimum value of the range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:minValue
+    - sdo:minValue
+    domain: QuantitativeValue
+    range: decimal
+  maxValue:
+    description: Maximum value of the range.
+    comments:
+    - '[ASAM OpenLABEL V1.0.0] 8.2.5'
+    see_also:
+    - https://www.asam.net/fileadmin/Standards/OpenLABEL/ASAM_OpenLABEL_BS_V1-0-0.html
+    exact_mappings:
+    - openlabel_v1:maxValue
+    - sdo:maxValue
+    domain: QuantitativeValue
+    range: decimal
+  trafficVolumeTimePeriod:
+    description: Measurement time period for the traffic volume (for example PT15M or 15 min).
+    comments:
+    - '[ISO 34503:2023] 11.1 ii)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    domain: TrafficVolume
+    range: string
+    multivalued: false
+  # DESIGN DECISION: Local IRI linked via exact_mappings to sdo:unitText
+  # (issue #138) so QuantitativeValue, ParticulatesIntensity, and
+  # ParticulatesSize can carry explicit units without external domain leakage.
+  unitText:
+    description: Unit of measurement stated by the specifier (for example ug/m3, um, mm/h, km/h).
+    comments:
+    - '[ISO 34503:2023] 8.1, 10.3 b), 10.3 c)'
+    see_also:
+    - https://www.iso.org/standard/78952.html
+    exact_mappings:
+    - sdo:unitText
+    range: string
