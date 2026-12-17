@@ -290,6 +290,49 @@ def test_validate_data_conformance_all_prints_formatted_report(
     assert "RAW REPORT TEXT" not in captured.out
 
 
+@pytest.mark.parametrize("mode", ["per_resource", "per_graph"])
+@pytest.mark.parametrize("codes", [(0, 99, 210), (0, 210, 99)])
+def test_validate_data_conformance_all_per_resource_keeps_the_result_code(
+    monkeypatch: pytest.MonkeyPatch, mode: str, codes: tuple
+):
+    """The suite exits with the code of the first file that fails, so a file that
+    could not be validated (99) is not reported as invalid data (210), nor the
+    other way round."""
+
+    class FakeResolver:
+        def is_catalog_loaded(self):
+            return True
+
+        def get_test_files(self, domain: str, test_type: str = "valid"):
+            return [f"demo-{code}.json" for code in codes]
+
+    class FakeValidator:
+        def __init__(self, root_dir: Path, resolver=None, **_kwargs):
+            self.resolver = resolver
+
+        def validate_each(self, files, per_graph=False):
+            return [
+                ShaclValidationResult(
+                    conforms=code == 0,
+                    return_code=code,
+                    report_text="",
+                    files_validated=[f"demo-{code}.json"],
+                )
+                for code in codes
+            ]
+
+        def format_result(self, _result):
+            return ""
+
+    monkeypatch.setattr(validation_suite, "ShaclValidator", FakeValidator)
+
+    return_code = validation_suite.validate_data_conformance_all(
+        ["demo-domain"], resolver=FakeResolver(), **{mode: True}
+    )
+
+    assert return_code == codes[1]
+
+
 # =============================================================================
 # Tests: validate_artifact_coherence_all
 # =============================================================================

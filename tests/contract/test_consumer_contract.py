@@ -24,7 +24,8 @@ import sys
 
 import pytest
 
-from omb.api import check_negative_fixtures, validate_data
+from omb.api import ValidationSession, check_negative_fixtures, validate_data
+from omb.utils.graph_loader import jsonld_graph_containers_supported
 
 NS = "https://example.org/widget/v1/"
 OWL = f"""@prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -86,6 +87,254 @@ def write_data(root, name="item", *, valid=True, kind="Widget", identifier=None)
         data["serial"] = "123"
     path.write_text(json.dumps(data), encoding="utf-8")
     return path
+
+
+def write_presentation(root, *credentials, name="presentation", holder=None, kind=None):
+    """A presentation whose credentials each sit in a named graph, as in VC 2.0."""
+    path = root / "data" / f"{name}.json"
+    path.parent.mkdir(exist_ok=True)
+    term = {
+        "@id": "https://www.w3.org/2018/credentials#verifiableCredential",
+        "@type": "@id",
+        "@container": "@graph",
+        "@context": None,
+    }
+    data = {
+        "@context": {"@vocab": NS, "verifiableCredential": term},
+        "@id": "urn:presentation:1",
+        "verifiableCredential": [
+            {"@context": {"@vocab": NS}, **c} for c in credentials
+        ],
+    }
+    if holder:
+        data["https://www.w3.org/2018/credentials#holder"] = {"@id": holder}
+    if kind:
+        data["@type"] = kind
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def verdict(path, root, **mode):
+    result = validate_data([path], artifacts=[root / "artifacts"], **mode)
+    return result.return_code, [(v.focus_node, v.component) for v in result.violations]
+
+
+# The second credential gives the first credential's widget its serial.
+SPLIT_WIDGET = (
+    {"@id": "urn:item:1", "@type": "Widget"},
+    {"@id": "urn:item:1", "serial": "123"},
+)
+
+
+SPLITS_GRAPHS = pytest.mark.skipif(
+    not jsonld_graph_containers_supported(),
+    reason="rdflib puts @container: @graph values in the default graph",
+)
+
+
+@SPLITS_GRAPHS
+@pytest.mark.parametrize("array", [False, True])
+def test_per_graph_validates_each_credential_on_its_own(consumer, array):
+    """Also when the document's top level is an array of node objects."""
+    path = write_presentation(consumer, *SPLIT_WIDGET)
+    if array:
+        path.write_text(f"[{path.read_text(encoding='utf-8')}]", encoding="utf-8")
+    assert verdict(path, consumer, per_graph=True) == (
+        210,
+        [("urn:item:1", "MinCountConstraintComponent")],
+    )
+
+
+@SPLITS_GRAPHS
+def test_per_graph_validates_the_default_graph_too(consumer):
+    path = write_presentation(
+        consumer, {"@id": "urn:item:1", "@type": "Widget", "serial": "1"}, kind="Widget"
+    )
+    assert verdict(path, consumer, per_graph=True) == (
+        210,
+        [("urn:presentation:1", "MinCountConstraintComponent")],
+    )
+
+
+@pytest.mark.skipif(
+    jsonld_graph_containers_supported(),
+    reason="rdflib puts @container: @graph values in named graphs",
+)
+def test_per_graph_refuses_an_rdflib_that_cannot_split_graphs(consumer):
+    result = validate_data(
+        [write_presentation(consumer, *SPLIT_WIDGET)],
+        artifacts=[consumer / "artifacts"],
+        per_graph=True,
+    )
+    assert result.return_code == 99
+    assert "RDFLib/rdflib#3835" in result.errors[0]
+
+
+# A closed widget whose part is a widget.
+CLOSED_SHAPES = f"""@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix w: <{NS}> .
+w:Shape a sh:NodeShape; sh:targetClass w:Widget;
+sh:closed true; sh:ignoredProperties (rdf:type);
+sh:property [sh:path w:serial; sh:minCount 1];
+sh:property [sh:path w:part; sh:class w:Widget] .
+"""
+
+# The second credential states a property of the widget that its shape does not allow.
+CLOSING_WIDGET = (
+    {"@id": "urn:item:1", "@type": "Widget", "serial": "1"},
+    {"@id": "urn:item:1", "colour": "red"},
+)
+
+
+@pytest.fixture
+def closed(consumer):
+    (consumer / "artifacts" / "widget" / "widget.shacl.ttl").write_text(
+        CLOSED_SHAPES, encoding="utf-8"
+    )
+    return consumer
+
+
+@SPLITS_GRAPHS
+def test_per_graph_keeps_one_credential_from_closing_another(closed):
+    """A property that a second credential states about a widget is not the
+    widget's in the first credential, which is secured and verified on its own."""
+    path = write_presentation(closed, *CLOSING_WIDGET)
+    assert verdict(path, closed) == (210, [("urn:item:1", "ClosedConstraintComponent")])
+    assert verdict(path, closed, per_graph=True) == (0, [])
+
+
+@SPLITS_GRAPHS
+def test_the_session_and_the_cli_validate_per_graph(closed):
+    path = write_presentation(closed, *CLOSING_WIDGET)
+    artifacts = closed / "artifacts"
+    session = ValidationSession(artifacts=[artifacts])
+    assert session.validate([path], per_graph=True).return_code == 0
+    args = ["--run", "check-data-conformance", "--data-paths", path]
+    args += ["--artifacts", artifacts, "--offline"]
+    assert run_cli(closed, "onto-validate", *args).returncode == 210
+    result = run_cli(closed, "onto-validate", *args, "--per-graph")
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+PRESENTATION = "urn:presentation:1"
+# How a document may write its top-level node, the presentation, given the rest of it.
+OWN_DOCUMENT = {
+    "iri": lambda body: {"@id": PRESENTATION, **body},
+    "compact": lambda body: {"@id": "p:1", **body},
+    "id-alias": lambda body: {"id": "p:1", **body},
+    "type-scoped": lambda body: {"@type": "Scoped", "@id": "s:1", **body},
+    "relative": lambda body: {"@id": "1", **body},
+    "graph-name": lambda body: {"@id": PRESENTATION, "@graph": [body]},
+    "reverse-only": lambda body: {"@id": PRESENTATION, "@reverse": {f"{NS}in": body}},
+}
+
+
+@SPLITS_GRAPHS
+@pytest.mark.parametrize(
+    "form, link, copy",
+    [
+        ("iri", PRESENTATION, None),
+        ("compact", PRESENTATION, PRESENTATION),
+        ("compact", "p:1", None),
+        ("id-alias", PRESENTATION, PRESENTATION),
+        ("type-scoped", PRESENTATION, PRESENTATION),
+        ("relative", "1", "{data}/1"),
+        ("graph-name", PRESENTATION, None),
+        ("reverse-only", PRESENTATION, None),
+    ],
+)
+def test_per_graph_never_loads_a_document_into_its_own_graphs(closed, form, link, copy):
+    """A credential that links to its presentation, by the presentation's IRI or by
+    the @id as the presentation writes it, loads neither the presentation nor a
+    signed copy that writes the IRI in full. Loaded, either would bring the other
+    credential back in. The @id may use a prefix from the context that the
+    artifacts map, the @id alias of VC 2.0, a prefix from a type-scoped context or
+    the document's base, and the top-level node may have no properties of its own."""
+    first, second = CLOSING_WIDGET
+    path = write_presentation(closed, first, {**second, "seeAlso": {"@id": link}})
+    if copy:
+        iri = copy.format(data=path.parent.resolve().as_uri())
+        signed = json.loads(path.read_text(encoding="utf-8")) | {"@id": iri}
+        (path.parent / "signed").mkdir()
+        (path.parent / "signed" / "presentation.json").write_text(
+            json.dumps(signed), encoding="utf-8"
+        )
+    context = {
+        "@vocab": NS,
+        "id": "@id",
+        "p": "urn:presentation:",
+        "Scoped": {"@id": f"{NS}Scoped", "@context": {"s": "urn:presentation:"}},
+    }
+    (closed / "artifacts" / "widget" / "widget.context.jsonld").write_text(
+        json.dumps({"@context": context}), encoding="utf-8"
+    )
+    document = json.loads(path.read_text(encoding="utf-8"))
+    body = {"verifiableCredential": document["verifiableCredential"]}
+    vc = document["@context"]["verifiableCredential"]
+    own = {"@vocab": None, "verifiableCredential": vc}
+    top = {"@context": [f"{NS.rstrip('/')}/context", own]}
+    path.write_text(json.dumps({**top, **OWN_DOCUMENT[form](body)}), encoding="utf-8")
+    assert verdict(path, closed, per_graph=True) == (0, [])
+
+
+@SPLITS_GRAPHS
+def test_per_graph_reports_a_fixture_it_cannot_parse(closed):
+    """A fixture that rdflib cannot parse leaves its reference unresolved, as in the
+    union, and does not stop the validation."""
+    first, second = CLOSING_WIDGET
+    link = {"seeAlso": {"@id": "urn:broken:1"}}
+    path = write_presentation(closed, first, {**second, **link})
+    broken = {"@context": 5, "@id": "urn:broken:1"}
+    (path.parent / "broken.json").write_text(json.dumps(broken), encoding="utf-8")
+    assert verdict(path, closed, per_graph=True, strict=False) == (0, [])
+    result = validate_data([path], artifacts=[closed / "artifacts"], per_graph=True)
+    assert "1 unresolved IRI(s): urn:broken:1" in result.report_text
+
+
+@SPLITS_GRAPHS
+def test_per_graph_resolves_the_references_of_each_graph(closed):
+    """A node that a second credential describes is still a reference to resolve
+    in the first credential, which does not describe it."""
+    part = "did:web:part.example"
+    write_data(closed, "part", identifier=part)
+    path = write_presentation(
+        closed,
+        {"@id": "urn:item:1", "@type": "Widget", "serial": "1", "part": {"@id": part}},
+        {"@id": part, "colour": "red"},
+    )
+    assert verdict(path, closed) == (210, [("urn:item:1", "ClassConstraintComponent")])
+    assert verdict(path, closed, per_graph=True) == (0, [])
+
+
+@SPLITS_GRAPHS
+@pytest.mark.parametrize("array", [False, True])
+def test_per_graph_strict_names_each_dangling_reference_once(consumer, array):
+    """Strict mode names a reference that no graph of the input describes once,
+    however many graphs make it; a holder that the presentation's credential
+    describes is no such reference. Also in a document without a top-level node."""
+    holder = "did:web:holder.example"
+    described = write_presentation(
+        consumer, {"@id": holder, "@type": "Widget", "serial": "1"}, holder=holder
+    )
+    a, b, c = ({"@id": f"did:web:{x}.example"} for x in "abc")
+    unresolved = write_presentation(
+        consumer,
+        {"@id": "urn:item:1", "@type": "Widget", "serial": "1", "seeAlso": [a, b]},
+        {"@id": "urn:item:2", "@type": "Widget", "serial": "1", "seeAlso": [a, c]},
+        name="unresolved",
+        holder=a["@id"],
+    )
+    if array:
+        text = unresolved.read_text(encoding="utf-8")
+        unresolved.write_text(f"[{text}]", encoding="utf-8")
+    result = validate_data(
+        [described, unresolved], artifacts=[consumer / "artifacts"], per_graph=True
+    )
+    assert result.errors == [
+        "Strict mode: 3 unresolved IRI(s): "
+        "did:web:a.example, did:web:b.example, did:web:c.example"
+    ]
 
 
 @pytest.fixture

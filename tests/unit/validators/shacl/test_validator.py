@@ -5,7 +5,7 @@ Unit tests for omb.validators.shacl.validator.
 
 from pathlib import Path
 
-from rdflib import RDF, RDFS, Graph, Namespace
+from rdflib import RDF, RDFS, SH, Graph, Namespace
 
 from omb.validators.shacl import validator as shacl_validator_module
 from omb.validators.shacl.validator import ShaclValidator
@@ -142,3 +142,41 @@ def test_validate_without_pyshacl_reports_the_missing_dependency(
         assert result.return_code == 99
         assert result.errors == ["pyshacl is not installed"]
         assert result.violations == []
+
+
+def test_validate_each_per_graph_refuses_skos_migration(tmp_path: Path):
+    """Migration rewrites a document as one graph, so its graphs cannot be split."""
+    validator = _make_validator(tmp_path)
+    validator.migrate_to = tmp_path / "target.owl.ttl"
+
+    [result] = validator.validate_each([tmp_path / "data.json"], per_graph=True)
+
+    assert result.return_code == 99
+    assert "SKOS migration" in result.errors[0]
+
+
+def test_reports_of_several_graphs_make_one_report():
+    """Per graph, a file still gets one SHACL validation report (SHACL 1.0, 3.6)."""
+    from pyshacl import validate
+
+    ex = Namespace("http://example.org/")
+    shapes = Graph().parse(
+        data=f"""@prefix sh: <http://www.w3.org/ns/shacl#> .
+        <{ex.Shape}> a sh:NodeShape; sh:targetClass <{ex.Widget}>;
+            sh:property [sh:path <{ex.serial}>; sh:minCount 1] .""",
+        format="turtle",
+    )
+    reports = []
+    for serial in (True, False):
+        data = Graph()
+        data.add((ex.w, RDF.type, ex.Widget))
+        if serial:
+            data.add((ex.w, ex.serial, ex.s))
+        reports.append(validate(data, shacl_graph=shapes)[1])
+
+    report = shacl_validator_module._one_report(reports, conforms=False)
+
+    [node] = report.subjects(RDF.type, SH.ValidationReport)
+    assert report.value(node, SH.conforms).toPython() is False
+    [result] = report.objects(node, SH.result)
+    assert report.value(result, SH.focusNode) == ex.w

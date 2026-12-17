@@ -30,22 +30,26 @@ USAGE:
 For command-line usage, see: omb.validators.validation_suite
 """
 
+import json
 import sys
 import time
 from collections import OrderedDict
 from dataclasses import dataclass
 from io import StringIO
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Set, Tuple
+from typing import AbstractSet, Callable, Dict, List, NamedTuple, Optional, Set, Tuple
 
-from rdflib import Graph, Literal
+import rdflib
+from rdflib import RDF, SH, BNode, Dataset, Graph, Literal, URIRef
 from rdflib.term import Node
 
 from omb.core.logging import get_logger
 from omb.core.result import ValidationResult, Violation
+from omb.utils.context_resolver import load_jsonld_with_local_contexts
 from omb.utils.graph_loader import (
     FAST_STORE,
     extract_external_iris,
+    jsonld_graph_containers_supported,
     load_fixtures_for_iris,
     load_jsonld_files,
     load_turtle_files,
@@ -81,6 +85,62 @@ except ImportError:
 
 #: Reported in ``ValidationResult.errors`` when pyshacl cannot be imported.
 PYSHACL_MISSING = "pyshacl is not installed"
+
+
+def _one_report(reports: List[Graph], conforms: bool) -> Graph:
+    """The SHACL validation reports of several data graphs as one report, which
+    conforms when they all do and holds the results of each (SHACL 1.0, 3.6)."""
+    merged = Graph()
+    for report in reports:
+        merged += report
+    one = BNode()
+    for node in set(merged.subjects(RDF.type, SH.ValidationReport)):
+        for result in merged.objects(node, SH.result):
+            merged.add((one, SH.result, result))
+        merged.remove((node, None, None))
+    merged.add((one, RDF.type, SH.ValidationReport))
+    merged.add((one, SH.conforms, Literal(conforms)))
+    return merged
+
+
+# An entry under an absolute IRI keeps that IRI unless a context defines that very
+# string as a term (JSON-LD 1.1 API, IRI Expansion, steps 5 and 6.2), so its subject
+# in the parse is the node that holds it.
+_ROOT_PROBE = URIRef("https://omb.invalid/root")
+
+
+def _root_node(
+    path: Path, context_url_map: Optional[Dict[str, Path]]
+) -> Optional[URIRef]:
+    """The IRI that rdflib gives the top-level node of a JSON-LD document, however
+    the document writes its ``@id``: rdflib parses the document with one more entry
+    on that node, as the loader reads it."""
+    text = (
+        load_jsonld_with_local_contexts(path, context_url_map)
+        if context_url_map
+        else path.read_text(encoding="utf-8")
+    )
+    document = json.loads(text)
+    if not isinstance(document, dict):
+        return None
+    probe = Graph().parse(
+        data=json.dumps({**document, str(_ROOT_PROBE): True}),
+        format="json-ld",
+        base=path.resolve().as_uri(),
+    )
+    return next(
+        (s for s in probe.subjects(_ROOT_PROBE, None) if isinstance(s, URIRef)), None
+    )
+
+
+class _GraphRun(NamedTuple):
+    """The validation of one data graph of a resource."""
+
+    triples: int
+    conforms: bool
+    report_text: str
+    report_graph: Optional[Graph]
+    focus_nodes: Set[Node]
 
 
 @dataclass
@@ -315,7 +375,7 @@ class ShaclValidator:
 
         # Step 1: Load data
         self._log("Step 1: Loading JSON-LD Data Files...")
-        data_graph, _prefixes = self._load_data(jsonld_files)
+        [data_graph], _prefixes = self._load_data(jsonld_files)
 
         # Strict mode: fail on unresolved IRIs or unmapped migration terms
         if self.strict and self._unresolved_iris:
@@ -473,7 +533,9 @@ class ShaclValidator:
             **routing,
         )
 
-    def validate_each(self, jsonld_files: List[Path]) -> List["ValidationResult"]:
+    def validate_each(
+        self, jsonld_files: List[Path], per_graph: bool = False
+    ) -> List["ValidationResult"]:
         """Validate each file in isolation, sharing loaded shapes + ontology.
 
         Per-resource validation: every document is validated against its OWN
@@ -501,16 +563,27 @@ class ShaclValidator:
         this is dramatically faster than calling ``validate()`` per file (which
         re-parses shapes and re-infers the ontology every time).
 
+        With ``per_graph``, the default graph and each named graph of a JSON-LD
+        document are validated as separate data graphs, such as each credential
+        of a presentation, which is secured and verified on its own. Each graph
+        resolves its own external references. Coverage stays per document, so a
+        presentation's default graph may hold only the links to its credentials.
+        A shape that follows a link from one graph into another, such as
+        ``sh:class`` on a node only another graph types, sees a bare IRI.
+
         Returns one ValidationResult per input file, in the same order.
         """
-        if not PYSHACL_AVAILABLE:
+        error = None if PYSHACL_AVAILABLE else PYSHACL_MISSING
+        if per_graph and error is None:
+            error = self._per_graph_error()
+        if error:
             return [
                 ValidationResult(
                     conforms=False,
                     return_code=99,
-                    report_text=f"Error: {PYSHACL_MISSING}",
+                    report_text=f"Error: {error}",
                     files_validated=[self._rel_path(f)],
-                    errors=[PYSHACL_MISSING],
+                    errors=[error],
                 )
                 for f in jsonld_files
             ]
@@ -521,7 +594,7 @@ class ShaclValidator:
         # for schema discovery.
         self._log("Step 1: Loading JSON-LD data files (per-resource)...")
         self._unresolved_types = set()
-        per_file: List[Tuple[Path, Graph, List[str], List[str], List[str]]] = []
+        per_file: List[Tuple[Path, List[Graph], List[str], List[str], List[str]]] = []
         union_types: Set[str] = set()
         union_predicates: Set[str] = set()
         union_datatypes: Set[str] = set()
@@ -532,19 +605,22 @@ class ShaclValidator:
             # Attribute unresolved references to the file that made them, rather
             # than carrying one file's unresolved IRIs into the next.
             self._unresolved_iris = []
-            data_graph, _ = self._load_data([f], fixture_cache=fixture_cache)
+            graphs, _ = self._load_data(
+                [f], fixture_cache=fixture_cache, per_graph=per_graph
+            )
             per_file.append(
                 (
                     f,
-                    data_graph,
+                    graphs,
                     list(self._unresolved_iris),
                     list(self._unmapped_migration_terms),
                     list(self._transform_warnings),
                 )
             )
-            union_types |= extract_rdf_types(data_graph)
-            union_predicates |= extract_predicates(data_graph)
-            union_datatypes |= extract_datatype_iris(data_graph)
+            for data_graph in graphs:
+                union_types |= extract_rdf_types(data_graph)
+                union_predicates |= extract_predicates(data_graph)
+                union_datatypes |= extract_datatype_iris(data_graph)
 
         # Step 2 + 3: Load the union of required schemas and apply the RDFS
         # rules to the ontology ONCE, then reuse across files. Both are
@@ -560,8 +636,10 @@ class ShaclValidator:
         # Step 4: Validate each file's data graph in isolation.
         self._log(f"Step 4: Validating {len(per_file)} resource(s) individually...")
         results: List[ValidationResult] = []
-        for f, data_graph, unresolved, unmapped_terms, transform_warnings in per_file:
-            routing = self._routing_metadata(extract_rdf_types(data_graph), shacl_graph)
+        for f, graphs, unresolved, unmapped_terms, transform_warnings in per_file:
+            routing = self._routing_metadata(
+                set().union(*map(extract_rdf_types, graphs)), shacl_graph
+            )
             if self.strict and unresolved:
                 message = (
                     f"Strict mode: {len(unresolved)} unresolved IRI(s): "
@@ -612,17 +690,22 @@ class ShaclValidator:
                     )
                 )
                 continue
-            if self.inference_mode == "rdfs":
-                combined = self._abox_inference(data_graph, closed_ontology)
-                for triple in self._referenced_tbox_declarations(
-                    combined, closed_ontology
-                ):
-                    combined.add(triple)
+            runs = [
+                self._validate_graph(data_graph, closed_ontology, shacl_graph, f)
+                for data_graph in graphs
+            ]
+            self._focus_nodes = set().union(*(run.focus_nodes for run in runs))
+            conforms = all(run.conforms for run in runs)
+            reports = [run.report_graph for run in runs]
+            if any(report is None for report in reports):
+                report_graph = None
+            elif len(reports) == 1:
+                report_graph = reports[0]
             else:
-                combined, _ = self._apply_inference(data_graph, closed_ontology)
-            conforms, report_text, report_graph = self._run_validation(
-                combined, closed_ontology, shacl_graph, files=[f]
-            )
+                report_graph = _one_report(reports, conforms)
+            # pySHACL's text of each graph, once per distinct text, in an order that
+            # does not depend on the order the store yields the graphs in.
+            report_text = "\n".join(sorted({run.report_text for run in runs}))
             coverage_error = (
                 self._coverage_error([f], routing) if report_graph is not None else None
             )
@@ -637,13 +720,50 @@ class ShaclValidator:
                     report_text=report_text,
                     report_graph=report_graph,
                     files_validated=[self._rel_path(f)],
-                    triples_count=len(combined),
+                    triples_count=sum(run.triples for run in runs),
                     violations=self._violations(report_graph, [f]),
                     warnings=transform_warnings,
                     **routing,
                 )
             )
         return results
+
+    def _per_graph_error(self) -> Optional[str]:
+        """Why this setup cannot validate each graph of a document, if it cannot."""
+        if self.migrate_to is not None:
+            return (
+                "Per-graph validation does not combine with SKOS migration, which "
+                "rewrites the document as one graph."
+            )
+        if not jsonld_graph_containers_supported():
+            return (
+                "Per-graph validation needs an rdflib that puts each value of a "
+                "@container: @graph term, such as verifiableCredential, in a named "
+                f"graph (RDFLib/rdflib#3835); rdflib {rdflib.__version__} puts it in "
+                "the default graph."
+            )
+        return None
+
+    def _validate_graph(
+        self,
+        data_graph: Graph,
+        closed_ontology: Graph,
+        shacl_graph: Graph,
+        data_path: Path,
+    ) -> _GraphRun:
+        """Infer over one data graph of a resource and validate it."""
+        if self.inference_mode == "rdfs":
+            combined = self._abox_inference(data_graph, closed_ontology)
+            for triple in self._referenced_tbox_declarations(combined, closed_ontology):
+                combined.add(triple)
+        else:
+            combined, _ = self._apply_inference(data_graph, closed_ontology)
+        conforms, report_text, report_graph = self._run_validation(
+            combined, closed_ontology, shacl_graph, files=[data_path]
+        )
+        return _GraphRun(
+            len(combined), conforms, report_text, report_graph, self._focus_nodes
+        )
 
     def _violations(
         self, report_graph: Optional[Graph], files: List[Path]
@@ -792,7 +912,7 @@ class ShaclValidator:
         return work
 
     def _load_single_document(
-        self, data_path: Path
+        self, data_path: Path, per_graph: bool = False
     ) -> Tuple[Graph, Dict[str, str], List[str], List[str]]:
         """Load one input file, applying optional W3C RML lifting and/or SKOS migration."""
         if self.lift and data_path.suffix.lower() in (".json", ".jsonld"):
@@ -821,7 +941,10 @@ class ShaclValidator:
                 return lifted.graph, {}, list(lifted.warnings), unmapped
 
         document, document_prefixes = load_jsonld_files(
-            [data_path], self.root_dir, context_url_map=self._context_url_map
+            [data_path],
+            self.root_dir,
+            context_url_map=self._context_url_map,
+            graph=Dataset() if per_graph else None,
         )
         if self.migrate_to is not None:
             from omb.utils.skos_migrator import migrate_graph
@@ -839,13 +962,38 @@ class ShaclValidator:
             return mig.graph, document_prefixes, list(mig.warnings), list(mig.unmapped)
         return document, document_prefixes, [], []
 
+    def _fixture_root(self, iri: str) -> Optional[URIRef]:
+        """The top-level node of the local fixture for ``iri``, if it has one."""
+        fixture = self.resolver.resolve_fixture_iri(iri)
+        if not fixture:
+            return None
+        path = self.resolver.to_absolute(fixture)
+        if path not in self._fixture_roots:
+            try:
+                self._fixture_roots[path] = _root_node(path, self._context_url_map)
+            except Exception:  # the fixture loader reports a file it cannot read
+                self._fixture_roots[path] = None
+        return self._fixture_roots[path]
+
     def _resolve_external_references(
         self,
         data_graph: Graph,
         fixture_cache: Optional[Dict[str, Optional[Graph]]] = None,
+        described: AbstractSet[str] = frozenset(),
+        roots: AbstractSet[URIRef] = frozenset(),
     ) -> None:
-        """Resolve external IRIs (e.g. ``did:web:``) into ``data_graph`` and track unresolved ones."""
-        external_iris = extract_external_iris(data_graph, resolver=self.resolver)
+        """Resolve external IRIs (e.g. ``did:web:``) into ``data_graph`` and track unresolved ones.
+
+        An IRI in ``described``, which another graph of the input describes, does
+        not count as unresolved. An IRI whose local fixture has its top-level node
+        in ``roots``, the top-level nodes of the documents under validation, is not
+        resolved: that fixture is one of them, or a copy, with their other graphs.
+        """
+        external_iris = {
+            iri
+            for iri in extract_external_iris(data_graph, resolver=self.resolver)
+            if not roots or self._fixture_root(iri) not in roots
+        }
         if not external_iris:
             return
         self._log(f"\n  Resolving {len(external_iris)} external references...")
@@ -862,28 +1010,42 @@ class ShaclValidator:
         if fixtures_loaded > 0:
             self._log(f"  Fixtures loaded: {fixtures_loaded}")
             self._log(f"  Updated triples: {len(data_graph)}")
+        unresolved = [iri for iri in unresolved if iri not in described]
         if unresolved:
             self._log(f"  ⚠️  Unresolved IRIs ({len(unresolved)}): {unresolved[:3]}...")
             if self.strict:
                 self._log(
                     f"  ❌ Strict mode: {len(unresolved)} unresolved IRI(s) cause failure"
                 )
-                self._unresolved_iris = unresolved
+                self._unresolved_iris = sorted({*self._unresolved_iris, *unresolved})
 
     def _load_data(
         self,
         jsonld_files: List[Path],
         fixture_cache: Optional[Dict[str, Optional[Graph]]] = None,
-    ) -> Tuple[Graph, Dict[str, str]]:
-        """Load JSON-LD (or lifted raw OpenLABEL) files and resolve external references."""
+        per_graph: bool = False,
+    ) -> Tuple[List[Graph], Dict[str, str]]:
+        """Load JSON-LD (or lifted raw OpenLABEL) files and resolve external references.
+
+        Returns the data graphs to validate: the files merged into one, or with
+        ``per_graph`` each non-empty graph of each document.
+        """
         data_graph = Graph()
+        graphs: List[Graph] = [] if per_graph else [data_graph]
+        roots: Set[URIRef] = set()
+        self._fixture_roots: Dict[Path, Optional[URIRef]] = {}
         prefixes: Dict[str, str] = {}
         self._transform_warnings = []
         self._unmapped_migration_terms = []
 
         for data_path in jsonld_files:
             document, document_prefixes, doc_warnings, doc_unmapped = (
-                self._load_single_document(data_path)
+                self._load_single_document(data_path, per_graph=per_graph)
+            )
+            parts = (
+                [Graph() + part for part in document.graphs() if len(part)]
+                if isinstance(document, Dataset)
+                else [document]
             )
             for w in doc_warnings:
                 self._log(f"  ⚠️  {w}")
@@ -892,19 +1054,40 @@ class ShaclValidator:
             # Keep terms from the actual parse (including blank-node identities),
             # before merging references or ontology triples. A different document
             # must not provide validation coverage for an empty/untargeted input.
-            self._input_nodes[Path(data_path)] = set(document.all_nodes())
-            self._input_subjects[Path(data_path)] = set(document.subjects())
-            data_graph += document
+            self._input_nodes[Path(data_path)] = {
+                node for part in parts for node in part.all_nodes()
+            }
+            self._input_subjects[Path(data_path)] = {
+                node for part in parts for node in part.subjects()
+            }
+            if per_graph:
+                graphs += parts
+                root = _root_node(Path(data_path), self._context_url_map)
+                roots |= {root} if root else set()
+            else:
+                data_graph += document
             prefixes.update(document_prefixes)
 
         for i, f in enumerate(jsonld_files, 1):
             self._log(f"  [{i}/{len(jsonld_files)}] Loaded: {self._rel_path(f)}")
 
-        self._log(f"  Data triples: {len(data_graph)}")
+        self._log(f"  Data triples: {sum(map(len, graphs))}")
         self._log(f"  Prefixes discovered: {len(prefixes)}")
 
-        self._resolve_external_references(data_graph, fixture_cache=fixture_cache)
-        return data_graph, prefixes
+        # Each graph resolves what it does not describe itself. A node that another
+        # graph of the same documents describes is no dangling reference, though,
+        # and a graph never loads its own document, which holds the other graphs.
+        described = {
+            str(s) for f in jsonld_files for s in self._input_subjects[Path(f)]
+        }
+        for graph in graphs:
+            self._resolve_external_references(
+                graph,
+                fixture_cache=fixture_cache,
+                described=described,
+                roots=roots,
+            )
+        return graphs, prefixes
 
     @staticmethod
     def _file_signature(path: Path) -> Tuple[str, int, int]:

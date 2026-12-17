@@ -272,6 +272,7 @@ def validate_data_conformance_all(
     strict: bool = False,
     allow_online: bool = True,
     per_resource: bool = False,
+    per_graph: bool = False,
     allow_warnings: bool = True,
     lift: bool = False,
     migrate_to: Optional[Path] = None,
@@ -346,7 +347,7 @@ def validate_data_conformance_all(
         # Per-resource mode: validate each file in its own graph (no merging),
         # sharing loaded shapes + the inferred ontology. Correct for VC/DID documents
         # that legitimately reuse IRIs across files.
-        if per_resource:
+        if per_resource or per_graph:
             from pathlib import Path as _Path
 
             files = [
@@ -357,7 +358,7 @@ def validate_data_conformance_all(
                 _report_skipped_domain(domain, validator.resolver, root_dir)
                 continue
             print(f"   Found {len(files)} test files from catalog (per-resource)")
-            results = validator.validate_each(files)
+            results = validator.validate_each(files, per_graph=per_graph)
             domain_failed = False
             for res in results:
                 fname = res.files_validated[0] if res.files_validated else "?"
@@ -374,7 +375,7 @@ def validate_data_conformance_all(
                     file=sys.stderr,
                     flush=True,
                 )
-                return 210
+                return next(res.return_code for res in results if res.return_code)
             print(f"\n✅ {domain} conforms to SHACL constraints (per-resource).")
             continue
 
@@ -942,6 +943,15 @@ def main() -> int:
         "merging), sharing loaded shapes/ontology. Correct grain for Verifiable "
         "Credentials and DID documents that reuse IRIs across files.",
     )
+    target_group.add_argument(
+        "--per-graph",
+        dest="per_graph",
+        action="store_true",
+        default=False,
+        help="Like --per-resource, and also validate the default graph and each "
+        "named graph of a JSON-LD document on its own, such as each credential of "
+        "a presentation.",
+    )
 
     target_group.add_argument(
         "--skip-env-check",
@@ -1204,6 +1214,7 @@ def main() -> int:
                     strict=_strict,
                     allow_online=_allow_online,
                     per_resource=_per_resource,
+                    per_graph=args.per_graph,
                     allow_warnings=args.allow_warnings,
                     lift=_lift,
                     migrate_to=_migrate_owl,

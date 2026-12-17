@@ -4,6 +4,7 @@
 import contextlib
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -11,8 +12,10 @@ import textwrap
 from pathlib import Path
 
 import pytest
+from rdflib import RDF, SH, Dataset, URIRef
 
 from omb.api import ValidationSession, check_negative_fixtures, validate_data
+from omb.utils.graph_loader import jsonld_graph_containers_supported
 from omb.core.result import ReturnCodes, ValidationResult
 from omb.utils.registry_resolver import RegistryResolver
 from omb.validators.shacl.validator import SchemaCache, ShaclValidator
@@ -259,9 +262,23 @@ NAMED_GRAPH_DOCUMENTS = {
 }
 
 
+SPLITS_GRAPHS = pytest.mark.skipif(
+    not jsonld_graph_containers_supported(),
+    reason="rdflib puts @container: @graph values in the default graph",
+)
+
+
+@pytest.mark.parametrize(
+    "per_graph",
+    [
+        False,
+        pytest.param(True, marks=SPLITS_GRAPHS),
+    ],
+)
 @pytest.mark.parametrize("case", NAMED_GRAPH_DOCUMENTS)
-def test_validate_data_named_graph_violation_is_reported(widget_repo, case):
-    """A widget in a named graph is validated like one in the default graph.
+def test_validate_data_named_graph_violation_is_reported(widget_repo, case, per_graph):
+    """A widget in a named graph is validated like one in the default graph, in the
+    union of a document's graphs and in each graph on its own.
 
     A plain rdflib ``Graph`` shows only the default graph, so a widget there without
     a serialNumber passed, or failed with a diagnosis that blamed the input (#149).
@@ -269,12 +286,91 @@ def test_validate_data_named_graph_violation_is_reported(widget_repo, case):
     path = widget_repo / "data" / f"{case}.json"
     document = {"@context": NAMED_GRAPH_CONTEXT, **NAMED_GRAPH_DOCUMENTS[case]}
     path.write_text(json.dumps(document), encoding="utf-8")
-    result = validate_data([path], artifacts=[widget_repo / "artifacts"])
+    result = validate_data(
+        [path], artifacts=[widget_repo / "artifacts"], per_graph=per_graph
+    )
 
     assert result.return_code == ReturnCodes.CONFORMANCE_ERROR
     assert [(v.focus_node, v.path, v.component) for v in result.violations] == [
         (INNER_WIDGET["@id"], "serialNumber", "MinCountConstraintComponent")
     ]
+
+
+def validate_widget_presentation(widget_repo, *widgets):
+    """``validate_each`` per graph on a presentation of one credential per widget."""
+    credentials = [
+        {"@context": {"@vocab": "https://example.org/widget/v1/"}, **widget}
+        for widget in widgets
+    ]
+    path = widget_repo / "data" / "presentation.json"
+    path.parent.mkdir(exist_ok=True)
+    document = {"@context": NAMED_GRAPH_CONTEXT, "verifiableCredential": credentials}
+    path.write_text(json.dumps(document), encoding="utf-8")
+    resolver = RegistryResolver(widget_repo)
+    resolver.register_artifact_directory(widget_repo / "artifacts")
+    validator = ShaclValidator(widget_repo, verbose=False, resolver=resolver)
+    [result] = validator.validate_each([path], per_graph=True)
+    return result
+
+
+@SPLITS_GRAPHS
+def test_validate_each_per_graph_makes_one_report(widget_repo):
+    """A file still gets one SHACL validation report, with the results of every
+    graph, which fails when one of its graphs fails (SHACL 1.0, 3.6)."""
+    result = validate_widget_presentation(
+        widget_repo,
+        {"@id": "urn:item:1", "@type": "Widget"},
+        {"@id": "urn:item:2", "@type": "Widget"},
+        {"@id": "urn:item:3", "@type": "Widget", "serialNumber": "1"},
+    )
+
+    report = result.report_graph
+    [node] = report.subjects(RDF.type, SH.ValidationReport)
+    assert report.value(node, SH.conforms).toPython() is False
+    focus = {report.value(r, SH.focusNode) for r in report.objects(node, SH.result)}
+    assert focus == {URIRef("urn:item:1"), URIRef("urn:item:2")}
+
+
+@SPLITS_GRAPHS
+def test_validate_each_per_graph_reports_the_text_of_every_graph(
+    widget_repo, monkeypatch
+):
+    """The report text holds the text of each graph, the presentation's own graph
+    included, in an order that depends neither on the order the store yields the
+    graphs in nor on the run: sorted."""
+    shapes = widget_repo / "artifacts" / "widget" / "widget.shacl.ttl"
+    shapes.write_text(
+        shapes.read_text(encoding="utf-8")
+        + "\nwidget:LabelShape a sh:NodeShape ; sh:targetClass widget:Widget ;"
+        + " sh:severity sh:Warning ; sh:property [ sh:path widget:label ; sh:minCount 1 ] .",
+        encoding="utf-8",
+    )
+    graphs = Dataset.graphs
+
+    def report_text(reverse):
+        """The report text when the store yields the graphs in a fixed order."""
+        monkeypatch.setattr(
+            Dataset,
+            "graphs",
+            lambda self, *args: sorted(
+                graphs(self, *args), key=lambda g: sorted(g.subjects()), reverse=reverse
+            ),
+        )
+        result = validate_widget_presentation(
+            widget_repo,
+            *(
+                {"@id": f"urn:item:{n}", "@type": "Widget", "serialNumber": "1"}
+                for n in (1, 2)
+            ),
+        )
+        assert result.conforms
+        return result.report_text
+
+    text = report_text(reverse=False)
+    blocks = re.split(r"\n(?=Validation Report)", text)
+    assert len(blocks) == 3 and blocks == sorted(blocks)
+    assert "urn:item:1" in text and "urn:item:2" in text
+    assert report_text(reverse=True) == text
 
 
 # =============================================================================
