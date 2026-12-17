@@ -73,7 +73,6 @@ prefixes:
   owl: http://www.w3.org/2002/07/owl#
   xsd: http://www.w3.org/2001/XMLSchema#
   skos: http://www.w3.org/2004/02/skos/core#
-  sh: http://www.w3.org/ns/shacl#
   sdo: https://schema.org/
   dcterms: http://purl.org/dc/terms/
   rdfs: http://www.w3.org/2000/01/rdf-schema#
@@ -97,7 +96,7 @@ classes:
       a ResourceDescription, which provides essential metadata, and a Manifest,
       which defines its internal structure and licensing information.
     comments:
-      - "[EVES-003] Simulation Asset Wrapper"
+      - "[EVES-003] 1. Digital Asset Definition"
     see_also:
       - https://ascs-ev.github.io/EVES/
     slots:
@@ -125,7 +124,7 @@ classes:
                 - slot_conditions:
                     iri: {required: true}
                     note: {required: true}
-                    shapesConformsTo: {required: true}
+                    manifestConformsTo: {required: true}
               slot_conditions:
                 hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
                 hasCategory: {required: true, range: EnvitedXCategoryEnum}
@@ -190,7 +189,7 @@ classes:
                 - slot_conditions:
                     iri: {required: true}
                     note: {required: true}
-                    shapesConformsTo: {required: true}
+                    manifestConformsTo: {required: true}
               slot_conditions:
                 hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
                 hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
@@ -370,18 +369,12 @@ classes:
                     required: true
                     range: EnvitedXCategoryEnum
 
-  EnvitedXLinkVocabulary:
-    mixin: true
-    description: The access role and category of a link come from the ENVITED-X vocabulary.
-    slots: [hasAccessRole, hasCategory]
+  ExtendedLink:
+    is_a: ArtifactLink
+    description: A manifest link whose access role and category come from the ENVITED-X vocabulary.
     slot_usage:
       hasAccessRole: {range: EnvitedXAccessRoleEnum}
       hasCategory: {range: EnvitedXCategoryEnum}
-
-  ExtendedLink:
-    is_a: ArtifactLink
-    mixins: [EnvitedXLinkVocabulary]
-    description: A manifest link whose access role and category come from the ENVITED-X vocabulary.
 
   ManifestLinkReference:
     is_a: ExtendedLink
@@ -394,19 +387,19 @@ classes:
 
   LicenseLinkReference:
     is_a: LicenseLink
-    mixins: [EnvitedXLinkVocabulary]
     description: >-
       The license link of an ENVITED-X manifest. The license itself is stated
       by gx:license on the resource description.
     slot_usage:
+      hasAccessRole: {range: EnvitedXAccessRoleEnum}
       hasCategory: {range: EnvitedXLicenseCategoryEnum}
 
   EnvitedXManifestLink:
     class_uri: envited-x:ManifestLink
     is_a: ManifestLink
-    mixins: [EnvitedXLinkVocabulary]
     description: The self-reference of an ENVITED-X manifest.
     slot_usage:
+      hasAccessRole: {range: EnvitedXAccessRoleEnum}
       hasCategory: {range: EnvitedXManifestCategoryEnum}
 
   EnvitedXContent:
@@ -476,7 +469,7 @@ slots:
             - slot_conditions:
                 iri: {required: true}
                 note: {required: true}
-                shapesConformsTo: {required: true}
+                manifestConformsTo: {required: true}
           slot_conditions:
             hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
             hasCategory: {required: true, range: EnvitedXCategoryEnum}
@@ -502,7 +495,7 @@ slots:
             - slot_conditions:
                 iri: {required: true}
                 note: {required: true}
-                shapesConformsTo: {required: true}
+                manifestConformsTo: {required: true}
           slot_conditions:
             hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
             hasCategory: {required: true, range: EnvitedXCategoryEnum}
@@ -528,7 +521,7 @@ slots:
             - slot_conditions:
                 iri: {required: true}
                 note: {required: true}
-                shapesConformsTo: {required: true}
+                manifestConformsTo: {required: true}
           slot_conditions:
             hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
             hasCategory: {required: true, range: EnvitedXCategoryEnum}
@@ -563,7 +556,7 @@ slots:
             - slot_conditions:
                 iri: {required: true}
                 note: {required: true}
-                shapesConformsTo: {required: true}
+                manifestConformsTo: {required: true}
           slot_conditions:
             hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
             hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}

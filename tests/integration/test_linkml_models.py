@@ -19,9 +19,11 @@ DEPENDENCIES: rdflib, pyshacl, linkml-runtime, pytest.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -45,7 +47,6 @@ OPENLABEL = Namespace("https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha
 SDO = Namespace("https://schema.org/")
 PAV_VERSION = URIRef("http://purl.org/pav/version")
 PAV_CREATED_BY = URIRef("http://purl.org/pav/createdBy")
-SH_CONFORMS_TO = URIRef("http://www.w3.org/ns/shacl#conformsTo")
 
 LINKML_DOMAINS = ["openlabel", "manifest", "georeference", "envited-x", "ositrace"]
 STANDALONE_LINKML_DOMAINS = ["openlabel", "manifest", "georeference"]
@@ -186,14 +187,27 @@ def test_owl_2_dl_and_shacl_consistency_gate(domain):
                 cur = owl.value(cur, RDF.rest)
             assert len(items) >= 2, f"{domain} has {len(items)}-operand {comb}"
 
-    for foreign_prop in (SKOS.note, SH_CONFORMS_TO):
-        if (foreign_prop, None, None) in owl:
-            non_type_preds = [
-                str(p) for p, _ in owl.predicate_objects(foreign_prop) if p != RDF.type
-            ]
-            assert not non_type_preds, (
-                f"{domain} pollutes foreign property {foreign_prop}: {non_type_preds}"
-            )
+    non_type_preds = [
+        str(p) for p, _ in owl.predicate_objects(SKOS.note) if p != RDF.type
+    ]
+    assert not non_type_preds, f"{domain} describes skos:note: {non_type_preds}"
+    # skos:note stays the annotation property SKOS defines, which no class expression
+    # may restrict, and every term used from the SHACL namespace is one SHACL defines.
+    for role in (OWL.ObjectProperty, OWL.DatatypeProperty):
+        assert (SKOS.note, RDF.type, role) not in owl, f"{domain} retypes skos:note"
+    assert (None, OWL.onProperty, SKOS.note) not in owl, f"{domain} restricts skos:note"
+    shacl_vocabulary = set(Graph().parse(ROOT / "imports/sh/sh.owl.ttl").subjects())
+    undefined = sorted(
+        {
+            str(term)
+            for graph in (owl, shacl)
+            for triple in graph
+            for term in triple
+            if isinstance(term, URIRef) and str(term).startswith(str(SH))
+        }
+        - {str(term) for term in shacl_vocabulary}
+    )
+    assert not undefined, f"{domain} uses terms SHACL does not define: {undefined}"
 
     ctx = json.loads(
         (ROOT / f"artifacts/{domain}/{domain}.context.jsonld").read_text(
@@ -264,7 +278,7 @@ def test_manifest_jsonld_artifact_requires_metadata_but_self_reference_does_not(
     manifest_data, local_models
 ):
     assert conforms(manifest_data, local_models)
-    for field in (M.iri, SKOS.note, SH_CONFORMS_TO):
+    for field in (M.iri, M.note, M.conformsTo):
         data = Graph() + manifest_data
         artifact = next(
             s for s in data.subjects(field, None) if (None, M.hasArtifacts, s) in data
@@ -309,6 +323,121 @@ def test_manifest_dimensions_require_strictly_positive_values(
     assert conforms(data, local_models) is expected
 
 
+FILE_METADATA = """
+@prefix m: <https://w3id.org/ascs-ev/envited-x/manifest/v6/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<urn:test:file> a m:FileMetadata ; m:filePath "./LICENSE"^^xsd:anyURI ;
+    m:mimeType "text/plain" .
+"""
+SHA256_BASE32 = "afkreic6xmosvgr4a5735itquknu2ljf4fon7wohrzlmabepwkkxtih6um"
+SHA256_BASE16 = "01551220" + "5e" * 32
+
+
+@pytest.mark.parametrize(
+    "field,value,expected",
+    [
+        (M.filename, "LICENSE", True),
+        (M.filename, "README.md", True),
+        (M.filename, "archive.tar.gz", True),
+        (M.filename, "-draft notes, v2.txt", True),
+        (M.filename, "docs/README.md", False),
+        (M.filename, "trailing.", False),
+        (M.filename, " ", False),
+        (M.filename, "-", False),
+        (M.cid, "b" + SHA256_BASE32, True),
+        (M.cid, "b" + SHA256_BASE32.upper(), True),
+        (M.cid, "B" + SHA256_BASE32.upper(), True),
+        (M.cid, "B" + SHA256_BASE32, True),
+        (M.cid, "f" + SHA256_BASE16, True),
+        (M.cid, "F" + SHA256_BASE16.upper(), True),
+        (M.cid, "f" + SHA256_BASE16.upper(), False),
+        (M.cid, "f" + SHA256_BASE16[:-2], False),
+        (M.cid, "f" + SHA256_BASE16 + "0", False),
+        (M.cid, "QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG", False),
+    ],
+)
+def test_file_metadata_file_name_and_cid_forms(field, value, expected, local_models):
+    """A file name may lack an extension (EVES-003: LICENSE) but is neither a path
+    nor blank; a base32 CIDv1 takes its letters in either case, a base16 one is
+    whole bytes in the letter case of its prefix."""
+    data = Graph().parse(data=FILE_METADATA, format="turtle")
+    data.add((URIRef("urn:test:file"), field, Literal(value)))
+    assert conforms(data, local_models) is expected
+
+
+@pytest.mark.parametrize(
+    "mime_type,expected",
+    [("haptics/hjif", True), ("x-custom/format", True), ("unknown/format", False)],
+)
+def test_file_metadata_mime_type_has_a_registered_top_level_type(
+    mime_type, expected, local_models
+):
+    data = Graph().parse(data=FILE_METADATA, format="turtle")
+    data.set((URIRef("urn:test:file"), M.mimeType, Literal(mime_type)))
+    assert conforms(data, local_models) is expected
+
+
+LINK = """
+@prefix m: <https://w3id.org/ascs-ev/envited-x/manifest/v6/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<urn:test:link> m:hasFileMetadata [ a m:FileMetadata ;
+    m:filePath "./file.bin"^^xsd:anyURI ; m:mimeType "application/octet-stream" ] .
+"""
+
+
+@pytest.mark.parametrize(
+    "link_class,role,category,expected",
+    [
+        (E.ExtendedLink, E.isOwner, E.isSimulationData, True),
+        (E.ExtendedLink, M.isPublic, M.isMiscellaneous, True),
+        (E.ExtendedLink, E.isOwner, E.isUnknown, False),
+        (E.ExtendedLink, E.isUnknown, E.isMedia, False),
+        (E.LicenseLinkReference, M.isPublic, M.isLicense, True),
+        (E.LicenseLinkReference, M.isPublic, E.isMedia, False),
+        (E.LicenseLinkReference, E.isUnknown, M.isLicense, False),
+        (E.ManifestLink, E.isRegistered, M.isManifest, True),
+        (E.ManifestLink, E.isRegistered, M.isLicense, False),
+        (E.ManifestLink, E.isUnknown, M.isManifest, False),
+        (E.ManifestLinkReference, M.isPublic, M.isManifest, True),
+        (E.ManifestLinkReference, M.isPublic, E.isMetadata, False),
+        (E.ManifestLinkReference, E.isUnknown, M.isManifest, False),
+    ],
+)
+def test_envited_x_link_classes_use_the_envited_x_vocabulary(
+    link_class, role, category, expected, local_models
+):
+    """Each named link class narrows access role and category on its own."""
+    link = URIRef("urn:test:link")
+    data = Graph().parse(data=LINK, format="turtle")
+    data.add((link, RDF.type, link_class))
+    data.add((link, M.hasAccessRole, role))
+    data.add((link, M.hasCategory, category))
+    data.add((link, M.iri, URIRef("urn:test:manifest")))
+    assert conforms(data, local_models) is expected
+
+
+def test_manifest_link_reference_names_the_manifest_by_iri(local_models):
+    link = URIRef("urn:test:link")
+    data = Graph().parse(data=LINK, format="turtle")
+    data.add((link, RDF.type, E.ManifestLinkReference))
+    data.add((link, M.hasAccessRole, M.isPublic))
+    data.add((link, M.hasCategory, M.isManifest))
+    assert not conforms(data, local_models)
+    data.add((link, M.iri, URIRef("urn:test:manifest")))
+    assert conforms(data, local_models)
+
+
+def test_every_manifest_link_property_specialises_has_link():
+    owl = Graph().parse(ROOT / "artifacts/manifest/manifest.owl.ttl")
+    for prop in (
+        M.hasManifestReference,
+        M.hasLicense,
+        M.hasArtifacts,
+        M.hasReferencedArtifacts,
+    ):
+        assert (prop, RDFS.subPropertyOf, M.hasLink) in owl, prop
+
+
 def test_envited_x_reuses_canonical_manifest_individuals_r5():
     """R5: envited-x v4 reuses manifest:isPublic/isLicense/isManifest/isMiscellaneous
     rather than minting duplicate envited-x:* IRIs."""
@@ -336,8 +465,6 @@ def test_simulation_asset_external_manifest_must_satisfy_simulation_manifest(
         @prefix e: <https://w3id.org/ascs-ev/envited-x/envited-x/v4/> .
         @prefix m: <https://w3id.org/ascs-ev/envited-x/manifest/v6/> .
         @prefix gx: <https://w3id.org/gaia-x/development#> .
-        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-        @prefix sh: <http://www.w3.org/ns/shacl#> .
         @prefix sdo: <https://schema.org/> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
         <urn:asset> a e:SimulationAsset ;
@@ -348,8 +475,8 @@ def test_simulation_asset_external_manifest_must_satisfy_simulation_manifest(
           ] ;
           e:hasManifest [
             a m:Link ; m:hasAccessRole m:isPublic ; m:hasCategory m:isManifest ;
-            m:iri <urn:ext-manifest> ; skos:note "ext" ;
-            sh:conformsTo <https://w3id.org/ascs-ev/envited-x/envited-x/v4> ;
+            m:iri <urn:ext-manifest> ; m:note "ext" ;
+            m:conformsTo <https://w3id.org/ascs-ev/envited-x/envited-x/v4> ;
             m:hasFileMetadata [ a m:FileMetadata ; m:filePath "./m.json"^^xsd:anyURI ; m:mimeType "application/ld+json" ]
           ] .
         <urn:ext-manifest> a e:Manifest ;
@@ -383,7 +510,7 @@ def test_mcap_channel_requires_every_field(field, local_models):
 
 
 def test_ositrace_format_mutual_exclusion_and_quality_and_d5_iri(local_models):
-    """Single-channel OSI forbids hasChannel; osiTraceFormatVersion is fixed;
+    """Single-channel OSI forbids hasChannel; osiTraceFormatVersion is a version;
     Quality accuracies are non-negative; validationReport is an IRI node (D5)."""
     hybrid = Graph().parse(
         data="""
@@ -395,15 +522,20 @@ def test_ositrace_format_mutual_exclusion_and_quality_and_d5_iri(local_models):
     )
     assert not conforms(hybrid, local_models)
 
-    bad_ver = Graph().parse(
+    mcap = Graph().parse(
         data="""
         @prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
-        <urn:f> a o:Format ; o:fileFormat "MCAP" ; o:osiTraceFormatVersion "wrong.value" ;
+        <urn:f> a o:Format ; o:fileFormat "MCAP" ; o:osiTraceFormatVersion "3.8.0" ;
           o:hasChannel [ a o:Channel ; o:topic "t" ; o:messageType "SensorData" ; o:osiVersion "3.7.0" ] .
         """,
         format="turtle",
     )
-    assert not conforms(bad_ver, local_models)
+    assert conforms(mcap, local_models)
+    # The name of the metadata record is not the version it carries.
+    mcap.set(
+        (URIRef("urn:f"), OSI.osiTraceFormatVersion, Literal("net.asam.osi.trace"))
+    )
+    assert not conforms(mcap, local_models)
 
     bad_qual = Graph().parse(
         data="""
@@ -434,6 +566,68 @@ def test_ositrace_format_mutual_exclusion_and_quality_and_d5_iri(local_models):
     assert not conforms(lit_report, local_models)
 
 
+LONG_VALUES = [
+    "a" * 20000 + "!",
+    "Z" * 20000 + "a",
+    " " * 20000 + "!",
+    "1." * 10000 + "!",
+    "+00:0" * 4000,
+    "b" + "a" * 20000 + "!",
+    "f" + "ab" * 10000 + "x",
+]
+
+
+@pytest.mark.parametrize(
+    "domain", ["manifest", "georeference", "envited-x", "ositrace"]
+)
+def test_generated_patterns_reject_a_long_value_quickly(domain):
+    """pySHACL matches sh:pattern with Python's re, which backtracks: a pattern such
+    as ``.*Z$`` needs quadratic time to reject a long value, seconds for 20,000
+    characters."""
+    patterns = {
+        str(pattern)
+        for path in sorted((ROOT / f"artifacts/{domain}").glob("*.shacl.ttl"))
+        for pattern in Graph().parse(path).objects(None, SH.pattern)
+    }
+    started = time.perf_counter()
+    for pattern in patterns:
+        for value in LONG_VALUES:
+            re.search(pattern, value)
+    assert time.perf_counter() - started < 2
+
+
+MCAP_FORMAT = """
+@prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
+<urn:test:format> a o:Format ; o:fileFormat "MCAP" ;
+    o:hasChannel <urn:test:channel> .
+<urn:test:channel> a o:Channel ; o:topic "t" ; o:messageType "SensorData" ;
+    o:osiVersion "3.7.0" .
+"""
+
+
+@pytest.mark.parametrize(
+    "subject,field,value,expected",
+    [
+        ("format", OSI.minOsiVersion, "3.6.0", True),
+        ("format", OSI.minOsiVersion, "3.6", False),
+        ("format", OSI.maxProtobufVersion, "v3.21.0", False),
+        ("channel", OSI.protobufVersion, "3.21.12", True),
+        ("channel", OSI.protobufVersion, "latest", False),
+        ("format", OSI.zeroTime, "2024-06-03T14:37:10Z", True),
+        ("format", OSI.zeroTime, "2024-06-03T14:37:10+02:00", True),
+        ("format", OSI.zeroTime, "2024-06-03T14:37:10", False),
+    ],
+)
+def test_mcap_metadata_follows_the_osi_trace_file_format(
+    subject, field, value, expected, local_models
+):
+    """ASAM OSI: versions are major.minor.patch, zero_time carries a timezone."""
+    data = Graph().parse(data=MCAP_FORMAT, format="turtle")
+    datatype = XSD.dateTime if field == OSI.zeroTime else None
+    data.add((URIRef(f"urn:test:{subject}"), field, Literal(value, datatype=datatype)))
+    assert conforms(data, local_models) is expected
+
+
 def test_geodetic_reference_and_geographic_bounds(local_models):
     data = Graph().parse(
         data="""
@@ -441,8 +635,8 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
         <urn:test:crs> a g:GeodeticReferenceSystem; g:hasOrigin <urn:test:origin>;
             g:codeEPSG 4326 .
-        <urn:test:origin> a g:LatLonCoordinate; g:lat "1.0"^^xsd:float;
-            g:lon "2.0"^^xsd:float .
+        <urn:test:origin> a g:LatLonCoordinate; g:lat "1.0"^^xsd:double;
+            g:lon "2.0"^^xsd:double .
     """,
         format="turtle",
     )
@@ -456,7 +650,7 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
         data="""
         @prefix g: <https://w3id.org/ascs-ev/envited-x/georeference/v6/> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-        <urn:c> a g:LatLonCoordinate ; g:lat "95.0"^^xsd:float ; g:lon "0.0"^^xsd:float .
+        <urn:c> a g:LatLonCoordinate ; g:lat "95.0"^^xsd:double ; g:lon "0.0"^^xsd:double .
         """,
         format="turtle",
     )
@@ -464,13 +658,53 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
         data="""
         @prefix g: <https://w3id.org/ascs-ev/envited-x/georeference/v6/> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-        <urn:b> a g:BoundingBox ; g:xMin "10.0"^^xsd:float ; g:xMax "5.0"^^xsd:float ;
-          g:yMin "1.0"^^xsd:float ; g:yMax "2.0"^^xsd:float .
+        <urn:b> a g:BoundingBox ; g:xMin "10.0"^^xsd:double ; g:xMax "5.0"^^xsd:double ;
+          g:yMin "1.0"^^xsd:double ; g:yMax "2.0"^^xsd:double .
         """,
         format="turtle",
     )
     assert not conforms(bad_coord, local_models)
     assert not conforms(bad_bbox, local_models)
+    for bad, good in ((bad_coord, (G.lat, 85.0)), (bad_bbox, (G.xMin, 1.0))):
+        subject = next(bad.subjects(RDF.type, None))
+        bad.set((subject, good[0], Literal(good[1], datatype=XSD.double)))
+        assert conforms(bad, local_models), "the bound was the only violation"
+
+
+def test_georeference_coordinates_are_double_precision(local_models):
+    """A JSON number with a fraction is an xsd:double in JSON-LD; xsd:float loses metres."""
+    coordinate = URIRef("urn:test:coordinate")
+    data = Graph()
+    data.add((coordinate, RDF.type, G.LatLonCoordinate))
+    data.add((coordinate, G.lat, Literal(52.27532946399296)))
+    data.add((coordinate, G.lon, Literal(10.685571633942278)))
+    assert conforms(data, local_models)
+    data.set((coordinate, G.lat, Literal("52.275329", datatype=XSD.float)))
+    assert not conforms(data, local_models)
+
+
+@pytest.mark.parametrize(
+    "state,expected",
+    [
+        ("DE-BY", True),
+        ("FR-2A", True),
+        ("CZ-20A", True),
+        ("DE-", False),
+        ("DE-BAYE", False),
+    ],
+)
+def test_project_location_state_is_an_iso_3166_2_code(state, expected, local_models):
+    """ISO 3166-2: alpha-2 country code, hyphen, up to three letters or digits."""
+    data = Graph().parse(
+        data="""
+        @prefix g: <https://w3id.org/ascs-ev/envited-x/georeference/v6/> .
+        <urn:test:location> a g:ProjectLocation ; g:hasBoundingBox [
+            a g:BoundingBox ; g:xMin 1.5e0 ; g:xMax 2.5e0 ; g:yMin 1.5e0 ; g:yMax 2.5e0 ] .
+        """,
+        format="turtle",
+    )
+    data.add((URIRef("urn:test:location"), G.state, Literal(state)))
+    assert conforms(data, local_models) is expected
 
 
 def test_openlabel_owns_quantitative_value_mapped_to_schema_org():

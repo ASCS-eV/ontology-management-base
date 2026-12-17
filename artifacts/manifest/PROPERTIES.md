@@ -70,12 +70,12 @@ Category <|-- MiscellaneousCategory
 - rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 - rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 - sh: <http://www.w3.org/ns/shacl#>
-- skos: <http://www.w3.org/2004/02/skos/core#>
 - xsd: <http://www.w3.org/2001/XMLSchema#>
 
 ### SHACL Properties
 
 #### manifest:cid {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-cid .property-anchor }
+#### manifest:conformsTo {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-conformsto .property-anchor }
 #### manifest:depth {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-depth .property-anchor }
 #### manifest:filename {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-filename .property-anchor }
 #### manifest:filePath {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-filepath .property-anchor }
@@ -91,48 +91,47 @@ Category <|-- MiscellaneousCategory
 #### manifest:height {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-height .property-anchor }
 #### manifest:iri {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-iri .property-anchor }
 #### manifest:mimeType {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-mimetype .property-anchor }
+#### manifest:note {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-note .property-anchor }
 #### manifest:timestamp {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-timestamp .property-anchor }
 #### manifest:unit {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-unit .property-anchor }
 #### manifest:width {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-width .property-anchor }
-#### sh:conformsTo {: #prop-http---www-w3-org-ns-shacl-conformsto .property-anchor }
-#### skos:note {: #prop-http---www-w3-org-2004-02-skos-core-note .property-anchor }
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
-|ArtifactLinkShape|skos|<a id="prop-http---www-w3-org-2004-02-skos-core-note"></a>note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |ArtifactLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hascategory"></a>hasCategory|1|1|General property to indicate the category of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
 |ArtifactLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasaccessrole"></a>hasAccessRole|1|1|General property to indicate the access role of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
 |ArtifactLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasfilemetadata"></a>hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
+|ArtifactLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-conformsto"></a>conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
+|ArtifactLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-note"></a>note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |ArtifactLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-iri"></a>iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
-|ArtifactLinkShape|sh|<a id="prop-http---www-w3-org-ns-shacl-conformsto"></a>conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |DimensionsShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-width"></a>width|1|1|Specifies the width (x-axis) of the item in appropriate units (strictly positive).|<http://www.w3.org/2001/XMLSchema#float>|manifest.shacl.ttl|
 |DimensionsShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-unit"></a>unit|1|1|Specifies the unit of measurement (e.g., metres, inches, pixels).|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |DimensionsShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-depth"></a>depth||1|Specifies the depth (z-axis) of the item in appropriate units (strictly positive).|<http://www.w3.org/2001/XMLSchema#float>|manifest.shacl.ttl|
 |DimensionsShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-height"></a>height|1|1|Specifies the height (y-axis) of the item in appropriate units (strictly positive).|<http://www.w3.org/2001/XMLSchema#float>|manifest.shacl.ttl|
 |FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasdimensions"></a>hasDimensions||1|Links a Dimensions instance to its associated FileMetadata, defining the size and scale of the data file; applicable only within FileMetadata instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
-|FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-mimetype"></a>mimeType|1|1|Defines the MIME type of the file.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
-|FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-timestamp"></a>timestamp||1|Represents a date or time associated with the file, such as recording time or creation time.|<http://www.w3.org/2001/XMLSchema#dateTime>|manifest.shacl.ttl|
 |FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-cid"></a>cid||1|Defines the IPFS CIDv1 identifier of the file.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
-|FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-filename"></a>filename||1|Specifies the file name (excluding the path) along with its extension.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
+|FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-timestamp"></a>timestamp||1|Represents a date or time associated with the file, such as recording time or creation time.|<http://www.w3.org/2001/XMLSchema#dateTime>|manifest.shacl.ttl|
+|FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-mimetype"></a>mimeType|1|1|Defines the MIME type of the file.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-filepath"></a>filePath|1|1|A local or remote path/URL from which the file can be retrieved (e.g. './manifest_reference.json', 'ipfs://...', 's3://...', 'https://...').|<http://www.w3.org/2001/XMLSchema#anyURI>|manifest.shacl.ttl|
 |FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-filesize"></a>fileSize||1|Specifies the file size in bytes.|<http://www.w3.org/2001/XMLSchema#integer>|manifest.shacl.ttl|
-|LicenseLinkShape|sh|conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
+|FileMetadataShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-filename"></a>filename||1|Specifies the file name without its path. An extension is optional, so that names such as LICENSE are valid.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |LicenseLinkShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
 |LicenseLinkShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
-|LicenseLinkShape|skos|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
+|LicenseLinkShape|manifest|conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
+|LicenseLinkShape|manifest|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |LicenseLinkShape|manifest|iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |LicenseLinkShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
-|LinkShape|skos|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
+|LinkShape|manifest|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
+|LinkShape|manifest|conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |LinkShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
-|LinkShape|sh|conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |LinkShape|manifest|iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |LinkShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
 |LinkShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
-|ManifestLinkShape|sh|conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
-|ManifestLinkShape|skos|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |ManifestLinkShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
+|ManifestLinkShape|manifest|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|manifest.shacl.ttl|
 |ManifestLinkShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
 |ManifestLinkShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
+|ManifestLinkShape|manifest|conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |ManifestLinkShape|manifest|iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|manifest.shacl.ttl|
 |ManifestShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasmanifestreference"></a>hasManifestReference|1|1|Links a Manifest to its corresponding manifest reference file, defining the structure and contents of a digital asset; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|
 |ManifestShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasartifacts"></a>hasArtifacts|1||Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|manifest.shacl.ttl|

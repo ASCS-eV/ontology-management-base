@@ -11,8 +11,8 @@
 =    Error:            Node [ ... ] must conform to one or more shapes in [ sh:not [ sh:property [ sh:minCount Literal("1", datatype=xsd:integer) ;  =
 =                      sh:node [ sh:property [ sh:in ( Literal("application/ld+json", datatype=xsd:string) ) ; sh:minCount Literal("1",              =
 =                      datatype=xsd:integer) ; sh:path manifest:mimeType ] ] ; sh:path manifest:hasFileMetadata ] ] ] , [ sh:property [ sh:minCount  =
-=                      Literal("1", datatype=xsd:integer) ; sh:path manifest:iri ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path       =
-=                      sh:conformsTo ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path skos:note ] ]                                     =
+=                      Literal("1", datatype=xsd:integer) ; sh:path manifest:conformsTo ], [ sh:minCount Literal("1", datatype=xsd:integer) ;        =
+=                      sh:path manifest:iri ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path manifest:note ] ]                          =
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: did:web:test.manifest.net:Manifest:test_invalid_fail_04_missing_id_mimeType_ldjson_instance                                   =
 =    Property:         https://w3id.org/ascs-ev/envited-x/manifest/v6/hasArtifacts                                                                   =

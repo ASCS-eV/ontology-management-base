@@ -152,7 +152,7 @@ for suffix in ${artifacts}; do
     fi
 done
 
-# An IRI that is an unexpanded CURIE (`<sh:conformsTo>`, `<xsd:float>`) matches
+# An IRI that is an unexpanded CURIE (`<manifest:iri>`, `<xsd:float>`) matches
 # nothing, so a shape using it as a path or datatype silently constrains nothing or
 # rejects everything. It appears when a schema's shapes use a prefix the schema does
 # not declare (linkml/GAPS.md M10, G13). Read the output and fail on one.

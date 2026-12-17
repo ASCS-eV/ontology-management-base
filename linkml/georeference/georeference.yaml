@@ -35,6 +35,12 @@
 #    Cross-slot BoundingBox ordering (xMin <= xMax, yMin <= yMax) lives in
 #    artifacts/georeference/georeference-bounds.shacl.ttl via sh:lessThanOrEquals
 #    (linkml/GAPS.md G20).
+# 5. Double precision coordinates:
+#    lat, lon and the bounding box values are xsd:double. Single precision
+#    (xsd:float) resolves a longitude near 180 degrees to about 1.7 m at the
+#    equator, and JSON-LD maps a JSON number with a fraction to xsd:double.
+#    The context terms coerce every number; under a prefixed key a whole
+#    number stays an xsd:integer and is rejected.
 # ============================================================================
 
 id: https://w3id.org/ascs-ev/envited-x/georeference/v6
@@ -181,11 +187,11 @@ slots:
       Defines an ISO 3166-2 code for the state or province in which the asset
       centre is located.
     comments:
-      - "[ISO 3166-2] Country subdivision code"
+      - "[ISO 3166-2] Country subdivision code: the alpha-2 country code, a hyphen and up to three letters or digits"
     see_also:
       - https://www.iso.org/iso-3166-country-codes.html
-    pattern: "^[a-zA-Z]{2}-(?:[a-zA-Z]{1,3}|[0-9]{1,3})$"
-    examples: [{value: DE-BY}]
+    pattern: "^[a-zA-Z]{2}-[a-zA-Z0-9]{1,3}$"
+    examples: [{value: DE-BY}, {value: FR-2A}]
 
   georeferenceRegion:
     alias: region
@@ -208,34 +214,34 @@ slots:
   xMin:
     slot_uri: georeference:xMin
     description: Defines the minimum bounding box value along the x-axis.
-    range: float
+    range: double
 
   yMin:
     slot_uri: georeference:yMin
     description: Defines the minimum bounding box value along the y-axis.
-    range: float
+    range: double
 
   xMax:
     slot_uri: georeference:xMax
     description: Defines the maximum bounding box value along the x-axis.
-    range: float
+    range: double
 
   yMax:
     slot_uri: georeference:yMax
     description: Defines the maximum bounding box value along the y-axis.
-    range: float
+    range: double
 
   lat:
     slot_uri: georeference:lat
     description: Defines a world latitude value (on the y-axis) in degrees.
-    range: float
+    range: double
     minimum_value: -90
     maximum_value: 90
 
   lon:
     slot_uri: georeference:lon
     description: Defines a world longitude value (on the x-axis) in degrees.
-    range: float
+    range: double
     minimum_value: -180
     maximum_value: 180
 

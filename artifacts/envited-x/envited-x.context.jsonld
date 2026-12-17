@@ -11,7 +11,6 @@
       "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
       "schema": "https://schema.org/",
       "sdo": "https://schema.org/",
-      "sh": "http://www.w3.org/ns/shacl#",
       "skos": "http://www.w3.org/2004/02/skos/core#",
       "@vocab": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/",
       "hasCodeArtifact": {
@@ -76,8 +75,44 @@
       "EnvitedXFormat": {
          "@id": "Format"
       },
-      "EnvitedXLinkVocabulary": {
-         "@id": "EnvitedXLinkVocabulary",
+      "EnvitedXManifest": {
+         "@id": "Manifest"
+      },
+      "EnvitedXManifestLink": {
+         "@id": "ManifestLink",
+         "@context": {
+            "hasAccessRole": {
+               "@id": "manifest:hasAccessRole",
+               "@type": "@vocab",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id",
+                  "isPublic": "https://w3id.org/ascs-ev/envited-x/manifest/v6/isPublic",
+                  "isOwner": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/isOwner",
+                  "isRegistered": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/isRegistered"
+               }
+            },
+            "hasCategory": {
+               "@id": "manifest:hasCategory",
+               "@type": "@vocab",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id",
+                  "isManifest": "https://w3id.org/ascs-ev/envited-x/manifest/v6/isManifest"
+               }
+            }
+         }
+      },
+      "EnvitedXQuality": {
+         "@id": "Quality"
+      },
+      "EnvitedXQuantity": {
+         "@id": "Quantity"
+      },
+      "ExtendedLink": {
+         "@id": "ExtendedLink",
          "@context": {
             "hasAccessRole": {
                "@id": "manifest:hasAccessRole",
@@ -110,36 +145,21 @@
             }
          }
       },
-      "EnvitedXManifest": {
-         "@id": "Manifest"
-      },
-      "EnvitedXManifestLink": {
-         "@id": "ManifestLink",
+      "LicenseLinkReference": {
+         "@id": "LicenseLinkReference",
          "@context": {
-            "hasCategory": {
-               "@id": "manifest:hasCategory",
+            "hasAccessRole": {
+               "@id": "manifest:hasAccessRole",
                "@type": "@vocab",
                "@context": {
                   "text": "skos:notation",
                   "description": "skos:prefLabel",
                   "meaning": "@id",
-                  "isManifest": "https://w3id.org/ascs-ev/envited-x/manifest/v6/isManifest"
+                  "isPublic": "https://w3id.org/ascs-ev/envited-x/manifest/v6/isPublic",
+                  "isOwner": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/isOwner",
+                  "isRegistered": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/isRegistered"
                }
-            }
-         }
-      },
-      "EnvitedXQuality": {
-         "@id": "Quality"
-      },
-      "EnvitedXQuantity": {
-         "@id": "Quantity"
-      },
-      "ExtendedLink": {
-         "@id": "ExtendedLink"
-      },
-      "LicenseLinkReference": {
-         "@id": "LicenseLinkReference",
-         "@context": {
+            },
             "hasCategory": {
                "@id": "manifest:hasCategory",
                "@type": "@vocab",

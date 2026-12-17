@@ -9,9 +9,7 @@
          "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/",
          "gx": "https://w3id.org/gaia-x/development#",
          "xsd": "http://www.w3.org/2001/XMLSchema#",
-         "schema": "https://schema.org/",
-         "sh": "http://www.w3.org/ns/shacl#",
-         "skos": "http://www.w3.org/2004/02/skos/core#"
+         "schema": "https://schema.org/"
       }
    ],
    "@id": "did:web:test.scenario.net:Scenario:test_invalid_fail02_misspelled_property_scenario_instance",
@@ -147,19 +145,19 @@
                "@type": "georeference:BoundingBox",
                "georeference:xMin": {
                   "@value": "10.720740862799195",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                },
                "georeference:yMin": {
                   "@value": "52.29672229543727",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                },
                "georeference:xMax": {
                   "@value": "10.73043220969724",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                },
                "georeference:yMax": {
                   "@value": "52.31580272353997",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                }
             }
          },
@@ -170,22 +168,22 @@
                "@type": "georeference:LatLonCoordinate",
                "georeference:lat": {
                   "@value": "52.27532946399296",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                },
                "georeference:lon": {
                   "@value": "10.685571633942278",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                }
             },
             "georeference:hasViewPoint": {
                "@type": "georeference:LatLonCoordinate",
                "georeference:lat": {
                   "@value": "52.30626250948862",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                },
                "georeference:lon": {
                   "@value": "10.72558653623446",
-                  "@type": "xsd:float"
+                  "@type": "xsd:double"
                }
             },
             "georeference:heightSystem": "Ellipsoidal height"
@@ -197,11 +195,11 @@
       "manifest:iri": {
          "@id": "did:web:test.fixture.net:Manifest:test_scenario_manifest_reference"
       },
-      "skos:note": {
+      "manifest:note": {
          "@value": "Reference to the scenario manifest.",
          "@type": "xsd:string"
       },
-      "sh:conformsTo": [
+      "manifest:conformsTo": [
          {
             "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/"
          },

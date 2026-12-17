@@ -4,20 +4,19 @@
 @prefix ositrace: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 ositrace:ChannelShape a sh:NodeShape ;
 	rdfs:comment "Represents a single channel in an MCAP container file. Each channel carries messages of one OSI top-level type at a specific OSI schema version. Linked from ositrace:Format via ositrace:hasChannel."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b9b804e7d9496 ;
-	sh:property _:b17338d7eba10 , _:b199492bee26a , _:b77de4ff85777 , _:b78eeb75f9512 , _:be443fd6b1f16 , _:bf4783791b509 ;
+	sh:property _:b17338d7eba10 , _:b23de5bb9b6d7 , _:b64ea829d57fb , _:b78eeb75f9512 , _:be443fd6b1f16 , _:bf4783791b509 ;
 	sh:targetClass ositrace:Channel .
 ositrace:ContentShape a sh:NodeShape ;
 	rdfs:comment "Attributes for the content of ASAM OSI trace files."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b380bed190ee5 ;
-	sh:property _:b0328de5c321b , _:b1b342ef39617 , _:b241bc0ca2d4e , _:b3cc11c51b565 , _:b427e42766cf7 , _:b5b5cfe0f5a69 , _:b8b5a30cf1fa3 , _:bd90d9e862da8 , _:bda8abe4722c3 , _:be60a1610259b , _:bfcbeff37c423 ;
+	sh:property _:b0328de5c321b , _:b17f4be9b04d3 , _:b241bc0ca2d4e , _:b3cc11c51b565 , _:b427e42766cf7 , _:b5b5cfe0f5a69 , _:b8b5a30cf1fa3 , _:bd90d9e862da8 , _:bda8abe4722c3 , _:bdce58a19668f , _:bfcbeff37c423 ;
 	sh:targetClass ositrace:Content .
 ositrace:DataSourceShape a sh:NodeShape ;
 	rdfs:comment "Attributes for the data source of ASAM OSI trace files."@en ;
@@ -35,14 +34,14 @@ ositrace:EventShape a sh:NodeShape ;
 	rdfs:comment "Attributes for an event of interest in ASAM OSI trace files."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:baf925b9a590e ;
-	sh:property _:b8c676ddf974b , _:ba19dd5b4745a , _:bd27054e6db2b ;
+	sh:property _:b8c676ddf974b , _:ba19dd5b4745a , _:bee0edc1f462e ;
 	sh:targetClass ositrace:Event .
 ositrace:FormatShape a sh:NodeShape ;
 	rdfs:comment "Attributes for the format of ASAM OSI trace files, covering both single-channel .osi/.txth files and multi-channel MCAP containers."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:bb98445383f88 ;
 	sh:or _:b79a49dfb5da6 ;
-	sh:property _:b0d8806509871 , _:b2075f4becf09 , _:b224a5b2e16c5 , _:b3ab6c157214a , _:b5f42e667cb6b , _:b80ff77c64d97 , _:b842701ef990b , _:ba7a4007073fd , _:bc6761869dce1 , _:bd4bcd724c864 , _:beabdcbb8ff42 ;
+	sh:property _:b0d8806509871 , _:b11f2d92f1ff1 , _:b224a5b2e16c5 , _:b39284241adbe , _:b3ab6c157214a , _:b68a110e37a7a , _:b86482aab852b , _:b983fc249fd59 , _:ba7a4007073fd , _:bd4bcd724c864 , _:bf759ccec505b ;
 	sh:targetClass ositrace:Format .
 ositrace:MovingObjectShape a sh:NodeShape ;
 	rdfs:comment "Attributes for moving objects in ASAM OSI trace files."@en ;
@@ -54,7 +53,7 @@ ositrace:OSITraceShape a sh:NodeShape ;
 	rdfs:comment "Attributes for ASAM OSI trace files."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b11d3a8c39344 ;
-	sh:property _:b5c4c6c8f8ab7 , _:b8eb9403e2eb4 , _:b96802e714230 , _:bcf95496b8e9f , _:bd1f324bffd53 , _:bffca54a4163c ;
+	sh:property _:b32baa8835be2 , _:b5c4c6c8f8ab7 , _:b8eb9403e2eb4 , _:b96802e714230 , _:bd1f324bffd53 , _:bffca54a4163c ;
 	sh:targetClass ositrace:OSITrace .
 ositrace:QualityShape a sh:NodeShape ;
 	rdfs:comment "Attributes for the quality of ASAM OSI trace files."@en ;
@@ -68,7 +67,6 @@ ositrace:QuantityShape a sh:NodeShape ;
 	sh:ignoredProperties _:b5108b2093145 ;
 	sh:property _:b6a12387924e1 , _:be3257079a407 ;
 	sh:targetClass ositrace:Quantity .
-_:b00de15d53298 sh:property _:b06dce5535150 , _:b1956a151a8c8 , _:bc79a44d9b731 .
 _:b00ed2956aef9 sh:class manifest:Link ;
 	sh:node _:b9bffbb47cadb .
 _:b021e26773263 rdf:first envited-x:isSimulationData ;
@@ -97,20 +95,13 @@ _:b039caec2a86a sh:description "IRI link to an OSI trace file validation report 
 	sh:nodeKind sh:IRI ;
 	sh:order 6 ;
 	sh:path ositrace:validationReport .
-_:b049251c0d7e7 sh:node _:ba8d569d4e2fa .
 _:b04ae8949188f rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b05a9aad40e91 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:b049251c0d7e7 .
 _:b068ca8f756a7 sh:property _:b14bc4291ba12 .
 _:b069426f7dbd1 sh:and _:bc288e26b9a4d ;
 	sh:in _:b95254de691e4 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasCategory .
-_:b06dce5535150 sh:minCount 1 ;
-	sh:path manifest:iri .
 _:b0767dcad8d2b rdf:first _:b8c20a8585785 ;
 	rdf:rest rdf:nil .
 _:b0790e9691e81 rdf:first manifest:isPublic ;
@@ -142,10 +133,20 @@ _:b0d8806509871 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path ositrace:compression .
-_:b0ef491ade0b9 rdf:first "net.asam.osi.trace" ;
+_:b100969f026dc rdf:first "application/ld+json" ;
 	rdf:rest rdf:nil .
+_:b10864cbec00f sh:minCount 1 ;
+	sh:path manifest:conformsTo .
 _:b11d3a8c39344 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
+_:b11f2d92f1ff1 sh:datatype xsd:dateTime ;
+	sh:description "Point in calendar time that corresponds to time 0 of all timestamps in the MCAP recording (with explicit timezone offset or Z)."@en ;
+	sh:maxCount 1 ;
+	sh:message "zeroTime (Format): Point in calendar time that corresponds to time 0 of all timestamps in the MCAP recording (with explicit timezone offset or Z)."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path ositrace:zeroTime ;
+	sh:pattern "^[^\\n]*(Z|[+\\-][0-9]{2}:[0-9]{2})$" .
 _:b14bc4291ba12 sh:in _:bb7202c07e9fc ;
 	sh:minCount 1 ;
 	sh:path manifest:mimeType .
@@ -166,36 +167,34 @@ _:b17338d7eba10 sh:datatype xsd:integer ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path ositrace:numberOfMessages .
-_:b175316a6cb18 sh:in _:bd5df230b7423 ;
-	sh:minCount 1 ;
-	sh:path manifest:mimeType .
-_:b19407f87bc8d rdf:first "tree" ;
-	rdf:rest _:b95a5a2e491bf .
-_:b1956a151a8c8 sh:minCount 1 ;
-	sh:path sh:conformsTo .
-_:b199492bee26a sh:datatype xsd:string ;
-	sh:description "OSI schema version used by this channel."@en ;
+_:b17858fe43268 sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:bf40371a05e4c .
+_:b17f4be9b04d3 sh:datatype xsd:dateTime ;
+	sh:description "Exact stop timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
 	sh:maxCount 1 ;
-	sh:message "osiVersion (Channel): OSI schema version used by this channel."@en ;
+	sh:message "stopTime (Content): Exact stop timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
 	sh:minCount 1 ;
 	sh:nodeKind sh:Literal ;
-	sh:order 2 ;
-	sh:path ositrace:osiVersion .
+	sh:order 7 ;
+	sh:path ositrace:stopTime ;
+	sh:pattern "^[^\\n]*(Z|[+\\-][0-9]{2}:[0-9]{2})$" .
+_:b19407f87bc8d rdf:first "tree" ;
+	rdf:rest _:b95a5a2e491bf .
+_:b1948af8b3be7 sh:minCount 1 ;
+	sh:path manifest:iri .
 _:b19b0c0cf70d8 rdf:first "biking" ;
 	rdf:rest _:bd4819d10f0af .
 _:b1a9124e2efca rdf:first "MCAP" ;
 	rdf:rest rdf:nil .
-_:b1b342ef39617 sh:datatype xsd:dateTime ;
-	sh:description "Exact start timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
-	sh:maxCount 1 ;
-	sh:message "startTime (Content): Exact start timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 6 ;
-	sh:path ositrace:startTime ;
-	sh:pattern "[^\\n]*(Z|[+\\-]\\d{2}:\\d{2})$" .
+_:b1ab66aec2e7e sh:class manifest:Link ;
+	sh:node _:bbda2a48323d0 .
 _:b1b754e6c6820 sh:and _:bdaed98c394e1 ;
 	sh:in _:b72353fe44f86 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
+_:b1c9db0449e7b sh:in _:b96f0f72e00a7 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasCategory .
 _:b1cead9d0a73d rdf:first manifest:isMiscellaneous ;
@@ -206,20 +205,14 @@ _:b1d5bc8e9c607 rdf:first "stop" ;
 	rdf:rest _:bae8a766b7786 .
 _:b1d611c5cadb4 rdf:first "barrier" ;
 	rdf:rest _:b8a57b5f6e5ad .
-_:b1e910a55a2b0 rdf:first _:b9b9013ee7701 ;
-	rdf:rest _:be4f5f69acc28 .
 _:b1e9a0eed9a69 rdf:first manifest:isManifest ;
 	rdf:rest _:bb1efbe4d2ddc .
 _:b1eda95a5b90f rdf:first envited-x:isMedia ;
 	rdf:rest _:b4965e0b1b417 .
+_:b1f479f4876a8 sh:in _:b100969f026dc ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
 _:b2036bf7c21e1 sh:in _:b1e9a0eed9a69 .
-_:b2075f4becf09 sh:datatype xsd:string ;
-	sh:description "Maximum protobuf version across all channels."@en ;
-	sh:maxCount 1 ;
-	sh:message "maxProtobufVersion (Format): Maximum protobuf version across all channels."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 10 ;
-	sh:path ositrace:maxProtobufVersion .
 _:b20b8f2dcd4c3 rdf:first manifest:isMiscellaneous ;
 	rdf:rest _:b3857e57a1bcc .
 _:b224a5b2e16c5 sh:class ositrace:Channel ;
@@ -230,6 +223,18 @@ _:b224a5b2e16c5 sh:class ositrace:Channel ;
 	sh:path ositrace:hasChannel .
 _:b231d2e2f87b7 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
+_:b23a6f1de5f7b sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:b4cc7f138b8e3 .
+_:b23de5bb9b6d7 sh:datatype xsd:string ;
+	sh:description "Protobuf version used for serialization in this channel."@en ;
+	sh:maxCount 1 ;
+	sh:message "protobufVersion (Channel): Protobuf version used for serialization in this channel."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path ositrace:protobufVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
 _:b241bc0ca2d4e sh:datatype xsd:string ;
 	sh:description "Covered lane types from the ASAM OpenDRIVE V1.9.0 e_laneType enumeration. Deprecated values retained for existing assets: 'sidewalk' (use 'walking'), 'bus' and 'taxi' (use lane access), 'mwyEntry' (use 'entry'), 'mwyExit' (use 'exit'), 'special1', 'special2', 'special3', and 'bidirectional'."@en ;
 	sh:in _:b70136508ece8 ;
@@ -256,13 +261,12 @@ _:b2bece87cc09f rdf:first envited-x:isDocumentation ;
 	rdf:rest _:b1eda95a5b90f .
 _:b2c5492af7d87 rdf:first "train" ;
 	rdf:rest _:be7355685bb76 .
+_:b2d861bc78257 sh:property _:b5d0a992d65bf .
 _:b2e71b2eeff87 sh:minCount 1 ;
 	sh:path ositrace:formatType .
 _:b2eb95ad121ac rdf:first "townPrivate" ;
 	rdf:rest _:bedc19f29d19d .
-_:b304789fdea47 sh:class manifest:Link ;
-	sh:node _:b895db3dfd9a1 .
-_:b30a1b694a14a sh:node _:b4a6d2e0074c5 , _:b5c48b20de938 , _:bb02e4540c82c , _:bd4ee397f8643 .
+_:b2ed3abe65abf sh:property _:ba8a335e38609 .
 _:b310e72e11251 sh:in _:b6a75bf0f42bc ;
 	sh:path ositrace:fileFormat .
 _:b3127ae199878 sh:datatype xsd:integer ;
@@ -274,8 +278,16 @@ _:b3127ae199878 sh:datatype xsd:integer ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path ositrace:identifier .
+_:b32baa8835be2 sh:description "Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasManifest (OSITrace): Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
+	sh:minCount 1 ;
+	sh:or _:b7382095de8fe ;
+	sh:order 5 ;
+	sh:path envited-x:hasManifest .
 _:b331d5dcaeacf rdf:first "bus" ;
 	rdf:rest _:b4b511c16e126 .
+_:b33a8dab0e01c sh:property _:b10864cbec00f , _:bd7392b979349 , _:bd93c241cc0ca .
 _:b34178aa99f37 rdf:first "van" ;
 	rdf:rest _:bb677b78010a7 .
 _:b355a0a51bd61 sh:class ositrace:Content ;
@@ -290,7 +302,6 @@ _:b366efb4c3244 rdf:first "building" ;
 	rdf:rest _:b331d5dcaeacf .
 _:b37056ec2eb5b rdf:first _:bbc5b572d73e3 ;
 	rdf:rest rdf:nil .
-_:b370f4c4a5b6e sh:node _:bf150d0413ce0 .
 _:b37ee0b88e89a sh:datatype xsd:string ;
 	sh:description "Basic data sources used for the creation of the trace."@en ;
 	sh:message "usedDataSources (DataSource): Basic data sources used for the creation of the trace."@en ;
@@ -303,9 +314,14 @@ _:b380f95b82f14 rdf:first "railing" ;
 	rdf:rest _:b4b3069ee9071 .
 _:b3857e57a1bcc rdf:first envited-x:isSimulationData ;
 	rdf:rest _:ba5b0579667be .
-_:b39d8eba22a98 sh:in _:ba71a0c63d49b ;
-	sh:minCount 1 ;
-	sh:path manifest:hasCategory .
+_:b39284241adbe sh:datatype xsd:string ;
+	sh:description "Minimum OSI schema version across all channels."@en ;
+	sh:maxCount 1 ;
+	sh:message "minOsiVersion (Format): Minimum OSI schema version across all channels."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path ositrace:minOsiVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
 _:b3ab6c157214a sh:datatype xsd:string ;
 	sh:description "Top-level ASAM OSI message type carried by a single-channel trace file."@en ;
 	sh:in _:bf6f063cbb304 ;
@@ -314,7 +330,6 @@ _:b3ab6c157214a sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path ositrace:formatType .
-_:b3c066285b907 sh:node _:bc635cfc7f412 .
 _:b3cc11c51b565 sh:datatype xsd:string ;
 	sh:description "Covered or used road types from the ASAM OpenDRIVE e_roadType enumeration."@en ;
 	sh:in _:ba3a79a764487 ;
@@ -322,6 +337,8 @@ _:b3cc11c51b565 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path ositrace:roadTypes .
+_:b3d1e105928ff rdf:first manifest:isPublic ;
+	rdf:rest _:b987a14f64851 .
 _:b3e7b9c4d52fd sh:class ositrace:DataSource ;
 	sh:description "Data sources used to create the OSI trace."@en ;
 	sh:maxCount 1 ;
@@ -352,19 +369,20 @@ _:b45360b03b3dd sh:class envited-x:Quantity ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 10 ;
 	sh:path envited-x:hasQuantity .
+_:b45a58eb5ef9e sh:node _:b2d861bc78257 , _:bacad86537e2b , _:bb3659934f5e1 , _:be02d2b28c10d .
 _:b46748b27b73f rdf:first envited-x:isValidationReport ;
 	rdf:rest rdf:nil .
 _:b471b36facf8a rdf:first envited-x:isOwner ;
 	rdf:rest _:b3fb5ac7388dd .
 _:b4965e0b1b417 rdf:first envited-x:isMetadata ;
 	rdf:rest _:b46748b27b73f .
-_:b4a6d2e0074c5 sh:property _:b5644260c1bac .
 _:b4b1f7c0f6d9f rdf:first "MCAP" ;
 	rdf:rest rdf:nil .
 _:b4b3069ee9071 rdf:first "roadMark" ;
 	rdf:rest _:b5d5575081467 .
 _:b4b511c16e126 rdf:first "car" ;
 	rdf:rest _:bf17ee7f82511 .
+_:b4cc7f138b8e3 sh:node _:ba8d569d4e2fa .
 _:b4ecca6a8c44d rdf:first "TrafficCommandUpdate" ;
 	rdf:rest _:bd588b67dacde .
 _:b4fbc4c1dd81a rdf:first "soundBarrier" ;
@@ -375,6 +393,9 @@ _:b5108b2093145 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b51229527360a rdf:first "ASAM OSI TrafficUpdate" ;
 	rdf:rest rdf:nil .
+_:b526f0f13ad0b sh:not _:b2ed3abe65abf .
+_:b52e964d80348 sh:class envited-x:Manifest ;
+	sh:node _:b45a58eb5ef9e .
 _:b550a5a4e5bb7 rdf:first _:bad4d2c501335 ;
 	rdf:rest _:bf4cd8204051e .
 _:b556184643d7a sh:datatype xsd:string ;
@@ -386,10 +407,6 @@ _:b556184643d7a sh:datatype xsd:string ;
 	sh:path ositrace:validationReportType .
 _:b563f5fccf440 rdf:first envited-x:isSimulationData ;
 	rdf:rest _:b93a6636b4a3b .
-_:b5644260c1bac sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:b3c066285b907 .
 _:b57a82c839c39 rdf:first "TXTH" ;
 	rdf:rest rdf:nil .
 _:b57b5bf99fcbc rdf:first "sidewalk" ;
@@ -403,7 +420,6 @@ _:b5884aecc1828 sh:class envited-x:Content ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 6 ;
 	sh:path envited-x:hasContent .
-_:b5959e2941788 sh:property _:b639210668a3b .
 _:b5a1e96d7cdc5 rdf:first manifest:isLicense ;
 	rdf:rest _:b20b8f2dcd4c3 .
 _:b5a718652c300 rdf:first manifest:isMiscellaneous ;
@@ -414,7 +430,6 @@ _:b5b5cfe0f5a69 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 5 ;
 	sh:path ositrace:scenarioIdentifier .
-_:b5c48b20de938 sh:property _:b860d413b27d2 .
 _:b5c4c6c8f8ab7 sh:description "Links an OSI trace asset to its manifest: an inline envited-x:Manifest, or a manifest:Link pointing to an external manifest representation."@en ;
 	sh:maxCount 1 ;
 	sh:message "ositraceHasManifest (OSITrace): Links an OSI trace asset to its manifest: an inline envited-x:Manifest, or a manifest:Link pointing to an external manifest representation."@en ;
@@ -422,21 +437,17 @@ _:b5c4c6c8f8ab7 sh:description "Links an OSI trace asset to its manifest: an inl
 	sh:or _:bd479e5d00239 ;
 	sh:order 2 ;
 	sh:path ositrace:hasManifest .
+_:b5d0a992d65bf sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:b5e5cfc24d142 .
 _:b5d5575081467 rdf:first "roadSurface" ;
 	rdf:rest _:b4fbc4c1dd81a .
 _:b5dd4a6504474 rdf:first "shoulder" ;
 	rdf:rest _:b57b5bf99fcbc .
-_:b5f42e667cb6b sh:datatype xsd:string ;
-	sh:description "Minimum OSI schema version across all channels."@en ;
-	sh:maxCount 1 ;
-	sh:message "minOsiVersion (Format): Minimum OSI schema version across all channels."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 7 ;
-	sh:path ositrace:minOsiVersion .
+_:b5e5cfc24d142 sh:node _:bc635cfc7f412 .
 _:b5fe3ce62328b rdf:first "ASAM OSI StreamingUpdate" ;
 	rdf:rest _:b69c542459b61 .
-_:b60f6f7b1a430 sh:minCount 1 ;
-	sh:path manifest:iri .
 _:b6222f0aebde6 rdf:first "driving" ;
 	rdf:rest _:be7bd53f0fe9d .
 _:b629f1042b44a sh:class georeference:Georeference ;
@@ -446,11 +457,18 @@ _:b629f1042b44a sh:class georeference:Georeference ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 5 ;
 	sh:path ositrace:hasGeoreference .
-_:b639210668a3b sh:minCount 1 ;
-	sh:node _:b90b2a9a13997 ;
-	sh:path manifest:hasFileMetadata .
 _:b649a006e56a7 rdf:first "lowSpeed" ;
 	rdf:rest _:b1688dd8bd0be .
+_:b64ea829d57fb sh:datatype xsd:string ;
+	sh:description "OSI schema version used by this channel."@en ;
+	sh:maxCount 1 ;
+	sh:message "osiVersion (Channel): OSI schema version used by this channel."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path ositrace:osiVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
+_:b653dbedf6fcf sh:property _:b1f479f4876a8 .
 _:b6621c41a4e28 rdf:first "rail" ;
 	rdf:rest _:bf192b1bb718e .
 _:b66475050faf9 rdf:first "tram" ;
@@ -463,6 +481,14 @@ _:b6749e0c781c1 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b6819e80cc63f rdf:first "SensorViewConfiguration" ;
 	rdf:rest _:b876d70825021 .
+_:b68a110e37a7a sh:datatype xsd:string ;
+	sh:description "Version of the OSI trace file format the MCAP file conforms to: the 'version' entry of its 'net.asam.osi.trace' metadata record. It is the OSI release that defines the file format, not the OSI schema version of the recorded messages."@en ;
+	sh:maxCount 1 ;
+	sh:message "osiTraceFormatVersion (Format): Version of the OSI trace file format the MCAP file conforms to: the 'version' entry of its 'net.asam.osi.trace' metadata record. It is the OSI release that defines the file format, not the OSI schema version of the recorded messages."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path ositrace:osiTraceFormatVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
 _:b691e9e646a36 sh:class ositrace:Quality ;
 	sh:description "Quality metrics of the OSI trace."@en ;
 	sh:maxCount 1 ;
@@ -505,8 +531,6 @@ _:b6bd548c72532 sh:class ositrace:Quantity ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 3 ;
 	sh:path ositrace:hasQuantity .
-_:b6d83b6c97756 rdf:first envited-x:isRegistered ;
-	rdf:rest rdf:nil .
 _:b6dafe88816c5 sh:datatype xsd:string ;
 	sh:description "Main acquisition device or simulation tool."@en ;
 	sh:maxCount 1 ;
@@ -516,6 +540,8 @@ _:b6dafe88816c5 sh:datatype xsd:string ;
 	sh:path ositrace:measurementSystem .
 _:b6ea7332063f2 rdf:first manifest:isLicense ;
 	rdf:rest _:b9cdc8f7bf1d3 .
+_:b6f88613e9ce0 rdf:first _:b1ab66aec2e7e ;
+	rdf:rest rdf:nil .
 _:b70136508ece8 rdf:first "HOV" ;
 	rdf:rest _:ba15acf7c1982 .
 _:b70b7fe9768d1 sh:and _:b0767dcad8d2b ;
@@ -524,8 +550,12 @@ _:b70b7fe9768d1 sh:and _:b0767dcad8d2b ;
 	sh:path manifest:hasCategory .
 _:b72353fe44f86 rdf:first envited-x:isMedia ;
 	rdf:rest rdf:nil .
+_:b7382095de8fe rdf:first _:b52e964d80348 ;
+	rdf:rest _:b6f88613e9ce0 .
 _:b73befacd14fe rdf:first envited-x:isMedia ;
 	rdf:rest _:bf5ec1029a3b8 .
+_:b76fb51e49f61 rdf:first _:b526f0f13ad0b ;
+	rdf:rest _:bbc541e8bae98 .
 _:b7725d639d3ed sh:class ositrace:Format ;
 	sh:description "File format details of the OSI trace."@en ;
 	sh:maxCount 1 ;
@@ -538,13 +568,6 @@ _:b7764f61f8fa8 rdf:first envited-x:isMedia ;
 	rdf:rest _:b9ee09a2f0e35 .
 _:b7794314a68de rdf:first envited-x:isValidationReport ;
 	rdf:rest rdf:nil .
-_:b77de4ff85777 sh:datatype xsd:string ;
-	sh:description "Protobuf version used for serialization in this channel."@en ;
-	sh:maxCount 1 ;
-	sh:message "protobufVersion (Channel): Protobuf version used for serialization in this channel."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 3 ;
-	sh:path ositrace:protobufVersion .
 _:b78b2e1e61299 rdf:first "ASAM OSI SensorView" ;
 	rdf:rest _:b8d1054bb6ed1 .
 _:b78eeb75f9512 sh:datatype xsd:string ;
@@ -565,43 +588,32 @@ _:b7f68116a3a56 rdf:first "trafficIsland" ;
 	rdf:rest _:b904aaf01080f .
 _:b8001c3fa86e7 rdf:first "mwyExit" ;
 	rdf:rest _:b8a47e1513079 .
-_:b80ff77c64d97 sh:datatype xsd:dateTime ;
-	sh:description "Zero-time reference point for the MCAP recording."@en ;
-	sh:maxCount 1 ;
-	sh:message "zeroTime (Format): Zero-time reference point for the MCAP recording."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 6 ;
-	sh:path ositrace:zeroTime .
 _:b819b0078981e rdf:first "connectingRamp" ;
 	rdf:rest _:bab9b5f569fc1 .
-_:b842701ef990b sh:datatype xsd:string ;
+_:b82e9e16e2e6d sh:minCount 1 ;
+	sh:path manifest:note .
+_:b844c21be7c8e rdf:first manifest:isManifest ;
+	rdf:rest _:bd664b3be4df2 .
+_:b8621016302bc rdf:first envited-x:isMetadata ;
+	rdf:rest _:b0967652e83b5 .
+_:b86482aab852b sh:datatype xsd:string ;
 	sh:description "Minimum protobuf version across all channels."@en ;
 	sh:maxCount 1 ;
 	sh:message "minProtobufVersion (Format): Minimum protobuf version across all channels."@en ;
 	sh:nodeKind sh:Literal ;
 	sh:order 9 ;
-	sh:path ositrace:minProtobufVersion .
-_:b844c21be7c8e rdf:first manifest:isManifest ;
-	rdf:rest _:bd664b3be4df2 .
-_:b860d413b27d2 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:bcf7952321ef2 .
-_:b8621016302bc rdf:first envited-x:isMetadata ;
-	rdf:rest _:b0967652e83b5 .
+	sh:path ositrace:minProtobufVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
 _:b876d70825021 rdf:first "HostVehicleData" ;
 	rdf:rest _:bd963571ead49 .
 _:b88dd0db31cac rdf:first "special2" ;
 	rdf:rest _:bcee87a4986a9 .
-_:b895db3dfd9a1 sh:or _:b1e910a55a2b0 ;
-	sh:property _:b39d8eba22a98 , _:b60f6f7b1a430 , _:bf1516bd90f1f .
 _:b8972764682cc rdf:first manifest:isMiscellaneous ;
 	rdf:rest _:bde418d9835b6 .
 _:b8a47e1513079 rdf:first "none" ;
 	rdf:rest _:b96f95516e5af .
 _:b8a57b5f6e5ad rdf:first "bike" ;
 	rdf:rest _:b366efb4c3244 .
-_:b8aeda6a28543 sh:property _:bc4387c189bd4 , _:bd97aad0a96d5 , _:be74e22242b19 .
 _:b8b5a30cf1fa3 sh:class ositrace:Event ;
 	sh:description "Description of events of interest in the trace file."@en ;
 	sh:message "hasEvent (Content): Description of events of interest in the trace file."@en ;
@@ -630,6 +642,7 @@ _:b8eb9403e2eb4 sh:description "Links an asset or its subclass to its associated
 	sh:or _:b550a5a4e5bb7 ;
 	sh:order 3 ;
 	sh:path envited-x:hasResourceDescription .
+_:b8ff1ac5d5493 sh:property _:b82e9e16e2e6d , _:b956e7920865e , _:be33184745c5c .
 _:b9037d403f4c4 sh:datatype xsd:string ;
 	sh:description "Description of any calibration steps performed prior to measurement."@en ;
 	sh:maxCount 1 ;
@@ -639,7 +652,6 @@ _:b9037d403f4c4 sh:datatype xsd:string ;
 	sh:path ositrace:calibration .
 _:b904aaf01080f rdf:first "trailer" ;
 	rdf:rest _:b2c5492af7d87 .
-_:b90b2a9a13997 sh:property _:b175316a6cb18 .
 _:b91a1e3930c97 rdf:first "special1" ;
 	rdf:rest _:b88dd0db31cac .
 _:b9362b8a0c6fd rdf:first "ASAM OSI HostVehicleData" ;
@@ -650,6 +662,8 @@ _:b94c8238a7452 rdf:first envited-x:isMedia ;
 	rdf:rest _:b505db1647e6f .
 _:b95254de691e4 rdf:first envited-x:isSimulationData ;
 	rdf:rest rdf:nil .
+_:b956e7920865e sh:minCount 1 ;
+	sh:path manifest:iri .
 _:b95a5a2e491bf rdf:first "truck" ;
 	rdf:rest _:b34178aa99f37 .
 _:b96802e714230 sh:description "Links an OSI trace asset to a standard ResourceDescription instance from envited-x."@en ;
@@ -659,11 +673,22 @@ _:b96802e714230 sh:description "Links an OSI trace asset to a standard ResourceD
 	sh:or _:b3f1336be6cc0 ;
 	sh:order 0 ;
 	sh:path ositrace:hasResourceDescription .
+_:b96f0f72e00a7 rdf:first manifest:isManifest ;
+	rdf:rest rdf:nil .
 _:b96f95516e5af rdf:first "offRamp" ;
 	rdf:rest _:ba507ef2e1f22 .
+_:b983fc249fd59 sh:datatype xsd:string ;
+	sh:description "Maximum protobuf version across all channels."@en ;
+	sh:maxCount 1 ;
+	sh:message "maxProtobufVersion (Format): Maximum protobuf version across all channels."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 10 ;
+	sh:path ositrace:maxProtobufVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
+_:b987a14f64851 rdf:first envited-x:isOwner ;
+	rdf:rest _:bf4dca25a8ad8 .
 _:b9b804e7d9496 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b9b9013ee7701 sh:not _:b5959e2941788 .
 _:b9bffbb47cadb sh:or _:bf2373b7ec3af ;
 	sh:property _:ba09acd215b65 , _:be16880aad985 .
 _:b9cdc8f7bf1d3 rdf:first manifest:isMiscellaneous ;
@@ -688,8 +713,6 @@ _:ba19dd5b4745a sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path ositrace:description .
-_:ba2c384db60c6 rdf:first _:b304789fdea47 ;
-	rdf:rest rdf:nil .
 _:ba3a79a764487 rdf:first "bicycle" ;
 	rdf:rest _:b649a006e56a7 .
 _:ba48c0eed19b1 rdf:first "ASAM OSI TrafficCommandUpdate" ;
@@ -700,8 +723,6 @@ _:ba5b0579667be rdf:first envited-x:isDocumentation ;
 	rdf:rest _:b94c8238a7452 .
 _:ba5baf957b88c rdf:first "SensorData" ;
 	rdf:rest _:b6819e80cc63f .
-_:ba71a0c63d49b rdf:first manifest:isManifest ;
-	rdf:rest rdf:nil .
 _:ba7a4007073fd sh:datatype xsd:string ;
 	sh:description "Version of the data format (OSI version / protobuf version)."@en ;
 	sh:maxCount 1 ;
@@ -709,15 +730,21 @@ _:ba7a4007073fd sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path ositrace:version .
-_:ba804efba855f sh:class envited-x:Manifest ;
-	sh:node _:b30a1b694a14a .
 _:ba877d9dbf91a rdf:first "exit" ;
 	rdf:rest _:bc5f78a9385f7 .
+_:ba8a335e38609 sh:minCount 1 ;
+	sh:node _:b653dbedf6fcf ;
+	sh:path manifest:hasFileMetadata .
 _:ba8d569d4e2fa sh:property _:bbaf799886a44 .
+_:ba9b35b6d9a71 sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:bf655fc3cac36 .
 _:ba9ea6c36ed18 rdf:first "detection list" ;
 	rdf:rest _:b16b25fba4c3c .
 _:bab9b5f569fc1 rdf:first "curb" ;
 	rdf:rest _:b6222f0aebde6 .
+_:bacad86537e2b sh:property _:ba9b35b6d9a71 .
 _:bad4d2c501335 sh:class envited-x:ResourceDescription .
 _:bad565667cffa rdf:first "slipLane" ;
 	rdf:rest _:b91a1e3930c97 .
@@ -727,7 +754,6 @@ _:bae8a766b7786 rdf:first "taxi" ;
 	rdf:rest _:b66475050faf9 .
 _:baf925b9a590e rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:bb02e4540c82c sh:property _:bc2bed7c2d3a5 .
 _:bb0f9886d4f39 rdf:first "mwyEntry" ;
 	rdf:rest _:b8001c3fa86e7 .
 _:bb13c0b735bfa sh:class envited-x:ResourceDescription .
@@ -741,6 +767,7 @@ _:bb1ebe0c295d0 sh:datatype xsd:float ;
 	sh:path ositrace:accuracyLaneModel2d .
 _:bb1efbe4d2ddc rdf:first manifest:isLicense ;
 	rdf:rest _:b8972764682cc .
+_:bb3659934f5e1 sh:property _:b17858fe43268 .
 _:bb677b78010a7 rdf:first "vegetation" ;
 	rdf:rest _:b7b472bddf1f6 .
 _:bb7202c07e9fc rdf:first "application/ld+json" ;
@@ -766,23 +793,24 @@ _:bbaf799886a44 sh:and _:ba1017ff3c7d4 ;
 	sh:path manifest:hasCategory .
 _:bbbfebbe50d21 rdf:first "parkingSpace" ;
 	rdf:rest _:be3de984b45e3 .
+_:bbc541e8bae98 rdf:first _:b33a8dab0e01c ;
+	rdf:rest rdf:nil .
 _:bbc5b572d73e3 rdfs:comment "Multi-channel MCAP container."@en ;
 	sh:message "Multi-channel MCAP container."@en ;
 	sh:property _:bc65730e82798 , _:bee755b981287 .
 _:bbcf8e80c3c63 rdf:first "townCollector" ;
 	rdf:rest _:bf41a24bc8835 .
+_:bbd1c85dfb41d sh:in _:b3d1e105928ff ;
+	sh:minCount 1 ;
+	sh:path manifest:hasAccessRole .
+_:bbda2a48323d0 sh:or _:b76fb51e49f61 ;
+	sh:property _:b1948af8b3be7 , _:b1c9db0449e7b , _:bbd1c85dfb41d .
 _:bc0a8ba775c17 rdf:first _:bed6cf2398a1d ;
 	rdf:rest rdf:nil .
 _:bc0a8ba775c17_1 rdf:first _:bed6cf2398a1d_1 ;
 	rdf:rest rdf:nil .
 _:bc288e26b9a4d rdf:first _:bf151ba1f2e3c ;
 	rdf:rest rdf:nil .
-_:bc2bed7c2d3a5 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:b370f4c4a5b6e .
-_:bc4387c189bd4 sh:minCount 1 ;
-	sh:path skos:note .
 _:bc57458d0a1ca rdf:first "shared" ;
 	rdf:rest _:b5dd4a6504474 .
 _:bc5f78a9385f7 rdf:first "median" ;
@@ -791,18 +819,8 @@ _:bc635cfc7f412 sh:property _:b1b754e6c6820 .
 _:bc65730e82798 sh:in _:b4b1f7c0f6d9f ;
 	sh:minCount 1 ;
 	sh:path ositrace:fileFormat .
-_:bc6761869dce1 sh:datatype xsd:string ;
-	sh:description "MCAP metadata record name identifying the file as an OSI trace ('net.asam.osi.trace')."@en ;
-	sh:in _:b0ef491ade0b9 ;
-	sh:maxCount 1 ;
-	sh:message "osiTraceFormatVersion (Format): MCAP metadata record name identifying the file as an OSI trace ('net.asam.osi.trace')."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 5 ;
-	sh:path ositrace:osiTraceFormatVersion .
 _:bc753e4ea5f17 rdf:first "roadWorks" ;
 	rdf:rest _:bc57458d0a1ca .
-_:bc79a44d9b731 sh:minCount 1 ;
-	sh:path skos:note .
 _:bc7f058226386 rdf:first "walking" ;
 	rdf:rest rdf:nil .
 _:bcdbd435cd51f rdf:first envited-x:isDocumentation ;
@@ -811,14 +829,6 @@ _:bcea103531dcf rdf:first "ASAM OSI MotionRequest" ;
 	rdf:rest _:b69c0c3ce71be .
 _:bcee87a4986a9 rdf:first "special3" ;
 	rdf:rest _:b1d5bc8e9c607 .
-_:bcf7952321ef2 sh:node _:b4535b6b15ab0 .
-_:bcf95496b8e9f sh:description "Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
-	sh:maxCount 1 ;
-	sh:message "hasManifest (OSITrace): Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
-	sh:minCount 1 ;
-	sh:or _:beb143965e7f0 ;
-	sh:order 5 ;
-	sh:path envited-x:hasManifest .
 _:bd1f324bffd53 sh:class ositrace:DomainSpecification ;
 	sh:description "Links an OSI trace asset to its specific metadata (DomainSpecification), which carries OSI trace-specific attributes."@en ;
 	sh:maxCount 1 ;
@@ -829,17 +839,6 @@ _:bd1f324bffd53 sh:class ositrace:DomainSpecification ;
 	sh:path ositrace:hasDomainSpecification .
 _:bd23c5030d0ac rdf:first "GroundTruth" ;
 	rdf:rest _:ba00e946f3d6b .
-_:bd27054e6db2b sh:datatype xsd:dateTime ;
-	sh:description "Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z)."@en ;
-	sh:maxCount 1 ;
-	sh:message "time (Event): Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z)."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 0 ;
-	sh:path ositrace:time ;
-	sh:pattern "[^\\n]*(Z|[+\\-]\\d{2}:\\d{2})$" .
-_:bd36712861e36 rdf:first manifest:isPublic ;
-	rdf:rest _:be66e74beb853 .
 _:bd479e5d00239 rdf:first _:b0acd43e91321 ;
 	rdf:rest _:bc0a8ba775c17_1 .
 _:bd4819d10f0af rdf:first "border" ;
@@ -852,13 +851,12 @@ _:bd4bcd724c864 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path ositrace:fileFormat .
-_:bd4ee397f8643 sh:property _:b05a9aad40e91 .
 _:bd588b67dacde rdf:first "TrafficUpdate" ;
 	rdf:rest _:b9f2b3b8982e2 .
-_:bd5df230b7423 rdf:first "application/ld+json" ;
-	rdf:rest rdf:nil .
 _:bd664b3be4df2 rdf:first manifest:isLicense ;
 	rdf:rest _:b5a718652c300 .
+_:bd7392b979349 sh:minCount 1 ;
+	sh:path manifest:iri .
 _:bd78f8587cfba rdf:first "object list" ;
 	rdf:rest _:ba9ea6c36ed18 .
 _:bd8f8de403d2b sh:datatype xsd:float ;
@@ -877,6 +875,8 @@ _:bd90d9e862da8 sh:class ositrace:MovingObject ;
 	sh:path ositrace:hasTargetMovingObject .
 _:bd91f8d2afeb8 sh:maxCount 0 ;
 	sh:path ositrace:hasChannel .
+_:bd93c241cc0ca sh:minCount 1 ;
+	sh:path manifest:note .
 _:bd95b741b0d29 sh:datatype xsd:float ;
 	sh:description "Accuracy of objects in the traffic space that do not directly affect traffic."@en ;
 	sh:maxCount 1 ;
@@ -887,8 +887,6 @@ _:bd95b741b0d29 sh:datatype xsd:float ;
 	sh:path ositrace:accuracyObjects .
 _:bd963571ead49 rdf:first "TrafficCommand" ;
 	rdf:rest _:b4ecca6a8c44d .
-_:bd97aad0a96d5 sh:minCount 1 ;
-	sh:path sh:conformsTo .
 _:bda8abe4722c3 sh:datatype xsd:string ;
 	sh:description "Covered object classes from the ASAM OpenDRIVE V1.9.0 e_objectType enumeration (plus the ENVITED-X 'truck' extension). Deprecated values retained for existing assets: 'patch' (use 'roadSurface'), 'railing' and 'soundBarrier' (use 'barrier'), 'streetLamp' and 'wind' (use 'pole'), and 'car', 'bus', 'trailer', 'bike', 'motorbike', 'tram', 'train', 'pedestrian' (prefer ositrace:MovingObject)."@en ;
 	sh:in _:b1d611c5cadb4 ;
@@ -903,16 +901,24 @@ _:bdaee514b3bab rdfs:comment "Single-channel trace file (.osi binary or .txth te
 	sh:property _:b2e71b2eeff87 , _:b310e72e11251 , _:b6b460fdd2e47 , _:bd91f8d2afeb8 .
 _:bdbb47ad1e8cf rdf:first "pedestrian" ;
 	rdf:rest _:bae236d50c21b .
+_:bdce58a19668f sh:datatype xsd:dateTime ;
+	sh:description "Exact start timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
+	sh:maxCount 1 ;
+	sh:message "startTime (Content): Exact start timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path ositrace:startTime ;
+	sh:pattern "^[^\\n]*(Z|[+\\-][0-9]{2}:[0-9]{2})$" .
 _:bde418d9835b6 rdf:first envited-x:isSimulationData ;
 	rdf:rest _:b2bece87cc09f .
 _:bde7578b31340 sh:minCount 1 ;
 	sh:node _:b068ca8f756a7 ;
 	sh:path manifest:hasFileMetadata .
+_:be02d2b28c10d sh:property _:b23a6f1de5f7b .
 _:be16880aad985 sh:in _:b0790e9691e81 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasAccessRole .
-_:be307a32b01d6 rdf:first _:b00de15d53298 ;
-	rdf:rest rdf:nil .
 _:be3257079a407 sh:datatype xsd:integer ;
 	sh:description "Number of frames/messages in the trace file. For MCAP files, this is the total across all channels."@en ;
 	sh:maxCount 1 ;
@@ -921,6 +927,8 @@ _:be3257079a407 sh:datatype xsd:integer ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path ositrace:numberFrames .
+_:be33184745c5c sh:minCount 1 ;
+	sh:path manifest:conformsTo .
 _:be3de984b45e3 rdf:first "patch" ;
 	rdf:rest _:bdbb47ad1e8cf .
 _:be42e7995afdf rdf:first envited-x:isSimulationData ;
@@ -934,24 +942,9 @@ _:be443fd6b1f16 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path ositrace:messageType .
-_:be4f5f69acc28 rdf:first _:b8aeda6a28543 ;
-	rdf:rest rdf:nil .
-_:be60a1610259b sh:datatype xsd:dateTime ;
-	sh:description "Exact stop timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
-	sh:maxCount 1 ;
-	sh:message "stopTime (Content): Exact stop timestamp of the recorded trace (with explicit timezone offset or Z)."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 7 ;
-	sh:path ositrace:stopTime ;
-	sh:pattern "[^\\n]*(Z|[+\\-]\\d{2}:\\d{2})$" .
-_:be66e74beb853 rdf:first envited-x:isOwner ;
-	rdf:rest _:b6d83b6c97756 .
 _:be7355685bb76 rdf:first "tram" ;
 	rdf:rest _:b19407f87bc8d .
 _:be74e1444fade sh:in _:b844c21be7c8e .
-_:be74e22242b19 sh:minCount 1 ;
-	sh:path manifest:iri .
 _:be7bd53f0fe9d rdf:first "entry" ;
 	rdf:rest _:ba877d9dbf91a .
 _:be83ab6b2879a rdf:first manifest:isManifest ;
@@ -960,15 +953,6 @@ _:be8eeeb5ee1b0 rdf:first envited-x:isMedia ;
 	rdf:rest _:b8621016302bc .
 _:be9d598432590 rdf:first "streetLamp" ;
 	rdf:rest _:b7f68116a3a56 .
-_:beabdcbb8ff42 sh:datatype xsd:string ;
-	sh:description "Maximum OSI schema version across all channels."@en ;
-	sh:maxCount 1 ;
-	sh:message "maxOsiVersion (Format): Maximum OSI schema version across all channels."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 8 ;
-	sh:path ositrace:maxOsiVersion .
-_:beb143965e7f0 rdf:first _:ba804efba855f ;
-	rdf:rest _:ba2c384db60c6 .
 _:bec54d8c1f6ea rdf:first envited-x:isDocumentation ;
 	rdf:rest _:be8eeeb5ee1b0 .
 _:becb30ba61e37 sh:class envited-x:Quality ;
@@ -982,25 +966,34 @@ _:bed6cf2398a1d sh:class manifest:Link .
 _:bed6cf2398a1d_1 sh:class manifest:Link .
 _:bedc19f29d19d rdf:first "town" ;
 	rdf:rest _:bf3415bb29914 .
+_:bee0edc1f462e sh:datatype xsd:dateTime ;
+	sh:description "Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z)."@en ;
+	sh:maxCount 1 ;
+	sh:message "time (Event): Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z)."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path ositrace:time ;
+	sh:pattern "^[^\\n]*(Z|[+\\-][0-9]{2}:[0-9]{2})$" .
 _:bee755b981287 sh:minCount 1 ;
 	sh:path ositrace:hasChannel .
+_:bef5c4093851f rdf:first _:b8ff1ac5d5493 ;
+	rdf:rest rdf:nil .
 _:bf150d0413ce0 sh:property _:b70b7fe9768d1 .
-_:bf1516bd90f1f sh:in _:bd36712861e36 ;
-	sh:minCount 1 ;
-	sh:path manifest:hasAccessRole .
 _:bf151ba1f2e3c sh:in _:be83ab6b2879a .
 _:bf17ee7f82511 rdf:first "crosswalk" ;
 	rdf:rest _:bb779c19c1fe5 .
 _:bf192b1bb718e rdf:first "restricted" ;
 	rdf:rest _:bc753e4ea5f17 .
 _:bf2373b7ec3af rdf:first _:b16673827dd64 ;
-	rdf:rest _:be307a32b01d6 .
+	rdf:rest _:bef5c4093851f .
 _:bf316a508e1b2 rdf:first manifest:isManifest ;
 	rdf:rest _:b5a1e96d7cdc5 .
 _:bf334787419e6 rdf:first "townLocal" ;
 	rdf:rest _:b1cefb97f98e5 .
 _:bf3415bb29914 rdf:first "unknown" ;
 	rdf:rest rdf:nil .
+_:bf40371a05e4c sh:node _:b4535b6b15ab0 .
 _:bf41a24bc8835 rdf:first "townExpressway" ;
 	rdf:rest _:bf334787419e6 .
 _:bf4783791b509 sh:datatype xsd:string ;
@@ -1013,10 +1006,21 @@ _:bf4783791b509 sh:datatype xsd:string ;
 	sh:path ositrace:topic .
 _:bf4cd8204051e rdf:first _:b00ed2956aef9 ;
 	rdf:rest rdf:nil .
+_:bf4dca25a8ad8 rdf:first envited-x:isRegistered ;
+	rdf:rest rdf:nil .
 _:bf5ec1029a3b8 rdf:first envited-x:isMetadata ;
 	rdf:rest _:b29e66812a8bb .
+_:bf655fc3cac36 sh:node _:bf150d0413ce0 .
 _:bf6f063cbb304 rdf:first "ASAM OSI GroundTruth" ;
 	rdf:rest _:b9362b8a0c6fd .
+_:bf759ccec505b sh:datatype xsd:string ;
+	sh:description "Maximum OSI schema version across all channels."@en ;
+	sh:maxCount 1 ;
+	sh:message "maxOsiVersion (Format): Maximum OSI schema version across all channels."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 8 ;
+	sh:path ositrace:maxOsiVersion ;
+	sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
 _:bfc33aeda80d6 rdf:first "OSI" ;
 	rdf:rest _:b16afa162d612 .
 _:bfcbeff37c423 sh:datatype xsd:string ;

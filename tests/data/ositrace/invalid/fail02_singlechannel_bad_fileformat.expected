@@ -8,55 +8,13 @@
 =                                                           Structured Validation Errors:                                                            =
 = -------------------------------------------------------------------------------------------------------------------------------------------------- =
 = 🔹 [Violation] Node: [BNODE]                                                                                                                       =
-=    Error:            Node [ <https://w3id.org/ascs-ev/envited-x/ositrace/v7/fileFormat> Literal("MCAP", datatype=xsd:string) ;                     =
-=                      <https://w3id.org/ascs-ev/envited-x/ositrace/v7/formatType> Literal("ASAM OSI SensorData", datatype=xsd:string) ;             =
-=                      <https://w3id.org/ascs-ev/envited-x/ositrace/v7/version> Literal("3.6.0/3.20.0", datatype=xsd:string) ; rdf:type              =
-=                      <https://w3id.org/ascs-ev/envited-x/envited-x/v4/Format>, <https://w3id.org/ascs-ev/envited-x/ositrace/v7/Format>, [          =
-=                      owl:allValuesFrom [ owl:intersectionOf ( xsd:string [ owl:oneOf ( Literal("ASAM OSI GroundTruth", datatype=xsd:string)        =
-=                      Literal("ASAM OSI HostVehicleData", datatype=xsd:string) Literal("ASAM OSI MotionRequest", datatype=xsd:string) Literal("ASAM =
-=                      OSI SensorData", datatype=xsd:string) Literal("ASAM OSI SensorView", datatype=xsd:string) Literal("ASAM OSI                   =
-=                      SensorViewConfiguration", datatype=xsd:string) Literal("ASAM OSI StreamingUpdate", datatype=xsd:string) Literal("ASAM OSI     =
-=                      TrafficCommand", datatype=xsd:string) Literal("ASAM OSI TrafficCommandUpdate", datatype=xsd:string) Literal("ASAM OSI         =
-=                      TrafficUpdate", datatype=xsd:string) ) ; rdf:type rdfs:Datatype, rdfs:Resource ] ) ; rdf:type rdfs:Datatype, rdfs:Resource ]  =
-=                      ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/formatType> ; rdf:type owl:Restriction, rdfs:Class,          =
-=                      rdfs:Resource ], [ owl:allValuesFrom [ owl:intersectionOf ( xsd:string [ owl:oneOf ( Literal("OSI", datatype=xsd:string)      =
-=                      Literal("TXTH", datatype=xsd:string) Literal("MCAP", datatype=xsd:string) ) ; rdf:type rdfs:Datatype, rdfs:Resource ] ) ;     =
-=                      rdf:type rdfs:Datatype, rdfs:Resource ] ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/fileFormat> ;        =
-=                      rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom [ owl:intersectionOf ( xsd:string [ owl:oneOf (    =
-=                      Literal("net.asam.osi.trace", datatype=xsd:string) ) ; rdf:type rdfs:Datatype, rdfs:Resource ] ) ; rdf:type rdfs:Datatype,    =
-=                      rdfs:Resource ] ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/osiTraceFormatVersion> ; rdf:type            =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:allValuesFrom [ owl:intersectionOf ( xsd:string [ owl:oneOf (             =
-=                      Literal("uncompressed", datatype=xsd:string) Literal("zstd", datatype=xsd:string) Literal("lz4", datatype=xsd:string) ) ;     =
-=                      rdf:type rdfs:Datatype, rdfs:Resource ] ) ; rdf:type rdfs:Datatype, rdfs:Resource ] ; owl:onProperty <https://w3id.org/ascs-  =
-=                      ev/envited-x/ositrace/v7/compression> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality           =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/compression> ; rdf:type   =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/ositrace/v7/fileFormat> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [        =
-=                      owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                                =
-=                      ev/envited-x/ositrace/v7/formatType> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality            =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/maxOsiVersion> ; rdf:type =
-=                      owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty        =
-=                      <https://w3id.org/ascs-ev/envited-x/ositrace/v7/maxProtobufVersion> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ],  =
-=                      [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-                              =
-=                      ev/envited-x/ositrace/v7/minOsiVersion> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality         =
-=                      Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/minProtobufVersion> ;     =
-=                      rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ;              =
-=                      owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/osiTraceFormatVersion> ; rdf:type owl:Restriction, rdfs:Class, =
-=                      rdfs:Resource ], [ owl:maxCardinality Literal("1", datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-             =
-=                      ev/envited-x/ositrace/v7/version> ; rdf:type owl:Restriction, rdfs:Class, rdfs:Resource ], [ owl:maxCardinality Literal("1",  =
-=                      datatype=xsd:integer) ; owl:onProperty <https://w3id.org/ascs-ev/envited-x/ositrace/v7/zeroTime> ; rdf:type owl:Restriction,  =
-=                      rdfs:Class, rdfs:Resource ], [ owl:unionOf ( [ owl:allValuesFrom [ owl:oneOf ( Literal("OSI", datatype=xsd:string)            =
-=                      Literal("TXTH", datatype=xsd:string) ) ; rdf:type rdfs:Datatype, rdfs:Resource ] ; owl:onProperty <https://w3id.org/ascs-     =
-=                      ev/envited-x/ositrace/v7/fileFormat> ; rdf:type owl:Restriction, rdfs:Resource ] [ owl:allValuesFrom [ owl:oneOf (            =
-=                      Literal("MCAP", datatype=xsd:string) ) ; rdf:type rdfs:Datatype, rdfs:Resource ] ; owl:onProperty <https://w3id.org/ascs-     =
-=                      ev/envited-x/ositrace/v7/fileFormat> ; rdf:type owl:Restriction, rdfs:Resource ] ) ; rdf:type rdfs:Class ], rdfs:Resource ]   =
-=                      must conform to one or more shapes in [ rdfs:comment Literal("Single-channel trace file (.osi binary or .txth text).",        =
-=                      lang=en, datatype=rdf:langString) ; sh:message Literal("Single-channel trace file (.osi binary or .txth text).", lang=en,     =
-=                      datatype=rdf:langString) ; sh:property [ sh:in ( Literal("OSI", datatype=xsd:string) Literal("TXTH", datatype=xsd:string) ) ; =
-=                      sh:path ositrace:fileFormat ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path ositrace:hasChannel ], [            =
-=                      sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:formatType ], [ sh:minCount Literal("1",                    =
-=                      datatype=xsd:integer) ; sh:path ositrace:version ] ] , [ rdfs:comment Literal("Multi-channel MCAP container.", lang=en,       =
-=                      datatype=rdf:langString) ; sh:message Literal("Multi-channel MCAP container.", lang=en, datatype=rdf:langString) ;            =
+=    Error:            Node [ ... ] must conform to one or more shapes in [ rdfs:comment Literal("Single-channel trace file (.osi binary or .txth    =
+=                      text).", lang=en, datatype=rdf:langString) ; sh:message Literal("Single-channel trace file (.osi binary or .txth text).",     =
+=                      lang=en, datatype=rdf:langString) ; sh:property [ sh:in ( Literal("OSI", datatype=xsd:string) Literal("TXTH",                 =
+=                      datatype=xsd:string) ) ; sh:path ositrace:fileFormat ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path            =
+=                      ositrace:hasChannel ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:formatType ], [ sh:minCount        =
+=                      Literal("1", datatype=xsd:integer) ; sh:path ositrace:version ] ] , [ rdfs:comment Literal("Multi-channel MCAP container.",   =
+=                      lang=en, datatype=rdf:langString) ; sh:message Literal("Multi-channel MCAP container.", lang=en, datatype=rdf:langString) ;   =
 =                      sh:property [ sh:in ( Literal("MCAP", datatype=xsd:string) ) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path       =
 =                      ositrace:fileFormat ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:hasChannel ] ]                     =
 ======================================================================================================================================================

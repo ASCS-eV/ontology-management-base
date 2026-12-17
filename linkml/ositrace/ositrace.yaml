@@ -31,8 +31,10 @@
 # 3. Single-channel vs multi-channel Format mutual exclusion:
 #    Single-channel traces (OSI/TXTH) require formatType and version and forbid
 #    hasChannel (maximum_cardinality: 0); multi-channel MCAP containers require
-#    fileFormat == MCAP and hasChannel. osiTraceFormatVersion enforces
-#    equals_string: net.asam.osi.trace.
+#    fileFormat == MCAP and hasChannel. The MCAP metadata entries that ASAM
+#    OSI defines as major.minor.patch (osiTraceFormatVersion, the minimum and
+#    maximum OSI and protobuf versions, and the two per channel) carry that
+#    pattern; zeroTime requires a timezone like the other timestamps.
 # 4. Single source of truth for nested classes (no range_expression copies):
 #    DomainSpecification, Content, Format, MovingObject, Event, and Channel
 #    declare their required fields once on their own class shapes; RDFS
@@ -65,8 +67,6 @@ annotations:
   dcterms:creator: The GAIA-X 4 PLC AAD Project Team
 
 prefixes:
-  sh: http://www.w3.org/ns/shacl#
-  skos: http://www.w3.org/2004/02/skos/core#
   linkml: https://w3id.org/linkml/
   ositrace: https://w3id.org/ascs-ev/envited-x/ositrace/v7/
   envited-x: https://w3id.org/ascs-ev/envited-x/envited-x/v4/
@@ -508,14 +508,14 @@ slots:
     slot_uri: ositrace:startTime
     description: Exact start timestamp of the recorded trace (with explicit timezone offset or Z).
     range: datetime
-    pattern: ".*(Z|[+-]\\d{2}:\\d{2})$"
+    pattern: "^.*(Z|[+-][0-9]{2}:[0-9]{2})$"
     examples: [{value: "2024-05-11T13:20:03.250320Z"}]
 
   stopTime:
     slot_uri: ositrace:stopTime
     description: Exact stop timestamp of the recorded trace (with explicit timezone offset or Z).
     range: datetime
-    pattern: ".*(Z|[+-]\\d{2}:\\d{2})$"
+    pattern: "^.*(Z|[+-][0-9]{2}:[0-9]{2})$"
     examples: [{value: "2024-05-11T13:20:05.250120Z"}]
 
   measurementSystem:
@@ -562,43 +562,64 @@ slots:
 
   osiTraceFormatVersion:
     slot_uri: ositrace:osiTraceFormatVersion
-    description: MCAP metadata record name identifying the file as an OSI trace ('net.asam.osi.trace').
+    description: >-
+      Version of the OSI trace file format the MCAP file conforms to: the
+      'version' entry of its 'net.asam.osi.trace' metadata record. It is the
+      OSI release that defines the file format, not the OSI schema version of
+      the recorded messages.
     comments:
-      - "[ASAM OSI v3.8.0] Multi-channel MCAP metadata record name"
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: the version entry of the net.asam.osi.trace metadata record is a string in the format major.minor.patch"
     see_also:
       - https://opensimulationinterface.github.io/osi-antora-documentation/
     range: string
-    equals_string: net.asam.osi.trace
-    examples: [{value: "net.asam.osi.trace"}]
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.8.0"}]
 
   zeroTime:
     slot_uri: ositrace:zeroTime
-    description: Zero-time reference point for the MCAP recording.
+    description: >-
+      Point in calendar time that corresponds to time 0 of all timestamps in
+      the MCAP recording (with explicit timezone offset or Z).
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: zero_time conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"
     range: datetime
+    pattern: "^.*(Z|[+-][0-9]{2}:[0-9]{2})$"
     examples: [{value: "2024-06-03T14:37:10Z"}]
 
   minOsiVersion:
     slot_uri: ositrace:minOsiVersion
     description: Minimum OSI schema version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: min_osi_version is a string in the format major.minor.patch"
     range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     examples: [{value: "3.6.0"}]
 
   maxOsiVersion:
     slot_uri: ositrace:maxOsiVersion
     description: Maximum OSI schema version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: max_osi_version is a string in the format major.minor.patch"
     range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     examples: [{value: "3.7.0"}]
 
   minProtobufVersion:
     slot_uri: ositrace:minProtobufVersion
     description: Minimum protobuf version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: min_protobuf_version is a string in the format major.minor.patch"
     range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     examples: [{value: "3.20.0"}]
 
   maxProtobufVersion:
     slot_uri: ositrace:maxProtobufVersion
     description: Maximum protobuf version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: max_protobuf_version is a string in the format major.minor.patch"
     range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     examples: [{value: "3.21.0"}]
 
   topic:
@@ -631,13 +652,19 @@ slots:
   osiVersion:
     slot_uri: ositrace:osiVersion
     description: OSI schema version used by this channel.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: net.asam.osi.trace.channel.osi_version is a string in the format major.minor.patch"
     range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     examples: [{value: "3.7.0"}]
 
   protobufVersion:
     slot_uri: ositrace:protobufVersion
     description: Protobuf version used for serialization in this channel.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi-channel trace file format: net.asam.osi.trace.channel.protobuf_version is a string in the format major.minor.patch"
     range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     examples: [{value: "3.20.0"}]
 
   numberOfMessages:
@@ -722,7 +749,7 @@ slots:
     slot_uri: ositrace:time
     description: Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z).
     range: datetime
-    pattern: ".*(Z|[+-]\\d{2}:\\d{2})$"
+    pattern: "^.*(Z|[+-][0-9]{2}:[0-9]{2})$"
     examples: [{value: "2024-05-11T13:20:03.250320Z"}]
 
   tag:

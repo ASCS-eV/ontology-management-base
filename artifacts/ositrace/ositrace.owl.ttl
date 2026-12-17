@@ -16,12 +16,13 @@ pav:createdBy a owl:AnnotationProperty .
 pav:version a owl:AnnotationProperty .
 skos:editorialNote a owl:AnnotationProperty .
 skos:inScheme a owl:AnnotationProperty .
+skos:note a owl:AnnotationProperty .
 skos:prefLabel a owl:AnnotationProperty .
 ositrace:Channel a owl:Class ;
 	rdfs:comment "Represents a single channel in an MCAP container file. Each channel carries messages of one OSI top-level type at a specific OSI schema version. Linked from ositrace:Format via ositrace:hasChannel."@en ;
 	rdfs:label "Channel"@en ;
 	rdfs:seeAlso <https://mcap.dev/spec> , <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
-	rdfs:subClassOf _:b015e890b6663 , _:b2dbd01d4b518 , _:b30809769f6ba , _:b3bb30b12d19b , _:b4f55a2121dbe , _:b5624747d6cba , _:b5647c0b7fbb2 , _:bb6833192b46a , _:bcde686ac5e0b , _:bd4285fbc2886 , _:bfcbf895969cc ;
+	rdfs:subClassOf _:b015e890b6663 , _:b2dbd01d4b518 , _:b30809769f6ba , _:b3bb30b12d19b , _:b3e3d4a8879e0 , _:b4f55a2121dbe , _:b5624747d6cba , _:b5647c0b7fbb2 , _:bb6833192b46a , _:bc123d7b3e378 , _:bcde686ac5e0b , _:bd4285fbc2886 , _:bfcbf895969cc ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
 	skos:note "[ASAM OSI v3.8.0] Multi-channel MCAP trace format"@en , "[MCAP] Channel record"@en .
 ositrace:Content a owl:Class ;
@@ -48,7 +49,7 @@ ositrace:Format a owl:Class ;
 	rdfs:comment "Attributes for the format of ASAM OSI trace files, covering both single-channel .osi/.txth files and multi-channel MCAP containers."@en ;
 	rdfs:label "Format"@en ;
 	rdfs:seeAlso <https://mcap.dev/spec> , <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
-	rdfs:subClassOf envited-x:Format , _:b164fa26e439f , _:b2109eb15b2a5 , _:b27ac8cffe819 , _:b297356269cde , _:b2a2cc7ca3508 , _:b2fcb68d3bdce , _:b45a7018f8b72 , _:b67e5a46c7c49 , _:b772e3b8e7260 , _:b8ad3f429e8f1 , _:baaaafda32a28 , _:be2f1fc6bf011 , _:beca20938e992 , _:bf776060615b9 , _:bffec89b8ff1b ;
+	rdfs:subClassOf envited-x:Format , _:b164fa26e439f , _:b1aed1055f51b , _:b2109eb15b2a5 , _:b27ac8cffe819 , _:b297356269cde , _:b2a2cc7ca3508 , _:b2fcb68d3bdce , _:b45a7018f8b72 , _:b46e22ba5e411 , _:b67e5a46c7c49 , _:b772e3b8e7260 , _:b7cf83f99dbd2 , _:b8ad3f429e8f1 , _:baaaafda32a28 , _:badf2fde513a7 , _:be2f1fc6bf011 , _:beca20938e992 , _:bf776060615b9 , _:bffec89b8ff1b ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
 	skos:note "[ASAM OSI v3.8.0] OSI trace file formats"@en , "[MCAP] Multi-channel container format"@en .
 ositrace:MovingObject a owl:Class ;
@@ -238,13 +239,15 @@ ositrace:levelOfDetail a owl:DatatypeProperty ;
 ositrace:maxOsiVersion a owl:DatatypeProperty ;
 	rdfs:comment "Maximum OSI schema version across all channels."@en ;
 	rdfs:label "maxOsiVersion"@en ;
-	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	rdfs:range _:bd0edb9e367b8 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: max_osi_version is a string in the format major.minor.patch"@en .
 ositrace:maxProtobufVersion a owl:DatatypeProperty ;
 	rdfs:comment "Maximum protobuf version across all channels."@en ;
 	rdfs:label "maxProtobufVersion"@en ;
-	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	rdfs:range _:b351899833bd3 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: max_protobuf_version is a string in the format major.minor.patch"@en .
 ositrace:measurementSystem a owl:DatatypeProperty ;
 	rdfs:comment "Main acquisition device or simulation tool."@en ;
 	rdfs:label "measurementSystem"@en ;
@@ -260,13 +263,15 @@ ositrace:messageType a owl:DatatypeProperty ;
 ositrace:minOsiVersion a owl:DatatypeProperty ;
 	rdfs:comment "Minimum OSI schema version across all channels."@en ;
 	rdfs:label "minOsiVersion"@en ;
-	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	rdfs:range _:bcb9e1a908952 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: min_osi_version is a string in the format major.minor.patch"@en .
 ositrace:minProtobufVersion a owl:DatatypeProperty ;
 	rdfs:comment "Minimum protobuf version across all channels."@en ;
 	rdfs:label "minProtobufVersion"@en ;
-	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	rdfs:range _:b2fe2826f2afe ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: min_protobuf_version is a string in the format major.minor.patch"@en .
 ositrace:numberFrames a owl:DatatypeProperty ;
 	rdfs:comment "Number of frames/messages in the trace file. For MCAP files, this is the total across all channels."@en ;
 	rdfs:label "numberFrames"@en ;
@@ -283,17 +288,18 @@ ositrace:numberOfMessages a owl:DatatypeProperty ;
 	rdfs:range _:b28fb43e0b87e ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:osiTraceFormatVersion a owl:DatatypeProperty ;
-	rdfs:comment "MCAP metadata record name identifying the file as an OSI trace ('net.asam.osi.trace')."@en ;
+	rdfs:comment "Version of the OSI trace file format the MCAP file conforms to: the 'version' entry of its 'net.asam.osi.trace' metadata record. It is the OSI release that defines the file format, not the OSI schema version of the recorded messages."@en ;
 	rdfs:label "osiTraceFormatVersion"@en ;
-	rdfs:range _:bf4a6859bc2a9 ;
+	rdfs:range _:bf506feca1752 ;
 	rdfs:seeAlso <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel MCAP metadata record name"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: the version entry of the net.asam.osi.trace metadata record is a string in the format major.minor.patch"@en .
 ositrace:osiVersion a owl:DatatypeProperty ;
 	rdfs:comment "OSI schema version used by this channel."@en ;
 	rdfs:label "osiVersion"@en ;
-	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	rdfs:range _:b6ee80e4e4d4d ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: net.asam.osi.trace.channel.osi_version is a string in the format major.minor.patch"@en .
 ositrace:precision a owl:DatatypeProperty ;
 	rdfs:comment "Precision of measured road network (relative accuracy)."@en ;
 	rdfs:label "precision"@en ;
@@ -302,8 +308,9 @@ ositrace:precision a owl:DatatypeProperty ;
 ositrace:protobufVersion a owl:DatatypeProperty ;
 	rdfs:comment "Protobuf version used for serialization in this channel."@en ;
 	rdfs:label "protobufVersion"@en ;
-	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	rdfs:range _:b6e6cd38f5762 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: net.asam.osi.trace.channel.protobuf_version is a string in the format major.minor.patch"@en .
 ositrace:roadTypes a owl:DatatypeProperty ;
 	rdfs:comment "Covered or used road types from the ASAM OpenDRIVE e_roadType enumeration."@en ;
 	rdfs:label "roadTypes"@en ;
@@ -367,10 +374,11 @@ ositrace:version a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
 	skos:prefLabel "version"@en .
 ositrace:zeroTime a owl:DatatypeProperty ;
-	rdfs:comment "Zero-time reference point for the MCAP recording."@en ;
+	rdfs:comment "Point in calendar time that corresponds to time 0 of all timestamps in the MCAP recording (with explicit timezone offset or Z)."@en ;
 	rdfs:label "zeroTime"@en ;
 	rdfs:range xsd:dateTime ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: zero_time conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"@en .
 <https://w3id.org/ascs-ev/envited-x/ositrace/v7> dcterms:contributor <https://github.com/jdsika> , <https://github.com/pmai> ;
 	dcterms:creator "The GAIA-X 4 PLC AAD Project Team"@en ;
 	dcterms:license "https://www.eclipse.org/legal/epl-2.0/" ;
@@ -391,7 +399,7 @@ _:b009bd9c3255b_1 rdf:first manifest:Link ;
 _:b00a81a1e74c6 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:hasDomainSpecification .
-_:b00da3629c904 rdf:first _:bed447026b00c_2 ;
+_:b00da3629c904 rdf:first _:bed447026b00c_3 ;
 	rdf:rest rdf:nil .
 _:b015e890b6663 a owl:Restriction ;
 	owl:allValuesFrom _:b13037d2161b6 ;
@@ -407,13 +415,13 @@ _:b02d5b1ca6ed9 rdf:first "motorbike" ;
 	rdf:rest _:b2b610b65b8dc .
 _:b02d9a40c189c rdf:first _:bb9328a42234e ;
 	rdf:rest rdf:nil .
-_:b03272696b450 rdf:first "net.asam.osi.trace" ;
-	rdf:rest rdf:nil .
 _:b03d96e671f96 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:accuracyLaneModel2d .
 _:b03f70f42a8ef rdf:first "slipLane" ;
 	rdf:rest _:b66158a436eb0 .
+_:b043ff4db0a9d a rdfs:Datatype ;
+	owl:intersectionOf _:b55dcc8c8bfd1 .
 _:b052f8138f23b rdf:first "trafficIsland" ;
 	rdf:rest _:b157464bb1f1a .
 _:b05dc254d814e rdf:first xsd:float ;
@@ -456,19 +464,17 @@ _:b0d1da1913479_1 rdf:first _:b2eecc303bba6 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479_2 rdf:first _:b9d29136231d3 ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_3 rdf:first _:b9f3d73750e5e ;
+_:b0d1da1913479_3 rdf:first _:b8e1ff5445f10 ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_4 rdf:first _:b8e1ff5445f10 ;
+_:b0d1da1913479_4 rdf:first _:b5a6b15584b1b ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_5 rdf:first _:bb815fc24d5b4 ;
+_:b0d1da1913479_5 rdf:first _:b86b38f41e5c2 ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_6 rdf:first _:b86b38f41e5c2 ;
+_:b0d1da1913479_6 rdf:first _:b9f3d73750e5e ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_7 rdf:first _:be6c6979734a7 ;
+_:b0d1da1913479_7 rdf:first _:beff42a85be21 ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_8 rdf:first _:b5a6b15584b1b ;
-	rdf:rest rdf:nil .
-_:b0d1da1913479_9 rdf:first _:beff42a85be21 ;
+_:b0d1da1913479_8 rdf:first _:bb815fc24d5b4 ;
 	rdf:rest rdf:nil .
 _:b0e1541fc42c3 a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -513,10 +519,11 @@ _:b19b0c0cf70d8 rdf:first "biking" ;
 	rdf:rest _:bd4819d10f0af .
 _:b1a9124e2efca rdf:first "MCAP" ;
 	rdf:rest rdf:nil .
+_:b1aed1055f51b a owl:Restriction ;
+	owl:allValuesFrom _:b5198f79f7369 ;
+	owl:onProperty ositrace:minOsiVersion .
 _:b1bf8215e6796 rdf:first xsd:float ;
 	rdf:rest _:bcc883b79a52f .
-_:b1c2d3061e4f7 a rdfs:Datatype ;
-	owl:oneOf _:b03272696b450 .
 _:b1cefb97f98e5 rdf:first "townPlayStreet" ;
 	rdf:rest _:b2eb95ad121ac .
 _:b1d5bc8e9c607 rdf:first "stop" ;
@@ -524,11 +531,13 @@ _:b1d5bc8e9c607 rdf:first "stop" ;
 _:b1ea462b26860 rdf:first "patch" ;
 	rdf:rest _:b812f7c95cf1d .
 _:b1f138e750231 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_9 .
+	rdf:rest _:b0d1da1913479_7 .
 _:b1f8dc987214f a rdfs:Datatype ;
 	owl:intersectionOf _:bc77eac5bfcd5 .
 _:b20119701b4b6 rdf:first "SensorView" ;
 	rdf:rest _:b0f09f097eb20 .
+_:b206d618d4398 rdf:first _:b739c07e38e47_5 ;
+	rdf:rest rdf:nil .
 _:b2109eb15b2a5 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:minOsiVersion .
@@ -542,8 +551,6 @@ _:b2647e5345b6d rdf:first "pedestrian" ;
 _:b275419d94535 a owl:Restriction ;
 	owl:allValuesFrom _:b625d0377957d ;
 	owl:onProperty ositrace:levelOfDetail .
-_:b27ab29d77c22 rdf:first _:b1c2d3061e4f7 ;
-	rdf:rest rdf:nil .
 _:b27ac8cffe819 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:compression .
@@ -594,6 +601,10 @@ _:b2f39092b1bf7_9 xsd:minInclusive "0.0"^^xsd:float .
 _:b2fcb68d3bdce a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:version .
+_:b2fe2826f2afe a rdfs:Datatype ;
+	owl:intersectionOf _:b302789cb2ab3 .
+_:b302789cb2ab3 rdf:first xsd:string ;
+	rdf:rest _:b815cf0557678 .
 _:b30809769f6ba a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:osiVersion .
@@ -603,7 +614,7 @@ _:b32f54aa6a30a rdf:first "truck" ;
 	rdf:rest _:b78dcce3ee032 .
 _:b331d5dcaeacf rdf:first "bus" ;
 	rdf:rest _:b4b511c16e126 .
-_:b33629cd8b3fa rdf:first _:bb2084fb9f337_9 ;
+_:b33629cd8b3fa rdf:first _:bb2084fb9f337_2 ;
 	rdf:rest rdf:nil .
 _:b33db20b56889 a owl:Restriction ;
 	owl:allValuesFrom _:b71f66ba8b8ae ;
@@ -614,16 +625,48 @@ _:b34a64aa8b76f rdf:first "mwyExit" ;
 	rdf:rest _:b294ef8f08fca .
 _:b34ed2b9e3e18 a rdfs:Datatype ;
 	owl:intersectionOf _:be357d6864441 .
-_:b3503b503488b rdf:first _:b758862792a51 ;
+_:b3503b503488b rdf:first _:bed447026b00c_1 ;
 	rdf:rest rdf:nil .
-_:b3503b503488b_1 rdf:first _:bed447026b00c_3 ;
+_:b3503b503488b_1 rdf:first _:bed447026b00c_2 ;
 	rdf:rest rdf:nil .
-_:b3503b503488b_2 rdf:first _:bed447026b00c_4 ;
+_:b3503b503488b_2 rdf:first _:b758862792a51 ;
 	rdf:rest rdf:nil .
+_:b351899833bd3 a rdfs:Datatype ;
+	owl:intersectionOf _:b80ab9d4aa551 .
+_:b35b3251ed311 rdf:first xsd:string ;
+	rdf:rest _:bbadf3bee65f0 .
 _:b366efb4c3244 rdf:first "building" ;
 	rdf:rest _:b331d5dcaeacf .
 _:b380f95b82f14 rdf:first "railing" ;
 	rdf:rest _:b4b3069ee9071 .
+_:b395015d98fdb rdf:first _:bb726e592cbf2 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_1 rdf:first _:bb726e592cbf2_1 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_10 rdf:first _:bb726e592cbf2_10 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_11 rdf:first _:bb726e592cbf2_11 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_12 rdf:first _:bb726e592cbf2_12 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_13 rdf:first _:bb726e592cbf2_13 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_2 rdf:first _:bb726e592cbf2_2 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_3 rdf:first _:bb726e592cbf2_3 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_4 rdf:first _:bb726e592cbf2_4 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_5 rdf:first _:bb726e592cbf2_5 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_6 rdf:first _:bb726e592cbf2_6 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_7 rdf:first _:bb726e592cbf2_7 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_8 rdf:first _:bb726e592cbf2_8 ;
+	rdf:rest rdf:nil .
+_:b395015d98fdb_9 rdf:first _:bb726e592cbf2_9 ;
+	rdf:rest rdf:nil .
 _:b3b5f388dc9ea a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:hasManifest .
@@ -640,10 +683,11 @@ _:b3dc90fd5d266 rdf:first "driving" ;
 	rdf:rest _:b79fc1460b206 .
 _:b3e2b9a4dc43f rdf:first "bus" ;
 	rdf:rest _:be6ccdd2d3e7a .
+_:b3e3d4a8879e0 a owl:Restriction ;
+	owl:allValuesFrom _:b5d5d3e046888 ;
+	owl:onProperty ositrace:osiVersion .
 _:b3e8d98907521 a rdfs:Datatype ;
 	owl:intersectionOf _:b6118594581b5 .
-_:b400bf68a45a3 rdf:first "net.asam.osi.trace" ;
-	rdf:rest rdf:nil .
 _:b4091e4cef2ed rdf:first _:be4d2490b245b ;
 	rdf:rest rdf:nil .
 _:b4127eedc6f01 rdf:first "bus" ;
@@ -662,6 +706,9 @@ _:b4502410d63a4 a rdfs:Datatype ;
 _:b45a7018f8b72 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:osiTraceFormatVersion .
+_:b46e22ba5e411 a owl:Restriction ;
+	owl:allValuesFrom _:b8fa7f9a5643d ;
+	owl:onProperty ositrace:minProtobufVersion .
 _:b48e628ddcd2c a rdfs:Datatype ;
 	owl:intersectionOf _:b90c5e04f6eda .
 _:b4916a279dd6f rdf:first "offRamp" ;
@@ -675,6 +722,8 @@ _:b4b511c16e126 rdf:first "car" ;
 	rdf:rest _:bf17ee7f82511 .
 _:b4b7f71b6392d rdf:first "gantry" ;
 	rdf:rest _:b5b3bc0391f5d .
+_:b4bea740e7a14 rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93_6 .
 _:b4cfac40677aa a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:time .
@@ -694,26 +743,34 @@ _:b4f55a2121dbe a owl:Restriction ;
 _:b4fbc4c1dd81a rdf:first "soundBarrier" ;
 	rdf:rest _:be9d598432590 .
 _:b508919178286 rdf:first xsd:float ;
-	rdf:rest _:bcce343e60a15_4 .
+	rdf:rest _:bcce343e60a15_2 .
 _:b51229527360a rdf:first "ASAM OSI TrafficUpdate" ;
 	rdf:rest rdf:nil .
+_:b5198f79f7369 a rdfs:Datatype ;
+	owl:intersectionOf _:b531111f10d6b .
 _:b5204051a0a98 rdf:first "object list" ;
 	rdf:rest _:befad18199369 .
 _:b52f04cf26268 rdf:first "MCAP" ;
 	rdf:rest rdf:nil .
 _:b52f8ff9469cf rdf:first "mwyEntry" ;
 	rdf:rest _:b34a64aa8b76f .
+_:b531111f10d6b rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93_5 .
 _:b53463d4cb60e rdf:first "townCollector" ;
 	rdf:rest _:bc3801f8fd484 .
 _:b54ff38807bbb a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:hasDataSource .
+_:b55dcc8c8bfd1 rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93_2 .
 _:b5624747d6cba a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:topic .
 _:b5647c0b7fbb2 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:protobufVersion .
+_:b571ead4110da rdf:first _:b739c07e38e47_9 ;
+	rdf:rest rdf:nil .
 _:b57b5bf99fcbc rdf:first "sidewalk" ;
 	rdf:rest _:bad565667cffa .
 _:b57d18d74aa86 a owl:Restriction ;
@@ -731,11 +788,15 @@ _:b5b838f228642 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:hasDomainSpecification .
 _:b5c12eff9ae2a rdf:first xsd:float ;
-	rdf:rest _:bcce343e60a15_3 .
+	rdf:rest _:bcce343e60a15_1 .
 _:b5d033abb70b5 rdf:first "ASAM OSI SensorView" ;
 	rdf:rest _:b13fd12ac1898 .
+_:b5d49e4b9ebdf rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93 .
 _:b5d5575081467 rdf:first "roadSurface" ;
 	rdf:rest _:b4fbc4c1dd81a .
+_:b5d5d3e046888 a rdfs:Datatype ;
+	owl:intersectionOf _:b5d49e4b9ebdf .
 _:b5dd4a6504474 rdf:first "shoulder" ;
 	rdf:rest _:b57b5bf99fcbc .
 _:b5f4f7085d55c a owl:Restriction ;
@@ -765,7 +826,7 @@ _:b649a006e56a7 rdf:first "lowSpeed" ;
 _:b6522e37ea55d rdf:first "crosswalk" ;
 	rdf:rest _:b4b7f71b6392d .
 _:b65cdf745c0b3 rdf:first xsd:float ;
-	rdf:rest _:bcce343e60a15_2 .
+	rdf:rest _:bcce343e60a15_4 .
 _:b65d380926c3f a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:validationReportType .
@@ -795,7 +856,7 @@ _:b68ad61eb8d95 a rdfs:Datatype ;
 	owl:intersectionOf _:b5c12eff9ae2a .
 _:b68d9889e0367 rdf:first "ASAM OSI TrafficCommandUpdate" ;
 	rdf:rest _:bcf372e2d2669 .
-_:b697a63820340 rdf:first _:bb2084fb9f337_1 ;
+_:b697a63820340 rdf:first _:bb2084fb9f337_6 ;
 	rdf:rest rdf:nil .
 _:b69c0c3ce71be rdf:first "ASAM OSI SensorData" ;
 	rdf:rest _:b78b2e1e61299 .
@@ -804,7 +865,7 @@ _:b69c542459b61 rdf:first "ASAM OSI TrafficCommand" ;
 _:b6a1bc2f17769 rdf:first "barrier" ;
 	rdf:rest _:b8a57b5f6e5ad .
 _:b6c43b32b8d2c rdf:first xsd:integer ;
-	rdf:rest _:b3503b503488b_2 .
+	rdf:rest _:b3503b503488b .
 _:b6cbe52674922 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:description .
@@ -813,9 +874,15 @@ _:b6d20be4c01a4 a owl:Restriction ;
 	owl:onProperty ositrace:hasFormat .
 _:b6e016b140b6a rdf:first "townPlayStreet" ;
 	rdf:rest _:bfbc1e634cd37 .
+_:b6e6cd38f5762 a rdfs:Datatype ;
+	owl:intersectionOf _:b35b3251ed311 .
+_:b6ee80e4e4d4d a rdfs:Datatype ;
+	owl:intersectionOf _:bb4674fe459d5 .
 _:b7028739173c4 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:description .
+_:b703836b526ab rdf:first xsd:string ;
+	rdf:rest _:b571ead4110da .
 _:b70961d89c0ca rdf:first "ASAM OSI TrafficCommand" ;
 	rdf:rest _:b68d9889e0367 .
 _:b70c044b78e9a rdf:first "onRamp" ;
@@ -829,6 +896,48 @@ _:b72f14fa792f9 rdf:first "StreamingUpdate" ;
 _:b73195e12c3ce a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:trafficDirection .
+_:b739c07e38e47 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb .
+_:b739c07e38e47_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_1 .
+_:b739c07e38e47_10 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_10 .
+_:b739c07e38e47_11 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_11 .
+_:b739c07e38e47_12 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_12 .
+_:b739c07e38e47_13 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_13 .
+_:b739c07e38e47_2 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_2 .
+_:b739c07e38e47_3 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_3 .
+_:b739c07e38e47_4 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_4 .
+_:b739c07e38e47_5 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_5 .
+_:b739c07e38e47_6 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_6 .
+_:b739c07e38e47_7 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_7 .
+_:b739c07e38e47_8 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_8 .
+_:b739c07e38e47_9 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:b395015d98fdb_9 .
 _:b746229000a45 rdf:first "restricted" ;
 	rdf:rest _:b75f91b68d281 .
 _:b74f8d59b3fe4 a rdfs:Datatype ;
@@ -863,8 +972,12 @@ _:b79c788f80e4d rdf:first "roadMark" ;
 	rdf:rest _:b8fd938bafedd .
 _:b79fc1460b206 rdf:first "entry" ;
 	rdf:rest _:b8612dabf984d .
+_:b7ad0d2200b95 rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93_1 .
 _:b7ae0d9f9c1d7 rdf:first "motorway" ;
 	rdf:rest _:be1e3810ccfa7 .
+_:b7b35f9e8b572 a rdfs:Datatype ;
+	owl:intersectionOf _:b4bea740e7a14 .
 _:b7b472bddf1f6 rdf:first "wind" ;
 	rdf:rest rdf:nil .
 _:b7c18ca402389 a rdfs:Datatype ;
@@ -874,6 +987,9 @@ _:b7c677cf8ce01 rdf:first "lowSpeed" ;
 _:b7c76f72f7842 a owl:Restriction ;
 	owl:allValuesFrom _:b48e628ddcd2c ;
 	owl:onProperty ositrace:laneTypes .
+_:b7cf83f99dbd2 a owl:Restriction ;
+	owl:allValuesFrom _:b043ff4db0a9d ;
+	owl:onProperty ositrace:maxProtobufVersion .
 _:b7cfc36e147e1 rdf:first "shared" ;
 	rdf:rest _:b939a434354f6 .
 _:b7e244d583110 a owl:Restriction ;
@@ -885,8 +1001,12 @@ _:b7f68116a3a56 rdf:first "trafficIsland" ;
 	rdf:rest _:b904aaf01080f .
 _:b8001c3fa86e7 rdf:first "mwyExit" ;
 	rdf:rest _:b8a47e1513079 .
+_:b80ab9d4aa551 rdf:first xsd:string ;
+	rdf:rest _:b86752beb712f .
 _:b812f7c95cf1d rdf:first "pedestrian" ;
 	rdf:rest _:b9f775349fe66 .
+_:b815cf0557678 rdf:first _:b739c07e38e47_2 ;
+	rdf:rest rdf:nil .
 _:b819b0078981e rdf:first "connectingRamp" ;
 	rdf:rest _:bab9b5f569fc1 .
 _:b83bca802f3b8 rdf:first "townArterial" ;
@@ -897,6 +1017,8 @@ _:b8612dabf984d rdf:first "exit" ;
 	rdf:rest _:b08c9457a26d6 .
 _:b86271242205b rdf:first "bicycle" ;
 	rdf:rest _:b649a006e56a7 .
+_:b86752beb712f rdf:first _:b739c07e38e47_6 ;
+	rdf:rest rdf:nil .
 _:b86b17afa4523 a owl:Restriction ;
 	owl:allValuesFrom _:b99c4b3c7a476 ;
 	owl:onProperty ositrace:precision .
@@ -923,6 +1045,8 @@ _:b89912f1d0ae7 rdf:first xsd:string ;
 	rdf:rest _:bfee787ed6c8c .
 _:b89f21339981c rdf:first _:b75169fa044ce ;
 	rdf:rest rdf:nil .
+_:b8a05eee08ed8 rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93_3 .
 _:b8a47e1513079 rdf:first "none" ;
 	rdf:rest _:b96f95516e5af .
 _:b8a57b5f6e5ad rdf:first "bike" ;
@@ -957,6 +1081,8 @@ _:b8ea55cd7d1c2 rdf:first "biking" ;
 _:b8ed1afb8cba2 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:numberFrames .
+_:b8fa7f9a5643d a rdfs:Datatype ;
+	owl:intersectionOf _:b7ad0d2200b95 .
 _:b8fd938bafedd rdf:first "roadSurface" ;
 	rdf:rest _:b67ea390be40a .
 _:b904aaf01080f rdf:first "trailer" ;
@@ -991,6 +1117,8 @@ _:b96f95516e5af rdf:first "offRamp" ;
 _:b975eae834ada rdf:first xsd:integer ;
 	rdf:rest _:beca7b81bb5bf .
 _:b979d8a9cc72c owl:unionOf _:bb229e6f92253 .
+_:b982092829934 rdf:first _:b739c07e38e47_10 ;
+	rdf:rest rdf:nil .
 _:b989ad613f83d a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:measurementSystem .
@@ -1003,6 +1131,8 @@ _:b9bd28087dd49 a owl:Restriction ;
 	owl:onProperty ositrace:numberFrames .
 _:b9d29136231d3 a rdfs:Datatype ;
 	owl:oneOf _:b08de2aabeaa2 .
+_:b9db6d1c5e1de rdf:first xsd:string ;
+	rdf:rest _:bb5aa070cf599 .
 _:b9dc46b0b09b0 a rdfs:Datatype ;
 	owl:intersectionOf _:bb0684fe3dd2f .
 _:b9ea095eb60a1 rdf:first _:ba093cb445b94 ;
@@ -1062,14 +1192,15 @@ _:bac95406ef63b rdf:first xsd:string ;
 	rdf:rest _:b0d1da1913479_1 .
 _:bad565667cffa rdf:first "slipLane" ;
 	rdf:rest _:b91a1e3930c97 .
-_:bad60079b5da8 rdf:first xsd:string ;
-	rdf:rest _:b27ab29d77c22 .
+_:badf2fde513a7 a owl:Restriction ;
+	owl:allValuesFrom _:b7b35f9e8b572 ;
+	owl:onProperty ositrace:maxOsiVersion .
 _:bae236d50c21b rdf:first "pole" ;
 	rdf:rest _:b380f95b82f14 .
 _:bae8a766b7786 rdf:first "taxi" ;
 	rdf:rest _:b66475050faf9 .
 _:bb0684fe3dd2f rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_4 .
+	rdf:rest _:b0d1da1913479_3 .
 _:bb0ddddf22ecf a rdfs:Datatype ;
 	owl:intersectionOf _:b879cd5c72294 .
 _:bb0f9886d4f39 rdf:first "mwyEntry" ;
@@ -1077,7 +1208,7 @@ _:bb0f9886d4f39 rdf:first "mwyEntry" ;
 _:bb11f313ea6c0 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:startTime .
-_:bb1c4aaad507c rdf:first _:bed447026b00c_1 ;
+_:bb1c4aaad507c rdf:first _:bed447026b00c_4 ;
 	rdf:rest rdf:nil .
 _:bb2084fb9f337 a rdfs:Datatype ;
 	owl:onDatatype xsd:float ;
@@ -1113,10 +1244,16 @@ _:bb229e6f92253 rdf:first envited-x:ResourceDescription ;
 	rdf:rest _:bb8b3e55b6045 .
 _:bb27acc46f3a6 rdf:first "walking" ;
 	rdf:rest rdf:nil .
+_:bb3622f0238bd rdf:first xsd:string ;
+	rdf:rest _:bc51b6e4ebc93_4 .
 _:bb3f7baf908f2 rdf:first "left-hand" ;
 	rdf:rest _:b78ebd1c26949 .
+_:bb4674fe459d5 rdf:first xsd:string ;
+	rdf:rest _:b982092829934 .
 _:bb4b992a8bbcd rdf:first "HOV" ;
 	rdf:rest _:bda5ff83e36f6 .
+_:bb5aa070cf599 rdf:first _:b739c07e38e47_7 ;
+	rdf:rest rdf:nil .
 _:bb644c0ae71b0 rdf:first "bus" ;
 	rdf:rest _:bf3e9d986d6c3 .
 _:bb677b78010a7 rdf:first "vegetation" ;
@@ -1125,10 +1262,24 @@ _:bb6833192b46a a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:topic .
 _:bb6d96090c0d5 a rdfs:Datatype ;
-	owl:intersectionOf _:bad60079b5da8 .
+	owl:intersectionOf _:b8a05eee08ed8 .
 _:bb6ff9d88b8e2 a rdfs:Datatype ;
 	owl:intersectionOf _:b4dbe5fa92907 .
-_:bb74e8441f9ea rdf:first _:bb2084fb9f337_3 ;
+_:bb726e592cbf2 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_1 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_10 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_11 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_12 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_13 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_2 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_3 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_4 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_5 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_6 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_7 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_8 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb726e592cbf2_9 xsd:pattern "[0-9]+\\.[0-9]+\\.[0-9]+\\n?" .
+_:bb74e8441f9ea rdf:first _:bb2084fb9f337_4 ;
 	rdf:rest rdf:nil .
 _:bb779c19c1fe5 rdf:first "gantry" ;
 	rdf:rest _:b02d5b1ca6ed9 .
@@ -1146,6 +1297,8 @@ _:bb9328a42234e a rdfs:Datatype ;
 	owl:oneOf _:b4e3cae31561f .
 _:bb99c742c4e80 rdf:first "parking" ;
 	rdf:rest _:b6621c41a4e28 .
+_:bbadf3bee65f0 rdf:first _:b739c07e38e47_4 ;
+	rdf:rest rdf:nil .
 _:bbbfebbe50d21 rdf:first "parkingSpace" ;
 	rdf:rest _:be3de984b45e3 .
 _:bbc44accf7c4e rdf:first "tree" ;
@@ -1161,11 +1314,16 @@ _:bbe40edd8846f rdf:first _:b8786b8678a9c ;
 	rdf:rest rdf:nil .
 _:bbf3f3275b0d8 rdf:first "OSI" ;
 	rdf:rest _:b0c5bdf2edbdc .
+_:bbfaf54a1ee8f rdf:first xsd:string ;
+	rdf:rest _:b206d618d4398 .
 _:bc089a80ed04d a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:hasContent .
 _:bc1203474a3c1 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_3 .
+	rdf:rest _:b0d1da1913479_6 .
+_:bc123d7b3e378 a owl:Restriction ;
+	owl:allValuesFrom _:bf4f4013dba79 ;
+	owl:onProperty ositrace:protobufVersion .
 _:bc202128cf5bd a rdfs:Datatype ;
 	owl:intersectionOf _:be07352b50d30 .
 _:bc3801f8fd484 rdf:first "townExpressway" ;
@@ -1177,12 +1335,26 @@ _:bc3f9e60c9aa5 rdf:first envited-x:ResourceDescription ;
 _:bc406e66811af a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:hasHostMovingObject .
+_:bc51b6e4ebc93 rdf:first _:b739c07e38e47 ;
+	rdf:rest rdf:nil .
+_:bc51b6e4ebc93_1 rdf:first _:b739c07e38e47_1 ;
+	rdf:rest rdf:nil .
+_:bc51b6e4ebc93_2 rdf:first _:b739c07e38e47_3 ;
+	rdf:rest rdf:nil .
+_:bc51b6e4ebc93_3 rdf:first _:b739c07e38e47_8 ;
+	rdf:rest rdf:nil .
+_:bc51b6e4ebc93_4 rdf:first _:b739c07e38e47_11 ;
+	rdf:rest rdf:nil .
+_:bc51b6e4ebc93_5 rdf:first _:b739c07e38e47_12 ;
+	rdf:rest rdf:nil .
+_:bc51b6e4ebc93_6 rdf:first _:b739c07e38e47_13 ;
+	rdf:rest rdf:nil .
 _:bc57458d0a1ca rdf:first "shared" ;
 	rdf:rest _:b5dd4a6504474 .
 _:bc578537b4f0a rdf:first "zstd" ;
 	rdf:rest _:bede68ceb729b .
 _:bc59ce79ee55a rdf:first xsd:integer ;
-	rdf:rest _:b3503b503488b .
+	rdf:rest _:b3503b503488b_2 .
 _:bc5c1cfdd003f a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:hasContent .
@@ -1193,7 +1365,7 @@ _:bc5fa4300097f rdf:first "unknown" ;
 _:bc753e4ea5f17 rdf:first "roadWorks" ;
 	rdf:rest _:bc57458d0a1ca .
 _:bc77eac5bfcd5 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_5 .
+	rdf:rest _:b0d1da1913479_8 .
 _:bc7f058226386 rdf:first "walking" ;
 	rdf:rest rdf:nil .
 _:bc7fa415174aa rdf:first _:b2f39092b1bf7 ;
@@ -1218,21 +1390,23 @@ _:bc7fa415174aa_9 rdf:first _:b2f39092b1bf7_9 ;
 	rdf:rest rdf:nil .
 _:bcb6a0ac51155 rdf:first "MotionRequest" ;
 	rdf:rest _:b72f14fa792f9 .
+_:bcb9e1a908952 a rdfs:Datatype ;
+	owl:intersectionOf _:bbfaf54a1ee8f .
 _:bcc12686388d3 rdf:first "TrafficCommandUpdate" ;
 	rdf:rest _:bd2b56aaabf74 .
 _:bcc51786b810c rdf:first "none" ;
 	rdf:rest _:b4f3e8316e557 .
-_:bcc883b79a52f rdf:first _:bb2084fb9f337_5 ;
+_:bcc883b79a52f rdf:first _:bb2084fb9f337_1 ;
 	rdf:rest rdf:nil .
 _:bcce343e60a15 rdf:first _:bb2084fb9f337 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_1 rdf:first _:bb2084fb9f337_2 ;
+_:bcce343e60a15_1 rdf:first _:bb2084fb9f337_3 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_2 rdf:first _:bb2084fb9f337_4 ;
+_:bcce343e60a15_2 rdf:first _:bb2084fb9f337_5 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_3 rdf:first _:bb2084fb9f337_6 ;
+_:bcce343e60a15_3 rdf:first _:bb2084fb9f337_7 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_4 rdf:first _:bb2084fb9f337_8 ;
+_:bcce343e60a15_4 rdf:first _:bb2084fb9f337_9 ;
 	rdf:rest rdf:nil .
 _:bcd794cb4d590 rdf:first xsd:string ;
 	rdf:rest _:bf34d8bdd09d3 .
@@ -1249,6 +1423,8 @@ _:bcf372e2d2669 rdf:first "ASAM OSI TrafficUpdate" ;
 	rdf:rest rdf:nil .
 _:bd02964a08813 a rdfs:Datatype ;
 	owl:intersectionOf _:b6c43b32b8d2c .
+_:bd0edb9e367b8 a rdfs:Datatype ;
+	owl:intersectionOf _:b703836b526ab .
 _:bd1a299e34653 rdf:first xsd:integer ;
 	rdf:rest _:bb1c4aaad507c .
 _:bd20f63d0d960 rdf:first "ASAM OSI GroundTruth" ;
@@ -1299,14 +1475,12 @@ _:bdbf8a640624b a owl:Restriction ;
 _:bdc5af5ddd671 rdf:first "tram" ;
 	rdf:rest _:bbc44accf7c4e .
 _:bde03dee140cb rdf:first xsd:float ;
-	rdf:rest _:bcce343e60a15_1 .
+	rdf:rest _:bcce343e60a15_3 .
 _:bdfe8d7b21fcc a owl:Restriction ;
 	owl:allValuesFrom _:bc3af27138f8b ;
 	owl:onProperty ositrace:accuracyObjects .
-_:bdfefee06cdce rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_7 .
 _:be07352b50d30 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_6 .
+	rdf:rest _:b0d1da1913479_5 .
 _:be1017fee1868 a rdfs:Datatype ;
 	owl:intersectionOf _:b05dc254d814e .
 _:be1e3810ccfa7 rdf:first "pedestrian" ;
@@ -1317,7 +1491,7 @@ _:be2f1fc6bf011 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:formatType .
 _:be357d6864441 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_8 .
+	rdf:rest _:b0d1da1913479_4 .
 _:be3de984b45e3 rdf:first "patch" ;
 	rdf:rest _:bdbb47ad1e8cf .
 _:be41ffbad450b rdf:first envited-x:Manifest ;
@@ -1326,8 +1500,6 @@ _:be4d2490b245b a rdfs:Datatype ;
 	owl:oneOf _:bee323b7198b8 .
 _:be5912e19eed1 rdf:first "parking" ;
 	rdf:rest _:bf16dbbfee54b .
-_:be6c6979734a7 a rdfs:Datatype ;
-	owl:oneOf _:b400bf68a45a3 .
 _:be6ccdd2d3e7a rdf:first "connectingRamp" ;
 	rdf:rest _:be8566a56ed04 .
 _:be6e16c710960 a owl:Restriction ;
@@ -1411,8 +1583,10 @@ _:bf3e9d986d6c3 rdf:first "car" ;
 	rdf:rest _:b6522e37ea55d .
 _:bf41a24bc8835 rdf:first "townExpressway" ;
 	rdf:rest _:bf334787419e6 .
-_:bf4a6859bc2a9 a rdfs:Datatype ;
-	owl:intersectionOf _:bdfefee06cdce .
+_:bf4f4013dba79 a rdfs:Datatype ;
+	owl:intersectionOf _:bb3622f0238bd .
+_:bf506feca1752 a rdfs:Datatype ;
+	owl:intersectionOf _:b9db6d1c5e1de .
 _:bf50dafd25f4f rdf:first "wind" ;
 	rdf:rest rdf:nil .
 _:bf596d711210d rdf:first xsd:integer ;
@@ -1429,7 +1603,7 @@ _:bf7aa2c655042 rdf:first "special2" ;
 _:bf7b769be29f4 a owl:Restriction ;
 	owl:allValuesFrom _:b310c9274e4cc ;
 	owl:onProperty ositrace:granularity .
-_:bf82afe0cae2b rdf:first _:bb2084fb9f337_7 ;
+_:bf82afe0cae2b rdf:first _:bb2084fb9f337_8 ;
 	rdf:rest rdf:nil .
 _:bf8421514e70c a owl:Restriction ;
 	owl:maxCardinality 1 ;

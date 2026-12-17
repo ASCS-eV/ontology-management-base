@@ -15,7 +15,6 @@ class EnvitedXDataSource
 class EnvitedXDomainSpecification
 class EnvitedXFormat
 class EnvitedXLicenseCategoryEnum
-class EnvitedXLinkVocabulary
 class EnvitedXManifest
 class EnvitedXManifestCategoryEnum
 class EnvitedXManifestLink
@@ -31,9 +30,6 @@ class SimulationAsset
 class SimulationManifest
 class SoftwareAsset
 class SoftwareResourceBase
-EnvitedXLinkVocabulary <|-- ExtendedLink
-EnvitedXLinkVocabulary <|-- LicenseLinkReference
-EnvitedXLinkVocabulary <|-- EnvitedXManifestLink
 ExtendedLink <|-- ManifestLinkReference
 EnvitedXManifest <|-- SimulationManifest
 ```
@@ -49,16 +45,15 @@ EnvitedXManifest <|-- SimulationManifest
 - EnvitedXDomainSpecification (https://w3id.org/ascs-ev/envited-x/envited-x/v4/DomainSpecification)
 - EnvitedXFormat (https://w3id.org/ascs-ev/envited-x/envited-x/v4/Format)
 - EnvitedXLicenseCategoryEnum (https://w3id.org/ascs-ev/envited-x/envited-x/v4/EnvitedXLicenseCategoryEnum)
-- EnvitedXLinkVocabulary (https://w3id.org/ascs-ev/envited-x/envited-x/v4/EnvitedXLinkVocabulary)
-  - EnvitedXManifestLink (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLink)
-  - ExtendedLink (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ExtendedLink)
-    - ManifestLinkReference (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLinkReference)
-  - LicenseLinkReference (https://w3id.org/ascs-ev/envited-x/envited-x/v4/LicenseLinkReference)
 - EnvitedXManifest (https://w3id.org/ascs-ev/envited-x/envited-x/v4/Manifest)
   - SimulationManifest (https://w3id.org/ascs-ev/envited-x/envited-x/v4/SimulationManifest)
 - EnvitedXManifestCategoryEnum (https://w3id.org/ascs-ev/envited-x/envited-x/v4/EnvitedXManifestCategoryEnum)
+- EnvitedXManifestLink (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLink)
 - EnvitedXQuality (https://w3id.org/ascs-ev/envited-x/envited-x/v4/Quality)
 - EnvitedXQuantity (https://w3id.org/ascs-ev/envited-x/envited-x/v4/Quantity)
+- ExtendedLink (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ExtendedLink)
+  - ManifestLinkReference (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLinkReference)
+- LicenseLinkReference (https://w3id.org/ascs-ev/envited-x/envited-x/v4/LicenseLinkReference)
 - ResourceDescription (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ResourceDescription)
 - ServiceAsset (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ServiceAsset)
 - ServiceOfferingBase (https://w3id.org/ascs-ev/envited-x/envited-x/v4/ServiceOfferingBase)
@@ -79,14 +74,13 @@ EnvitedXManifest <|-- SimulationManifest
 |EnvitedXDomainSpecification|https://w3id.org/ascs-ev/envited-x/envited-x/v4/DomainSpecification|A metadata extension that enriches an asset with additional structured information. Unlike envited-x:ResourceDescription, extensions do not represent standalone retrievable data assets but serve as auxiliary metadata linked to an asset.||
 |EnvitedXFormat|https://w3id.org/ascs-ev/envited-x/envited-x/v4/Format|Contains properties to describe the format that can be extended for specific asset types.||
 |EnvitedXLicenseCategoryEnum|https://w3id.org/ascs-ev/envited-x/envited-x/v4/EnvitedXLicenseCategoryEnum|The category of a license link.||
-|EnvitedXLinkVocabulary|https://w3id.org/ascs-ev/envited-x/envited-x/v4/EnvitedXLinkVocabulary|The access role and category of a link come from the ENVITED-X vocabulary.||
 |EnvitedXManifest|https://w3id.org/ascs-ev/envited-x/envited-x/v4/Manifest|Defines a general manifest structure that can be extended for specific asset types, such as HD maps or vehicle models. Every link it lists uses the ENVITED-X access roles and categories.|Manifest|
 |EnvitedXManifestCategoryEnum|https://w3id.org/ascs-ev/envited-x/envited-x/v4/EnvitedXManifestCategoryEnum|The category of a link to a manifest.||
-|EnvitedXManifestLink|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLink|The self-reference of an ENVITED-X manifest.|EnvitedXLinkVocabulary, ManifestLink|
+|EnvitedXManifestLink|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLink|The self-reference of an ENVITED-X manifest.|ManifestLink|
 |EnvitedXQuality|https://w3id.org/ascs-ev/envited-x/envited-x/v4/Quality|Contains properties to describe general quality criteria that can be extended for specific asset types.||
 |EnvitedXQuantity|https://w3id.org/ascs-ev/envited-x/envited-x/v4/Quantity|Contains properties to describe the quantity related criteria that can be extended for specific asset types.||
-|ExtendedLink|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ExtendedLink|A manifest link whose access role and category come from the ENVITED-X vocabulary.|EnvitedXLinkVocabulary, ArtifactLink|
-|LicenseLinkReference|https://w3id.org/ascs-ev/envited-x/envited-x/v4/LicenseLinkReference|The license link of an ENVITED-X manifest. The license itself is stated by gx:license on the resource description.|EnvitedXLinkVocabulary, LicenseLink|
+|ExtendedLink|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ExtendedLink|A manifest link whose access role and category come from the ENVITED-X vocabulary.|ArtifactLink|
+|LicenseLinkReference|https://w3id.org/ascs-ev/envited-x/envited-x/v4/LicenseLinkReference|The license link of an ENVITED-X manifest. The license itself is stated by gx:license on the resource description.|LicenseLink|
 |ManifestLinkReference|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ManifestLinkReference|A link to an asset's manifest held elsewhere: it has the category manifest:isManifest and names the manifest by its IRI, typically a DID.|ExtendedLink|
 |ResourceDescription|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ResourceDescription|A base class for ENVITED-X resource descriptions, containing common metadata such as name and description of the simulation asset.|VirtualResource|
 |ServiceAsset|https://w3id.org/ascs-ev/envited-x/envited-x/v4/ServiceAsset|A structured digital asset in the ENVITED-X Data Space representing a service offering. Carries domain-specific metadata while delegating GX compliance to the linked ServiceOfferingBase node.||
@@ -106,7 +100,6 @@ EnvitedXManifest <|-- SimulationManifest
 - rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 - schema: <https://schema.org/>
 - sh: <http://www.w3.org/ns/shacl#>
-- skos: <http://www.w3.org/2004/02/skos/core#>
 - xsd: <http://www.w3.org/2001/XMLSchema#>
 
 ### SHACL Properties
@@ -151,6 +144,7 @@ EnvitedXManifest <|-- SimulationManifest
 #### gx:signature {: #prop-https---w3id-org-gaia-x-development-signature .property-anchor }
 #### gx:subContractors {: #prop-https---w3id-org-gaia-x-development-subcontractors .property-anchor }
 #### gx:version {: #prop-https---w3id-org-gaia-x-development-version .property-anchor }
+#### manifest:conformsTo {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-conformsto .property-anchor }
 #### manifest:hasAccessRole {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasaccessrole .property-anchor }
 #### manifest:hasArtifacts {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasartifacts .property-anchor }
 #### manifest:hasCategory {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hascategory .property-anchor }
@@ -159,11 +153,10 @@ EnvitedXManifest <|-- SimulationManifest
 #### manifest:hasManifestReference {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasmanifestreference .property-anchor }
 #### manifest:hasReferencedArtifacts {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasreferencedartifacts .property-anchor }
 #### manifest:iri {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-iri .property-anchor }
+#### manifest:note {: #prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-note .property-anchor }
 #### rdfs:label {: #prop-http---www-w3-org-2000-01-rdf-schema-label .property-anchor }
 #### schema:description {: #prop-https---schema-org-description .property-anchor }
 #### schema:name {: #prop-https---schema-org-name .property-anchor }
-#### sh:conformsTo {: #prop-http---www-w3-org-ns-shacl-conformsto .property-anchor }
-#### skos:note {: #prop-http---www-w3-org-2004-02-skos-core-note .property-anchor }
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
@@ -188,32 +181,30 @@ EnvitedXManifest <|-- SimulationManifest
 |DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdatasource"></a>hasDataSource||1|Links a DomainSpecification to how the asset was created.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasformat"></a>hasFormat|||Links a DomainSpecification to the format details of the asset.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasquality"></a>hasQuality||1|Links a DomainSpecification to the quality or accuracy aspects of the asset.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
-|EnvitedXLinkVocabularyShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hascategory"></a>hasCategory||1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
-|EnvitedXLinkVocabularyShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasaccessrole"></a>hasAccessRole||1|General property to indicate the access role of an artifact.||envited-x.shacl.ttl|
+|ExtendedLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-conformsto"></a>conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
+|ExtendedLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hascategory"></a>hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
 |ExtendedLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-iri"></a>iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
-|ExtendedLinkShape|sh|<a id="prop-http---www-w3-org-ns-shacl-conformsto"></a>conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
-|ExtendedLinkShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
-|ExtendedLinkShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.||envited-x.shacl.ttl|
-|ExtendedLinkShape|skos|<a id="prop-http---www-w3-org-2004-02-skos-core-note"></a>note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
+|ExtendedLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-note"></a>note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |ExtendedLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasfilemetadata"></a>hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
+|ExtendedLinkShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasaccessrole"></a>hasAccessRole|1|1|General property to indicate the access role of an artifact.||envited-x.shacl.ttl|
+|LicenseLinkReferenceShape|manifest|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
+|LicenseLinkReferenceShape|manifest|conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
 |LicenseLinkReferenceShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
-|LicenseLinkReferenceShape|sh|conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
+|LicenseLinkReferenceShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
 |LicenseLinkReferenceShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.||envited-x.shacl.ttl|
 |LicenseLinkReferenceShape|manifest|iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
-|LicenseLinkReferenceShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
-|LicenseLinkReferenceShape|skos|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
+|ManifestLinkReferenceShape|manifest|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |ManifestLinkReferenceShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.||envited-x.shacl.ttl|
-|ManifestLinkReferenceShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
-|ManifestLinkReferenceShape|skos|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
-|ManifestLinkReferenceShape|sh|conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
-|ManifestLinkReferenceShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
 |ManifestLinkReferenceShape|manifest|iri|1|1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
-|ManifestLinkShape|sh|conformsTo|||Specifies ontology conformance.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
+|ManifestLinkReferenceShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
+|ManifestLinkReferenceShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
+|ManifestLinkReferenceShape|manifest|conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
 |ManifestLinkShape|manifest|hasAccessRole|1|1|General property to indicate the access role of an artifact.||envited-x.shacl.ttl|
-|ManifestLinkShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
-|ManifestLinkShape|manifest|iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
-|ManifestLinkShape|skos|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |ManifestLinkShape|manifest|hasFileMetadata|1|1|Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
+|ManifestLinkShape|manifest|hasCategory|1|1|General property to indicate the category of an artifact.||envited-x.shacl.ttl|
+|ManifestLinkShape|manifest|conformsTo|||Names the ontologies or other established standards the linked file conforms to, each by its IRI.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
+|ManifestLinkShape|manifest|iri||1|IRI required if the file is RDF/JSON-LD.|<http://www.w3.org/ns/shacl#IRI>|envited-x.shacl.ttl|
+|ManifestLinkShape|manifest|note||1|Additional information about the linked artifact.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |ManifestShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasartifacts"></a>hasArtifacts|1||Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |ManifestShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-hasmanifestreference"></a>hasManifestReference|1|1|Links a Manifest to its corresponding manifest reference file, defining the structure and contents of a digital asset; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |ManifestShape|manifest|<a id="prop-https---w3id-org-ascs-ev-envited-x-manifest-v6-haslicense"></a>hasLicense|1|1|Associates a Manifest instance with its corresponding license; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|

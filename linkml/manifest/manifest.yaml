@@ -4,7 +4,11 @@
 # [EVES-003]
 #   ENVITED Ecosystem Specification (EVES-003) - Asset & Manifest Metadata
 #   https://ascs-ev.github.io/EVES/
-#   Status: Verified against ENVITED-X ecosystem specifications
+#   Status: Verified against ENVITED-X ecosystem specifications. EVES-003 and
+#   its example write sh:conformsTo, skos:note and envited-x:isPublic,
+#   envited-x:isLicense, envited-x:isManifest for the terms this schema names
+#   manifest:conformsTo, manifest:note, manifest:isPublic, manifest:isLicense
+#   and manifest:isManifest.
 #
 # [RFC 3986]
 #   Uniform Resource Identifier (URI): Generic Syntax (2005-01)
@@ -16,10 +20,26 @@
 #   https://www.rfc-editor.org/rfc/rfc2046
 #   Status: Verified normative IETF standard
 #
+# [IANA Media Types]
+#   Media Types registry: the registered top-level types
+#   https://www.iana.org/assignments/media-types/
+#   Status: Verified against the registry's top-level types
+#
+# [SKOS Reference]
+#   SKOS Simple Knowledge Organization System Reference (W3C Recommendation)
+#   https://www.w3.org/TR/skos-reference/
+#   Status: Verified normative W3C standard
+#
+# [DCMI Metadata Terms]
+#   DCMI Metadata Terms (Dublin Core Metadata Initiative)
+#   https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
+#   Status: Verified DCMI recommendation
+#
 # [IPFS CIDv1]
 #   Content Identifiers (CIDs) Specification - Multiformats
 #   https://github.com/multiformats/cid
-#   Status: Verified against CIDv1 multibase encodings (b/B/z/F)
+#   https://github.com/multiformats/multibase
+#   Status: Verified against CIDv1 multibase encodings (b/B/z/f/F)
 #
 # DESIGN DECISIONS
 # ============================================================================
@@ -46,13 +66,13 @@
 #    filePath holds relative or remote archive paths ('./manifest.json',
 #    'ipfs://...') as xsd:anyURI literals (UriReference) so JSON-LD never
 #    resolves relative paths against a local document base; iri and
-#    sh:conformsTo are RDF IRI nodes (range: uri).
+#    conformsTo are RDF IRI nodes (range: uri).
 # 6. Strictly positive dimensions (G8):
 #    Dimensions combines minimum_value: 0 on width/height/depth with class
 #    none_of exclusions for maximum_value: 0, enforcing > 0 in SHACL while
 #    leaving optional depth exempt when omitted.
 # 7. Structural exemption for JSON-LD artifact metadata:
-#    The JSON-LD metadata rule (iri, skos:note, sh:conformsTo required when
+#    The JSON-LD metadata rule (iri, note, conformsTo required when
 #    mimeType == application/ld+json) applies on ArtifactLink and the three
 #    artifact link properties (hasLicense, hasArtifacts, hasReferencedArtifacts),
 #    leaving hasManifestReference exempt by structure.
@@ -86,7 +106,6 @@ prefixes:
   linkml: https://w3id.org/linkml/
   manifest: https://w3id.org/ascs-ev/envited-x/manifest/v6/
   skos: http://www.w3.org/2004/02/skos/core#
-  sh: http://www.w3.org/ns/shacl#
   owl: http://www.w3.org/2002/07/owl#
   xsd: http://www.w3.org/2001/XMLSchema#
   dcterms: http://purl.org/dc/terms/
@@ -126,7 +145,7 @@ classes:
       referenced artifacts and license information as linked properties.
       Typically used for archives.
     comments:
-      - "[EVES-003] Asset Manifest Structure"
+      - "[EVES-003] 1b. Asset Preparation (folder structure and input manifest)"
     see_also:
       - https://ascs-ev.github.io/EVES/
     slots:
@@ -156,7 +175,7 @@ classes:
     slots:
       - iri
       - note
-      - shapesConformsTo
+      - manifestConformsTo
       - hasAccessRole
       - hasCategory
       - hasFileMetadata
@@ -192,7 +211,7 @@ classes:
             required: true
           note:
             required: true
-          shapesConformsTo:
+          manifestConformsTo:
             required: true
 
   LicenseLink:
@@ -312,6 +331,7 @@ slots:
 
   hasLicense:
     slot_uri: manifest:hasLicense
+    is_a: hasLink
     description: >-
       Associates a Manifest instance with its corresponding license; only
       applicable within Manifest instances.
@@ -332,7 +352,7 @@ slots:
               required: true
             note:
               required: true
-            shapesConformsTo:
+            manifestConformsTo:
               required: true
       slot_conditions:
         hasCategory:
@@ -362,7 +382,7 @@ slots:
               required: true
             note:
               required: true
-            shapesConformsTo:
+            manifestConformsTo:
               required: true
 
   hasReferencedArtifacts:
@@ -388,7 +408,7 @@ slots:
               required: true
             note:
               required: true
-            shapesConformsTo:
+            manifestConformsTo:
               required: true
 
   hasFileMetadata:
@@ -422,18 +442,28 @@ slots:
     range: uri
 
   note:
-    slot_uri: skos:note
+    slot_uri: manifest:note
     description: Additional information about the linked artifact.
     range: string
+    broad_mappings:
+      - skos:note
+    comments:
+      - "[SKOS Reference] 7 (Documentation Properties): skos:note is an annotation property, which cannot be required of a Link"
 
   # Unique LinkML names to avoid colliding with Gaia-X `conformsTo` and
   # `fileSize` in importing closures; alias preserves the JSON-LD term.
-  shapesConformsTo:
+  manifestConformsTo:
     alias: conformsTo
-    slot_uri: sh:conformsTo
-    description: Specifies ontology conformance.
+    slot_uri: manifest:conformsTo
+    description: >-
+      Names the ontologies or other established standards the linked file
+      conforms to, each by its IRI.
     range: uri
     multivalued: true
+    broad_mappings:
+      - dcterms:conformsTo
+    comments:
+      - "[DCMI Metadata Terms] conformsTo: an established standard to which the described resource conforms"
 
   filePath:
     slot_uri: manifest:filePath
@@ -452,11 +482,13 @@ slots:
     slot_uri: manifest:mimeType
     description: Defines the MIME type of the file.
     range: string
-    pattern: "^(application|audio|font|example|image|message|model|multipart|text|video)/[a-zA-Z0-9!#$&^_.+-]+$|^x-[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+$"
+    pattern: "^(application|audio|font|example|haptics|image|message|model|multipart|text|video)/[a-zA-Z0-9!#$&^_.+-]+$|^x-[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+$"
     comments:
       - "[RFC 2046] Media Type syntax"
+      - "[IANA Media Types] The registered top-level types"
     see_also:
       - https://www.rfc-editor.org/rfc/rfc2046
+      - https://www.iana.org/assignments/media-types/
     examples:
       - value: application/pdf
 
@@ -464,11 +496,12 @@ slots:
     slot_uri: manifest:cid
     description: Defines the IPFS CIDv1 identifier of the file.
     range: string
-    pattern: "^(b[A-Za-z2-7]{58,}|B[A-Z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|F[0-9A-F]{50,})$"
+    pattern: "^([bB][A-Za-z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|f([0-9a-f]{2}){36,}|F([0-9A-F]{2}){36,})$"
     comments:
-      - "[IPFS CIDv1] Multibase base32 (b/B), base58btc (z), or base16 (F); CIDv0 ('Qm...') excluded"
+      - "[IPFS CIDv1] Multibase base32 (b, B; its letters in either case), base58btc (z), or base16 (f lower case, F upper case) of at least 36 whole bytes, the length with a SHA-256 digest; CIDv0 ('Qm...') excluded"
     see_also:
       - https://github.com/multiformats/cid
+      - https://github.com/multiformats/multibase
     examples:
       - value: bafkreic6xmosvgr4a5735itquknu2ljf4fon7wohrzlmabepwkkxtih6um
 
@@ -483,9 +516,13 @@ slots:
 
   filename:
     slot_uri: manifest:filename
-    description: Specifies the file name (excluding the path) along with its extension.
+    description: >-
+      Specifies the file name without its path. An extension is optional, so
+      that names such as LICENSE are valid.
     range: string
-    pattern: "^([\\w,\\s-]+(?:\\.[\\w,\\s-]+)*)\\.([A-Za-z0-9]+)$"
+    pattern: "^[,\\s-]*\\w[\\w,\\s-]*(?:\\.[\\w,\\s-]+)*$"
+    comments:
+      - "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"
     examples:
       - value: example.txt
 

@@ -21,10 +21,10 @@ What the generated artifacts still cannot state natively in LinkML, per domain:
 
 | Domain | Remaining native LinkML limits |
 |---|---|
-| manifest | G16 (structured `foaf:Person` agents); G19 (presence in OWL anonymous expressions); G21 (anonymous shape `sh:message`); G22 (distinct `owl:versionIRI`) |
-| georeference | G16; G20 (`xMin <= xMax`, `yMin <= yMax` enforced via `georeference-bounds.shacl.ttl`); G22 |
-| envited-x | D11 (bare class terms); G5 (two-hop external manifest path enforced via `envited-x-constraints.shacl.ttl`); G16; G19; G21; G22 |
-| ositrace | G16; G22 |
+| manifest | D15 (which file names are valid, timestamps without a timezone); G16 (structured `foaf:Person` agents); G19 (presence in OWL anonymous expressions); G21 (anonymous shape `sh:message`); G22 (distinct `owl:versionIRI`) |
+| georeference | D12 (bounding box CRS); G16; G19 (the OWL of `GeodeticReferenceSystem` does not state "EPSG code or name"); G20 (`xMin <= xMax`, `yMin <= yMax` enforced via `georeference-bounds.shacl.ttl`); G22 |
+| envited-x | D11 (bare class terms); D13 (two statements of the simulation manifest rule); G5 (two-hop external manifest path enforced via `envited-x-constraints.shacl.ttl`); G16; G19; G21; G22 |
+| ositrace | D14 (MCAP metadata not modelled in full); G16; G19 (the OWL of `Format` does not state which properties each of its two forms requires); G22 |
 | openlabel | G20 (`minValue <= maxValue` in `openlabel-vocabulary.shacl.ttl`); G16; G22 |
 
 The generators come from the ASCS-eV LinkML fork (`envited-x/2026.12.16.3` in
@@ -122,7 +122,7 @@ IRIs and mints only its seven domain-specific additions (`isOwner`,
 `isValidationReport`).
 
 **M13 — Structural exemption for JSON-LD artifact metadata.** The JSON-LD
-artifact condition (`iri`, `skos:note`, `sh:conformsTo` required when
+artifact condition (`iri`, `note`, `conformsTo` required when
 `mimeType == application/ld+json`) sits on `ArtifactLink` and `manifest`'s
 artifact properties (`hasLicense`, `hasArtifacts`, `hasReferencedArtifacts`),
 leaving `hasManifestReference` exempt by structure.
@@ -130,20 +130,79 @@ leaving `hasManifestReference` exempt by structure.
 **M14 — URI references vs resource IRIs (D5 resolved).** `manifest:filePath`
 holds relative or remote archive paths as `UriReference` (`xsd:anyURI` literal)
 so JSON-LD never resolves relative paths against a local document base. Links
-to RDF resources (`manifest:iri`, `sh:conformsTo`, `ositrace:validationReport`)
-are RDF IRI nodes (`range: uri` with `--xsd-anyuri-as-iri`).
+to RDF resources (`manifest:iri`, `manifest:conformsTo`,
+`ositrace:validationReport`) are RDF IRI nodes (`range: uri` with
+`--xsd-anyuri-as-iri`).
+
+**M15 — A property a class constrains is the domain's own.** Every property of
+`manifest:Link` is in the `manifest` namespace, including `manifest:note` and
+`manifest:conformsTo`, which map to `skos:note` and `dcterms:conformsTo` with
+`broad_mappings`. Neither standard term can carry the constraint itself:
+`skos:note` is an annotation property, which OWL 2 DL lets no class expression
+restrict (gen-owl refuses it as a condition), and Gaia-X declares
+`dcterms:conformsTo` a datatype property with string values, while a link
+names the ontologies it conforms to by IRI. SHACL defines no `conformsTo`.
+
+**M16 — Value formats follow the cited standard.** Geographic coordinates
+(`lat`, `lon`, the bounding box) are `xsd:double`: `xsd:float` resolves a
+longitude to metres only, and JSON-LD reads a JSON number with a fraction as
+`xsd:double`. The context terms coerce every number; under a prefixed key
+(`"georeference:lat": 52`) a whole number stays an `xsd:integer` and is
+rejected. The other real-valued properties (`manifest:width`, `height`,
+`depth`, the `ositrace` accuracies) are `xsd:float`, like those of the
+hand-written domains. `georeference:state` takes any ISO 3166-2 code (`FR-2A`).
+`manifest:filename` may lack an extension (`LICENSE`); a base32 `manifest:cid`
+takes its letters in either case, a base16 one is whole bytes in the letter
+case of its multibase prefix, and
+`manifest:mimeType` takes the top-level types of the IANA registry. The MCAP
+metadata of `ositrace` that ASAM OSI defines as `major.minor.patch` carries
+that pattern (`osiTraceFormatVersion` is the `version` entry of the
+`net.asam.osi.trace` record), and `zeroTime` requires a timezone.
 
 ---
 
 ## Resolved vs. open decisions
 
 - **D5 (Resolved):** `manifest:filePath` is an `xsd:anyURI` literal;
-  `manifest:iri`, `sh:conformsTo`, and `ositrace:validationReport` are IRI nodes.
+  `manifest:iri`, `manifest:conformsTo`, and `ositrace:validationReport` are IRI
+  nodes.
 - **R5 (Resolved):** `envited-x` v4 reuses `manifest:isPublic`,
   `manifest:isLicense`, `manifest:isManifest`, and `manifest:isMiscellaneous`.
 - **D11 (Open, low impact):** Renamed `envited-x` facet base classes (M4) lose
   bare JSON-LD context terms (`Content`, `Format`, ...); no instance uses bare
-  class names (`alias` is slot-only in LinkML, G10).
+  class names (`alias` is slot-only in LinkML, G10). The context offers the
+  LinkML names (`EnvitedXContent`, ...) as terms instead.
+- **D12 (Open):** `georeference:BoundingBox` does not say which coordinate
+  reference system its x and y values are in. Published assets store WGS 84
+  longitude and latitude in degrees there, while `codeEPSG` names the projected
+  system of the asset's data. Until that is decided the box has no value
+  bounds, and `xMin <= xMax` rejects a box that crosses the antimeridian if x
+  is a longitude.
+- **D13 (Open):** the rule that a simulation asset's manifest lists simulation
+  data, documentation, metadata and media is stated on `SimulationManifest`
+  and again on `SimulationAsset.hasManifest`, because inline manifests are
+  typed `envited-x:Manifest`. Typing them `envited-x:SimulationManifest` would
+  state it once.
+- **D14 (Open):** `ositrace` requires less of an MCAP description than ASAM
+  OSI requires of the file. The five entries of the `net.asam.osi.trace` record
+  (`osiTraceFormatVersion`, the minimum and maximum OSI and protobuf versions)
+  and a channel's `protobufVersion` are optional, though mandatory in the file.
+  Of the recommended entries, `zero_time` is `zeroTime` and `data_sources`
+  corresponds to `usedDataSources` on `DataSource`; `creation_time`,
+  `description` and `authors` have no property on `Format`. A single-channel
+  `Format` need not state its `fileFormat`.
+- **D15 (Open):** `manifest:filename` admits letters, digits, underscore,
+  comma, whitespace and hyphen, with dots between such parts, so a name that
+  starts with a dot or holds a parenthesis or a plus sign is rejected.
+  `manifest:timestamp` needs no timezone, while every `ositrace` timestamp
+  requires one.
+- **Follow-up outside this repository:** EVES-003 and its example name
+  `envited-x:isPublic`, `envited-x:isLicense`, `envited-x:isManifest`,
+  `sh:conformsTo` and `skos:note`. In `manifest` v6 and `envited-x` v4 these
+  are `manifest:isPublic`, `manifest:isLicense`, `manifest:isManifest`,
+  `manifest:conformsTo` and `manifest:note`. The shapes are open, so a link is
+  not rejected for carrying `sh:conformsTo` or `skos:note`; a JSON-LD artifact
+  link is rejected when it lacks `manifest:conformsTo` or `manifest:note`.
 
 ---
 
@@ -162,7 +221,7 @@ are RDF IRI nodes (`range: uri` with `--xsd-anyuri-as-iri`).
 | G15 | slot-level `equals_string` on enum-ranged slots raises in gen-shacl | Mitigated by one-value `NamedIndividual` enums (`EnvitedXManifestCategoryEnum`, `EnvitedXLicenseCategoryEnum`) |
 | G16 | metamodel lacks structured `foaf:Person` contributors; `owl:Ontology` `rdfs:label` is `name` | **Non-linguistic `@lang` & OWL 2 `owl:priorVersion` resolved in `envited-x/2026.12.16.3`**; structured agents remain open |
 | G17 | gen-owl attached local metadata/ranges to foreign `slot_uri`s | **Resolved in `envited-x/2026.12.16.3`** via `--no-describe-external-properties` |
-| G19 | gen-owl omits presence/cardinality inside anonymous class expressions | Open upstream; SHACL enforces full semantics |
+| G19 | gen-owl omits presence/cardinality inside anonymous class expressions (also when written as `minimum_cardinality`) | Open upstream; SHACL enforces full semantics. In OWL the JSON-LD artifact condition (M13), `GeodeticReferenceSystem`'s "EPSG code or name" and the two forms of `ositrace:Format` keep their value ranges but not what each alternative requires |
 | G20 | metamodel lacks cross-slot comparison (`sh:lessThanOrEquals`) | Open upstream; covered by `georeference-bounds.shacl.ttl` and `openlabel-vocabulary.shacl.ttl` |
 | G21 | `--message-template` omits `sh:message` on anonymous shapes | Open upstream |
 | G22 | metamodel lacks distinct `owl:versionIRI` (`linkml/linkml#768`) | Open upstream; `registry_updater.py` uses versioned ontology IRI cleanly (R6 resolved) |

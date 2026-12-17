@@ -16,6 +16,7 @@ dcterms:source a owl:AnnotationProperty .
 pav:createdBy a owl:AnnotationProperty .
 pav:version a owl:AnnotationProperty .
 skos:inScheme a owl:AnnotationProperty .
+skos:note a owl:AnnotationProperty .
 envited-x:CodeArtifactBase a owl:Class ;
 	rdfs:comment "Base class coupling ENVITED-X code assets to gx:CodeArtifact."@en ;
 	rdfs:label "CodeArtifactBase"@en ;
@@ -59,11 +60,6 @@ envited-x:EnvitedXLicenseCategoryEnum a owl:Class ;
 	owl:oneOf _:b3bb9aad898a6 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/envited-x/v4> ;
 	linkml:permissible_values manifest:isLicense .
-envited-x:EnvitedXLinkVocabulary a owl:Class ;
-	rdfs:comment "The access role and category of a link come from the ENVITED-X vocabulary."@en ;
-	rdfs:label "EnvitedXLinkVocabulary"@en ;
-	rdfs:subClassOf _:b1886e1c6ad90 , _:b91987136fc9e , _:bbdc96be89168 , _:bf10606980694 ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/envited-x/v4> .
 envited-x:EnvitedXManifestCategoryEnum a owl:Class ;
 	rdfs:comment "The category of a link to a manifest."@en ;
 	rdfs:label "EnvitedXManifestCategoryEnum"@en ;
@@ -73,7 +69,7 @@ envited-x:EnvitedXManifestCategoryEnum a owl:Class ;
 envited-x:ExtendedLink a owl:Class ;
 	rdfs:comment "A manifest link whose access role and category come from the ENVITED-X vocabulary."@en ;
 	rdfs:label "ExtendedLink"@en ;
-	rdfs:subClassOf envited-x:EnvitedXLinkVocabulary , manifest:ArtifactLink ;
+	rdfs:subClassOf manifest:ArtifactLink , _:b1c16dcad4f28 , _:b3f5c913615a6 , _:b453ae8b4158b , _:b64c912cc40f2 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/envited-x/v4> .
 envited-x:Format a owl:Class ;
 	rdfs:comment "Contains properties to describe the format that can be extended for specific asset types."@en ;
@@ -82,7 +78,7 @@ envited-x:Format a owl:Class ;
 envited-x:LicenseLinkReference a owl:Class ;
 	rdfs:comment "The license link of an ENVITED-X manifest. The license itself is stated by gx:license on the resource description."@en ;
 	rdfs:label "LicenseLinkReference"@en ;
-	rdfs:subClassOf envited-x:EnvitedXLinkVocabulary , manifest:LicenseLink , _:b243926348b3e , _:b3141f6e81fda ;
+	rdfs:subClassOf manifest:LicenseLink , _:b243926348b3e , _:b2681d4195581 , _:b3141f6e81fda , _:b555e820de9d3 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/envited-x/v4> .
 envited-x:Manifest a owl:Class ;
 	rdfs:comment "Defines a general manifest structure that can be extended for specific asset types, such as HD maps or vehicle models. Every link it lists uses the ENVITED-X access roles and categories."@en ;
@@ -92,7 +88,7 @@ envited-x:Manifest a owl:Class ;
 envited-x:ManifestLink a owl:Class ;
 	rdfs:comment "The self-reference of an ENVITED-X manifest."@en ;
 	rdfs:label "EnvitedXManifestLink"@en ;
-	rdfs:subClassOf envited-x:EnvitedXLinkVocabulary , manifest:ManifestLink , _:b2cf485270c11 , _:bf1e1a4aeb8b5 ;
+	rdfs:subClassOf manifest:ManifestLink , _:b2cf485270c11 , _:b38fe23403441 , _:b569355284f20 , _:bf1e1a4aeb8b5 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/envited-x/v4> .
 envited-x:ManifestLinkReference a owl:Class ;
 	rdfs:comment "A link to an asset's manifest held elsewhere: it has the category manifest:isManifest and names the manifest by its IRI, typically a DID."@en ;
@@ -132,7 +128,7 @@ envited-x:SimulationAsset a owl:Class ;
 	rdfs:seeAlso <https://ascs-ev.github.io/EVES/> ;
 	rdfs:subClassOf _:b21e74b4eed8d , _:b3678fd3ec57b , _:b54892e775f2e , _:b92d45bd13b9b , _:bafdb8900e94b , _:bfc4c13eb44fe ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/envited-x/v4> ;
-	skos:note "[EVES-003] Simulation Asset Wrapper"@en .
+	skos:note "[EVES-003] 1. Digital Asset Definition"@en .
 envited-x:SimulationManifest a owl:Class ;
 	rdfs:comment "The manifest of a simulation asset: among its artifacts it has at least one link each of category simulation data, documentation, metadata and media."@en ;
 	rdfs:label "SimulationManifest"@en ;
@@ -275,7 +271,7 @@ _:b052589077a09 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty schema:name .
 _:b06fbe0427abf rdf:first envited-x:Manifest ;
-	rdf:rest _:b3066a9b2f52d .
+	rdf:rest _:b3066a9b2f52d_3 .
 _:b085c653eb835 rdf:first envited-x:CodeArtifactBase ;
 	rdf:rest _:b694b094b6609 .
 _:b08da10ef968e owl:unionOf _:b7da55926eb40 .
@@ -300,21 +296,21 @@ _:b0d91d8904afd_4 a owl:Restriction ;
 _:b0d91d8904afd_5 a owl:Restriction ;
 	owl:allValuesFrom envited-x:EnvitedXManifestCategoryEnum ;
 	owl:onProperty manifest:hasCategory .
-_:b0ddc8084e33d owl:intersectionOf _:b2a2a53bdef13 .
-_:b0ddc8084e33d_1 owl:intersectionOf _:b2a2a53bdef13_1 .
-_:b0ddc8084e33d_10 owl:intersectionOf _:b2a2a53bdef13_10 .
-_:b0ddc8084e33d_11 owl:intersectionOf _:b2a2a53bdef13_11 .
-_:b0ddc8084e33d_2 owl:intersectionOf _:b2a2a53bdef13_2 .
-_:b0ddc8084e33d_3 owl:intersectionOf _:b2a2a53bdef13_3 .
-_:b0ddc8084e33d_4 owl:intersectionOf _:b2a2a53bdef13_4 .
-_:b0ddc8084e33d_5 owl:intersectionOf _:b2a2a53bdef13_5 .
-_:b0ddc8084e33d_6 owl:intersectionOf _:b2a2a53bdef13_6 .
-_:b0ddc8084e33d_7 owl:intersectionOf _:b2a2a53bdef13_7 .
-_:b0ddc8084e33d_8 owl:intersectionOf _:b2a2a53bdef13_8 .
-_:b0ddc8084e33d_9 owl:intersectionOf _:b2a2a53bdef13_9 .
+_:b0ddc8084e33d owl:intersectionOf _:b30038ca434b0 .
+_:b0ddc8084e33d_1 owl:intersectionOf _:b30038ca434b0_1 .
+_:b0ddc8084e33d_10 owl:intersectionOf _:b30038ca434b0_10 .
+_:b0ddc8084e33d_11 owl:intersectionOf _:b30038ca434b0_11 .
+_:b0ddc8084e33d_2 owl:intersectionOf _:b30038ca434b0_2 .
+_:b0ddc8084e33d_3 owl:intersectionOf _:b30038ca434b0_3 .
+_:b0ddc8084e33d_4 owl:intersectionOf _:b30038ca434b0_4 .
+_:b0ddc8084e33d_5 owl:intersectionOf _:b30038ca434b0_5 .
+_:b0ddc8084e33d_6 owl:intersectionOf _:b30038ca434b0_6 .
+_:b0ddc8084e33d_7 owl:intersectionOf _:b30038ca434b0_7 .
+_:b0ddc8084e33d_8 owl:intersectionOf _:b30038ca434b0_8 .
+_:b0ddc8084e33d_9 owl:intersectionOf _:b30038ca434b0_9 .
 _:b0fcf359c2473 rdf:first envited-x:ServiceOfferingBase ;
 	rdf:rest _:bb1c19510eeec .
-_:b0ffdb912acfd rdf:first _:b2c5d49ad814f_1 ;
+_:b0ffdb912acfd rdf:first _:b2c5d49ad814f ;
 	rdf:rest rdf:nil .
 _:b10d97f052f7e a owl:Restriction ;
 	owl:minCardinality 1 ;
@@ -361,24 +357,12 @@ _:b1628655121ff a owl:Restriction ;
 	owl:onProperty schema:name .
 _:b16fe8279854e rdf:first _:b9e366afd8d27 ;
 	rdf:rest _:bdcf10b944524 .
-_:b1886e1c6ad90 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty manifest:hasCategory .
-_:b1aa02655c5da owl:complementOf _:be97428dae4e4 .
-_:b1aa02655c5da_1 owl:complementOf _:be97428dae4e4_1 .
-_:b1aa02655c5da_10 owl:complementOf _:be97428dae4e4_10 .
-_:b1aa02655c5da_11 owl:complementOf _:be97428dae4e4_11 .
-_:b1aa02655c5da_2 owl:complementOf _:be97428dae4e4_2 .
-_:b1aa02655c5da_3 owl:complementOf _:be97428dae4e4_3 .
-_:b1aa02655c5da_4 owl:complementOf _:be97428dae4e4_4 .
-_:b1aa02655c5da_5 owl:complementOf _:be97428dae4e4_5 .
-_:b1aa02655c5da_6 owl:complementOf _:be97428dae4e4_6 .
-_:b1aa02655c5da_7 owl:complementOf _:be97428dae4e4_7 .
-_:b1aa02655c5da_8 owl:complementOf _:be97428dae4e4_8 .
-_:b1aa02655c5da_9 owl:complementOf _:be97428dae4e4_9 .
 _:b1af79d072993 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty schema:name .
+_:b1c16dcad4f28 a owl:Restriction ;
+	owl:allValuesFrom envited-x:EnvitedXCategoryEnum ;
+	owl:onProperty manifest:hasCategory .
 _:b1c8e549da1d3 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty manifest:iri .
@@ -397,6 +381,9 @@ _:b243926348b3e a owl:Restriction ;
 	owl:onProperty manifest:hasCategory .
 _:b254f447ba6dd rdf:first manifest:isMiscellaneous ;
 	rdf:rest _:b4b12d373af73 .
+_:b2681d4195581 a owl:Restriction ;
+	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
+	owl:onProperty manifest:hasAccessRole .
 _:b2772ecde5462 a owl:Restriction ;
 	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
 	owl:onProperty manifest:hasAccessRole .
@@ -433,41 +420,41 @@ _:b2772ecde5462_8 a owl:Restriction ;
 _:b2772ecde5462_9 a owl:Restriction ;
 	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
 	owl:onProperty manifest:hasAccessRole .
-_:b2a2a53bdef13 rdf:first _:b32c4e616d9e5 ;
-	rdf:rest _:b5d136b11d698 .
-_:b2a2a53bdef13_1 rdf:first _:b32c4e616d9e5_1 ;
-	rdf:rest _:bec7f4f5f2749 .
-_:b2a2a53bdef13_10 rdf:first _:b32c4e616d9e5_10 ;
-	rdf:rest _:bec7f4f5f2749_4 .
-_:b2a2a53bdef13_11 rdf:first _:b32c4e616d9e5_11 ;
-	rdf:rest _:b5d136b11d698_6 .
-_:b2a2a53bdef13_2 rdf:first _:b32c4e616d9e5_2 ;
-	rdf:rest _:b5d136b11d698_1 .
-_:b2a2a53bdef13_3 rdf:first _:b32c4e616d9e5_3 ;
-	rdf:rest _:b5d136b11d698_2 .
-_:b2a2a53bdef13_4 rdf:first _:b32c4e616d9e5_4 ;
-	rdf:rest _:bec7f4f5f2749_1 .
-_:b2a2a53bdef13_5 rdf:first _:b32c4e616d9e5_5 ;
-	rdf:rest _:b5d136b11d698_3 .
-_:b2a2a53bdef13_6 rdf:first _:b32c4e616d9e5_6 ;
-	rdf:rest _:bec7f4f5f2749_2 .
-_:b2a2a53bdef13_7 rdf:first _:b32c4e616d9e5_7 ;
-	rdf:rest _:bec7f4f5f2749_3 .
-_:b2a2a53bdef13_8 rdf:first _:b32c4e616d9e5_8 ;
-	rdf:rest _:b5d136b11d698_4 .
-_:b2a2a53bdef13_9 rdf:first _:b32c4e616d9e5_9 ;
-	rdf:rest _:b5d136b11d698_5 .
 _:b2acdd3c2a44e a owl:Restriction ;
 	owl:allValuesFrom _:bac9ec5941ed3 ;
 	owl:onProperty gx:providedBy .
-_:b2c5d49ad814f owl:intersectionOf _:b949be3ffd8f2_3 .
-_:b2c5d49ad814f_1 owl:intersectionOf _:b949be3ffd8f2_9 .
+_:b2c5d49ad814f owl:intersectionOf _:b949be3ffd8f2_8 .
+_:b2c5d49ad814f_1 owl:intersectionOf _:b949be3ffd8f2_11 .
 _:b2cf3a68a42bf owl:unionOf _:ba612f41de4eb .
 _:b2cf485270c11 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty manifest:hasCategory .
 _:b2d8c8a5cdc1d rdf:first _:b6f9b9258e9ec_3 ;
 	rdf:rest _:b88f2872bcbdf_15 .
+_:b30038ca434b0 rdf:first _:bea7f787866ed ;
+	rdf:rest _:bec7f4f5f2749 .
+_:b30038ca434b0_1 rdf:first _:bea7f787866ed_1 ;
+	rdf:rest _:b5d136b11d698 .
+_:b30038ca434b0_10 rdf:first _:bea7f787866ed_10 ;
+	rdf:rest _:b5d136b11d698_5 .
+_:b30038ca434b0_11 rdf:first _:bea7f787866ed_11 ;
+	rdf:rest _:b5d136b11d698_6 .
+_:b30038ca434b0_2 rdf:first _:bea7f787866ed_2 ;
+	rdf:rest _:bec7f4f5f2749_1 .
+_:b30038ca434b0_3 rdf:first _:bea7f787866ed_3 ;
+	rdf:rest _:bec7f4f5f2749_2 .
+_:b30038ca434b0_4 rdf:first _:bea7f787866ed_4 ;
+	rdf:rest _:b5d136b11d698_1 .
+_:b30038ca434b0_5 rdf:first _:bea7f787866ed_5 ;
+	rdf:rest _:bec7f4f5f2749_3 .
+_:b30038ca434b0_6 rdf:first _:bea7f787866ed_6 ;
+	rdf:rest _:b5d136b11d698_2 .
+_:b30038ca434b0_7 rdf:first _:bea7f787866ed_7 ;
+	rdf:rest _:b5d136b11d698_3 .
+_:b30038ca434b0_8 rdf:first _:bea7f787866ed_8 ;
+	rdf:rest _:b5d136b11d698_4 .
+_:b30038ca434b0_9 rdf:first _:bea7f787866ed_9 ;
+	rdf:rest _:bec7f4f5f2749_4 .
 _:b3066a9b2f52d rdf:first _:b68162a6f5fe5 ;
 	rdf:rest rdf:nil .
 _:b3066a9b2f52d_1 rdf:first _:b68162a6f5fe5_1 ;
@@ -487,37 +474,34 @@ _:b3141f6e81fda a owl:Restriction ;
 _:b31443fe5dd31 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty schema:description .
-_:b314d3fcad524 rdf:first _:bf42769a419c6 ;
+_:b314d3fcad524 rdf:first _:bf42769a419c6_1 ;
 	rdf:rest rdf:nil .
-_:b32c4e616d9e5 owl:unionOf _:bbaa4bf5ff99f .
-_:b32c4e616d9e5_1 owl:unionOf _:bbaa4bf5ff99f_1 .
-_:b32c4e616d9e5_10 owl:unionOf _:bbaa4bf5ff99f_10 .
-_:b32c4e616d9e5_11 owl:unionOf _:bbaa4bf5ff99f_11 .
-_:b32c4e616d9e5_2 owl:unionOf _:bbaa4bf5ff99f_2 .
-_:b32c4e616d9e5_3 owl:unionOf _:bbaa4bf5ff99f_3 .
-_:b32c4e616d9e5_4 owl:unionOf _:bbaa4bf5ff99f_4 .
-_:b32c4e616d9e5_5 owl:unionOf _:bbaa4bf5ff99f_5 .
-_:b32c4e616d9e5_6 owl:unionOf _:bbaa4bf5ff99f_6 .
-_:b32c4e616d9e5_7 owl:unionOf _:bbaa4bf5ff99f_7 .
-_:b32c4e616d9e5_8 owl:unionOf _:bbaa4bf5ff99f_8 .
-_:b32c4e616d9e5_9 owl:unionOf _:bbaa4bf5ff99f_9 .
 _:b348689b73130 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty envited-x:hasManifest .
 _:b3678fd3ec57b a owl:Restriction ;
 	owl:allValuesFrom _:be9d7d0473fb4 ;
 	owl:onProperty envited-x:hasManifest .
+_:b38fe23403441 a owl:Restriction ;
+	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
+	owl:onProperty manifest:hasAccessRole .
 _:b3bb9aad898a6 rdf:first manifest:isLicense ;
 	rdf:rest rdf:nil .
 _:b3d8bca7a1c12 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty schema:name .
+_:b3f5c913615a6 a owl:Restriction ;
+	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
+	owl:onProperty manifest:hasAccessRole .
 _:b41c3b9253350 a owl:Restriction ;
 	owl:allValuesFrom _:bf5a91930c00c ;
 	owl:onProperty manifest:hasArtifacts .
 _:b447644076095 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty manifest:hasArtifacts .
+_:b453ae8b4158b a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty manifest:hasCategory .
 _:b4a96cf52c456 owl:unionOf _:ba408425981f5 .
 _:b4b12d373af73 rdf:first envited-x:isSimulationData ;
 	rdf:rest _:baa3a40775550 .
@@ -539,10 +523,16 @@ _:b54892e775f2e a owl:Restriction ;
 	owl:onProperty envited-x:hasResourceDescription .
 _:b554d6a504bdc rdf:first envited-x:ServiceOfferingBase ;
 	rdf:rest _:bfd0d61eb28a3 .
+_:b555e820de9d3 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty manifest:hasAccessRole .
 _:b5604c1d2855d rdf:first envited-x:ServiceOfferingBase ;
 	rdf:rest _:bf3e83f5d1bcc .
 _:b564b625cafe3 rdf:first _:b308438de00d7 ;
 	rdf:rest rdf:nil .
+_:b569355284f20 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty manifest:hasAccessRole .
 _:b59a8fa836c83 rdf:first "application/ld+json" ;
 	rdf:rest rdf:nil .
 _:b59a8fa836c83_1 rdf:first "application/ld+json" ;
@@ -576,17 +566,17 @@ _:b5c9377bd9e02 rdf:first _:bea4ed53fc366 ;
 	rdf:rest _:b140e3cf83e98 .
 _:b5c9377bd9e02_1 rdf:first _:bea4ed53fc366_3 ;
 	rdf:rest _:b140e3cf83e98_1 .
-_:b5d136b11d698 rdf:first _:b2772ecde5462 ;
+_:b5d136b11d698 rdf:first _:b2772ecde5462_1 ;
 	rdf:rest _:b6a2b577aad55 .
-_:b5d136b11d698_1 rdf:first _:b2772ecde5462_2 ;
+_:b5d136b11d698_1 rdf:first _:b2772ecde5462_4 ;
 	rdf:rest _:b6a2b577aad55_1 .
-_:b5d136b11d698_2 rdf:first _:b2772ecde5462_3 ;
+_:b5d136b11d698_2 rdf:first _:b2772ecde5462_6 ;
 	rdf:rest _:b6a2b577aad55_2 .
-_:b5d136b11d698_3 rdf:first _:b2772ecde5462_5 ;
+_:b5d136b11d698_3 rdf:first _:b2772ecde5462_7 ;
 	rdf:rest _:b6a2b577aad55_3 .
 _:b5d136b11d698_4 rdf:first _:b2772ecde5462_8 ;
 	rdf:rest _:b6a2b577aad55_4 .
-_:b5d136b11d698_5 rdf:first _:b2772ecde5462_9 ;
+_:b5d136b11d698_5 rdf:first _:b2772ecde5462_10 ;
 	rdf:rest _:b6a2b577aad55_5 .
 _:b5d136b11d698_6 rdf:first _:b2772ecde5462_11 ;
 	rdf:rest _:b6a2b577aad55_6 .
@@ -600,45 +590,12 @@ _:b628d6d047ff5 rdf:first gx:LegalPerson ;
 	rdf:rest _:b5c0eb75f657a .
 _:b62a5da309a14 owl:unionOf _:b8f26e507d7fe .
 _:b62a73558567c owl:unionOf _:b554d6a504bdc .
-_:b632267b1de91 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_1 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_10 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_11 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_2 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_3 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_4 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_5 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_6 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_7 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_8 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
-_:b632267b1de91_9 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty skos:note .
 _:b634f3f942f40 rdf:first envited-x:isRegistered ;
 	rdf:rest rdf:nil .
 _:b63d9b6c3f78b owl:intersectionOf _:b015dfd3709ce .
+_:b64c912cc40f2 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty manifest:hasAccessRole .
 _:b64ea8fd4ce5e a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty envited-x:hasServiceOffering .
@@ -647,14 +604,14 @@ _:b65ff1e853f84 rdf:first envited-x:isValidationReport ;
 _:b66c2df880c78 a owl:Restriction ;
 	owl:allValuesFrom envited-x:EnvitedXManifestCategoryEnum ;
 	owl:onProperty manifest:hasCategory .
-_:b68162a6f5fe5 owl:intersectionOf _:b949be3ffd8f2_1 .
-_:b68162a6f5fe5_1 owl:intersectionOf _:b949be3ffd8f2_4 .
-_:b68162a6f5fe5_2 owl:intersectionOf _:b949be3ffd8f2_6 .
-_:b68162a6f5fe5_3 owl:intersectionOf _:b949be3ffd8f2_7 .
-_:b68162a6f5fe5_4 owl:intersectionOf _:b949be3ffd8f2_10 .
+_:b68162a6f5fe5 owl:intersectionOf _:b949be3ffd8f2 .
+_:b68162a6f5fe5_1 owl:intersectionOf _:b949be3ffd8f2_2 .
+_:b68162a6f5fe5_2 owl:intersectionOf _:b949be3ffd8f2_3 .
+_:b68162a6f5fe5_3 owl:intersectionOf _:b949be3ffd8f2_5 .
+_:b68162a6f5fe5_4 owl:intersectionOf _:b949be3ffd8f2_9 .
 _:b69050f0ef8f5 rdf:first envited-x:SoftwareResourceBase ;
 	rdf:rest _:bde65c33bab5d .
-_:b694b094b6609 rdf:first _:b2c5d49ad814f ;
+_:b694b094b6609 rdf:first _:b2c5d49ad814f_1 ;
 	rdf:rest rdf:nil .
 _:b6a2b577aad55 rdf:first _:b12b824f739b8 ;
 	rdf:rest rdf:nil .
@@ -736,7 +693,7 @@ _:b7da55926eb40 rdf:first envited-x:Manifest ;
 	rdf:rest _:b4fa716010fde .
 _:b7f8cecf0ef53 owl:unionOf _:bf76435daa1ad .
 _:b825d66b1564c rdf:first envited-x:Manifest ;
-	rdf:rest _:b3066a9b2f52d_1 .
+	rdf:rest _:b3066a9b2f52d .
 _:b8577f13f30d9 rdf:first manifest:isPublic ;
 	rdf:rest _:b760a3f6b8734 .
 _:b86293c95cb47 a owl:Restriction ;
@@ -792,9 +749,6 @@ _:b8f4a1aeff94f owl:unionOf _:b085c653eb835 .
 _:b8fb3aa38e21a a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty gx:providedBy .
-_:b91987136fc9e a owl:Restriction ;
-	owl:allValuesFrom envited-x:EnvitedXCategoryEnum ;
-	owl:onProperty manifest:hasCategory .
 _:b92d45bd13b9b a owl:Restriction ;
 	owl:allValuesFrom _:b6da4065dba97 ;
 	owl:onProperty envited-x:hasResourceDescription .
@@ -843,7 +797,7 @@ _:ba248fdb58033 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty schema:description .
 _:ba408425981f5 rdf:first envited-x:Manifest ;
-	rdf:rest _:b3066a9b2f52d_3 .
+	rdf:rest _:b3066a9b2f52d_2 .
 _:ba452f31b5874 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty schema:name .
@@ -864,8 +818,8 @@ _:bafdb8900e94b a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty envited-x:hasManifest .
 _:bb04dee4283ce owl:unionOf _:b06fbe0427abf .
-_:bb1b948cc33c6 owl:intersectionOf _:b949be3ffd8f2_8 .
-_:bb1b948cc33c6_1 owl:intersectionOf _:b949be3ffd8f2_11 .
+_:bb1b948cc33c6 owl:intersectionOf _:b949be3ffd8f2_4 .
+_:bb1b948cc33c6_1 owl:intersectionOf _:b949be3ffd8f2_10 .
 _:bb1c19510eeec rdf:first _:bb1b948cc33c6_1 ;
 	rdf:rest rdf:nil .
 _:bb31f8e648339 a owl:Restriction ;
@@ -879,36 +833,9 @@ _:bb7578257a170 rdf:first manifest:isManifest ;
 _:bb8aebd8cf191 owl:intersectionOf _:b2d8c8a5cdc1d .
 _:bba78ce981a10 rdf:first manifest:isLicense ;
 	rdf:rest _:b254f447ba6dd .
-_:bbaa4bf5ff99f rdf:first _:b1aa02655c5da ;
-	rdf:rest _:bcfa783e2ea43 .
-_:bbaa4bf5ff99f_1 rdf:first _:b1aa02655c5da_1 ;
-	rdf:rest _:bcfa783e2ea43_1 .
-_:bbaa4bf5ff99f_10 rdf:first _:b1aa02655c5da_10 ;
-	rdf:rest _:bcfa783e2ea43_10 .
-_:bbaa4bf5ff99f_11 rdf:first _:b1aa02655c5da_11 ;
-	rdf:rest _:bcfa783e2ea43_11 .
-_:bbaa4bf5ff99f_2 rdf:first _:b1aa02655c5da_2 ;
-	rdf:rest _:bcfa783e2ea43_2 .
-_:bbaa4bf5ff99f_3 rdf:first _:b1aa02655c5da_3 ;
-	rdf:rest _:bcfa783e2ea43_3 .
-_:bbaa4bf5ff99f_4 rdf:first _:b1aa02655c5da_4 ;
-	rdf:rest _:bcfa783e2ea43_4 .
-_:bbaa4bf5ff99f_5 rdf:first _:b1aa02655c5da_5 ;
-	rdf:rest _:bcfa783e2ea43_5 .
-_:bbaa4bf5ff99f_6 rdf:first _:b1aa02655c5da_6 ;
-	rdf:rest _:bcfa783e2ea43_6 .
-_:bbaa4bf5ff99f_7 rdf:first _:b1aa02655c5da_7 ;
-	rdf:rest _:bcfa783e2ea43_7 .
-_:bbaa4bf5ff99f_8 rdf:first _:b1aa02655c5da_8 ;
-	rdf:rest _:bcfa783e2ea43_8 .
-_:bbaa4bf5ff99f_9 rdf:first _:b1aa02655c5da_9 ;
-	rdf:rest _:bcfa783e2ea43_9 .
 _:bbca9b5ffc15e a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty manifest:hasReferencedArtifacts .
-_:bbdc96be89168 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty manifest:hasAccessRole .
 _:bbea9051facae a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty envited-x:hasCodeArtifact .
@@ -934,41 +861,17 @@ _:bc7ef2d724d83 a owl:Restriction ;
 _:bcce7e407df3e a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty envited-x:hasContent .
-_:bcfa783e2ea43 rdf:first _:b632267b1de91 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_1 rdf:first _:b632267b1de91_1 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_10 rdf:first _:b632267b1de91_10 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_11 rdf:first _:b632267b1de91_11 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_2 rdf:first _:b632267b1de91_2 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_3 rdf:first _:b632267b1de91_3 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_4 rdf:first _:b632267b1de91_4 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_5 rdf:first _:b632267b1de91_5 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_6 rdf:first _:b632267b1de91_6 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_7 rdf:first _:b632267b1de91_7 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_8 rdf:first _:b632267b1de91_8 ;
-	rdf:rest rdf:nil .
-_:bcfa783e2ea43_9 rdf:first _:b632267b1de91_9 ;
-	rdf:rest rdf:nil .
 _:bd03842912e51 rdf:first manifest:isManifest ;
 	rdf:rest _:bba78ce981a10 .
-_:bd04c9444b6a7 owl:intersectionOf _:b949be3ffd8f2 .
+_:bd04c9444b6a7 owl:intersectionOf _:b949be3ffd8f2_1 .
 _:bd2a12c233322 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty gx:resourcePolicy .
 _:bd5ea0ee72cfc rdf:first envited-x:Manifest ;
-	rdf:rest _:b3066a9b2f52d_2 .
+	rdf:rest _:b3066a9b2f52d_1 .
 _:bdcf10b944524 rdf:first gx:Participant ;
 	rdf:rest rdf:nil .
-_:bde65c33bab5d rdf:first _:bf42769a419c6_1 ;
+_:bde65c33bab5d rdf:first _:bf42769a419c6 ;
 	rdf:rest rdf:nil .
 _:be01c8ce410b3 a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -1059,18 +962,30 @@ _:bea4ed53fc366_2 a owl:Restriction ;
 _:bea4ed53fc366_3 a owl:Restriction ;
 	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
 	owl:onProperty manifest:hasAccessRole .
+_:bea7f787866ed owl:complementOf _:be97428dae4e4 .
+_:bea7f787866ed_1 owl:complementOf _:be97428dae4e4_1 .
+_:bea7f787866ed_10 owl:complementOf _:be97428dae4e4_10 .
+_:bea7f787866ed_11 owl:complementOf _:be97428dae4e4_11 .
+_:bea7f787866ed_2 owl:complementOf _:be97428dae4e4_2 .
+_:bea7f787866ed_3 owl:complementOf _:be97428dae4e4_3 .
+_:bea7f787866ed_4 owl:complementOf _:be97428dae4e4_4 .
+_:bea7f787866ed_5 owl:complementOf _:be97428dae4e4_5 .
+_:bea7f787866ed_6 owl:complementOf _:be97428dae4e4_6 .
+_:bea7f787866ed_7 owl:complementOf _:be97428dae4e4_7 .
+_:bea7f787866ed_8 owl:complementOf _:be97428dae4e4_8 .
+_:bea7f787866ed_9 owl:complementOf _:be97428dae4e4_9 .
 _:beba49831736d a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty envited-x:hasServiceOffering .
-_:bec7f4f5f2749 rdf:first _:b2772ecde5462_1 ;
+_:bec7f4f5f2749 rdf:first _:b2772ecde5462 ;
 	rdf:rest _:bc75f4728e5f4 .
-_:bec7f4f5f2749_1 rdf:first _:b2772ecde5462_4 ;
+_:bec7f4f5f2749_1 rdf:first _:b2772ecde5462_2 ;
 	rdf:rest _:bc75f4728e5f4_1 .
-_:bec7f4f5f2749_2 rdf:first _:b2772ecde5462_6 ;
+_:bec7f4f5f2749_2 rdf:first _:b2772ecde5462_3 ;
 	rdf:rest _:bc75f4728e5f4_2 .
-_:bec7f4f5f2749_3 rdf:first _:b2772ecde5462_7 ;
+_:bec7f4f5f2749_3 rdf:first _:b2772ecde5462_5 ;
 	rdf:rest _:bc75f4728e5f4_3 .
-_:bec7f4f5f2749_4 rdf:first _:b2772ecde5462_10 ;
+_:bec7f4f5f2749_4 rdf:first _:b2772ecde5462_9 ;
 	rdf:rest _:bc75f4728e5f4_4 .
 _:bef4cc163832c a owl:Restriction ;
 	owl:minCardinality 1 ;
@@ -1078,9 +993,6 @@ _:bef4cc163832c a owl:Restriction ;
 _:bef6401c0f4b0 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty schema:description .
-_:bf10606980694 a owl:Restriction ;
-	owl:allValuesFrom envited-x:EnvitedXAccessRoleEnum ;
-	owl:onProperty manifest:hasAccessRole .
 _:bf1e1a4aeb8b5 a owl:Restriction ;
 	owl:allValuesFrom envited-x:EnvitedXManifestCategoryEnum ;
 	owl:onProperty manifest:hasCategory .
@@ -1089,8 +1001,8 @@ _:bf38888853359 a owl:Restriction ;
 	owl:onProperty manifest:iri .
 _:bf3e83f5d1bcc rdf:first envited-x:CodeArtifactBase ;
 	rdf:rest _:b4bb82ee03cfc .
-_:bf42769a419c6 owl:intersectionOf _:b949be3ffd8f2_2 .
-_:bf42769a419c6_1 owl:intersectionOf _:b949be3ffd8f2_5 .
+_:bf42769a419c6 owl:intersectionOf _:b949be3ffd8f2_6 .
+_:bf42769a419c6_1 owl:intersectionOf _:b949be3ffd8f2_7 .
 _:bf456b25b0d1a a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty schema:name .
