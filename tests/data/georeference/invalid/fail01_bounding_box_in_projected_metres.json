@@ -1,0 +1,35 @@
+{
+   "@context": "https://w3id.org/ascs-ev/envited-x/georeference/v6/",
+   "@id": "did:web:test.georeference.net:Georeference:test_invalid_fail01_bounding_box_in_projected_metres",
+   "@type": "georeference:Georeference",
+   "georeference:hasProjectLocation": {
+      "@type": "georeference:ProjectLocation",
+      "georeference:country": "DE",
+      "georeference:state": "DE-BY",
+      "georeference:region": "Upper Bavaria",
+      "georeference:city": "Munich",
+      "georeference:relationOrArea": "motorway A8, Greater Area of Ingolstadt",
+      "georeference:hasBoundingBox": {
+         "@type": "georeference:BoundingBox",
+         "xMin": 617365.4,
+         "yMin": 5795522.1,
+         "xMax": 618027.9,
+         "yMax": 5797659.6
+      }
+   },
+   "georeference:hasGeodeticReferenceSystem": {
+      "@type": "georeference:GeodeticReferenceSystem",
+      "georeference:codeEPSG": 32632,
+      "georeference:hasOrigin": {
+         "@type": "georeference:LatLonCoordinate",
+         "lat": 52.275329463992996,
+         "lon": 10.685571633942278
+      },
+      "georeference:hasViewPoint": {
+         "@type": "georeference:LatLonCoordinate",
+         "lat": 52.30626250948862,
+         "lon": 10.72558653623446
+      },
+      "georeference:heightSystem": "Ellipsoidal height"
+   }
+}

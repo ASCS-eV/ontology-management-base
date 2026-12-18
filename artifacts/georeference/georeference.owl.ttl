@@ -17,27 +17,31 @@ skos:inScheme a owl:AnnotationProperty .
 skos:note a owl:AnnotationProperty .
 skos:prefLabel a owl:AnnotationProperty .
 georeference:BoundingBox a owl:Class ;
-	rdfs:comment "Bounding box of the asset in world coordinates."@en ;
+	rdfs:comment "Geographic extent of the asset: its limits to the west (xMin), south (yMin), east (xMax) and north (yMax), in decimal degrees regarding WGS 84. The x-axis points east and carries the longitude, the y-axis points north and carries the latitude. The box does not cross the antimeridian."@en ;
 	rdfs:label "BoundingBox"@en ;
-	rdfs:subClassOf _:b149db98057f7 , _:b3b98bb110f7e , _:b4eabee38d395 , _:b5089d6824f2b , _:b547c92d63500 , _:b7beb5694e77e , _:bae6fdb98451a , _:be7deb8ad17b2 ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+	rdfs:seeAlso <https://opensimulationinterface.github.io/osi-antora-documentation/> , <https://www.asam.net/standards/detail/opendrive/> ;
+	rdfs:subClassOf _:b149db98057f7 , _:b2ee02a6503fa , _:b3b98bb110f7e , _:b4eabee38d395 , _:b5089d6824f2b , _:b547c92d63500 , _:b7beb5694e77e , _:b9335ec5f9cde , _:bae6fdb98451a , _:bd45ea92d61d0 , _:be7deb8ad17b2 , _:bfab950544436 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
+	skos:note "[ASAM OSI v3.8.0] osi3::GeodeticPosition: longitude and latitude in decimal degrees regarding WGS84"@en , "[ASAM OpenDRIVE V1.9.0] 8.2 Inertial coordinate systems: for geographic reference x points east and y north; 6.4 Header: west, south, east and north are the minimum and maximum inertial x and y values"@en .
 georeference:GeodeticReferenceSystem a owl:Class ;
-	rdfs:comment "Positions (origin and viewpoint), projection and height system of the asset."@en ;
+	rdfs:comment "How the asset's own coordinates relate to the earth: the coordinate reference system of its x and y values, the height system of its z values, and the geographic positions of its origin and viewpoint."@en ;
 	rdfs:label "GeodeticReferenceSystem"@en ;
-	rdfs:seeAlso <https://epsg.org/> ;
+	rdfs:seeAlso <https://epsg.org/> , <https://opensimulationinterface.github.io/osi-antora-documentation/> , <https://www.asam.net/standards/detail/opendrive/> ;
 	rdfs:subClassOf _:b0455386635ad , _:b23af1d4525bd , _:b5d6ec46a4c31 , _:b6b3037f398f8 , _:b71e90df021a9 , _:b7d7735374f0b , _:bb1086e591c7f , _:bb1086e591c7f_1 , _:bcb2a4a3c878d , _:bd38bf2a6789d ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
-	skos:note "[ISO 19111 / EPSG] Coordinate reference system identified by EPSG code or name"@en .
+	skos:note "[ASAM OSI v3.8.0] Coordinate systems: global coordinates map to a geographic coordinate system via osi3::GroundTruth::proj_string"@en , "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: a projection (PROJ string, preferably an official EPSG parameter set) relates the inertial coordinates to geographic ones"@en , "[ISO 19111 / EPSG] Coordinate reference system identified by EPSG code or name"@en .
 georeference:Georeference a owl:Class ;
 	rdfs:comment "A georeferencing dataset that defines the coordinate system, location, and spatial properties of a simulation asset. This class serves as an optional metadata extension and does not function as a standalone data resource."@en ;
 	rdfs:label "Georeference"@en ;
 	rdfs:subClassOf _:b16309eeb509b , _:b2989d3793611 , _:bc480c3b179e8 , _:bee55ead258c2 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:LatLonCoordinate a owl:Class ;
-	rdfs:comment "A position in world coordinates (latitude and longitude in degrees)."@en ;
+	rdfs:comment "A geographic position: latitude and longitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "LatLonCoordinate"@en ;
+	rdfs:seeAlso <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
 	rdfs:subClassOf _:b050c9a6e2126 , _:b40480c37b123 , _:b6300f8e50750 , _:b88b21cdd09a7 , _:bc3e9536d9616 , _:bd925ce3ce952 ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
+	skos:note "[ASAM OSI v3.8.0] osi3::GeodeticPosition: longitude in [-180; 180] and latitude in [-90; 90], in decimal degrees regarding WGS84"@en .
 georeference:ProjectLocation a owl:Class ;
 	rdfs:comment "Describes where the asset is located."@en ;
 	rdfs:label "ProjectLocation"@en ;
@@ -48,16 +52,17 @@ georeference:city a owl:DatatypeProperty ;
 	rdfs:label "city"@en ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:codeEPSG a owl:DatatypeProperty ;
-	rdfs:comment "Defines the projection EPSG code for the asset."@en ;
+	rdfs:comment "Defines the EPSG code of the coordinate reference system of the asset's x and y coordinates. For the inertial coordinates of ASAM OpenDRIVE and ASAM OSI data it is a projected coordinate reference system, such as 32632 (WGS 84 / UTM zone 32N) or 25832 (ETRS89 / UTM zone 32N); 4326 (WGS 84, geographic) applies to data given in latitude and longitude."@en ;
 	rdfs:label "codeEPSG"@en ;
 	rdfs:range _:b88579365fb7e ;
 	rdfs:seeAlso <https://epsg.org/> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
-	skos:note "[ISO 19111 / EPSG] Positive integer EPSG registry code"@en .
+	skos:note "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: official EPSG parameter sets are highly recommended for the projection"@en , "[ISO 19111 / EPSG] Positive integer EPSG registry code of a coordinate reference system"@en .
 georeference:coordinateSystemName a owl:DatatypeProperty ;
-	rdfs:comment "Describes the coordinate system name of the asset as an alternative to the EPSG code."@en ;
+	rdfs:comment "Describes the coordinate system of the asset by name, as an alternative to the EPSG code, for example where a custom projection or a local Cartesian coordinate system is used."@en ;
 	rdfs:label "coordinateSystemName"@en ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
+	skos:note "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: a custom projection may be defined, and without a projection a local Cartesian coordinate system is assumed"@en .
 georeference:country a owl:DatatypeProperty ;
 	rdfs:comment "Defines an ISO 3166-1 alpha-2 code for the country in which the asset centre is located."@en ;
 	rdfs:label "georeferenceCountry"@en ;
@@ -67,45 +72,48 @@ georeference:country a owl:DatatypeProperty ;
 	skos:note "[ISO 3166-1] Two-letter country code (alpha-2)"@en ;
 	skos:prefLabel "country"@en .
 georeference:hasBoundingBox a owl:ObjectProperty ;
-	rdfs:comment "Defines the bounding box in world coordinates of the asset."@en ;
+	rdfs:comment "Defines the geographic extent of the asset."@en ;
 	rdfs:label "hasBoundingBox"@en ;
 	rdfs:range georeference:BoundingBox ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:hasGeodeticReferenceSystem a owl:ObjectProperty ;
-	rdfs:comment "Properties for positions (e.g., origin and viewpoint), projection type and height system of the asset."@en ;
+	rdfs:comment "Properties for positions (e.g., origin and viewpoint), coordinate reference system and height system of the asset."@en ;
 	rdfs:label "hasGeodeticReferenceSystem"@en ;
 	rdfs:range georeference:GeodeticReferenceSystem ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:hasOrigin a owl:ObjectProperty ;
-	rdfs:comment "Defines the center position of the asset in world coordinates."@en ;
+	rdfs:comment "Defines the geographic position of the origin of the asset's inertial coordinate system. Where the asset's coordinates are centred on that origin, it is also the centre of the asset."@en ;
 	rdfs:label "hasOrigin"@en ;
 	rdfs:range georeference:LatLonCoordinate ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
+	skos:note "[ASAM OSI v3.8.0] Coordinate systems: the origin of the global coordinate system is the global reference point"@en , "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: the offset should be such that the x and y coordinates are approximately centred around (0;0)"@en .
 georeference:hasProjectLocation a owl:ObjectProperty ;
 	rdfs:comment "Contains properties (state, city, region, country, bounding box) to describe the location of the asset."@en ;
 	rdfs:label "hasProjectLocation"@en ;
 	rdfs:range georeference:ProjectLocation ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:hasViewPoint a owl:ObjectProperty ;
-	rdfs:comment "Defines the imported viewpoint position of the asset in world coordinates."@en ;
+	rdfs:comment "Defines the geographic position of the imported viewpoint of the asset."@en ;
 	rdfs:label "hasViewPoint"@en ;
 	rdfs:range georeference:LatLonCoordinate ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:heightSystem a owl:DatatypeProperty ;
-	rdfs:comment "Defines the vertical height system type of the asset."@en ;
+	rdfs:comment "Defines the height system of the asset: what the z values of its inertial coordinate system measure."@en ;
 	rdfs:label "heightSystem"@en ;
 	rdfs:range _:b017f2031fea9 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:lat a owl:DatatypeProperty ;
-	rdfs:comment "Defines a world latitude value (on the y-axis) in degrees."@en ;
+	rdfs:comment "Defines a latitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "lat"@en ;
 	rdfs:range _:b7a3f0fe5afd7 ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
+	skos:note "[ASAM OSI v3.8.0] osi3::GeodeticPosition: latitude in decimal degrees regarding WGS84, range [-90; 90]"@en .
 georeference:lon a owl:DatatypeProperty ;
-	rdfs:comment "Defines a world longitude value (on the x-axis) in degrees."@en ;
+	rdfs:comment "Defines a longitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "lon"@en ;
 	rdfs:range _:bcf6b12d3ced6 ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
+	skos:note "[ASAM OSI v3.8.0] osi3::GeodeticPosition: longitude in decimal degrees regarding WGS84, range [-180; 180]"@en .
 georeference:region a owl:DatatypeProperty ;
 	rdfs:comment "Specifies the name of the region in which the asset's centre is located."@en ;
 	rdfs:label "georeferenceRegion"@en ;
@@ -123,24 +131,24 @@ georeference:state a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> ;
 	skos:note "[ISO 3166-2] Country subdivision code: the alpha-2 country code, a hyphen and up to three letters or digits"@en .
 georeference:xMax a owl:DatatypeProperty ;
-	rdfs:comment "Defines the maximum bounding box value along the x-axis."@en ;
+	rdfs:comment "Defines the east limit of the bounding box: its maximum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "xMax"@en ;
-	rdfs:range xsd:double ;
+	rdfs:range _:bace60c29f675 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:xMin a owl:DatatypeProperty ;
-	rdfs:comment "Defines the minimum bounding box value along the x-axis."@en ;
+	rdfs:comment "Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "xMin"@en ;
-	rdfs:range xsd:double ;
+	rdfs:range _:b67afd48e0314 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:yMax a owl:DatatypeProperty ;
-	rdfs:comment "Defines the maximum bounding box value along the y-axis."@en ;
+	rdfs:comment "Defines the north limit of the bounding box: its maximum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "yMax"@en ;
-	rdfs:range xsd:double ;
+	rdfs:range _:b6e5c2d3c0988 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:yMin a owl:DatatypeProperty ;
-	rdfs:comment "Defines the minimum bounding box value along the y-axis."@en ;
+	rdfs:comment "Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
 	rdfs:label "yMin"@en ;
-	rdfs:range xsd:double ;
+	rdfs:range _:bac3f45c06242 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 <https://w3id.org/ascs-ev/envited-x/georeference/v6> dcterms:contributor <https://github.com/3Dbastian> , <https://github.com/MircoNierenz> , <https://github.com/jdsika> ;
 	dcterms:creator "The GAIA-X 4 PLC AAD Project Team"@en ;
@@ -154,8 +162,12 @@ georeference:yMin a owl:DatatypeProperty ;
 	rdfs:label "georeference"@en ;
 	rdfs:seeAlso <https://github.com/ASCS-eV/ontology-management-base/blob/main/README.md> , georeference:shapes ;
 	owl:priorVersion <https://w3id.org/ascs-ev/envited-x/georeference/v5> .
+_:b001aa166104c rdf:first xsd:double ;
+	rdf:rest _:b89f4692ddb92 .
 _:b017f2031fea9 a rdfs:Datatype ;
 	owl:intersectionOf _:b104e5d3ec74e .
+_:b042738966f98 rdf:first xsd:double ;
+	rdf:rest _:ba674b77213fc .
 _:b0455386635ad a owl:Restriction ;
 	owl:allValuesFrom _:b0f6e71fa558e ;
 	owl:onProperty georeference:codeEPSG .
@@ -170,6 +182,10 @@ _:b0e907c036bcf rdf:first xsd:double ;
 	rdf:rest _:b496c40042ab3 .
 _:b0e9dfc6c5277 xsd:minInclusive "-90.0"^^xsd:double .
 _:b0e9dfc6c5277_1 xsd:minInclusive "-90.0"^^xsd:double .
+_:b0e9dfc6c5277_2 xsd:minInclusive "-90.0"^^xsd:double .
+_:b0e9dfc6c5277_3 xsd:minInclusive "-90.0"^^xsd:double .
+_:b0e9dfc6c5277_4 xsd:minInclusive "-90.0"^^xsd:double .
+_:b0e9dfc6c5277_5 xsd:minInclusive "-90.0"^^xsd:double .
 _:b0f6e71fa558e a rdfs:Datatype ;
 	owl:intersectionOf _:b8b8183a6dce6 .
 _:b104e5d3ec74e rdf:first xsd:string ;
@@ -180,6 +196,10 @@ _:b149db98057f7 a owl:Restriction ;
 _:b16309eeb509b a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:hasGeodeticReferenceSystem .
+_:b1dfbe3e8473f rdf:first xsd:double ;
+	rdf:rest _:bb290bb89375c_3 .
+_:b22bb22452370 rdf:first xsd:double ;
+	rdf:rest _:bb290bb89375c .
 _:b23af1d4525bd a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:hasViewPoint .
@@ -192,6 +212,11 @@ _:b2989d3793611 a owl:Restriction ;
 _:b2d037a8e3e7a a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:hasBoundingBox .
+_:b2ee02a6503fa a owl:Restriction ;
+	owl:allValuesFrom _:b8d4963a699be ;
+	owl:onProperty georeference:yMin .
+_:b31327bae84b0 a rdfs:Datatype ;
+	owl:intersectionOf _:be95964144346 .
 _:b32853517a39e a rdfs:Datatype ;
 	owl:intersectionOf _:b9f663db3f923 .
 _:b342fd412a877 a owl:Restriction ;
@@ -203,9 +228,25 @@ _:b36f6fe3e62d8 rdf:first _:b651ee4d4afd4 ;
 	rdf:rest rdf:nil .
 _:b36f6fe3e62d8_1 rdf:first _:b651ee4d4afd4_1 ;
 	rdf:rest rdf:nil .
+_:b36f6fe3e62d8_2 rdf:first _:b651ee4d4afd4_2 ;
+	rdf:rest rdf:nil .
+_:b36f6fe3e62d8_3 rdf:first _:b651ee4d4afd4_3 ;
+	rdf:rest rdf:nil .
+_:b36f6fe3e62d8_4 rdf:first _:b651ee4d4afd4_4 ;
+	rdf:rest rdf:nil .
+_:b36f6fe3e62d8_5 rdf:first _:b651ee4d4afd4_5 ;
+	rdf:rest rdf:nil .
 _:b373f47ed32a7 rdf:first _:beeeae22d83d0 ;
 	rdf:rest rdf:nil .
 _:b373f47ed32a7_1 rdf:first _:beeeae22d83d0_1 ;
+	rdf:rest rdf:nil .
+_:b373f47ed32a7_2 rdf:first _:beeeae22d83d0_2 ;
+	rdf:rest rdf:nil .
+_:b373f47ed32a7_3 rdf:first _:beeeae22d83d0_3 ;
+	rdf:rest rdf:nil .
+_:b373f47ed32a7_4 rdf:first _:beeeae22d83d0_4 ;
+	rdf:rest rdf:nil .
+_:b373f47ed32a7_5 rdf:first _:beeeae22d83d0_5 ;
 	rdf:rest rdf:nil .
 _:b3b98bb110f7e a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -213,8 +254,10 @@ _:b3b98bb110f7e a owl:Restriction ;
 _:b40480c37b123 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:lon .
-_:b496c40042ab3 rdf:first _:b4bf2d856c44c_1 ;
-	rdf:rest _:bb01033a7ef6d_1 .
+_:b42b55b5c1648 a rdfs:Datatype ;
+	owl:intersectionOf _:b22bb22452370 .
+_:b496c40042ab3 rdf:first _:b4bf2d856c44c ;
+	rdf:rest _:bb01033a7ef6d .
 _:b4ad2e5c6857a rdf:first "Local height" ;
 	rdf:rest rdf:nil .
 _:b4bf2d856c44c a rdfs:Datatype ;
@@ -223,9 +266,23 @@ _:b4bf2d856c44c a rdfs:Datatype ;
 _:b4bf2d856c44c_1 a rdfs:Datatype ;
 	owl:onDatatype xsd:double ;
 	owl:withRestrictions _:b373f47ed32a7_1 .
+_:b4bf2d856c44c_2 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b373f47ed32a7_2 .
+_:b4bf2d856c44c_3 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b373f47ed32a7_3 .
+_:b4bf2d856c44c_4 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b373f47ed32a7_4 .
+_:b4bf2d856c44c_5 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b373f47ed32a7_5 .
 _:b4eabee38d395 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:xMax .
+_:b4fadcb07481d rdf:first _:b4bf2d856c44c_4 ;
+	rdf:rest _:bb01033a7ef6d_4 .
 _:b5089d6824f2b a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:yMin .
@@ -257,6 +314,16 @@ _:b61ee21fd43f8 rdf:first _:b0e9dfc6c5277 ;
 	rdf:rest rdf:nil .
 _:b61ee21fd43f8_1 rdf:first _:b0e9dfc6c5277_1 ;
 	rdf:rest rdf:nil .
+_:b61ee21fd43f8_2 rdf:first _:b0e9dfc6c5277_2 ;
+	rdf:rest rdf:nil .
+_:b61ee21fd43f8_3 rdf:first _:b0e9dfc6c5277_3 ;
+	rdf:rest rdf:nil .
+_:b61ee21fd43f8_4 rdf:first _:b0e9dfc6c5277_4 ;
+	rdf:rest rdf:nil .
+_:b61ee21fd43f8_5 rdf:first _:b0e9dfc6c5277_5 ;
+	rdf:rest rdf:nil .
+_:b62f233864a7a rdf:first xsd:double ;
+	rdf:rest _:b95fac3f5f039 .
 _:b6300f8e50750 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:lat .
@@ -266,21 +333,59 @@ _:b648c286ea5a4 a rdfs:Datatype ;
 _:b648c286ea5a4_1 a rdfs:Datatype ;
 	owl:onDatatype xsd:double ;
 	owl:withRestrictions _:b78af9dcef5ea_1 .
+_:b648c286ea5a4_2 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b78af9dcef5ea_2 .
+_:b648c286ea5a4_3 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b78af9dcef5ea_3 .
+_:b648c286ea5a4_4 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b78af9dcef5ea_4 .
+_:b648c286ea5a4_5 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b78af9dcef5ea_5 .
 _:b651ee4d4afd4 xsd:maxInclusive "90.0"^^xsd:double .
 _:b651ee4d4afd4_1 xsd:maxInclusive "90.0"^^xsd:double .
+_:b651ee4d4afd4_2 xsd:maxInclusive "90.0"^^xsd:double .
+_:b651ee4d4afd4_3 xsd:maxInclusive "90.0"^^xsd:double .
+_:b651ee4d4afd4_4 xsd:maxInclusive "90.0"^^xsd:double .
+_:b651ee4d4afd4_5 xsd:maxInclusive "90.0"^^xsd:double .
+_:b658779ae1664 rdf:first xsd:double ;
+	rdf:rest _:b4fadcb07481d .
+_:b67afd48e0314 a rdfs:Datatype ;
+	owl:intersectionOf _:b658779ae1664 .
 _:b6a0843eeeae3 xsd:maxInclusive "180.0"^^xsd:double .
 _:b6a0843eeeae3_1 xsd:maxInclusive "180.0"^^xsd:double .
+_:b6a0843eeeae3_2 xsd:maxInclusive "180.0"^^xsd:double .
+_:b6a0843eeeae3_3 xsd:maxInclusive "180.0"^^xsd:double .
+_:b6a0843eeeae3_4 xsd:maxInclusive "180.0"^^xsd:double .
+_:b6a0843eeeae3_5 xsd:maxInclusive "180.0"^^xsd:double .
 _:b6b3037f398f8 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:coordinateSystemName .
 _:b6be822c4219f rdf:first "Ellipsoidal height" ;
 	rdf:rest _:be752bfcc6be2 .
+_:b6e5c2d3c0988 a rdfs:Datatype ;
+	owl:intersectionOf _:b001aa166104c .
 _:b6ebd7eb308a6 a rdfs:Datatype ;
 	owl:onDatatype xsd:double ;
 	owl:withRestrictions _:b36f6fe3e62d8 .
 _:b6ebd7eb308a6_1 a rdfs:Datatype ;
 	owl:onDatatype xsd:double ;
 	owl:withRestrictions _:b36f6fe3e62d8_1 .
+_:b6ebd7eb308a6_2 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b36f6fe3e62d8_2 .
+_:b6ebd7eb308a6_3 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b36f6fe3e62d8_3 .
+_:b6ebd7eb308a6_4 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b36f6fe3e62d8_4 .
+_:b6ebd7eb308a6_5 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b36f6fe3e62d8_5 .
 _:b71e90df021a9 a owl:Restriction ;
 	owl:allValuesFrom _:b98da7d21504e ;
 	owl:onProperty georeference:heightSystem .
@@ -299,6 +404,14 @@ _:b78af9dcef5ea rdf:first _:b6a0843eeeae3 ;
 	rdf:rest rdf:nil .
 _:b78af9dcef5ea_1 rdf:first _:b6a0843eeeae3_1 ;
 	rdf:rest rdf:nil .
+_:b78af9dcef5ea_2 rdf:first _:b6a0843eeeae3_2 ;
+	rdf:rest rdf:nil .
+_:b78af9dcef5ea_3 rdf:first _:b6a0843eeeae3_3 ;
+	rdf:rest rdf:nil .
+_:b78af9dcef5ea_4 rdf:first _:b6a0843eeeae3_4 ;
+	rdf:rest rdf:nil .
+_:b78af9dcef5ea_5 rdf:first _:b6a0843eeeae3_5 ;
+	rdf:rest rdf:nil .
 _:b7a3f0fe5afd7 a rdfs:Datatype ;
 	owl:intersectionOf _:b7ee0f1d2bd4b .
 _:b7b6bf7be9809 a owl:Restriction ;
@@ -307,8 +420,8 @@ _:b7b6bf7be9809 a owl:Restriction ;
 _:b7beb5694e77e a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:xMin .
-_:b7d0b7096a5d5 rdf:first _:bc1ec4c17f116_1 ;
-	rdf:rest _:bb01033a7ef6d_3 .
+_:b7d0b7096a5d5 rdf:first _:bc1ec4c17f116_5 ;
+	rdf:rest _:bb01033a7ef6d_11 .
 _:b7d7735374f0b a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:hasOrigin .
@@ -319,21 +432,30 @@ _:b7f397322d089_1 xsd:pattern "[a-zA-Z]{2}\\n?" .
 _:b8160c2325ed5 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty georeference:relationOrArea .
-_:b81c58a3ecded rdf:first _:b7f397322d089_1 ;
+_:b81c58a3ecded rdf:first _:b7f397322d089 ;
 	rdf:rest rdf:nil .
-_:b87aafc3c52b0 rdf:first _:b7f397322d089 ;
+_:b87aafc3c52b0 rdf:first _:b7f397322d089_1 ;
 	rdf:rest rdf:nil .
 _:b88579365fb7e a rdfs:Datatype ;
 	owl:intersectionOf _:b610df7c01a83 .
 _:b88b21cdd09a7 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:lon .
+_:b89f4692ddb92 rdf:first _:bc1ec4c17f116_4 ;
+	rdf:rest _:bb01033a7ef6d_10 .
 _:b8b8183a6dce6 rdf:first xsd:integer ;
 	rdf:rest _:b3503b503488b .
 _:b8c3ac9908e44 rdf:first _:b6165ccdf2dbd ;
 	rdf:rest rdf:nil .
 _:b8c3ac9908e44_1 rdf:first _:b6165ccdf2dbd_1 ;
 	rdf:rest rdf:nil .
+_:b8d4963a699be a rdfs:Datatype ;
+	owl:intersectionOf _:b1dfbe3e8473f .
+_:b9335ec5f9cde a owl:Restriction ;
+	owl:allValuesFrom _:bee2525ffaa57 ;
+	owl:onProperty georeference:xMax .
+_:b95fac3f5f039 rdf:first _:b4bf2d856c44c_2 ;
+	rdf:rest _:bb01033a7ef6d_2 .
 _:b96fdebcb643c rdf:first "Orthometric height" ;
 	rdf:rest _:baed308b11a14 .
 _:b98da7d21504e a rdfs:Datatype ;
@@ -342,9 +464,15 @@ _:b9ae74ab3aad9 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:ba9eda2df321e .
 _:b9f663db3f923 rdf:first xsd:double ;
-	rdf:rest _:bb290bb89375c .
+	rdf:rest _:bb290bb89375c_2 .
+_:ba674b77213fc rdf:first _:bc1ec4c17f116 ;
+	rdf:rest _:bb01033a7ef6d_6 .
 _:ba9eda2df321e rdf:first _:b5fae409e3020_1 ;
 	rdf:rest rdf:nil .
+_:bac3f45c06242 a rdfs:Datatype ;
+	owl:intersectionOf _:b042738966f98 .
+_:bace60c29f675 a rdfs:Datatype ;
+	owl:intersectionOf _:b62f233864a7a .
 _:bae6fdb98451a a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:yMin .
@@ -354,9 +482,25 @@ _:bb01033a7ef6d rdf:first _:b648c286ea5a4 ;
 	rdf:rest rdf:nil .
 _:bb01033a7ef6d_1 rdf:first _:b648c286ea5a4_1 ;
 	rdf:rest rdf:nil .
-_:bb01033a7ef6d_2 rdf:first _:b6ebd7eb308a6 ;
+_:bb01033a7ef6d_10 rdf:first _:b6ebd7eb308a6_4 ;
 	rdf:rest rdf:nil .
-_:bb01033a7ef6d_3 rdf:first _:b6ebd7eb308a6_1 ;
+_:bb01033a7ef6d_11 rdf:first _:b6ebd7eb308a6_5 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_2 rdf:first _:b648c286ea5a4_2 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_3 rdf:first _:b648c286ea5a4_3 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_4 rdf:first _:b648c286ea5a4_4 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_5 rdf:first _:b648c286ea5a4_5 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_6 rdf:first _:b6ebd7eb308a6 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_7 rdf:first _:b6ebd7eb308a6_1 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_8 rdf:first _:b6ebd7eb308a6_2 ;
+	rdf:rest rdf:nil .
+_:bb01033a7ef6d_9 rdf:first _:b6ebd7eb308a6_3 ;
 	rdf:rest rdf:nil .
 _:bb1086e591c7f a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
@@ -364,10 +508,18 @@ _:bb1086e591c7f a owl:Restriction ;
 _:bb1086e591c7f_1 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty georeference:coordinateSystemName .
-_:bb290bb89375c rdf:first _:b4bf2d856c44c ;
-	rdf:rest _:bb01033a7ef6d .
-_:bb290bb89375c_1 rdf:first _:bc1ec4c17f116 ;
-	rdf:rest _:bb01033a7ef6d_2 .
+_:bb290bb89375c rdf:first _:b4bf2d856c44c_1 ;
+	rdf:rest _:bb01033a7ef6d_1 .
+_:bb290bb89375c_1 rdf:first _:b4bf2d856c44c_3 ;
+	rdf:rest _:bb01033a7ef6d_3 .
+_:bb290bb89375c_2 rdf:first _:b4bf2d856c44c_5 ;
+	rdf:rest _:bb01033a7ef6d_5 .
+_:bb290bb89375c_3 rdf:first _:bc1ec4c17f116_1 ;
+	rdf:rest _:bb01033a7ef6d_7 .
+_:bb290bb89375c_4 rdf:first _:bc1ec4c17f116_2 ;
+	rdf:rest _:bb01033a7ef6d_8 .
+_:bb290bb89375c_5 rdf:first _:bc1ec4c17f116_3 ;
+	rdf:rest _:bb01033a7ef6d_9 .
 _:bb4f7202cd387 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:hasBoundingBox .
@@ -379,6 +531,18 @@ _:bc1ec4c17f116 a rdfs:Datatype ;
 _:bc1ec4c17f116_1 a rdfs:Datatype ;
 	owl:onDatatype xsd:double ;
 	owl:withRestrictions _:b61ee21fd43f8_1 .
+_:bc1ec4c17f116_2 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b61ee21fd43f8_2 .
+_:bc1ec4c17f116_3 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b61ee21fd43f8_3 .
+_:bc1ec4c17f116_4 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b61ee21fd43f8_4 .
+_:bc1ec4c17f116_5 a rdfs:Datatype ;
+	owl:onDatatype xsd:double ;
+	owl:withRestrictions _:b61ee21fd43f8_5 .
 _:bc3e9536d9616 a owl:Restriction ;
 	owl:allValuesFrom _:b59f012d5107e ;
 	owl:onProperty georeference:lat .
@@ -389,6 +553,8 @@ _:bc4d847414eae a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:b542bdf046978 .
 _:bc66b01f25bb2 rdf:first xsd:double ;
+	rdf:rest _:bb290bb89375c_5 .
+_:bc7c10ae4168b rdf:first xsd:double ;
 	rdf:rest _:bb290bb89375c_1 .
 _:bc9ad426074d3 a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -403,6 +569,9 @@ _:bd22270db83ab a rdfs:Datatype ;
 _:bd38bf2a6789d a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:heightSystem .
+_:bd45ea92d61d0 a owl:Restriction ;
+	owl:allValuesFrom _:b42b55b5c1648 ;
+	owl:onProperty georeference:xMin .
 _:bd83d1e928e68 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty georeference:state .
@@ -417,16 +586,27 @@ _:be752bfcc6be2 rdf:first "Orthometric height" ;
 _:be7deb8ad17b2 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:yMax .
+_:be95964144346 rdf:first xsd:double ;
+	rdf:rest _:bb290bb89375c_4 .
 _:beba1b3bf1c9d a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:b87aafc3c52b0 .
+_:bee2525ffaa57 a rdfs:Datatype ;
+	owl:intersectionOf _:bc7c10ae4168b .
 _:bee55ead258c2 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty georeference:hasProjectLocation .
 _:beeeae22d83d0 xsd:minInclusive "-180.0"^^xsd:double .
 _:beeeae22d83d0_1 xsd:minInclusive "-180.0"^^xsd:double .
+_:beeeae22d83d0_2 xsd:minInclusive "-180.0"^^xsd:double .
+_:beeeae22d83d0_3 xsd:minInclusive "-180.0"^^xsd:double .
+_:beeeae22d83d0_4 xsd:minInclusive "-180.0"^^xsd:double .
+_:beeeae22d83d0_5 xsd:minInclusive "-180.0"^^xsd:double .
 _:bf0d025a616e5 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty georeference:city .
+_:bfab950544436 a owl:Restriction ;
+	owl:allValuesFrom _:b31327bae84b0 ;
+	owl:onProperty georeference:yMax .
 _:bff66a247d40a rdf:first "Ellipsoidal height" ;
 	rdf:rest _:b96fdebcb643c .

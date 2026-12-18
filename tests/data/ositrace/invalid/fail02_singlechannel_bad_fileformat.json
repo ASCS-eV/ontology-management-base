@@ -15,7 +15,7 @@
       "@id": "did:web:registry.envited-x.net::ResourceDescription:singlechannel_bad_fileformat",
       "@type": "envited-x:ResourceDescription",
       "schema:name": "Single-channel trace declaring a multi-channel file format",
-      "schema:description": "Negative fixture: a single-channel ositrace:Format (no hasChannel) that declares fileFormat 'MCAP'. It must satisfy neither SingleChannelFormatShape, whose fileFormat is restricted to OSI/TXTH, nor MultiChannelFormatShape, which requires at least one channel. Locks the intentional narrowing: because SingleChannelFormatShape is sh:closed false, this instance conformed before fileFormat was constrained.",
+      "schema:description": "Invalid test case: a Format in the single-channel form (formatType and version, no channel) states the fileFormat MCAP. It is neither a single-channel trace, whose fileFormat is OSI or TXTH, nor a multi-channel trace, which lists its channels and the mandatory entries of its metadata record.",
       "version": "1.0.0",
       "license": "EPL-2.0",
       "resourcePolicy": "allow",
@@ -92,7 +92,7 @@
          },
          "hasGeodeticReferenceSystem": {
             "@type": "georeference:GeodeticReferenceSystem",
-            "codeEPSG": 4326,
+            "codeEPSG": 32632,
             "hasOrigin": {
                "@type": "georeference:LatLonCoordinate",
                "lat": 52.4017796466667,

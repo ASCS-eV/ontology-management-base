@@ -124,11 +124,12 @@ manifest:fileSize a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> ;
 	skos:prefLabel "fileSize"@en .
 manifest:filename a owl:DatatypeProperty ;
-	rdfs:comment "Specifies the file name without its path. An extension is optional, so that names such as LICENSE are valid."@en ;
+	rdfs:comment "Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
 	rdfs:label "filename"@en ;
 	rdfs:range _:bbc211196a2b4 ;
+	rdfs:seeAlso <https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> ;
-	skos:note "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"@en .
+	skos:note "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"@en , "[POSIX.1-2017] 3.170 Filename: a filename holds neither a slash nor NUL, and the filenames dot and dot-dot have special meaning"@en .
 manifest:hasAccessRole a owl:ObjectProperty ;
 	rdfs:comment "General property to indicate the access role of an artifact."@en ;
 	rdfs:label "hasAccessRole"@en ;
@@ -218,10 +219,12 @@ manifest:note a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> ;
 	skos:note "[SKOS Reference] 7 (Documentation Properties): skos:note is an annotation property, which cannot be required of a Link"@en .
 manifest:timestamp a owl:DatatypeProperty ;
-	rdfs:comment "Represents a date or time associated with the file, such as recording time or creation time."@en ;
+	rdfs:comment "Represents a point in time associated with the file, such as its recording time or creation time (with explicit timezone offset or Z)."@en ;
 	rdfs:label "timestamp"@en ;
 	rdfs:range xsd:dateTime ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> .
+	rdfs:seeAlso <https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp> ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> ;
+	skos:note "[XML Schema 1.1 Part 2] 3.4.28 dateTimeStamp: a dateTime whose timezone offset is required; the offset is Z or lies within 14:00 of UTC"@en .
 manifest:unit a owl:DatatypeProperty ;
 	rdfs:comment "Specifies the unit of measurement (e.g., metres, inches, pixels)."@en ;
 	rdfs:label "unit"@en ;
@@ -245,10 +248,6 @@ manifest:width a owl:DatatypeProperty ;
 	rdfs:seeAlso <https://ascs-ev.github.io/EVES/> , manifest:shapes ;
 	owl:priorVersion <https://w3id.org/ascs-ev/envited-x/manifest/v5> .
 linkml:permissible_values a owl:AnnotationProperty .
-_:b003b2694767c rdf:first _:bbc7c107584a6 ;
-	rdf:rest rdf:nil .
-_:b003b2694767c_1 rdf:first _:bbc7c107584a6_1 ;
-	rdf:rest rdf:nil .
 _:b0407e770194a a rdfs:Datatype ;
 	owl:oneOf _:b99b4a3ab63bf .
 _:b0708a91b7d4f rdf:first _:bfaa093ae8e44_1 ;
@@ -258,7 +257,7 @@ _:b0b045a69fdf2 a rdfs:Datatype ;
 _:b0b77e73ad61c a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:hasAccessRole .
-_:b0ba8caeff02e rdf:first _:ba2206fb749ef ;
+_:b0ba8caeff02e rdf:first _:bd564ceaabc26 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479 rdf:first _:b0407e770194a ;
 	rdf:rest rdf:nil .
@@ -305,7 +304,7 @@ _:b1c6f48f2aaf6 a rdfs:Datatype ;
 _:b204d3bf9aeff rdf:first _:b2730645f1d5f ;
 	rdf:rest _:bb84eac57d777 .
 _:b21f6786ebff7 rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_2 .
+	rdf:rest _:bc51b6e4ebc93_1 .
 _:b229a910509ae a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:hasCategory .
@@ -465,6 +464,8 @@ _:b702029a62ce8 a owl:Restriction ;
 _:b70e10ff21fbd a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty manifest:hasLicense .
+_:b737383d02de1 xsd:pattern "[\\s\\p{Z}.]*[^/\\\\\\s\\p{Z}.][^/\\\\]*\\n?" .
+_:b737383d02de1_1 xsd:pattern "[\\s\\p{Z}.]*[^/\\\\\\s\\p{Z}.][^/\\\\]*\\n?" .
 _:b73b99fc9c5e1 rdf:first xsd:string ;
 	rdf:rest _:b9375387d24e3 .
 _:b7be35e24e470 rdf:first "inches" ;
@@ -502,7 +503,7 @@ _:b8ba195954820 rdf:first _:b52f5d31f4dc9 ;
 	rdf:rest _:bcd2b56692c34 .
 _:b8bd20737e20b xsd:maxInclusive "0.0"^^xsd:float .
 _:b8daa0b6ef228 rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_1 .
+	rdf:rest _:bc51b6e4ebc93_2 .
 _:b8fb3a30d9835 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty manifest:width .
@@ -528,12 +529,6 @@ _:b99b4a3ab63bf rdf:first "metres" ;
 	rdf:rest _:b7be35e24e470 .
 _:ba17f264f21c1 rdf:first _:bfaa093ae8e44 ;
 	rdf:rest _:b88f2872bcbdf_1 .
-_:ba2206fb749ef a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:b003b2694767c .
-_:ba2206fb749ef_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:b003b2694767c_1 .
 _:ba5aee2c19f7a rdf:first _:bd446ef6bfe9e ;
 	rdf:rest _:b37abb4c452fa .
 _:ba690d19ba466 a owl:Restriction ;
@@ -546,6 +541,10 @@ _:ba9b427a5a06c a owl:Restriction ;
 	owl:onProperty manifest:height .
 _:baa57820bbedd a rdfs:Datatype ;
 	owl:oneOf _:bc43d246277a1 .
+_:bab53151a58ab rdf:first _:b737383d02de1 ;
+	rdf:rest rdf:nil .
+_:bab53151a58ab_1 rdf:first _:b737383d02de1_1 ;
+	rdf:rest rdf:nil .
 _:bb10cdc601494 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:hasLicense .
@@ -587,8 +586,6 @@ _:bbbbcbf4aaa59 rdf:first "inches" ;
 	rdf:rest _:bd3ece8eda9a2 .
 _:bbc211196a2b4 a rdfs:Datatype ;
 	owl:intersectionOf _:bc580df912bef .
-_:bbc7c107584a6 xsd:pattern "[,\\s\\p{Z}\\-]*[\\p{L}\\p{N}_][\\p{L}\\p{N}_,\\s\\p{Z}\\-]*(\\.[\\p{L}\\p{N}_,\\s\\p{Z}\\-]+)*\\n?" .
-_:bbc7c107584a6_1 xsd:pattern "[,\\s\\p{Z}\\-]*[\\p{L}\\p{N}_][\\p{L}\\p{N}_,\\s\\p{Z}\\-]*(\\.[\\p{L}\\p{N}_,\\s\\p{Z}\\-]+)*\\n?" .
 _:bbcf594a8da72 rdf:first xsd:integer ;
 	rdf:rest _:b7bec1eb1e796 .
 _:bc163edcb9c8d a rdfs:Datatype ;
@@ -600,9 +597,9 @@ _:bc43d246277a1 rdf:first "application/ld+json" ;
 	rdf:rest rdf:nil .
 _:bc51b6e4ebc93 rdf:first _:b498aa25bce4b ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_1 rdf:first _:ba2206fb749ef_1 ;
+_:bc51b6e4ebc93_1 rdf:first _:b1392381876fc_1 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_2 rdf:first _:b1392381876fc_1 ;
+_:bc51b6e4ebc93_2 rdf:first _:bd564ceaabc26_1 ;
 	rdf:rest rdf:nil .
 _:bc580df912bef rdf:first xsd:string ;
 	rdf:rest _:b0ba8caeff02e .
@@ -636,6 +633,12 @@ _:bd197c7291f53 owl:unionOf _:b5caa8e7cccc3 .
 _:bd3ece8eda9a2 rdf:first "pixels" ;
 	rdf:rest rdf:nil .
 _:bd446ef6bfe9e owl:intersectionOf _:b3cea157e8215 .
+_:bd564ceaabc26 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:bab53151a58ab .
+_:bd564ceaabc26_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:bab53151a58ab_1 .
 _:bd6130e5fda19 rdf:first xsd:float ;
 	rdf:rest _:bb1f49dcd468a .
 _:bd9d452cc50fa rdf:first manifest:Link ;

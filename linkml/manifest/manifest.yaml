@@ -41,6 +41,19 @@
 #   https://github.com/multiformats/multibase
 #   Status: Verified against CIDv1 multibase encodings (b/B/z/f/F)
 #
+# [POSIX.1-2017]
+#   The Open Group Base Specifications Issue 7, 2018 edition
+#   (IEEE Std 1003.1-2017) - Base Definitions, 3.170 Filename, 3.136 Dot,
+#   3.137 Dot-Dot
+#   https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html
+#   Status: Verified against the definitions of chapter 3
+#
+# [XML Schema 1.1 Part 2]
+#   W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,
+#   3.4.28 dateTimeStamp
+#   https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp
+#   Status: Verified normative W3C standard
+#
 # DESIGN DECISIONS
 # ============================================================================
 # 1. Standalone root schema (zero runtime metadata imports):
@@ -517,23 +530,33 @@ slots:
   filename:
     slot_uri: manifest:filename
     description: >-
-      Specifies the file name without its path. An extension is optional, so
-      that names such as LICENSE are valid.
+      Specifies the file name without its path: one path component. It holds
+      no slash and no backslash, and at least one character that is neither a
+      dot nor whitespace, so that '.' and '..' are not file names. An
+      extension is optional (LICENSE).
     range: string
-    pattern: "^[,\\s-]*\\w[\\w,\\s-]*(?:\\.[\\w,\\s-]+)*$"
+    pattern: '^[\s.]*[^/\\\s.][^/\\]*$'
     comments:
+      - "[POSIX.1-2017] 3.170 Filename: a filename holds neither a slash nor NUL, and the filenames dot and dot-dot have special meaning"
       - "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"
+    see_also:
+      - https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html
     examples:
       - value: example.txt
 
   timestamp:
     slot_uri: manifest:timestamp
     description: >-
-      Represents a date or time associated with the file, such as recording
-      time or creation time.
+      Represents a point in time associated with the file, such as its
+      recording time or creation time (with explicit timezone offset or Z).
+    comments:
+      - "[XML Schema 1.1 Part 2] 3.4.28 dateTimeStamp: a dateTime whose timezone offset is required; the offset is Z or lies within 14:00 of UTC"
+    see_also:
+      - https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp
     range: datetime
+    pattern: "^.*(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"
     examples:
-      - value: "2022-04-01T00:00:00"
+      - value: "2022-04-01T00:00:00Z"
 
   unit:
     slot_uri: manifest:unit

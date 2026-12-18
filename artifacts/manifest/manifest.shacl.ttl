@@ -31,7 +31,7 @@ manifest:FileMetadataShape a sh:NodeShape ;
 	rdfs:comment "Represents the properties of a data file referenced within a Link instance."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:bd8c61f41c8f2 ;
-	sh:property _:b016afef78246 , _:b2b12ebd1a8ae , _:b4e4ef07ba03e , _:b63ad01d0c2f2 , _:b9824406cc335 , _:be832242829a2 , _:bf933b3b9456e ;
+	sh:property _:b016afef78246 , _:b2b12ebd1a8ae , _:b47a40b9527dd , _:b58bd2794440b , _:b63ad01d0c2f2 , _:b9824406cc335 , _:be832242829a2 ;
 	sh:targetClass manifest:FileMetadata .
 manifest:LicenseCategoryShape a sh:NodeShape ;
 	rdfs:comment "Category for license artifacts."@en ;
@@ -130,8 +130,8 @@ _:b1cdfe41047ac rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b26d1879d5ec1 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b280724d3de0d rdf:first _:b16673827dd64_1 ;
-	rdf:rest _:bef5c4093851f_1 .
+_:b280724d3de0d rdf:first _:b16673827dd64 ;
+	rdf:rest _:bef5c4093851f .
 _:b29fd1fd84066 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b2b12ebd1a8ae sh:datatype xsd:string ;
@@ -173,13 +173,14 @@ _:b45f56a209340 sh:class manifest:LicenseCategory ;
 	sh:minCount 1 ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:path manifest:hasCategory .
-_:b4e4ef07ba03e sh:datatype xsd:dateTime ;
-	sh:description "Represents a date or time associated with the file, such as recording time or creation time."@en ;
+_:b47a40b9527dd sh:datatype xsd:dateTime ;
+	sh:description "Represents a point in time associated with the file, such as its recording time or creation time (with explicit timezone offset or Z)."@en ;
 	sh:maxCount 1 ;
-	sh:message "timestamp (FileMetadata): Represents a date or time associated with the file, such as recording time or creation time."@en ;
+	sh:message "timestamp (FileMetadata): Represents a point in time associated with the file, such as its recording time or creation time (with explicit timezone offset or Z)."@en ;
 	sh:nodeKind sh:Literal ;
 	sh:order 5 ;
-	sh:path manifest:timestamp .
+	sh:path manifest:timestamp ;
+	sh:pattern "^[^\\n]*(Z|[+\\-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$" .
 _:b51f39d9daedc rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b5468b6a5912f sh:class manifest:Link ;
@@ -198,6 +199,14 @@ _:b55d8bb58a8cc sh:class manifest:Category ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 4 ;
 	sh:path manifest:hasCategory .
+_:b58bd2794440b sh:datatype xsd:string ;
+	sh:description "Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	sh:maxCount 1 ;
+	sh:message "filename (FileMetadata): Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path manifest:filename ;
+	sh:pattern "^[\\s   -  -   　.]*[^/\\\\\\s   -  -   　.][^/\\\\]*$" .
 _:b59683ebe6789 sh:datatype xsd:string ;
 	sh:description "Additional information about the linked artifact."@en ;
 	sh:maxCount 1 ;
@@ -207,7 +216,7 @@ _:b59683ebe6789 sh:datatype xsd:string ;
 	sh:path manifest:note .
 _:b5b31114b11b1 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b5b3def0e73fb sh:property _:bde7578b31340 .
+_:b5b3def0e73fb sh:property _:bde7578b31340_2 .
 _:b5cdc6627031a sh:class manifest:AccessRole ;
 	sh:description "General property to indicate the access role of an artifact."@en ;
 	sh:maxCount 1 ;
@@ -250,9 +259,9 @@ _:b739bc7d7c80b sh:class manifest:FileMetadata ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 5 ;
 	sh:path manifest:hasFileMetadata .
-_:b79d25ad31c48 sh:property _:bde7578b31340_1 .
-_:b79d25ad31c48_1 sh:property _:bde7578b31340_2 .
-_:b79d25ad31c48_2 sh:property _:bde7578b31340_4 .
+_:b79d25ad31c48 sh:property _:bde7578b31340 .
+_:b79d25ad31c48_1 sh:property _:bde7578b31340_1 .
+_:b79d25ad31c48_2 sh:property _:bde7578b31340_3 .
 _:b7be35e24e470 rdf:first "inches" ;
 	rdf:rest _:bef412037cb71 .
 _:b7f54bc87dddd sh:class manifest:Link ;
@@ -288,7 +297,7 @@ _:b845af4659184 rdf:first _:b96c4c6ac3138 ;
 _:b848afe515fd3 sh:maxInclusive 0 ;
 	sh:minCount 1 ;
 	sh:path manifest:height .
-_:b849a0003ba7c sh:property _:bde7578b31340_3 .
+_:b849a0003ba7c sh:property _:bde7578b31340_4 .
 _:b851b10030451 sh:class manifest:AccessRole ;
 	sh:description "General property to indicate the access role of an artifact."@en ;
 	sh:maxCount 1 ;
@@ -511,21 +520,13 @@ _:bf354d034667d sh:class manifest:AccessRole ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 3 ;
 	sh:path manifest:hasAccessRole .
-_:bf4a88e3cfade rdf:first _:b16673827dd64 ;
-	rdf:rest _:bef5c4093851f .
+_:bf4a88e3cfade rdf:first _:b16673827dd64_1 ;
+	rdf:rest _:bef5c4093851f_1 .
 _:bf4f44bc40200 sh:description "IRI required if the file is RDF/JSON-LD."@en ;
 	sh:maxCount 1 ;
 	sh:message "iri (ManifestLink): IRI required if the file is RDF/JSON-LD."@en ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path manifest:iri .
-_:bf933b3b9456e sh:datatype xsd:string ;
-	sh:description "Specifies the file name without its path. An extension is optional, so that names such as LICENSE are valid."@en ;
-	sh:maxCount 1 ;
-	sh:message "filename (FileMetadata): Specifies the file name without its path. An extension is optional, so that names such as LICENSE are valid."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 4 ;
-	sh:path manifest:filename ;
-	sh:pattern "^[,\\s   -  -   　\\-]*\\w[\\w,\\s   -  -   　\\-]*(\\.[\\w,\\s   -  -   　\\-]+)*$" .
 _:bf9929816e44e rdf:first rdf:type ;
 	rdf:rest rdf:nil .

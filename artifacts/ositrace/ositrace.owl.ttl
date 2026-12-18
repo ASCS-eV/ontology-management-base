@@ -14,26 +14,27 @@ dcterms:creator a owl:AnnotationProperty .
 dcterms:source a owl:AnnotationProperty .
 pav:createdBy a owl:AnnotationProperty .
 pav:version a owl:AnnotationProperty .
+skos:broadMatch a owl:AnnotationProperty .
 skos:editorialNote a owl:AnnotationProperty .
 skos:inScheme a owl:AnnotationProperty .
 skos:note a owl:AnnotationProperty .
 skos:prefLabel a owl:AnnotationProperty .
 ositrace:Channel a owl:Class ;
-	rdfs:comment "Represents a single channel in an MCAP container file. Each channel carries messages of one OSI top-level type at a specific OSI schema version. Linked from ositrace:Format via ositrace:hasChannel."@en ;
+	rdfs:comment "An OSI channel of a multi-channel trace file: a data stream of serialized messages of one OSI top-level type, written with one OSI schema version and one protobuf version. Linked from ositrace:Format via ositrace:hasChannel. Channels of the file that carry no ASAM OSI messages are not described."@en ;
 	rdfs:label "Channel"@en ;
 	rdfs:seeAlso <https://mcap.dev/spec> , <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
-	rdfs:subClassOf _:b015e890b6663 , _:b2dbd01d4b518 , _:b30809769f6ba , _:b3bb30b12d19b , _:b3e3d4a8879e0 , _:b4f55a2121dbe , _:b5624747d6cba , _:b5647c0b7fbb2 , _:bb6833192b46a , _:bc123d7b3e378 , _:bcde686ac5e0b , _:bd4285fbc2886 , _:bfcbf895969cc ;
+	rdfs:subClassOf _:b015e890b6663 , _:b2dbd01d4b518 , _:b30809769f6ba , _:b3bb30b12d19b , _:b3e3d4a8879e0 , _:b4f55a2121dbe , _:b5624747d6cba , _:b5647c0b7fbb2 , _:ba61b9282cf1e , _:bb6833192b46a , _:bc123d7b3e378 , _:bcde686ac5e0b , _:bd4285fbc2886 , _:bfcbf895969cc ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel MCAP trace format"@en , "[MCAP] Channel record"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file format, OSI channel: the channel record gives topic, and its metadata the mandatory entries net.asam.osi.trace.channel.osi_version and net.asam.osi.trace.channel.protobuf_version"@en , "[MCAP] Channel record (id, schema_id, topic, message_encoding, metadata)"@en .
 ositrace:Content a owl:Class ;
 	rdfs:comment "Attributes for the content of ASAM OSI trace files."@en ;
 	rdfs:label "Content"@en ;
 	rdfs:subClassOf envited-x:Content , _:b275419d94535 , _:b57d18d74aa86 , _:b73195e12c3ce , _:b7c76f72f7842 , _:b8baf8477eaaa , _:b9ec9c8147937 , _:ba3cc1730d749 , _:bb11f313ea6c0 , _:bbda21f6aed94 , _:bc406e66811af , _:bf7b769be29f4 , _:bf8421514e70c , _:bfc10a4dcc453 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:DataSource a owl:Class ;
-	rdfs:comment "Attributes for the data source of ASAM OSI trace files."@en ;
+	rdfs:comment "Attributes for the origin of an ASAM OSI trace file: the data sources and the system it was created with, who created it and when."@en ;
 	rdfs:label "DataSource"@en ;
-	rdfs:subClassOf envited-x:DataSource , _:b989ad613f83d ;
+	rdfs:subClassOf envited-x:DataSource , _:b79fd7d81d466 , _:b989ad613f83d ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:DomainSpecification a owl:Class ;
 	rdfs:comment "OSI trace DomainSpecification containing additional metadata information of the simulation asset."@en ;
@@ -49,7 +50,7 @@ ositrace:Format a owl:Class ;
 	rdfs:comment "Attributes for the format of ASAM OSI trace files, covering both single-channel .osi/.txth files and multi-channel MCAP containers."@en ;
 	rdfs:label "Format"@en ;
 	rdfs:seeAlso <https://mcap.dev/spec> , <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
-	rdfs:subClassOf envited-x:Format , _:b164fa26e439f , _:b1aed1055f51b , _:b2109eb15b2a5 , _:b27ac8cffe819 , _:b297356269cde , _:b2a2cc7ca3508 , _:b2fcb68d3bdce , _:b45a7018f8b72 , _:b46e22ba5e411 , _:b67e5a46c7c49 , _:b772e3b8e7260 , _:b7cf83f99dbd2 , _:b8ad3f429e8f1 , _:baaaafda32a28 , _:badf2fde513a7 , _:be2f1fc6bf011 , _:beca20938e992 , _:bf776060615b9 , _:bffec89b8ff1b ;
+	rdfs:subClassOf envited-x:Format , _:b164fa26e439f , _:b1aed1055f51b , _:b2109eb15b2a5 , _:b297356269cde , _:b2a2cc7ca3508 , _:b2fcb68d3bdce , _:b44328e4c9983 , _:b45a7018f8b72 , _:b46e22ba5e411 , _:b67e5a46c7c49 , _:b772e3b8e7260 , _:b7cf83f99dbd2 , _:b8ad3f429e8f1 , _:baaaafda32a28 , _:badf2fde513a7 , _:be2f1fc6bf011 , _:beca20938e992 , _:bf776060615b9 , _:bffec89b8ff1b ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
 	skos:note "[ASAM OSI v3.8.0] OSI trace file formats"@en , "[MCAP] Multi-channel container format"@en .
 ositrace:MovingObject a owl:Class ;
@@ -94,18 +95,31 @@ ositrace:accuracySignals a owl:DatatypeProperty ;
 	rdfs:label "accuracySignals"@en ;
 	rdfs:range _:bb7a69b849e83 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+ositrace:authors a owl:DatatypeProperty ;
+	rdfs:comment "Entities, not tools, involved in the creation of the data in the trace file, one value per entity. The tool is the measurementSystem."@en ;
+	rdfs:label "authors"@en ;
+	rdfs:range xsd:string ;
+	skos:broadMatch dcterms:creator ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended authors entry is a comma-separated list of entities (not tools) involved in the creation of the data"@en , "[DCMI Metadata Terms] creator: an entity responsible for making the resource"@en .
 ositrace:calibration a owl:DatatypeProperty ;
 	rdfs:comment "Description of any calibration steps performed prior to measurement."@en ;
 	rdfs:label "calibration"@en ;
 	rdfs:range xsd:string ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:compression a owl:DatatypeProperty ;
-	rdfs:comment "MCAP chunk compression algorithm."@en ;
+	rdfs:comment "Compression of the chunk records of a multi-channel trace file. Each chunk record names its own compression, so a file whose chunks differ has one value per compression in use."@en ;
 	rdfs:label "compression"@en ;
 	rdfs:range _:b4502410d63a4 ;
-	rdfs:seeAlso <https://mcap.dev/spec> ;
+	rdfs:seeAlso <https://mcap.dev/spec> , <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[MCAP] Chunk compression"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file format: chunk records shall either be uncompressed or compressed using either the zstd or lz4 compression algorithms"@en , "[MCAP] Chunk record, compression field: an empty string indicates no compression, written here as 'uncompressed'"@en .
+ositrace:creationTime a owl:DatatypeProperty ;
+	rdfs:comment "Point in real calendar time at which the recording of the data in the trace file was started, for example when the recording system began to write the file (with explicit timezone offset or Z). It differs from startTime where the trace holds simulated time."@en ;
+	rdfs:label "creationTime"@en ;
+	rdfs:range xsd:dateTime ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended creation_time entry conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"@en .
 ositrace:description a owl:DatatypeProperty ;
 	rdfs:comment "Human-readable description of this channel, moving object, or event."@en ;
 	rdfs:label "ositraceDescription"@en ;
@@ -136,7 +150,7 @@ ositrace:granularity a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
 	skos:note "[ASAM OSI v3.8.0] osi_groundtruth.proto, osi_sensordata.proto, osi_sensorview.proto"@en .
 ositrace:hasChannel a owl:ObjectProperty ;
-	rdfs:comment "Channels in the MCAP container. Each channel carries messages of one OSI top-level type."@en ;
+	rdfs:comment "OSI channels of a multi-channel trace file. Each channel carries messages of one OSI top-level type."@en ;
 	rdfs:label "hasChannel"@en ;
 	rdfs:range ositrace:Channel ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
@@ -241,44 +255,45 @@ ositrace:maxOsiVersion a owl:DatatypeProperty ;
 	rdfs:label "maxOsiVersion"@en ;
 	rdfs:range _:bd0edb9e367b8 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: max_osi_version is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory max_osi_version entry is a string in the format major.minor.patch"@en .
 ositrace:maxProtobufVersion a owl:DatatypeProperty ;
 	rdfs:comment "Maximum protobuf version across all channels."@en ;
 	rdfs:label "maxProtobufVersion"@en ;
 	rdfs:range _:b351899833bd3 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: max_protobuf_version is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory max_protobuf_version entry is a string in the format major.minor.patch"@en .
 ositrace:measurementSystem a owl:DatatypeProperty ;
 	rdfs:comment "Main acquisition device or simulation tool."@en ;
 	rdfs:label "measurementSystem"@en ;
 	rdfs:range xsd:string ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:messageType a owl:DatatypeProperty ;
-	rdfs:comment "OSI top-level message type carried by this MCAP channel."@en ;
+	rdfs:comment "OSI top-level message type carried by this channel: the name of its schema record without the osi3 package (SensorView for osi3.SensorView)."@en ;
 	rdfs:label "messageType"@en ;
 	rdfs:range _:bc202128cf5bd ;
 	rdfs:seeAlso <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Top-level OSI message types (bare lexical form)"@en .
+	skos:note "[ASAM OSI v3.8.0] OSI message schema: the schema record's name is the fully qualified message name, for example osi3.SensorView"@en .
 ositrace:minOsiVersion a owl:DatatypeProperty ;
 	rdfs:comment "Minimum OSI schema version across all channels."@en ;
 	rdfs:label "minOsiVersion"@en ;
 	rdfs:range _:bcb9e1a908952 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: min_osi_version is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory min_osi_version entry is a string in the format major.minor.patch"@en .
 ositrace:minProtobufVersion a owl:DatatypeProperty ;
 	rdfs:comment "Minimum protobuf version across all channels."@en ;
 	rdfs:label "minProtobufVersion"@en ;
 	rdfs:range _:b2fe2826f2afe ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: min_protobuf_version is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory min_protobuf_version entry is a string in the format major.minor.patch"@en .
 ositrace:numberFrames a owl:DatatypeProperty ;
-	rdfs:comment "Number of frames/messages in the trace file. For MCAP files, this is the total across all channels."@en ;
+	rdfs:comment "Number of frames in the trace file: the number of messages of a single-channel file, and for a multi-channel file the largest number of messages in one of its channels."@en ;
 	rdfs:label "numberFrames"@en ;
 	rdfs:range _:bb6ff9d88b8e2 ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] OSI trace file naming conventions: for a multi channel trace file the number-of-frames field should be the largest number of frames across all channels"@en .
 ositrace:numberOfChannels a owl:DatatypeProperty ;
-	rdfs:comment "Number of channels in the MCAP container (MCAP files only)."@en ;
+	rdfs:comment "Number of OSI channels in a multi-channel trace file: the number of channels its Format lists."@en ;
 	rdfs:label "numberOfChannels"@en ;
 	rdfs:range _:ba3a69074b526 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
@@ -286,20 +301,21 @@ ositrace:numberOfMessages a owl:DatatypeProperty ;
 	rdfs:comment "Number of messages in this channel."@en ;
 	rdfs:label "numberOfMessages"@en ;
 	rdfs:range _:b28fb43e0b87e ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[MCAP] Statistics record, channel_message_counts: the total message count of each channel"@en .
 ositrace:osiTraceFormatVersion a owl:DatatypeProperty ;
 	rdfs:comment "Version of the OSI trace file format the MCAP file conforms to: the 'version' entry of its 'net.asam.osi.trace' metadata record. It is the OSI release that defines the file format, not the OSI schema version of the recorded messages."@en ;
 	rdfs:label "osiTraceFormatVersion"@en ;
 	rdfs:range _:bf506feca1752 ;
 	rdfs:seeAlso <https://opensimulationinterface.github.io/osi-antora-documentation/> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: the version entry of the net.asam.osi.trace metadata record is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory version entry of the net.asam.osi.trace metadata record is a string in the format major.minor.patch"@en .
 ositrace:osiVersion a owl:DatatypeProperty ;
 	rdfs:comment "OSI schema version used by this channel."@en ;
 	rdfs:label "osiVersion"@en ;
 	rdfs:range _:b6ee80e4e4d4d ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: net.asam.osi.trace.channel.osi_version is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] OSI channel: the mandatory net.asam.osi.trace.channel.osi_version entry is a string in the format major.minor.patch"@en .
 ositrace:precision a owl:DatatypeProperty ;
 	rdfs:comment "Precision of measured road network (relative accuracy)."@en ;
 	rdfs:label "precision"@en ;
@@ -310,7 +326,7 @@ ositrace:protobufVersion a owl:DatatypeProperty ;
 	rdfs:label "protobufVersion"@en ;
 	rdfs:range _:b6e6cd38f5762 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: net.asam.osi.trace.channel.protobuf_version is a string in the format major.minor.patch"@en .
+	skos:note "[ASAM OSI v3.8.0] OSI channel: the mandatory net.asam.osi.trace.channel.protobuf_version entry is a string in the format major.minor.patch"@en .
 ositrace:roadTypes a owl:DatatypeProperty ;
 	rdfs:comment "Covered or used road types from the ASAM OpenDRIVE e_roadType enumeration."@en ;
 	rdfs:label "roadTypes"@en ;
@@ -344,20 +360,22 @@ ositrace:time a owl:DatatypeProperty ;
 	rdfs:range xsd:dateTime ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:topic a owl:DatatypeProperty ;
-	rdfs:comment "Unique MCAP topic name identifying this channel."@en ;
+	rdfs:comment "Name of the channel, unique within the trace file."@en ;
 	rdfs:label "topic"@en ;
 	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] OSI channel: topic is a unique name for the channel within the trace file"@en , "[MCAP] Channel record, topic field"@en .
 ositrace:trafficDirection a owl:DatatypeProperty ;
 	rdfs:comment "Traffic direction, i.e. right-hand or left-hand traffic."@en ;
 	rdfs:label "trafficDirection"@en ;
 	rdfs:range _:b34ed2b9e3e18 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:usedDataSources a owl:DatatypeProperty ;
-	rdfs:comment "Basic data sources used for the creation of the trace."@en ;
+	rdfs:comment "Data sources used in the creation of the data in the trace file, one value per source."@en ;
 	rdfs:label "usedDataSources"@en ;
 	rdfs:range xsd:string ;
-	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended data_sources entry is a comma-separated list of the data sources used in the creation of the data"@en .
 ositrace:validationReport a owl:ObjectProperty ;
 	rdfs:comment "IRI link to an OSI trace file validation report (typically of type vv-report:VvReport)."@en ;
 	rdfs:label "validationReport"@en ;
@@ -368,17 +386,17 @@ ositrace:validationReportType a owl:DatatypeProperty ;
 	rdfs:range xsd:string ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> .
 ositrace:version a owl:DatatypeProperty ;
-	rdfs:comment "Version of the data format (OSI version / protobuf version)."@en ;
+	rdfs:comment "Version of the data format of a single-channel trace file (OSI version / protobuf version)."@en ;
 	rdfs:label "ositraceVersion"@en ;
 	rdfs:range xsd:string ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
 	skos:prefLabel "version"@en .
 ositrace:zeroTime a owl:DatatypeProperty ;
-	rdfs:comment "Point in calendar time that corresponds to time 0 of all timestamps in the MCAP recording (with explicit timezone offset or Z)."@en ;
+	rdfs:comment "Point in real or simulated calendar time that corresponds to time 0 of all timestamps in the trace file (with explicit timezone offset or Z)."@en ;
 	rdfs:label "zeroTime"@en ;
 	rdfs:range xsd:dateTime ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/ositrace/v7> ;
-	skos:note "[ASAM OSI v3.8.0] Multi-channel trace file format: zero_time conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"@en .
+	skos:note "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended zero_time entry conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"@en .
 <https://w3id.org/ascs-ev/envited-x/ositrace/v7> dcterms:contributor <https://github.com/jdsika> , <https://github.com/pmai> ;
 	dcterms:creator "The GAIA-X 4 PLC AAD Project Team"@en ;
 	dcterms:license "https://www.eclipse.org/legal/epl-2.0/" ;
@@ -464,15 +482,15 @@ _:b0d1da1913479_1 rdf:first _:b2eecc303bba6 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479_2 rdf:first _:b9d29136231d3 ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_3 rdf:first _:b8e1ff5445f10 ;
+_:b0d1da1913479_3 rdf:first _:b5a6b15584b1b ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_4 rdf:first _:b5a6b15584b1b ;
+_:b0d1da1913479_4 rdf:first _:beff42a85be21 ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_5 rdf:first _:b86b38f41e5c2 ;
+_:b0d1da1913479_5 rdf:first _:b8e1ff5445f10 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479_6 rdf:first _:b9f3d73750e5e ;
 	rdf:rest rdf:nil .
-_:b0d1da1913479_7 rdf:first _:beff42a85be21 ;
+_:b0d1da1913479_7 rdf:first _:b86b38f41e5c2 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479_8 rdf:first _:bb815fc24d5b4 ;
 	rdf:rest rdf:nil .
@@ -531,12 +549,12 @@ _:b1d5bc8e9c607 rdf:first "stop" ;
 _:b1ea462b26860 rdf:first "patch" ;
 	rdf:rest _:b812f7c95cf1d .
 _:b1f138e750231 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_7 .
+	rdf:rest _:b0d1da1913479_4 .
 _:b1f8dc987214f a rdfs:Datatype ;
 	owl:intersectionOf _:bc77eac5bfcd5 .
 _:b20119701b4b6 rdf:first "SensorView" ;
 	rdf:rest _:b0f09f097eb20 .
-_:b206d618d4398 rdf:first _:b739c07e38e47_5 ;
+_:b206d618d4398 rdf:first _:b739c07e38e47_9 ;
 	rdf:rest rdf:nil .
 _:b2109eb15b2a5 a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -551,9 +569,6 @@ _:b2647e5345b6d rdf:first "pedestrian" ;
 _:b275419d94535 a owl:Restriction ;
 	owl:allValuesFrom _:b625d0377957d ;
 	owl:onProperty ositrace:levelOfDetail .
-_:b27ac8cffe819 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty ositrace:compression .
 _:b288a91ca72a6 rdf:first envited-x:Manifest ;
 	rdf:rest _:b009bd9c3255b .
 _:b28fb43e0b87e a rdfs:Datatype ;
@@ -614,7 +629,7 @@ _:b32f54aa6a30a rdf:first "truck" ;
 	rdf:rest _:b78dcce3ee032 .
 _:b331d5dcaeacf rdf:first "bus" ;
 	rdf:rest _:b4b511c16e126 .
-_:b33629cd8b3fa rdf:first _:bb2084fb9f337_2 ;
+_:b33629cd8b3fa rdf:first _:bb2084fb9f337 ;
 	rdf:rest rdf:nil .
 _:b33db20b56889 a owl:Restriction ;
 	owl:allValuesFrom _:b71f66ba8b8ae ;
@@ -625,11 +640,11 @@ _:b34a64aa8b76f rdf:first "mwyExit" ;
 	rdf:rest _:b294ef8f08fca .
 _:b34ed2b9e3e18 a rdfs:Datatype ;
 	owl:intersectionOf _:be357d6864441 .
-_:b3503b503488b rdf:first _:bed447026b00c_1 ;
+_:b3503b503488b rdf:first _:bed447026b00c ;
 	rdf:rest rdf:nil .
-_:b3503b503488b_1 rdf:first _:bed447026b00c_2 ;
+_:b3503b503488b_1 rdf:first _:bed447026b00c_1 ;
 	rdf:rest rdf:nil .
-_:b3503b503488b_2 rdf:first _:b758862792a51 ;
+_:b3503b503488b_2 rdf:first _:b758862792a51_1 ;
 	rdf:rest rdf:nil .
 _:b351899833bd3 a rdfs:Datatype ;
 	owl:intersectionOf _:b80ab9d4aa551 .
@@ -701,6 +716,9 @@ _:b435a4a7c4d39_1 xsd:minInclusive 0 .
 _:b435a4a7c4d39_2 xsd:minInclusive 0 .
 _:b435a4a7c4d39_3 xsd:minInclusive 0 .
 _:b435a4a7c4d39_4 xsd:minInclusive 0 .
+_:b44328e4c9983 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty ositrace:fileFormat .
 _:b4502410d63a4 a rdfs:Datatype ;
 	owl:intersectionOf _:b90a001d333de .
 _:b45a7018f8b72 a owl:Restriction ;
@@ -723,7 +741,7 @@ _:b4b511c16e126 rdf:first "car" ;
 _:b4b7f71b6392d rdf:first "gantry" ;
 	rdf:rest _:b5b3bc0391f5d .
 _:b4bea740e7a14 rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_6 .
+	rdf:rest _:bc51b6e4ebc93_5 .
 _:b4cfac40677aa a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:time .
@@ -743,7 +761,7 @@ _:b4f55a2121dbe a owl:Restriction ;
 _:b4fbc4c1dd81a rdf:first "soundBarrier" ;
 	rdf:rest _:be9d598432590 .
 _:b508919178286 rdf:first xsd:float ;
-	rdf:rest _:bcce343e60a15_2 .
+	rdf:rest _:bcce343e60a15_4 .
 _:b51229527360a rdf:first "ASAM OSI TrafficUpdate" ;
 	rdf:rest rdf:nil .
 _:b5198f79f7369 a rdfs:Datatype ;
@@ -755,21 +773,21 @@ _:b52f04cf26268 rdf:first "MCAP" ;
 _:b52f8ff9469cf rdf:first "mwyEntry" ;
 	rdf:rest _:b34a64aa8b76f .
 _:b531111f10d6b rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_5 .
+	rdf:rest _:bc51b6e4ebc93_4 .
 _:b53463d4cb60e rdf:first "townCollector" ;
 	rdf:rest _:bc3801f8fd484 .
 _:b54ff38807bbb a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:hasDataSource .
 _:b55dcc8c8bfd1 rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_2 .
+	rdf:rest _:bc51b6e4ebc93_1 .
 _:b5624747d6cba a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:topic .
 _:b5647c0b7fbb2 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:protobufVersion .
-_:b571ead4110da rdf:first _:b739c07e38e47_9 ;
+_:b571ead4110da rdf:first _:b739c07e38e47_6 ;
 	rdf:rest rdf:nil .
 _:b57b5bf99fcbc rdf:first "sidewalk" ;
 	rdf:rest _:bad565667cffa .
@@ -792,7 +810,7 @@ _:b5c12eff9ae2a rdf:first xsd:float ;
 _:b5d033abb70b5 rdf:first "ASAM OSI SensorView" ;
 	rdf:rest _:b13fd12ac1898 .
 _:b5d49e4b9ebdf rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93 .
+	rdf:rest _:bc51b6e4ebc93_3 .
 _:b5d5575081467 rdf:first "roadSurface" ;
 	rdf:rest _:b4fbc4c1dd81a .
 _:b5d5d3e046888 a rdfs:Datatype ;
@@ -826,7 +844,7 @@ _:b649a006e56a7 rdf:first "lowSpeed" ;
 _:b6522e37ea55d rdf:first "crosswalk" ;
 	rdf:rest _:b4b7f71b6392d .
 _:b65cdf745c0b3 rdf:first xsd:float ;
-	rdf:rest _:bcce343e60a15_4 .
+	rdf:rest _:bcce343e60a15_2 .
 _:b65d380926c3f a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:validationReportType .
@@ -856,7 +874,7 @@ _:b68ad61eb8d95 a rdfs:Datatype ;
 	owl:intersectionOf _:b5c12eff9ae2a .
 _:b68d9889e0367 rdf:first "ASAM OSI TrafficCommandUpdate" ;
 	rdf:rest _:bcf372e2d2669 .
-_:b697a63820340 rdf:first _:bb2084fb9f337_6 ;
+_:b697a63820340 rdf:first _:bb2084fb9f337_8 ;
 	rdf:rest rdf:nil .
 _:b69c0c3ce71be rdf:first "ASAM OSI SensorData" ;
 	rdf:rest _:b78b2e1e61299 .
@@ -972,8 +990,11 @@ _:b79c788f80e4d rdf:first "roadMark" ;
 	rdf:rest _:b8fd938bafedd .
 _:b79fc1460b206 rdf:first "entry" ;
 	rdf:rest _:b8612dabf984d .
+_:b79fd7d81d466 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty ositrace:creationTime .
 _:b7ad0d2200b95 rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_1 .
+	rdf:rest _:bc51b6e4ebc93_2 .
 _:b7ae0d9f9c1d7 rdf:first "motorway" ;
 	rdf:rest _:be1e3810ccfa7 .
 _:b7b35f9e8b572 a rdfs:Datatype ;
@@ -1005,7 +1026,7 @@ _:b80ab9d4aa551 rdf:first xsd:string ;
 	rdf:rest _:b86752beb712f .
 _:b812f7c95cf1d rdf:first "pedestrian" ;
 	rdf:rest _:b9f775349fe66 .
-_:b815cf0557678 rdf:first _:b739c07e38e47_2 ;
+_:b815cf0557678 rdf:first _:b739c07e38e47_3 ;
 	rdf:rest rdf:nil .
 _:b819b0078981e rdf:first "connectingRamp" ;
 	rdf:rest _:bab9b5f569fc1 .
@@ -1017,7 +1038,7 @@ _:b8612dabf984d rdf:first "exit" ;
 	rdf:rest _:b08c9457a26d6 .
 _:b86271242205b rdf:first "bicycle" ;
 	rdf:rest _:b649a006e56a7 .
-_:b86752beb712f rdf:first _:b739c07e38e47_6 ;
+_:b86752beb712f rdf:first _:b739c07e38e47 ;
 	rdf:rest rdf:nil .
 _:b86b17afa4523 a owl:Restriction ;
 	owl:allValuesFrom _:b99c4b3c7a476 ;
@@ -1046,7 +1067,7 @@ _:b89912f1d0ae7 rdf:first xsd:string ;
 _:b89f21339981c rdf:first _:b75169fa044ce ;
 	rdf:rest rdf:nil .
 _:b8a05eee08ed8 rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_3 .
+	rdf:rest _:bc51b6e4ebc93 .
 _:b8a47e1513079 rdf:first "none" ;
 	rdf:rest _:b96f95516e5af .
 _:b8a57b5f6e5ad rdf:first "bike" ;
@@ -1117,7 +1138,7 @@ _:b96f95516e5af rdf:first "offRamp" ;
 _:b975eae834ada rdf:first xsd:integer ;
 	rdf:rest _:beca7b81bb5bf .
 _:b979d8a9cc72c owl:unionOf _:bb229e6f92253 .
-_:b982092829934 rdf:first _:b739c07e38e47_10 ;
+_:b982092829934 rdf:first _:b739c07e38e47_11 ;
 	rdf:rest rdf:nil .
 _:b989ad613f83d a owl:Restriction ;
 	owl:maxCardinality 1 ;
@@ -1171,6 +1192,9 @@ _:ba507ef2e1f22 rdf:first "onRamp" ;
 	rdf:rest _:bb99c742c4e80 .
 _:ba5baf957b88c rdf:first "SensorData" ;
 	rdf:rest _:b6819e80cc63f .
+_:ba61b9282cf1e a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty ositrace:protobufVersion .
 _:ba7daa0e71c63 a rdfs:Datatype ;
 	owl:intersectionOf _:b08292cfc4fa7 .
 _:ba8734f9f4ad0 a owl:Restriction ;
@@ -1200,7 +1224,7 @@ _:bae236d50c21b rdf:first "pole" ;
 _:bae8a766b7786 rdf:first "taxi" ;
 	rdf:rest _:b66475050faf9 .
 _:bb0684fe3dd2f rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_3 .
+	rdf:rest _:b0d1da1913479_5 .
 _:bb0ddddf22ecf a rdfs:Datatype ;
 	owl:intersectionOf _:b879cd5c72294 .
 _:bb0f9886d4f39 rdf:first "mwyEntry" ;
@@ -1245,14 +1269,14 @@ _:bb229e6f92253 rdf:first envited-x:ResourceDescription ;
 _:bb27acc46f3a6 rdf:first "walking" ;
 	rdf:rest rdf:nil .
 _:bb3622f0238bd rdf:first xsd:string ;
-	rdf:rest _:bc51b6e4ebc93_4 .
+	rdf:rest _:bc51b6e4ebc93_6 .
 _:bb3f7baf908f2 rdf:first "left-hand" ;
 	rdf:rest _:b78ebd1c26949 .
 _:bb4674fe459d5 rdf:first xsd:string ;
 	rdf:rest _:b982092829934 .
 _:bb4b992a8bbcd rdf:first "HOV" ;
 	rdf:rest _:bda5ff83e36f6 .
-_:bb5aa070cf599 rdf:first _:b739c07e38e47_7 ;
+_:bb5aa070cf599 rdf:first _:b739c07e38e47_1 ;
 	rdf:rest rdf:nil .
 _:bb644c0ae71b0 rdf:first "bus" ;
 	rdf:rest _:bf3e9d986d6c3 .
@@ -1297,7 +1321,7 @@ _:bb9328a42234e a rdfs:Datatype ;
 	owl:oneOf _:b4e3cae31561f .
 _:bb99c742c4e80 rdf:first "parking" ;
 	rdf:rest _:b6621c41a4e28 .
-_:bbadf3bee65f0 rdf:first _:b739c07e38e47_4 ;
+_:bbadf3bee65f0 rdf:first _:b739c07e38e47_13 ;
 	rdf:rest rdf:nil .
 _:bbbfebbe50d21 rdf:first "parkingSpace" ;
 	rdf:rest _:be3de984b45e3 .
@@ -1335,19 +1359,19 @@ _:bc3f9e60c9aa5 rdf:first envited-x:ResourceDescription ;
 _:bc406e66811af a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty ositrace:hasHostMovingObject .
-_:bc51b6e4ebc93 rdf:first _:b739c07e38e47 ;
+_:bc51b6e4ebc93 rdf:first _:b739c07e38e47_2 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_1 rdf:first _:b739c07e38e47_1 ;
+_:bc51b6e4ebc93_1 rdf:first _:b739c07e38e47_4 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_2 rdf:first _:b739c07e38e47_3 ;
+_:bc51b6e4ebc93_2 rdf:first _:b739c07e38e47_5 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_3 rdf:first _:b739c07e38e47_8 ;
+_:bc51b6e4ebc93_3 rdf:first _:b739c07e38e47_7 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_4 rdf:first _:b739c07e38e47_11 ;
+_:bc51b6e4ebc93_4 rdf:first _:b739c07e38e47_8 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_5 rdf:first _:b739c07e38e47_12 ;
+_:bc51b6e4ebc93_5 rdf:first _:b739c07e38e47_10 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_6 rdf:first _:b739c07e38e47_13 ;
+_:bc51b6e4ebc93_6 rdf:first _:b739c07e38e47_12 ;
 	rdf:rest rdf:nil .
 _:bc57458d0a1ca rdf:first "shared" ;
 	rdf:rest _:b5dd4a6504474 .
@@ -1396,17 +1420,17 @@ _:bcc12686388d3 rdf:first "TrafficCommandUpdate" ;
 	rdf:rest _:bd2b56aaabf74 .
 _:bcc51786b810c rdf:first "none" ;
 	rdf:rest _:b4f3e8316e557 .
-_:bcc883b79a52f rdf:first _:bb2084fb9f337_1 ;
+_:bcc883b79a52f rdf:first _:bb2084fb9f337_3 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15 rdf:first _:bb2084fb9f337 ;
+_:bcce343e60a15 rdf:first _:bb2084fb9f337_1 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_1 rdf:first _:bb2084fb9f337_3 ;
+_:bcce343e60a15_1 rdf:first _:bb2084fb9f337_2 ;
 	rdf:rest rdf:nil .
 _:bcce343e60a15_2 rdf:first _:bb2084fb9f337_5 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_3 rdf:first _:bb2084fb9f337_7 ;
+_:bcce343e60a15_3 rdf:first _:bb2084fb9f337_6 ;
 	rdf:rest rdf:nil .
-_:bcce343e60a15_4 rdf:first _:bb2084fb9f337_9 ;
+_:bcce343e60a15_4 rdf:first _:bb2084fb9f337_7 ;
 	rdf:rest rdf:nil .
 _:bcd794cb4d590 rdf:first xsd:string ;
 	rdf:rest _:bf34d8bdd09d3 .
@@ -1480,7 +1504,7 @@ _:bdfe8d7b21fcc a owl:Restriction ;
 	owl:allValuesFrom _:bc3af27138f8b ;
 	owl:onProperty ositrace:accuracyObjects .
 _:be07352b50d30 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_5 .
+	rdf:rest _:b0d1da1913479_7 .
 _:be1017fee1868 a rdfs:Datatype ;
 	owl:intersectionOf _:b05dc254d814e .
 _:be1e3810ccfa7 rdf:first "pedestrian" ;
@@ -1491,7 +1515,7 @@ _:be2f1fc6bf011 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty ositrace:formatType .
 _:be357d6864441 rdf:first xsd:string ;
-	rdf:rest _:b0d1da1913479_4 .
+	rdf:rest _:b0d1da1913479_3 .
 _:be3de984b45e3 rdf:first "patch" ;
 	rdf:rest _:bdbb47ad1e8cf .
 _:be41ffbad450b rdf:first envited-x:Manifest ;
@@ -1513,7 +1537,7 @@ _:be7e7bfc17cb1 rdf:first "building" ;
 	rdf:rest _:bb644c0ae71b0 .
 _:be8566a56ed04 rdf:first "curb" ;
 	rdf:rest _:b3dc90fd5d266 .
-_:be867d50de7ea rdf:first _:bed447026b00c ;
+_:be867d50de7ea rdf:first _:bed447026b00c_2 ;
 	rdf:rest rdf:nil .
 _:be8bdcac06e7d rdf:first "special3" ;
 	rdf:rest _:bb90a58eaab75 .
@@ -1534,7 +1558,7 @@ _:beb84517ff467 a owl:Restriction ;
 _:bec01bfc7e443 a rdfs:Datatype ;
 	owl:intersectionOf _:bf6048535d789 .
 _:beca20938e992 owl:unionOf _:b9ea095eb60a1 .
-_:beca7b81bb5bf rdf:first _:b758862792a51_1 ;
+_:beca7b81bb5bf rdf:first _:b758862792a51 ;
 	rdf:rest rdf:nil .
 _:bed447026b00c a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
@@ -1603,7 +1627,7 @@ _:bf7aa2c655042 rdf:first "special2" ;
 _:bf7b769be29f4 a owl:Restriction ;
 	owl:allValuesFrom _:b310c9274e4cc ;
 	owl:onProperty ositrace:granularity .
-_:bf82afe0cae2b rdf:first _:bb2084fb9f337_8 ;
+_:bf82afe0cae2b rdf:first _:bb2084fb9f337_9 ;
 	rdf:rest rdf:nil .
 _:bf8421514e70c a owl:Restriction ;
 	owl:maxCardinality 1 ;

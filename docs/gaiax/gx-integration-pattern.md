@@ -81,14 +81,15 @@ This decoupling provides several benefits:
 2. **Property namespace separation** — GX properties (`schema:name`, `gx:license`, etc.) live on the Layer 1 node. Domain properties live on the DomainSpecification node. They never mix on the same typed node.
 3. **Closed shape containment** — GX's `sh:closed true` constraints are satisfied at Layer 1 and cannot leak into domain-specific nodes.
 
-### GX Property Namespaces per Base Type
+### GX Name and Description Properties per Base Type
 
-Different GX types require different property namespaces:
+Every GX base type takes its name and description from schema.org; the types
+differ in whether their shape is closed:
 
 | Base Type | Name Property | Description Property | Notes |
 |-----------|--------------|---------------------|-------|
-| `ResourceDescription` (→ `gx:VirtualResource`) | `gx:name` | `gx:description` | Open shape, uses `gx:` namespace |
-| `SoftwareResourceBase` (→ `gx:SoftwareResource`) | `schema:name` | `schema:description` | Closed shape, uses `schema:` namespace |
+| `ResourceDescription` (→ `gx:VirtualResource`) | `schema:name` | `schema:description` | Open shape |
+| `SoftwareResourceBase` (→ `gx:SoftwareResource`) | `schema:name` | `schema:description` | Closed shape |
 | `ServiceOfferingBase` (→ `gx:ServiceOffering`) | `schema:name` | `schema:description` | Closed shape, does **not** allow `gx:license` |
 | `CodeArtifactBase` (→ `gx:CodeArtifact`) | `schema:name` | `schema:description` | Open shape (but parent SoftwareResource shape is closed) |
 

@@ -340,10 +340,15 @@ SHA256_BASE16 = "01551220" + "5e" * 32
         (M.filename, "README.md", True),
         (M.filename, "archive.tar.gz", True),
         (M.filename, "-draft notes, v2.txt", True),
+        (M.filename, ".gitignore", True),
+        (M.filename, "report (final)+v2.pdf", True),
         (M.filename, "docs/README.md", False),
-        (M.filename, "trailing.", False),
+        (M.filename, "docs\\README.md", False),
+        (M.filename, "", False),
         (M.filename, " ", False),
-        (M.filename, "-", False),
+        (M.filename, ".", False),
+        (M.filename, "..", False),
+        (M.filename, "...", False),
         (M.cid, "b" + SHA256_BASE32, True),
         (M.cid, "b" + SHA256_BASE32.upper(), True),
         (M.cid, "B" + SHA256_BASE32.upper(), True),
@@ -357,11 +362,33 @@ SHA256_BASE16 = "01551220" + "5e" * 32
     ],
 )
 def test_file_metadata_file_name_and_cid_forms(field, value, expected, local_models):
-    """A file name may lack an extension (EVES-003: LICENSE) but is neither a path
-    nor blank; a base32 CIDv1 takes its letters in either case, a base16 one is
-    whole bytes in the letter case of its prefix."""
+    """A file name is one path component: no slash (POSIX filename) or backslash,
+    and not made of dots and whitespace only; an extension is optional (EVES-003:
+    LICENSE).
+    A base32 CIDv1 takes its letters in either case, a base16 one is whole bytes
+    in the letter case of its prefix."""
     data = Graph().parse(data=FILE_METADATA, format="turtle")
     data.add((URIRef("urn:test:file"), field, Literal(value)))
+    assert conforms(data, local_models) is expected
+
+
+@pytest.mark.parametrize(
+    "value,expected",
+    [
+        ("2024-08-19T18:05:00Z", True),
+        ("2024-08-19T18:05:00+02:00", True),
+        ("2024-08-19T18:05:00-14:00", True),
+        ("2024-08-19T18:05:00", False),
+        ("2024-08-19T18:05:00+14:30", False),
+    ],
+)
+def test_file_metadata_timestamp_carries_a_timezone(value, expected, local_models):
+    """A point in time without a timezone is ambiguous once the asset is exchanged;
+    XML Schema dateTimeStamp requires one, Z or an offset within 14:00 of UTC."""
+    data = Graph().parse(data=FILE_METADATA, format="turtle")
+    data.add(
+        (URIRef("urn:test:file"), M.timestamp, Literal(value, datatype=XSD.dateTime))
+    )
     assert conforms(data, local_models) is expected
 
 
@@ -492,21 +519,144 @@ def test_simulation_asset_external_manifest_must_satisfy_simulation_manifest(
     assert not conforms(incomplete, models, inference="rdfs")
 
 
-@pytest.mark.parametrize("field", [OSI.topic, OSI.messageType, OSI.osiVersion])
-def test_mcap_channel_requires_every_field(field, local_models):
+MCAP_FORMAT = """
+@prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
+<urn:test:format> a o:Format ; o:fileFormat "MCAP" ;
+    o:osiTraceFormatVersion "3.8.0" ;
+    o:minOsiVersion "3.6.0" ; o:maxOsiVersion "3.7.0" ;
+    o:minProtobufVersion "3.20.0" ; o:maxProtobufVersion "3.21.0" ;
+    o:hasChannel <urn:test:channel> .
+<urn:test:channel> a o:Channel ; o:topic "t" ; o:messageType "SensorData" ;
+    o:osiVersion "3.7.0" ; o:protobufVersion "3.21.0" .
+"""
+
+
+@pytest.mark.parametrize(
+    "subject,field",
+    [
+        ("channel", OSI.topic),
+        ("channel", OSI.messageType),
+        ("channel", OSI.osiVersion),
+        ("channel", OSI.protobufVersion),
+        ("format", OSI.fileFormat),
+        ("format", OSI.hasChannel),
+        ("format", OSI.osiTraceFormatVersion),
+        ("format", OSI.minOsiVersion),
+        ("format", OSI.maxOsiVersion),
+        ("format", OSI.minProtobufVersion),
+        ("format", OSI.maxProtobufVersion),
+    ],
+)
+def test_mcap_description_requires_what_the_file_must_hold(
+    subject, field, local_models
+):
+    """ASAM OSI: a multi channel trace file holds at least one OSI channel, the five
+    mandatory entries of its net.asam.osi.trace metadata record, and the OSI and
+    protobuf version of each channel."""
+    data = Graph().parse(data=MCAP_FORMAT, format="turtle")
+    assert conforms(data, local_models)
+    data.remove((URIRef(f"urn:test:{subject}"), field, None))
+    assert not conforms(data, local_models)
+
+
+@pytest.mark.parametrize(
+    "file_format,expected", [("OSI", True), ("TXTH", True), (None, False)]
+)
+def test_single_channel_format_states_its_file_format(
+    file_format, expected, local_models
+):
+    """fileFormat tells the two forms of a Format apart, so every Format states it."""
     data = Graph().parse(
         data="""
         @prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
-        <urn:test:format> a o:Format; o:fileFormat "MCAP";
-            o:hasChannel <urn:test:channel> .
-        <urn:test:channel> a o:Channel; o:topic "sensor";
-            o:messageType "SensorData"; o:osiVersion "3.6.0" .
-    """,
+        <urn:test:format> a o:Format ; o:formatType "ASAM OSI SensorData" ;
+            o:version "3.7.0/3.20.0" .
+        """,
+        format="turtle",
+    )
+    if file_format is not None:
+        data.add((URIRef("urn:test:format"), OSI.fileFormat, Literal(file_format)))
+    assert conforms(data, local_models) is expected
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        (OSI.compression, "zstd"),
+        (OSI.osiTraceFormatVersion, "3.8.0"),
+        (OSI.minOsiVersion, "3.7.0"),
+        (OSI.maxOsiVersion, "3.7.0"),
+        (OSI.minProtobufVersion, "3.20.0"),
+        (OSI.maxProtobufVersion, "3.20.0"),
+    ],
+)
+def test_single_channel_format_holds_nothing_of_a_multi_channel_file(
+    field, value, local_models
+):
+    """ASAM OSI: the single channel formats hold no meta-data, and only MCAP has
+    chunks to compress."""
+    data = Graph().parse(
+        data="""
+        @prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        <urn:test:format> a o:Format ; o:fileFormat "OSI" ;
+            o:formatType "ASAM OSI SensorData" ; o:version "3.7.0/3.20.0" ;
+            o:zeroTime "2024-06-03T14:37:10Z"^^xsd:dateTime .
+        """,
         format="turtle",
     )
     assert conforms(data, local_models)
-    data.remove((URIRef("urn:test:channel"), field, None))
+    data.add((URIRef("urn:test:format"), field, Literal(value)))
     assert not conforms(data, local_models)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [(OSI.formatType, "ASAM OSI SensorData"), (OSI.version, "3.7.0/3.21.0")],
+)
+def test_multi_channel_format_leaves_type_and_version_to_its_channels(
+    field, value, local_models
+):
+    """formatType and version describe the one message stream of a single-channel
+    file; the channels of an MCAP file state their own."""
+    data = Graph().parse(data=MCAP_FORMAT, format="turtle")
+    data.add((URIRef("urn:test:format"), field, Literal(value)))
+    assert not conforms(data, local_models)
+
+
+TIMES = [
+    (OSI.Content, OSI.startTime),
+    (OSI.Content, OSI.stopTime),
+    (OSI.Event, OSI.time),
+    (OSI.Format, OSI.zeroTime),
+    (OSI.DataSource, OSI.creationTime),
+    (M.FileMetadata, M.timestamp),
+]
+
+
+@pytest.mark.parametrize("owner,field", TIMES)
+def test_every_point_in_time_ends_in_a_date_time_stamp_timezone(
+    owner, field, local_models
+):
+    """XML Schema dateTimeStamp: Z or an offset within 14:00 of UTC. The value is
+    an xsd:dateTime, the type the contexts and Gaia-X use."""
+
+    shapes, ontology = local_models
+
+    def violates(value, datatype=XSD.dateTime):
+        # The node holds nothing else, so only results on this property count.
+        data = Graph()
+        node = URIRef("urn:test:node")
+        data.add((node, RDF.type, owner))
+        data.add((node, field, Literal(value, datatype=datatype)))
+        report = validate(data + ontology, shacl_graph=shapes, inference="none")[1]
+        return (None, SH.resultPath, field) in report
+
+    for accepted in ("2024-05-11T13:20:03Z", "2024-05-11T13:20:03.25+14:00"):
+        assert not violates(accepted), accepted
+    for rejected in ("2024-05-11T13:20:03", "2024-05-11T13:20:03+14:01"):
+        assert violates(rejected), rejected
+    assert violates("2024-05-11T13:20:03Z", XSD.dateTimeStamp)
 
 
 def test_ositrace_format_mutual_exclusion_and_quality_and_d5_iri(local_models):
@@ -516,24 +666,24 @@ def test_ositrace_format_mutual_exclusion_and_quality_and_d5_iri(local_models):
         data="""
         @prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
         <urn:f> a o:Format ; o:fileFormat "OSI" ; o:formatType "ASAM OSI SensorData" ; o:version "3.7.0" ;
-          o:hasChannel [ a o:Channel ; o:topic "t" ; o:messageType "SensorData" ; o:osiVersion "3.7.0" ] .
+          o:hasChannel [ a o:Channel ; o:topic "t" ; o:messageType "SensorData" ;
+            o:osiVersion "3.7.0" ; o:protobufVersion "3.21.0" ] .
         """,
         format="turtle",
     )
     assert not conforms(hybrid, local_models)
+    hybrid.remove((URIRef("urn:f"), OSI.hasChannel, None))
+    assert conforms(hybrid, local_models), "the channel was the only violation"
 
-    mcap = Graph().parse(
-        data="""
-        @prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
-        <urn:f> a o:Format ; o:fileFormat "MCAP" ; o:osiTraceFormatVersion "3.8.0" ;
-          o:hasChannel [ a o:Channel ; o:topic "t" ; o:messageType "SensorData" ; o:osiVersion "3.7.0" ] .
-        """,
-        format="turtle",
-    )
+    mcap = Graph().parse(data=MCAP_FORMAT, format="turtle")
     assert conforms(mcap, local_models)
     # The name of the metadata record is not the version it carries.
     mcap.set(
-        (URIRef("urn:f"), OSI.osiTraceFormatVersion, Literal("net.asam.osi.trace"))
+        (
+            URIRef("urn:test:format"),
+            OSI.osiTraceFormatVersion,
+            Literal("net.asam.osi.trace"),
+        )
     )
     assert not conforms(mcap, local_models)
 
@@ -574,6 +724,13 @@ LONG_VALUES = [
     "+00:0" * 4000,
     "b" + "a" * 20000 + "!",
     "f" + "ab" * 10000 + "x",
+    "a" * 20000 + "/",
+    "a" * 20000 + "\\",
+    "." * 20000 + "/",
+    "1" * 40000 + "!",
+    "x-" * 30000,
+    "LicenseRef-" * 8000 + "!",
+    "b" * 20000 + "!",
 ]
 
 
@@ -596,15 +753,6 @@ def test_generated_patterns_reject_a_long_value_quickly(domain):
     assert time.perf_counter() - started < 2
 
 
-MCAP_FORMAT = """
-@prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
-<urn:test:format> a o:Format ; o:fileFormat "MCAP" ;
-    o:hasChannel <urn:test:channel> .
-<urn:test:channel> a o:Channel ; o:topic "t" ; o:messageType "SensorData" ;
-    o:osiVersion "3.7.0" .
-"""
-
-
 @pytest.mark.parametrize(
     "subject,field,value,expected",
     [
@@ -624,7 +772,41 @@ def test_mcap_metadata_follows_the_osi_trace_file_format(
     """ASAM OSI: versions are major.minor.patch, zero_time carries a timezone."""
     data = Graph().parse(data=MCAP_FORMAT, format="turtle")
     datatype = XSD.dateTime if field == OSI.zeroTime else None
-    data.add((URIRef(f"urn:test:{subject}"), field, Literal(value, datatype=datatype)))
+    data.set((URIRef(f"urn:test:{subject}"), field, Literal(value, datatype=datatype)))
+    assert conforms(data, local_models) is expected
+
+
+def test_mcap_chunks_may_differ_in_compression(local_models):
+    """MCAP names the compression in each chunk record; ASAM OSI allows a chunk to
+    be uncompressed, zstd or lz4."""
+    data = Graph().parse(data=MCAP_FORMAT, format="turtle")
+    for value in ("zstd", "uncompressed"):
+        data.add((URIRef("urn:test:format"), OSI.compression, Literal(value)))
+    assert conforms(data, local_models)
+    data.add((URIRef("urn:test:format"), OSI.compression, Literal("gzip")))
+    assert not conforms(data, local_models)
+
+
+@pytest.mark.parametrize(
+    "creation_time,expected",
+    [
+        ("2024-09-12T09:15:02+02:00", True),
+        ("2024-09-12T07:15:02Z", True),
+        ("2024-09-12T09:15:02", False),
+    ],
+)
+def test_trace_origin_creation_time_carries_a_timezone(
+    creation_time, expected, local_models
+):
+    """ASAM OSI recommends creation_time (with a timezone) and authors (a list of
+    entities) in the net.asam.osi.trace record; a DataSource takes several
+    authors."""
+    source = URIRef("urn:test:source")
+    data = Graph()
+    data.add((source, RDF.type, OSI.DataSource))
+    for author in ("Example Simulation Team", "Example Proving Ground Operator"):
+        data.add((source, OSI.authors, Literal(author)))
+    data.add((source, OSI.creationTime, Literal(creation_time, datatype=XSD.dateTime)))
     assert conforms(data, local_models) is expected
 
 
@@ -634,7 +816,7 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
         @prefix g: <https://w3id.org/ascs-ev/envited-x/georeference/v6/> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
         <urn:test:crs> a g:GeodeticReferenceSystem; g:hasOrigin <urn:test:origin>;
-            g:codeEPSG 4326 .
+            g:codeEPSG 32632 .
         <urn:test:origin> a g:LatLonCoordinate; g:lat "1.0"^^xsd:double;
             g:lon "2.0"^^xsd:double .
     """,
@@ -643,7 +825,9 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
     assert conforms(data, local_models)
     data.remove((URIRef("urn:test:crs"), G.codeEPSG, None))
     assert not conforms(data, local_models)
-    data.add((URIRef("urn:test:crs"), G.coordinateSystemName, Literal("WGS84")))
+    data.add(
+        (URIRef("urn:test:crs"), G.coordinateSystemName, Literal("local Cartesian"))
+    )
     assert conforms(data, local_models)
 
     bad_coord = Graph().parse(
@@ -669,6 +853,35 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
         subject = next(bad.subjects(RDF.type, None))
         bad.set((subject, good[0], Literal(good[1], datatype=XSD.double)))
         assert conforms(bad, local_models), "the bound was the only violation"
+
+
+@pytest.mark.parametrize(
+    "x_min,y_min,x_max,y_max,expected",
+    [
+        (10.7207, 52.2967, 10.7304, 52.3158, True),
+        (-180.0, -90.0, 180.0, 90.0, True),
+        (10.7207, 52.2967, 180.5, 52.3158, False),
+        (10.7207, -90.5, 10.7304, 52.3158, False),
+        (617365.4, 5795522.1, 618027.9, 5797659.6, False),
+    ],
+)
+def test_bounding_box_is_a_geographic_extent_in_degrees(
+    x_min, y_min, x_max, y_max, expected, local_models
+):
+    """ASAM axes (x east, y north) with the values of osi3::GeodeticPosition: x is a
+    longitude in [-180, 180] and y a latitude in [-90, 90]. Values that leave
+    those ranges, as projected metres at UTM scale do, are rejected."""
+    box = URIRef("urn:test:box")
+    data = Graph()
+    data.add((box, RDF.type, G.BoundingBox))
+    for field, value in (
+        (G.xMin, x_min),
+        (G.yMin, y_min),
+        (G.xMax, x_max),
+        (G.yMax, y_max),
+    ):
+        data.add((box, field, Literal(value)))
+    assert conforms(data, local_models) is expected
 
 
 def test_georeference_coordinates_are_double_precision(local_models):

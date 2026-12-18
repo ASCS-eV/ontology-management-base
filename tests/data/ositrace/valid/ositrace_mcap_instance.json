@@ -32,6 +32,7 @@
          "fileFormat": "MCAP",
          "compression": "zstd",
          "osiTraceFormatVersion": "3.8.0",
+         "zeroTime": "2024-06-03T14:37:10Z",
          "minOsiVersion": "3.6.0",
          "maxOsiVersion": "3.7.0",
          "minProtobufVersion": "3.20.0",
@@ -60,6 +61,7 @@
                "topic": "Simulation.OSMPGroundTruthOut",
                "messageType": "GroundTruth",
                "osiVersion": "3.7.0",
+               "protobufVersion": "3.21.0",
                "numberOfMessages": 3200,
                "description": "Simulation ground truth output"
             }
@@ -104,13 +106,18 @@
       },
       "ositrace:hasQuantity": {
          "@type": "ositrace:Quantity",
-         "numberFrames": 7848,
+         "numberFrames": 3200,
          "numberOfChannels": 3
       },
       "ositrace:hasDataSource": {
          "@type": "ositrace:DataSource",
          "usedDataSources": "Co-simulation recording with OSMP-compliant sensor models",
-         "measurementSystem": "esmini v2.37.4 with OSI trace recording"
+         "measurementSystem": "esmini v2.37.4 with OSI trace recording",
+         "authors": [
+            "Example Simulation Team",
+            "Example Proving Ground Operator"
+         ],
+         "creationTime": "2024-09-12T09:15:02+02:00"
       },
       "hasGeoreference": {
          "@type": "georeference:Georeference",
@@ -132,7 +139,7 @@
          },
          "hasGeodeticReferenceSystem": {
             "@type": "georeference:GeodeticReferenceSystem",
-            "codeEPSG": 4326,
+            "codeEPSG": 32632,
             "hasOrigin": {
                "@type": "georeference:LatLonCoordinate",
                "lat": 48.12,

@@ -135,9 +135,12 @@ classes:
         required: true
         multivalued: false
         any_of:
+          # An inline manifest keeps the type envited-x:Manifest and meets the
+          # rule of SimulationManifest. The YAML anchor states that rule once:
+          # SimulationManifest below takes it by alias.
           - range: EnvitedXManifest
             range_expression:
-              all_of:
+              all_of: &simulation_manifest_rule
                 - slot_conditions:
                     hasArtifacts:
                       has_member:
@@ -330,44 +333,10 @@ classes:
     description: >-
       The manifest of a simulation asset: among its artifacts it has at least
       one link each of category simulation data, documentation, metadata and
-      media.
-    all_of:
-      - slot_conditions:
-          hasArtifacts:
-            has_member:
-              range_expression:
-                slot_conditions:
-                  hasCategory:
-                    equals_string: isSimulationData
-                    required: true
-                    range: EnvitedXCategoryEnum
-      - slot_conditions:
-          hasArtifacts:
-            has_member:
-              range_expression:
-                slot_conditions:
-                  hasCategory:
-                    equals_string: isDocumentation
-                    required: true
-                    range: EnvitedXCategoryEnum
-      - slot_conditions:
-          hasArtifacts:
-            has_member:
-              range_expression:
-                slot_conditions:
-                  hasCategory:
-                    equals_string: isMetadata
-                    required: true
-                    range: EnvitedXCategoryEnum
-      - slot_conditions:
-          hasArtifacts:
-            has_member:
-              range_expression:
-                slot_conditions:
-                  hasCategory:
-                    equals_string: isMedia
-                    required: true
-                    range: EnvitedXCategoryEnum
+      media. A manifest need not carry this type to be held to the rule:
+      SimulationAsset applies it to its manifest, inline or external.
+    # The four conditions are written once, at SimulationAsset.hasManifest.
+    all_of: *simulation_manifest_rule
 
   ExtendedLink:
     is_a: ArtifactLink

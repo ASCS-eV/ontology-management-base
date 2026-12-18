@@ -4,96 +4,95 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 georeference:BoundingBoxShape a sh:NodeShape ;
-	rdfs:comment "Bounding box of the asset in world coordinates."@en ;
+	rdfs:comment "Geographic extent of the asset: its limits to the west (xMin), south (yMin), east (xMax) and north (yMax), in decimal degrees regarding WGS 84. The x-axis points east and carries the longitude, the y-axis points north and carries the latitude. The box does not cross the antimeridian."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:becef859f66eb ;
-	sh:property _:b05b1807003c0 , _:b110307451aa7 , _:ba2569cbe76ba , _:bdc530d9d6dde ;
+	sh:property _:b4f575e4a84a0 , _:b54474b186616 , _:b8344168a084d , _:ba1466c628b04 ;
 	sh:targetClass georeference:BoundingBox .
 georeference:GeodeticReferenceSystemShape a sh:NodeShape ;
-	rdfs:comment "Positions (origin and viewpoint), projection and height system of the asset."@en ;
+	rdfs:comment "How the asset's own coordinates relate to the earth: the coordinate reference system of its x and y values, the height system of its z values, and the geographic positions of its origin and viewpoint."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b0b2fd1ab33bb ;
 	sh:or _:bff27b79f4ef4 ;
-	sh:property _:b193bb0ad28ec , _:b229e74dd30aa , _:b6eade54fe292 , _:bcd1720bd22e0 , _:bf169ae208d75 ;
+	sh:property _:b630c6452f8d9 , _:b6459119c0382 , _:b7e248a375f4b , _:b868bf985ede4 , _:b8da3201c0216 ;
 	sh:targetClass georeference:GeodeticReferenceSystem .
 georeference:GeoreferenceShape a sh:NodeShape ;
 	rdfs:comment "A georeferencing dataset that defines the coordinate system, location, and spatial properties of a simulation asset. This class serves as an optional metadata extension and does not function as a standalone data resource."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b01cdda4132fd ;
-	sh:property _:b8a741809a2b3 , _:ba914a96a97e6 ;
+	sh:property _:ba914a96a97e6 , _:bf51162ed4951 ;
 	sh:targetClass georeference:Georeference .
 georeference:LatLonCoordinateShape a sh:NodeShape ;
-	rdfs:comment "A position in world coordinates (latitude and longitude in degrees)."@en ;
+	rdfs:comment "A geographic position: latitude and longitude in decimal degrees regarding WGS 84."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b5c64a11ad30c ;
-	sh:property _:b0e7538ea77b8 , _:bc322cf164221 ;
+	sh:property _:b19c27bf0da42 , _:b4fc5f40072e7 ;
 	sh:targetClass georeference:LatLonCoordinate .
 georeference:ProjectLocationShape a sh:NodeShape ;
 	rdfs:comment "Describes where the asset is located."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:b4a3dbeed4ea7 ;
-	sh:property _:b59d813693c07 , _:b5ae183708957 , _:b6fad22a7e46e , _:b7859b1bb6e56 , _:b8d25c622f7a3 , _:b99bf13d88132 ;
+	sh:property _:b2e54b8aac979 , _:b5ae183708957 , _:b6fad22a7e46e , _:b7859b1bb6e56 , _:b8d25c622f7a3 , _:b99bf13d88132 ;
 	sh:targetClass georeference:ProjectLocation .
 _:b01cdda4132fd rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b05b1807003c0 sh:datatype xsd:double ;
-	sh:description "Defines the maximum bounding box value along the y-axis."@en ;
-	sh:maxCount 1 ;
-	sh:message "yMax (BoundingBox): Defines the maximum bounding box value along the y-axis."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 3 ;
-	sh:path georeference:yMax .
 _:b0b2fd1ab33bb rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b0e7538ea77b8 sh:datatype xsd:double ;
-	sh:description "Defines a world longitude value (on the x-axis) in degrees."@en ;
+_:b19c27bf0da42 sh:datatype xsd:double ;
+	sh:description "Defines a latitude in decimal degrees regarding WGS 84."@en ;
 	sh:maxCount 1 ;
-	sh:maxInclusive "180.0"^^xsd:double ;
-	sh:message "lon (LatLonCoordinate): Defines a world longitude value (on the x-axis) in degrees."@en ;
+	sh:maxInclusive "90.0"^^xsd:double ;
+	sh:message "lat (LatLonCoordinate): Defines a latitude in decimal degrees regarding WGS 84."@en ;
 	sh:minCount 1 ;
-	sh:minInclusive "-180.0"^^xsd:double ;
+	sh:minInclusive "-90.0"^^xsd:double ;
 	sh:nodeKind sh:Literal ;
-	sh:order 1 ;
-	sh:path georeference:lon .
-_:b110307451aa7 sh:datatype xsd:double ;
-	sh:description "Defines the maximum bounding box value along the x-axis."@en ;
-	sh:maxCount 1 ;
-	sh:message "xMax (BoundingBox): Defines the maximum bounding box value along the x-axis."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 2 ;
-	sh:path georeference:xMax .
-_:b193bb0ad28ec sh:datatype xsd:integer ;
-	sh:description "Defines the projection EPSG code for the asset."@en ;
-	sh:maxCount 1 ;
-	sh:message "codeEPSG (GeodeticReferenceSystem): Defines the projection EPSG code for the asset."@en ;
-	sh:minInclusive 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 2 ;
-	sh:path georeference:codeEPSG .
-_:b229e74dd30aa sh:class georeference:LatLonCoordinate ;
-	sh:description "Defines the imported viewpoint position of the asset in world coordinates."@en ;
-	sh:maxCount 1 ;
-	sh:message "hasViewPoint (GeodeticReferenceSystem): Defines the imported viewpoint position of the asset in world coordinates."@en ;
-	sh:nodeKind sh:BlankNodeOrIRI ;
-	sh:order 1 ;
-	sh:path georeference:hasViewPoint .
+	sh:order 0 ;
+	sh:path georeference:lat .
 _:b292f83141bfa sh:minCount 1 ;
 	sh:path georeference:codeEPSG .
+_:b2e54b8aac979 sh:class georeference:BoundingBox ;
+	sh:description "Defines the geographic extent of the asset."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasBoundingBox (ProjectLocation): Defines the geographic extent of the asset."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path georeference:hasBoundingBox .
 _:b448ad192f929 sh:property _:ba3652e071b35 .
 _:b4a3dbeed4ea7 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b4ad2e5c6857a rdf:first "Local height" ;
 	rdf:rest rdf:nil .
-_:b59d813693c07 sh:class georeference:BoundingBox ;
-	sh:description "Defines the bounding box in world coordinates of the asset."@en ;
+_:b4f575e4a84a0 sh:datatype xsd:double ;
+	sh:description "Defines the east limit of the bounding box: its maximum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
 	sh:maxCount 1 ;
-	sh:message "hasBoundingBox (ProjectLocation): Defines the bounding box in world coordinates of the asset."@en ;
+	sh:maxInclusive "180.0"^^xsd:double ;
+	sh:message "xMax (BoundingBox): Defines the east limit of the bounding box: its maximum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
 	sh:minCount 1 ;
-	sh:nodeKind sh:BlankNodeOrIRI ;
-	sh:order 5 ;
-	sh:path georeference:hasBoundingBox .
+	sh:minInclusive "-180.0"^^xsd:double ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path georeference:xMax .
+_:b4fc5f40072e7 sh:datatype xsd:double ;
+	sh:description "Defines a longitude in decimal degrees regarding WGS 84."@en ;
+	sh:maxCount 1 ;
+	sh:maxInclusive "180.0"^^xsd:double ;
+	sh:message "lon (LatLonCoordinate): Defines a longitude in decimal degrees regarding WGS 84."@en ;
+	sh:minCount 1 ;
+	sh:minInclusive "-180.0"^^xsd:double ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path georeference:lon .
+_:b54474b186616 sh:datatype xsd:double ;
+	sh:description "Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
+	sh:maxCount 1 ;
+	sh:maxInclusive "180.0"^^xsd:double ;
+	sh:message "xMin (BoundingBox): Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
+	sh:minCount 1 ;
+	sh:minInclusive "-180.0"^^xsd:double ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path georeference:xMin .
 _:b5ae183708957 sh:datatype xsd:string ;
 	sh:description "Describes the area in which the asset is located, such as the name of the main street or the greater area."@en ;
 	sh:maxCount 1 ;
@@ -103,11 +102,21 @@ _:b5ae183708957 sh:datatype xsd:string ;
 	sh:path georeference:relationOrArea .
 _:b5c64a11ad30c rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b6eade54fe292 sh:datatype xsd:string ;
-	sh:description "Defines the vertical height system type of the asset."@en ;
-	sh:in _:b9f8e381aa48c ;
+_:b61898940e4ce rdf:first "Ellipsoidal height" ;
+	rdf:rest _:be752bfcc6be2 .
+_:b630c6452f8d9 sh:datatype xsd:integer ;
+	sh:description "Defines the EPSG code of the coordinate reference system of the asset's x and y coordinates. For the inertial coordinates of ASAM OpenDRIVE and ASAM OSI data it is a projected coordinate reference system, such as 32632 (WGS 84 / UTM zone 32N) or 25832 (ETRS89 / UTM zone 32N); 4326 (WGS 84, geographic) applies to data given in latitude and longitude."@en ;
 	sh:maxCount 1 ;
-	sh:message "heightSystem (GeodeticReferenceSystem): Defines the vertical height system type of the asset."@en ;
+	sh:message "codeEPSG (GeodeticReferenceSystem): Defines the EPSG code of the coordinate reference system of the asset's x and y coordinates. For the inertial coordinates of ASAM OpenDRIVE and ASAM OSI data it is a projected coordinate reference system, such as 32632 (WGS 84 / UTM zone 32N) or 25832 (ETRS89 / UTM zone 32N); 4326 (WGS 84, geographic) applies to data given in latitude and longitude."@en ;
+	sh:minInclusive 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path georeference:codeEPSG .
+_:b6459119c0382 sh:datatype xsd:string ;
+	sh:description "Defines the height system of the asset: what the z values of its inertial coordinate system measure."@en ;
+	sh:in _:b61898940e4ce ;
+	sh:maxCount 1 ;
+	sh:message "heightSystem (GeodeticReferenceSystem): Defines the height system of the asset: what the z values of its inertial coordinate system measure."@en ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path georeference:heightSystem .
@@ -126,14 +135,30 @@ _:b7859b1bb6e56 sh:datatype xsd:string ;
 	sh:order 1 ;
 	sh:path georeference:state ;
 	sh:pattern "^[a-zA-Z]{2}-[a-zA-Z0-9]{1,3}$" .
-_:b8a741809a2b3 sh:class georeference:GeodeticReferenceSystem ;
-	sh:description "Properties for positions (e.g., origin and viewpoint), projection type and height system of the asset."@en ;
+_:b7e248a375f4b sh:datatype xsd:string ;
+	sh:description "Describes the coordinate system of the asset by name, as an alternative to the EPSG code, for example where a custom projection or a local Cartesian coordinate system is used."@en ;
 	sh:maxCount 1 ;
-	sh:message "hasGeodeticReferenceSystem (Georeference): Properties for positions (e.g., origin and viewpoint), projection type and height system of the asset."@en ;
+	sh:message "coordinateSystemName (GeodeticReferenceSystem): Describes the coordinate system of the asset by name, as an alternative to the EPSG code, for example where a custom projection or a local Cartesian coordinate system is used."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path georeference:coordinateSystemName .
+_:b8344168a084d sh:datatype xsd:double ;
+	sh:description "Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
+	sh:maxCount 1 ;
+	sh:maxInclusive "90.0"^^xsd:double ;
+	sh:message "yMin (BoundingBox): Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
 	sh:minCount 1 ;
+	sh:minInclusive "-90.0"^^xsd:double ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path georeference:yMin .
+_:b868bf985ede4 sh:class georeference:LatLonCoordinate ;
+	sh:description "Defines the geographic position of the imported viewpoint of the asset."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasViewPoint (GeodeticReferenceSystem): Defines the geographic position of the imported viewpoint of the asset."@en ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 1 ;
-	sh:path georeference:hasGeodeticReferenceSystem .
+	sh:path georeference:hasViewPoint .
 _:b8d25c622f7a3 sh:datatype xsd:string ;
 	sh:description "Specifies the name of the region in which the asset's centre is located."@en ;
 	sh:maxCount 1 ;
@@ -141,6 +166,14 @@ _:b8d25c622f7a3 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path georeference:region .
+_:b8da3201c0216 sh:class georeference:LatLonCoordinate ;
+	sh:description "Defines the geographic position of the origin of the asset's inertial coordinate system. Where the asset's coordinates are centred on that origin, it is also the centre of the asset."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasOrigin (GeodeticReferenceSystem): Defines the geographic position of the origin of the asset's inertial coordinate system. Where the asset's coordinates are centred on that origin, it is also the centre of the asset."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 0 ;
+	sh:path georeference:hasOrigin .
 _:b99bf13d88132 sh:datatype xsd:string ;
 	sh:description "Defines an ISO 3166-1 alpha-2 code for the country in which the asset centre is located."@en ;
 	sh:maxCount 1 ;
@@ -149,16 +182,16 @@ _:b99bf13d88132 sh:datatype xsd:string ;
 	sh:order 0 ;
 	sh:path georeference:country ;
 	sh:pattern "^[a-zA-Z]{2}$" .
-_:b9f8e381aa48c rdf:first "Ellipsoidal height" ;
-	rdf:rest _:be752bfcc6be2 .
-_:ba2569cbe76ba sh:datatype xsd:double ;
-	sh:description "Defines the minimum bounding box value along the x-axis."@en ;
+_:ba1466c628b04 sh:datatype xsd:double ;
+	sh:description "Defines the north limit of the bounding box: its maximum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
 	sh:maxCount 1 ;
-	sh:message "xMin (BoundingBox): Defines the minimum bounding box value along the x-axis."@en ;
+	sh:maxInclusive "90.0"^^xsd:double ;
+	sh:message "yMax (BoundingBox): Defines the north limit of the bounding box: its maximum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
 	sh:minCount 1 ;
+	sh:minInclusive "-90.0"^^xsd:double ;
 	sh:nodeKind sh:Literal ;
-	sh:order 0 ;
-	sh:path georeference:xMin .
+	sh:order 3 ;
+	sh:path georeference:yMax .
 _:ba3652e071b35 sh:minCount 1 ;
 	sh:path georeference:coordinateSystemName .
 _:ba5e7e3c59a78 rdf:first _:b448ad192f929 ;
@@ -171,43 +204,18 @@ _:ba914a96a97e6 sh:class georeference:ProjectLocation ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 0 ;
 	sh:path georeference:hasProjectLocation .
-_:bc322cf164221 sh:datatype xsd:double ;
-	sh:description "Defines a world latitude value (on the y-axis) in degrees."@en ;
-	sh:maxCount 1 ;
-	sh:maxInclusive "90.0"^^xsd:double ;
-	sh:message "lat (LatLonCoordinate): Defines a world latitude value (on the y-axis) in degrees."@en ;
-	sh:minCount 1 ;
-	sh:minInclusive "-90.0"^^xsd:double ;
-	sh:nodeKind sh:Literal ;
-	sh:order 0 ;
-	sh:path georeference:lat .
-_:bcd1720bd22e0 sh:class georeference:LatLonCoordinate ;
-	sh:description "Defines the center position of the asset in world coordinates."@en ;
-	sh:maxCount 1 ;
-	sh:message "hasOrigin (GeodeticReferenceSystem): Defines the center position of the asset in world coordinates."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:BlankNodeOrIRI ;
-	sh:order 0 ;
-	sh:path georeference:hasOrigin .
-_:bdc530d9d6dde sh:datatype xsd:double ;
-	sh:description "Defines the minimum bounding box value along the y-axis."@en ;
-	sh:maxCount 1 ;
-	sh:message "yMin (BoundingBox): Defines the minimum bounding box value along the y-axis."@en ;
-	sh:minCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 1 ;
-	sh:path georeference:yMin .
 _:be752bfcc6be2 rdf:first "Orthometric height" ;
 	rdf:rest _:b4ad2e5c6857a .
 _:becef859f66eb rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:bf169ae208d75 sh:datatype xsd:string ;
-	sh:description "Describes the coordinate system name of the asset as an alternative to the EPSG code."@en ;
+_:bf51162ed4951 sh:class georeference:GeodeticReferenceSystem ;
+	sh:description "Properties for positions (e.g., origin and viewpoint), coordinate reference system and height system of the asset."@en ;
 	sh:maxCount 1 ;
-	sh:message "coordinateSystemName (GeodeticReferenceSystem): Describes the coordinate system name of the asset as an alternative to the EPSG code."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 3 ;
-	sh:path georeference:coordinateSystemName .
+	sh:message "hasGeodeticReferenceSystem (Georeference): Properties for positions (e.g., origin and viewpoint), coordinate reference system and height system of the asset."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 1 ;
+	sh:path georeference:hasGeodeticReferenceSystem .
 _:bfee765647b82 sh:property _:b292f83141bfa .
 _:bff27b79f4ef4 rdf:first _:bfee765647b82 ;
 	rdf:rest _:ba5e7e3c59a78 .
