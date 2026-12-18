@@ -1,0 +1,876 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [ASAM OSI v3.8.0]
+#   ASAM Open Simulation Interface (OSI) v3.8.0 - Trace file formats and naming
+#   https://opensimulationinterface.github.io/osi-antora-documentation/
+#   Local: submodules/asam-openx-standards/submodules/open-simulation-interface
+#   Status: Verified against pinned open-simulation-interface submodule
+#
+# [ASAM OpenDRIVE V1.9.0]
+#   ASAM OpenDRIVE V1.9.0 - Road, lane, and object type enumerations
+#   https://www.asam.net/standards/detail/opendrive/
+#   Local: submodules/asam-openx-standards/standards/asam-opendrive/schema/
+#   Status: Verified against pinned OpenDRIVE XSD schemas
+#
+# [MCAP]
+#   MCAP Container Format Specification
+#   https://mcap.dev/spec
+#   Status: Verified normative container specification
+#
+# [DCMI Metadata Terms]
+#   DCMI Metadata Terms (Dublin Core Metadata Initiative)
+#   https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
+#   Status: Verified DCMI recommendation
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Flat closed string choices via equals_string_in (0 #-fragment enums):
+#    All nine ASAM OpenDRIVE / ASAM OSI / MCAP closed value sets use
+#    range: string + equals_string_in so OWL emits valid owl:DatatypeProperty
+#    definitions with owl:oneOf data ranges matching SHACL sh:in.
+# 2. Validation report as an RDF IRI node (D5 resolved):
+#    validationReport uses range: uri (with --xsd-anyuri-as-iri) because it
+#    references an external vv-report:VvReport resource rather than a relative
+#    archive file path.
+# 3. Format is one of two forms, told apart by fileFormat:
+#    Every Format states its fileFormat. A single-channel trace (OSI, TXTH)
+#    requires formatType and version and has none of what only a multi-channel
+#    file holds: no channel, no chunk compression and none of the five version
+#    entries of the metadata record. A multi-channel trace (MCAP) requires at
+#    least one channel and those five entries, which ASAM OSI makes mandatory
+#    in the file, and has neither formatType nor version: its channels state
+#    their message types and versions. Besides fileFormat only zeroTime is
+#    open to both forms. A single-channel file does not hold it, but its
+#    timestamps have a time 0 that the publisher may know.
+# 4. The metadata of a multi-channel trace file, entry by entry:
+#    ASAM OSI stores it in the MCAP metadata record net.asam.osi.trace and in
+#    the metadata map of each channel record. Mandatory entries are required
+#    here, recommended ones are optional, and each sits on the facet it
+#    describes:
+#      version                -> Format.osiTraceFormatVersion (required)
+#      min_osi_version        -> Format.minOsiVersion         (required)
+#      max_osi_version        -> Format.maxOsiVersion         (required)
+#      min_protobuf_version   -> Format.minProtobufVersion    (required)
+#      max_protobuf_version   -> Format.maxProtobufVersion    (required)
+#      zero_time              -> Format.zeroTime
+#      creation_time          -> DataSource.creationTime
+#      authors                -> DataSource.authors
+#      data_sources           -> DataSource.usedDataSources
+#      description            -> schema:description of the asset's
+#                                envited-x:ResourceDescription
+#      net.asam.osi.trace.channel.osi_version      -> Channel.osiVersion (required)
+#      net.asam.osi.trace.channel.protobuf_version -> Channel.protobufVersion (required)
+#      net.asam.osi.trace.channel.description      -> Channel.description
+#    A value the file holds as a comma-separated list (authors, data_sources)
+#    is one value per entry here. Versions are major.minor.patch and times
+#    carry a timezone (XML Schema dateTimeStamp), as in the file.
+# 5. What MCAP itself defines:
+#    The channel record gives topic; its schema record names the message type
+#    (osi3.SensorView is messageType SensorView). Compression is a field of
+#    each chunk record, so a file may hold more than one value. The statistics
+#    record counts the messages per channel (Channel.numberOfMessages). An MCAP
+#    file may also hold channels that carry no ASAM OSI messages; a Channel
+#    here is an OSI channel, and the others are not described.
+# 6. The number of frames follows the ASAM OSI trace file naming convention:
+#    the messages of a single-channel file, and for a multi-channel file the
+#    largest number of messages in one of its channels.
+# 7. Single source of truth for nested classes (no range_expression copies):
+#    DomainSpecification, Content, Format, MovingObject, Event, and Channel
+#    declare their required fields once on their own class shapes; RDFS
+#    rdfs:range entailment types untyped blank nodes automatically.
+# 8. Zero internal import-only prefixes in published JSON-LD context:
+#    envited-x v4 and georeference v6 are imported by absolute IRI via
+#    importmap.json so no artificial *_ontology prefixes leak into JSON-LD.
+# ============================================================================
+
+id: https://w3id.org/ascs-ev/envited-x/ositrace/v7
+name: ositrace
+title: Ontology definition for ositrace
+description: >-
+  An ontology with common classes to describe ASAM OSI trace files,
+  including single-channel .osi and multi-channel .mcap formats.
+version: v7
+license: https://www.eclipse.org/legal/epl-2.0/
+source: https://github.com/ASCS-eV/ontology-management-base
+created_by: https://www.asc-s.de/
+contributors:
+  - https://github.com/pmai
+  - https://github.com/jdsika
+see_also:
+  - https://w3id.org/ascs-ev/envited-x/ositrace/v7/shapes
+  - https://ascs-ev.github.io/EVES/
+  - https://github.com/OpenSimulationInterface
+
+annotations:
+  owl:priorVersion: https://w3id.org/ascs-ev/envited-x/ositrace/v6
+  dcterms:creator: The GAIA-X 4 PLC AAD Project Team
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ositrace: https://w3id.org/ascs-ev/envited-x/ositrace/v7/
+  envited-x: https://w3id.org/ascs-ev/envited-x/envited-x/v4/
+  manifest: https://w3id.org/ascs-ev/envited-x/manifest/v6/
+  georeference: https://w3id.org/ascs-ev/envited-x/georeference/v6/
+  owl: http://www.w3.org/2002/07/owl#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  dcterms: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+default_prefix: ositrace
+default_range: string
+
+imports:
+  - linkml:types
+  - https://w3id.org/ascs-ev/envited-x/envited-x/v4
+  - https://w3id.org/ascs-ev/envited-x/georeference/v6
+
+# ============================================================================
+# CLASSES
+# ============================================================================
+classes:
+
+  OSITrace:
+    is_a: SimulationAsset
+    description: Attributes for ASAM OSI trace files.
+    comments:
+      - "[ASAM OSI v3.8.0] Trace metadata asset"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    slots: [ositraceHasResourceDescription, ositraceHasDomainSpecification, ositraceHasManifest]
+    slot_usage:
+      ositraceHasResourceDescription: {required: true}
+      ositraceHasDomainSpecification: {required: true}
+      ositraceHasManifest: {required: true}
+
+  DomainSpecification:
+    is_a: EnvitedXDomainSpecification
+    description: >-
+      OSI trace DomainSpecification containing additional metadata information
+      of the simulation asset.
+    slots: [ositraceHasContent, ositraceHasFormat, ositraceHasQuality, ositraceHasQuantity, ositraceHasDataSource, hasGeoreference]
+    slot_usage:
+      ositraceHasContent: {required: true}
+      ositraceHasFormat: {required: true}
+      ositraceHasQuality: {required: true}
+      ositraceHasQuantity: {required: true}
+      ositraceHasDataSource: {required: true}
+
+  Content:
+    is_a: EnvitedXContent
+    description: Attributes for the content of ASAM OSI trace files.
+    slots: [roadTypes, laneTypes, levelOfDetail, trafficDirection, granularity, scenarioIdentifier, startTime, stopTime, hasHostMovingObject, hasTargetMovingObject, hasEvent]
+    slot_usage:
+      granularity: {required: true}
+      startTime: {required: true}
+      stopTime: {required: true}
+      hasHostMovingObject: {required: true}
+
+  DataSource:
+    is_a: EnvitedXDataSource
+    description: >-
+      Attributes for the origin of an ASAM OSI trace file: the data sources and
+      the system it was created with, who created it and when.
+    slots: [usedDataSources, measurementSystem, authors, creationTime]
+
+  Format:
+    is_a: EnvitedXFormat
+    description: >-
+      Attributes for the format of ASAM OSI trace files, covering both
+      single-channel .osi/.txth files and multi-channel MCAP containers.
+    comments:
+      - "[ASAM OSI v3.8.0] OSI trace file formats"
+      - "[MCAP] Multi-channel container format"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+      - https://mcap.dev/spec
+    slots: [ositraceFormatType, fileFormat, ositraceVersion, hasChannel, compression, osiTraceFormatVersion, zeroTime, minOsiVersion, maxOsiVersion, minProtobufVersion, maxProtobufVersion]
+    slot_usage:
+      fileFormat: {required: true}
+    any_of:
+      - description: >-
+          Single-channel trace file (.osi binary or .txth text), which holds
+          neither channels nor chunks nor a metadata record.
+        slot_conditions:
+          ositraceFormatType: {required: true}
+          ositraceVersion: {required: true}
+          fileFormat: {equals_string_in: [OSI, TXTH]}
+          hasChannel: {maximum_cardinality: 0}
+          compression: {maximum_cardinality: 0}
+          osiTraceFormatVersion: {maximum_cardinality: 0}
+          minOsiVersion: {maximum_cardinality: 0}
+          maxOsiVersion: {maximum_cardinality: 0}
+          minProtobufVersion: {maximum_cardinality: 0}
+          maxProtobufVersion: {maximum_cardinality: 0}
+      - description: >-
+          Multi-channel trace file (.mcap) with its channels and the mandatory
+          entries of its net.asam.osi.trace metadata record. The channels state
+          the message types and versions, so it has neither formatType nor
+          version.
+        slot_conditions:
+          fileFormat: {equals_string: MCAP}
+          ositraceFormatType: {maximum_cardinality: 0}
+          ositraceVersion: {maximum_cardinality: 0}
+          hasChannel: {required: true}
+          osiTraceFormatVersion: {required: true}
+          minOsiVersion: {required: true}
+          maxOsiVersion: {required: true}
+          minProtobufVersion: {required: true}
+          maxProtobufVersion: {required: true}
+
+  Channel:
+    description: >-
+      An OSI channel of a multi-channel trace file: a data stream of serialized
+      messages of one OSI top-level type, written with one OSI schema version
+      and one protobuf version. Linked from ositrace:Format via
+      ositrace:hasChannel. Channels of the file that carry no ASAM OSI messages
+      are not described.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file format, OSI channel: the channel record gives topic, and its metadata the mandatory entries net.asam.osi.trace.channel.osi_version and net.asam.osi.trace.channel.protobuf_version"
+      - "[MCAP] Channel record (id, schema_id, topic, message_encoding, metadata)"
+    see_also:
+      - https://mcap.dev/spec
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    slots: [topic, messageType, osiVersion, protobufVersion, numberOfMessages, ositraceDescription]
+    slot_usage:
+      topic: {required: true}
+      messageType: {required: true}
+      osiVersion: {required: true}
+      protobufVersion: {required: true}
+
+  Quality:
+    is_a: EnvitedXQuality
+    description: Attributes for the quality of ASAM OSI trace files.
+    slots: [precision, accuracyLaneModel2d, accuracyLaneModelHeight, accuracySignals, accuracyObjects, calibration, validationReport, validationReportType]
+
+  Quantity:
+    is_a: EnvitedXQuantity
+    description: Attributes for the quantity of ASAM OSI trace files.
+    slots: [numberFrames, numberOfChannels]
+
+  MovingObject:
+    description: Attributes for moving objects in ASAM OSI trace files.
+    slots: [ositraceIdentifier, ositraceDescription]
+    slot_usage:
+      ositraceIdentifier: {required: true}
+
+  Event:
+    description: Attributes for an event of interest in ASAM OSI trace files.
+    slots: [time, tag, ositraceDescription]
+    slot_usage:
+      time: {required: true}
+      tag: {required: true}
+
+# ============================================================================
+# SLOTS
+# ============================================================================
+slots:
+
+  ositraceHasResourceDescription:
+    is_a: hasResourceDescription
+    alias: hasResourceDescription
+    slot_uri: ositrace:hasResourceDescription
+    description: Links an OSI trace asset to a standard ResourceDescription instance from envited-x.
+    multivalued: false
+    any_of:
+      - range: ResourceDescription
+      - range: Link
+
+  ositraceHasDomainSpecification:
+    is_a: hasDomainSpecification
+    alias: hasDomainSpecification
+    slot_uri: ositrace:hasDomainSpecification
+    description: >-
+      Links an OSI trace asset to its specific metadata (DomainSpecification),
+      which carries OSI trace-specific attributes.
+    range: DomainSpecification
+    multivalued: false
+
+  ositraceHasManifest:
+    is_a: hasManifest
+    alias: hasManifest
+    slot_uri: ositrace:hasManifest
+    description: >-
+      Links an OSI trace asset to its manifest: an inline envited-x:Manifest,
+      or a manifest:Link pointing to an external manifest representation.
+    multivalued: false
+    any_of:
+      - range: EnvitedXManifest
+      - range: Link
+
+  ositraceHasContent:
+    is_a: hasContent
+    alias: hasContent
+    slot_uri: ositrace:hasContent
+    description: Attributes describing the content of the OSI trace.
+    range: Content
+    multivalued: false
+
+  ositraceHasDataSource:
+    is_a: hasDataSource
+    alias: hasDataSource
+    slot_uri: ositrace:hasDataSource
+    description: Data sources used to create the OSI trace.
+    range: DataSource
+    multivalued: false
+
+  ositraceHasFormat:
+    is_a: hasFormat
+    alias: hasFormat
+    slot_uri: ositrace:hasFormat
+    description: File format details of the OSI trace.
+    range: Format
+    multivalued: false
+
+  ositraceHasQuality:
+    is_a: hasQuality
+    alias: hasQuality
+    slot_uri: ositrace:hasQuality
+    description: Quality metrics of the OSI trace.
+    range: Quality
+    multivalued: false
+
+  ositraceHasQuantity:
+    is_a: hasQuantity
+    alias: hasQuantity
+    slot_uri: ositrace:hasQuantity
+    description: Quantitative metrics describing the OSI trace.
+    range: Quantity
+    multivalued: false
+
+  hasGeoreference:
+    slot_uri: ositrace:hasGeoreference
+    description: Links an OSI trace DomainSpecification to its georeferencing information.
+    range: Georeference
+    multivalued: false
+
+  hasHostMovingObject:
+    slot_uri: ositrace:hasHostMovingObject
+    description: Host moving object in the trace file.
+    range: MovingObject
+    multivalued: false
+
+  hasTargetMovingObject:
+    slot_uri: ositrace:hasTargetMovingObject
+    description: Target moving object(s) in the trace file.
+    range: MovingObject
+    multivalued: true
+
+  hasEvent:
+    slot_uri: ositrace:hasEvent
+    description: Description of events of interest in the trace file.
+    range: Event
+    multivalued: true
+
+  hasChannel:
+    slot_uri: ositrace:hasChannel
+    description: >-
+      OSI channels of a multi-channel trace file. Each channel carries messages
+      of one OSI top-level type.
+    range: Channel
+    multivalued: true
+
+  ositraceDescription:
+    alias: description
+    slot_uri: ositrace:description
+    description: Human-readable description of this channel, moving object, or event.
+    range: string
+    examples: [{value: "Front-left radar sensor data output"}]
+
+  ositraceFormatType:
+    alias: formatType
+    slot_uri: ositrace:formatType
+    description: Top-level ASAM OSI message type carried by a single-channel trace file.
+    comments:
+      - "[ASAM OSI v3.8.0] OSI trace file naming conventions (10 top-level message types)"
+    notes:
+      - >-
+        formatType and messageType on Channel model the same ten OSI types in
+        two lexical forms (formatType == 'ASAM OSI ' + messageType); kept for
+        backward compatibility with existing self-descriptions.
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    range: string
+    equals_string_in:
+      - ASAM OSI GroundTruth
+      - ASAM OSI HostVehicleData
+      - ASAM OSI MotionRequest
+      - ASAM OSI SensorData
+      - ASAM OSI SensorView
+      - ASAM OSI SensorViewConfiguration
+      - ASAM OSI StreamingUpdate
+      - ASAM OSI TrafficCommand
+      - ASAM OSI TrafficCommandUpdate
+      - ASAM OSI TrafficUpdate
+    examples: [{value: "ASAM OSI GroundTruth"}]
+
+  ositraceIdentifier:
+    alias: identifier
+    slot_uri: ositrace:identifier
+    description: Moving object identifier in the trace file.
+    range: integer
+    minimum_value: 0
+    examples: [{value: "42"}]
+
+  ositraceVersion:
+    alias: version
+    slot_uri: ositrace:version
+    description: >-
+      Version of the data format of a single-channel trace file (OSI version /
+      protobuf version).
+    range: string
+    examples: [{value: "3.7.0"}]
+
+  roadTypes:
+    slot_uri: ositrace:roadTypes
+    description: Covered or used road types from the ASAM OpenDRIVE e_roadType enumeration.
+    comments:
+      - "[ASAM OpenDRIVE V1.9.0] Section 10.4 (t_road_type / e_roadType, 13 values)"
+    see_also:
+      - https://www.asam.net/standards/detail/opendrive/
+    range: string
+    multivalued: true
+    equals_string_in:
+      - bicycle
+      - lowSpeed
+      - motorway
+      - pedestrian
+      - rural
+      - townArterial
+      - townCollector
+      - townExpressway
+      - townLocal
+      - townPlayStreet
+      - townPrivate
+      - town
+      - unknown
+    examples: [{value: "[motorway, rural]"}]
+
+  laneTypes:
+    slot_uri: ositrace:laneTypes
+    description: >-
+      Covered lane types from the ASAM OpenDRIVE V1.9.0 e_laneType enumeration.
+      Deprecated values retained for existing assets: 'sidewalk' (use 'walking'),
+      'bus' and 'taxi' (use lane access), 'mwyEntry' (use 'entry'), 'mwyExit'
+      (use 'exit'), 'special1', 'special2', 'special3', and 'bidirectional'.
+    comments:
+      - "[ASAM OpenDRIVE V1.9.0] Section 11.8 (e_laneType, 31 values)"
+    see_also:
+      - https://www.asam.net/standards/detail/opendrive/
+    range: string
+    multivalued: true
+    equals_string_in:
+      - HOV
+      - bidirectional
+      - biking
+      - border
+      - bus
+      - connectingRamp
+      - curb
+      - driving
+      - entry
+      - exit
+      - median
+      - mwyEntry
+      - mwyExit
+      - none
+      - offRamp
+      - onRamp
+      - parking
+      - rail
+      - restricted
+      - roadWorks
+      - shared
+      - shoulder
+      - sidewalk
+      - slipLane
+      - special1
+      - special2
+      - special3
+      - stop
+      - taxi
+      - tram
+      - walking
+    examples: [{value: "shoulder, curb"}]
+
+  levelOfDetail:
+    slot_uri: ositrace:levelOfDetail
+    description: >-
+      Covered object classes from the ASAM OpenDRIVE V1.9.0 e_objectType
+      enumeration (plus the ENVITED-X 'truck' extension). Deprecated values
+      retained for existing assets: 'patch' (use 'roadSurface'), 'railing' and
+      'soundBarrier' (use 'barrier'), 'streetLamp' and 'wind' (use 'pole'), and
+      'car', 'bus', 'trailer', 'bike', 'motorbike', 'tram', 'train',
+      'pedestrian' (prefer ositrace:MovingObject).
+    comments:
+      - "[ASAM OpenDRIVE V1.9.0] Section 13 (e_objectType, 27 values plus ENVITED-X 'truck' extension)"
+    see_also:
+      - https://www.asam.net/standards/detail/opendrive/
+    range: string
+    multivalued: true
+    equals_string_in:
+      - barrier
+      - bike
+      - building
+      - bus
+      - car
+      - crosswalk
+      - gantry
+      - motorbike
+      - none
+      - obstacle
+      - parkingSpace
+      - patch
+      - pedestrian
+      - pole
+      - railing
+      - roadMark
+      - roadSurface
+      - soundBarrier
+      - streetLamp
+      - trafficIsland
+      - trailer
+      - train
+      - tram
+      - tree
+      - truck
+      - van
+      - vegetation
+      - wind
+    examples: [{value: "tree, streetLamp, roadSurface"}]
+
+  trafficDirection:
+    slot_uri: ositrace:trafficDirection
+    description: Traffic direction, i.e. right-hand or left-hand traffic.
+    range: string
+    equals_string_in:
+      - left-hand
+      - right-hand
+    examples: [{value: "right-hand"}]
+
+  granularity:
+    slot_uri: ositrace:granularity
+    description: >-
+      Level of granularity of the trace content: object list (GroundTruth or
+      SensorData detected objects), detection list (SensorData FeatureData),
+      or raw data (unprocessed SensorView reflections/images).
+    comments:
+      - "[ASAM OSI v3.8.0] osi_groundtruth.proto, osi_sensordata.proto, osi_sensorview.proto"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    range: string
+    multivalued: true
+    equals_string_in:
+      - object list
+      - detection list
+      - raw data
+    examples: [{value: "object list, detection list"}]
+
+  scenarioIdentifier:
+    slot_uri: ositrace:scenarioIdentifier
+    description: Identifier of the scenario performed in the trace file.
+    range: string
+    multivalued: true
+    examples: [{value: "119"}]
+
+  startTime:
+    slot_uri: ositrace:startTime
+    description: Exact start timestamp of the recorded trace (with explicit timezone offset or Z).
+    range: datetime
+    pattern: "^.*(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"
+    examples: [{value: "2024-05-11T13:20:03.250320Z"}]
+
+  stopTime:
+    slot_uri: ositrace:stopTime
+    description: Exact stop timestamp of the recorded trace (with explicit timezone offset or Z).
+    range: datetime
+    pattern: "^.*(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"
+    examples: [{value: "2024-05-11T13:20:05.250120Z"}]
+
+  measurementSystem:
+    slot_uri: ositrace:measurementSystem
+    description: Main acquisition device or simulation tool.
+    range: string
+    examples: [{value: "PMSF DroneTracker; ARS 548 Sensor Output"}]
+
+  usedDataSources:
+    slot_uri: ositrace:usedDataSources
+    description: >-
+      Data sources used in the creation of the data in the trace file, one
+      value per source.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended data_sources entry is a comma-separated list of the data sources used in the creation of the data"
+    range: string
+    multivalued: true
+    examples: [{value: "roof lidar"}, {value: "OpenStreetMap road network"}]
+
+  authors:
+    slot_uri: ositrace:authors
+    description: >-
+      Entities, not tools, involved in the creation of the data in the trace
+      file, one value per entity. The tool is the measurementSystem.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended authors entry is a comma-separated list of entities (not tools) involved in the creation of the data"
+      - "[DCMI Metadata Terms] creator: an entity responsible for making the resource"
+    broad_mappings:
+      - dcterms:creator
+    range: string
+    multivalued: true
+    examples: [{value: "ASCS e.V."}]
+
+  creationTime:
+    slot_uri: ositrace:creationTime
+    description: >-
+      Point in real calendar time at which the recording of the data in the
+      trace file was started, for example when the recording system began to
+      write the file (with explicit timezone offset or Z). It differs from
+      startTime where the trace holds simulated time.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended creation_time entry conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"
+    range: datetime
+    pattern: "^.*(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"
+    examples: [{value: "2024-06-03T14:37:12Z"}]
+
+  fileFormat:
+    slot_uri: ositrace:fileFormat
+    description: Serialization container format of the OSI trace file (OSI, TXTH, or MCAP).
+    comments:
+      - "[ASAM OSI v3.8.0] Single-channel (.osi, .txth) and multi-channel (.mcap) trace formats"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+      - https://mcap.dev/spec
+    range: string
+    equals_string_in:
+      - OSI
+      - TXTH
+      - MCAP
+    examples: [{value: "OSI"}]
+
+  compression:
+    slot_uri: ositrace:compression
+    description: >-
+      Compression of the chunk records of a multi-channel trace file. Each
+      chunk record names its own compression, so a file whose chunks differ
+      has one value per compression in use.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file format: chunk records shall either be uncompressed or compressed using either the zstd or lz4 compression algorithms"
+      - "[MCAP] Chunk record, compression field: an empty string indicates no compression, written here as 'uncompressed'"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+      - https://mcap.dev/spec
+    range: string
+    multivalued: true
+    equals_string_in:
+      - uncompressed
+      - zstd
+      - lz4
+    examples: [{value: "zstd"}]
+
+  osiTraceFormatVersion:
+    slot_uri: ositrace:osiTraceFormatVersion
+    description: >-
+      Version of the OSI trace file format the MCAP file conforms to: the
+      'version' entry of its 'net.asam.osi.trace' metadata record. It is the
+      OSI release that defines the file format, not the OSI schema version of
+      the recorded messages.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory version entry of the net.asam.osi.trace metadata record is a string in the format major.minor.patch"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.8.0"}]
+
+  zeroTime:
+    slot_uri: ositrace:zeroTime
+    description: >-
+      Point in real or simulated calendar time that corresponds to time 0 of
+      all timestamps in the trace file (with explicit timezone offset or Z).
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the recommended zero_time entry conforms to the XML Schema dateTimeStamp lexical space, which requires a timezone"
+    range: datetime
+    pattern: "^.*(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"
+    examples: [{value: "2024-06-03T14:37:10Z"}]
+
+  minOsiVersion:
+    slot_uri: ositrace:minOsiVersion
+    description: Minimum OSI schema version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory min_osi_version entry is a string in the format major.minor.patch"
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.6.0"}]
+
+  maxOsiVersion:
+    slot_uri: ositrace:maxOsiVersion
+    description: Maximum OSI schema version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory max_osi_version entry is a string in the format major.minor.patch"
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.7.0"}]
+
+  minProtobufVersion:
+    slot_uri: ositrace:minProtobufVersion
+    description: Minimum protobuf version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory min_protobuf_version entry is a string in the format major.minor.patch"
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.20.0"}]
+
+  maxProtobufVersion:
+    slot_uri: ositrace:maxProtobufVersion
+    description: Maximum protobuf version across all channels.
+    comments:
+      - "[ASAM OSI v3.8.0] Multi channel trace file global meta-data: the mandatory max_protobuf_version entry is a string in the format major.minor.patch"
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.21.0"}]
+
+  topic:
+    slot_uri: ositrace:topic
+    description: Name of the channel, unique within the trace file.
+    comments:
+      - "[ASAM OSI v3.8.0] OSI channel: topic is a unique name for the channel within the trace file"
+      - "[MCAP] Channel record, topic field"
+    range: string
+    examples: [{value: "RadarSensorFL.OSMPSensorDataOut"}]
+
+  messageType:
+    slot_uri: ositrace:messageType
+    description: >-
+      OSI top-level message type carried by this channel: the name of its
+      schema record without the osi3 package (SensorView for osi3.SensorView).
+    comments:
+      - "[ASAM OSI v3.8.0] OSI message schema: the schema record's name is the fully qualified message name, for example osi3.SensorView"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    range: string
+    equals_string_in:
+      - GroundTruth
+      - SensorView
+      - SensorData
+      - SensorViewConfiguration
+      - HostVehicleData
+      - TrafficCommand
+      - TrafficCommandUpdate
+      - TrafficUpdate
+      - MotionRequest
+      - StreamingUpdate
+    examples: [{value: "SensorData"}]
+
+  osiVersion:
+    slot_uri: ositrace:osiVersion
+    description: OSI schema version used by this channel.
+    comments:
+      - "[ASAM OSI v3.8.0] OSI channel: the mandatory net.asam.osi.trace.channel.osi_version entry is a string in the format major.minor.patch"
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.7.0"}]
+
+  protobufVersion:
+    slot_uri: ositrace:protobufVersion
+    description: Protobuf version used for serialization in this channel.
+    comments:
+      - "[ASAM OSI v3.8.0] OSI channel: the mandatory net.asam.osi.trace.channel.protobuf_version entry is a string in the format major.minor.patch"
+    range: string
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    examples: [{value: "3.20.0"}]
+
+  numberOfMessages:
+    slot_uri: ositrace:numberOfMessages
+    description: Number of messages in this channel.
+    comments:
+      - "[MCAP] Statistics record, channel_message_counts: the total message count of each channel"
+    range: integer
+    minimum_value: 0
+    examples: [{value: "1448"}]
+
+  accuracySignals:
+    slot_uri: ositrace:accuracySignals
+    description: Accuracy of traffic-relevant objects, signs, and signals.
+    range: float
+    minimum_value: 0
+    examples: [{value: "0.1"}]
+
+  accuracyObjects:
+    slot_uri: ositrace:accuracyObjects
+    description: Accuracy of objects in the traffic space that do not directly affect traffic.
+    range: float
+    minimum_value: 0
+    examples: [{value: "0.1"}]
+
+  accuracyLaneModelHeight:
+    slot_uri: ositrace:accuracyLaneModelHeight
+    description: Accuracy of lane model height.
+    range: float
+    minimum_value: 0
+    examples: [{value: "0.1"}]
+
+  precision:
+    slot_uri: ositrace:precision
+    description: Precision of measured road network (relative accuracy).
+    range: float
+    minimum_value: 0
+    examples: [{value: "0.01"}]
+
+  accuracyLaneModel2d:
+    slot_uri: ositrace:accuracyLaneModel2d
+    description: Accuracy of the 2D lane model.
+    range: float
+    minimum_value: 0
+    examples: [{value: "0.1"}]
+
+  calibration:
+    slot_uri: ositrace:calibration
+    description: Description of any calibration steps performed prior to measurement.
+    range: string
+    examples: [{value: "Calibration performed at origin"}]
+
+  validationReport:
+    slot_uri: ositrace:validationReport
+    description: >-
+      IRI link to an OSI trace file validation report (typically of type
+      vv-report:VvReport).
+    range: uri
+    examples: [{value: "https://github.com/mygroup/myproject/osi_trace_validation_report.xqar"}]
+
+  validationReportType:
+    slot_uri: ositrace:validationReportType
+    description: MIME media type of the OSI trace validation report.
+    range: string
+    examples: [{value: "application/xqar"}]
+
+  numberFrames:
+    slot_uri: ositrace:numberFrames
+    description: >-
+      Number of frames in the trace file: the number of messages of a
+      single-channel file, and for a multi-channel file the largest number of
+      messages in one of its channels.
+    comments:
+      - "[ASAM OSI v3.8.0] OSI trace file naming conventions: for a multi channel trace file the number-of-frames field should be the largest number of frames across all channels"
+    range: integer
+    minimum_value: 0
+    examples: [{value: "1000"}]
+
+  numberOfChannels:
+    slot_uri: ositrace:numberOfChannels
+    description: >-
+      Number of OSI channels in a multi-channel trace file: the number of
+      channels its Format lists.
+    range: integer
+    minimum_value: 1
+    examples: [{value: "3"}]
+
+  time:
+    slot_uri: ositrace:time
+    description: Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z).
+    range: datetime
+    pattern: "^.*(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$"
+    examples: [{value: "2024-05-11T13:20:03.250320Z"}]
+
+  tag:
+    slot_uri: ositrace:tag
+    description: Unique tag of the event in the trace file.
+    range: string
+    examples: [{value: "42"}]

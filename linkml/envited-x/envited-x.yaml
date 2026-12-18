@@ -1,0 +1,631 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [EVES-003]
+#   ENVITED Ecosystem Specification (EVES-003) - ENVITED-X Asset Architecture
+#   https://ascs-ev.github.io/EVES/
+#   Status: Verified against ENVITED-X ecosystem specifications
+#
+# [Gaia-X 2.5.0]
+#   Gaia-X Trust Framework / Service Characteristics Ontology (25.11 / v2.5.0)
+#   https://w3id.org/gaia-x/development#
+#   Local: submodules/service-characteristics/linkml/
+#   Status: Verified against pinned service-characteristics submodule
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Three-layer Gaia-X wrapper decoupling:
+#    SimulationAsset, SoftwareAsset, ServiceAsset, and CodeAsset stay open
+#    wrapper containers while ResourceDescription, SoftwareResourceBase,
+#    ServiceOfferingBase, and CodeArtifactBase subclass gx:* directly via
+#    is_a and inherit Gaia-X slots by name.
+# 2. Canonical shared named individuals (R5 resolved):
+#    EnvitedXAccessRoleEnum and EnvitedXCategoryEnum reuse manifest:isPublic,
+#    manifest:isManifest, manifest:isLicense, and manifest:isMiscellaneous
+#    from manifest v6 instead of minting duplicate envited-x:* IRIs; envited-x
+#    mints only its seven genuinely new individuals (isOwner, isRegistered,
+#    isSimulationData, isDocumentation, isMedia, isMetadata,
+#    isValidationReport).
+# 3. Open cross-ontology facet bases intentionally omit abstract: true:
+#    EnvitedXDomainSpecification, EnvitedXContent, EnvitedXDataSource,
+#    EnvitedXFormat, EnvitedXQuality, and EnvitedXQuantity are extended by
+#    downstream domain ontologies (ositrace, hdmap, scenario, ...). Marking
+#    them abstract: true inside a --no-mergeimports schema with 0 local
+#    subclasses would emit an unsatisfiable 0-child covering constraint that
+#    rejects downstream subclasses.
+# 4. Non-redundant SHACL shapes + external-manifest SHACL Core guard:
+#    EnvitedXManifest inherits manifest:ManifestShape's JSON-LD artifact check
+#    and narrows only access role and category, cutting SHACL bloat sharply.
+#    External linked manifests of a SimulationAsset are checked via the pure
+#    SHACL Core two-hop path in envited-x-constraints.shacl.ttl.
+# 5. Zero internal import-only prefixes in published JSON-LD context:
+#    Gaia-X and manifest are imported by absolute IRI (mapped in importmap.json)
+#    so no artificial *_ontology prefixes leak into envited-x.context.jsonld.
+# ============================================================================
+
+id: https://w3id.org/ascs-ev/envited-x/envited-x/v4
+name: envited-x
+title: Ontology definition for envited-x
+description: >-
+  ENVITED-X Data Space ontology with common classes for defining a digital
+  asset in the simulation domain.
+version: v4
+license: https://www.eclipse.org/legal/epl-2.0/
+source: https://github.com/ASCS-eV/ontology-management-base
+created_by: https://www.asc-s.de/
+contributors:
+  - https://github.com/jdsika
+  - https://github.com/MircoNierenz
+  - https://github.com/konierik
+see_also:
+  - https://w3id.org/ascs-ev/envited-x/envited-x/v4/shapes
+  - https://ascs-ev.github.io/EVES/
+
+annotations:
+  owl:priorVersion: https://w3id.org/ascs-ev/envited-x/envited-x/v3
+  dcterms:creator: The GAIA-X 4 PLC AAD Project Team
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  envited-x: https://w3id.org/ascs-ev/envited-x/envited-x/v4/
+  manifest: https://w3id.org/ascs-ev/envited-x/manifest/v6/
+  gx: https://w3id.org/gaia-x/development#
+  owl: http://www.w3.org/2002/07/owl#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  skos: http://www.w3.org/2004/02/skos/core#
+  sdo: https://schema.org/
+  dcterms: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+default_prefix: envited-x
+default_range: string
+
+imports:
+  - linkml:types
+  - https://w3id.org/gaia-x/development#
+  - https://w3id.org/ascs-ev/envited-x/manifest/v6
+
+# ============================================================================
+# CLASSES
+# ============================================================================
+classes:
+
+  SimulationAsset:
+    description: >-
+      A structured digital asset in the ENVITED-X Data Space that aggregates
+      metadata and a structured manifest. Every SimulationAsset is linked to
+      a ResourceDescription, which provides essential metadata, and a Manifest,
+      which defines its internal structure and licensing information.
+    comments:
+      - "[EVES-003] 1. Digital Asset Definition"
+    see_also:
+      - https://ascs-ev.github.io/EVES/
+    slots:
+      - hasResourceDescription
+      - hasDomainSpecification
+      - hasManifest
+    slot_usage:
+      hasResourceDescription:
+        required: true
+        multivalued: false
+        any_of:
+          - range: ResourceDescription
+          - range: Link
+            range_expression:
+              any_of:
+                - none_of:
+                    - slot_conditions:
+                        hasFileMetadata:
+                          required: true
+                          range_expression:
+                            slot_conditions:
+                              mimeType:
+                                required: true
+                                equals_string: application/ld+json
+                - slot_conditions:
+                    iri: {required: true}
+                    note: {required: true}
+                    manifestConformsTo: {required: true}
+              slot_conditions:
+                hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+                hasCategory: {required: true, range: EnvitedXCategoryEnum}
+      hasDomainSpecification:
+        required: false
+        multivalued: true
+      hasManifest:
+        required: true
+        multivalued: false
+        any_of:
+          # An inline manifest keeps the type envited-x:Manifest and meets the
+          # rule of SimulationManifest. The YAML anchor states that rule once:
+          # SimulationManifest below takes it by alias.
+          - range: EnvitedXManifest
+            range_expression:
+              all_of: &simulation_manifest_rule
+                - slot_conditions:
+                    hasArtifacts:
+                      has_member:
+                        range_expression:
+                          slot_conditions:
+                            hasCategory:
+                              equals_string: isSimulationData
+                              required: true
+                              range: EnvitedXCategoryEnum
+                - slot_conditions:
+                    hasArtifacts:
+                      has_member:
+                        range_expression:
+                          slot_conditions:
+                            hasCategory:
+                              equals_string: isDocumentation
+                              required: true
+                              range: EnvitedXCategoryEnum
+                - slot_conditions:
+                    hasArtifacts:
+                      has_member:
+                        range_expression:
+                          slot_conditions:
+                            hasCategory:
+                              equals_string: isMetadata
+                              required: true
+                              range: EnvitedXCategoryEnum
+                - slot_conditions:
+                    hasArtifacts:
+                      has_member:
+                        range_expression:
+                          slot_conditions:
+                            hasCategory:
+                              equals_string: isMedia
+                              required: true
+                              range: EnvitedXCategoryEnum
+          - range: Link
+            range_expression:
+              any_of:
+                - none_of:
+                    - slot_conditions:
+                        hasFileMetadata:
+                          required: true
+                          range_expression:
+                            slot_conditions:
+                              mimeType:
+                                required: true
+                                equals_string: application/ld+json
+                - slot_conditions:
+                    iri: {required: true}
+                    note: {required: true}
+                    manifestConformsTo: {required: true}
+              slot_conditions:
+                hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+                hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
+                iri: {required: true}
+
+  SoftwareAsset:
+    description: >-
+      A structured digital asset in the ENVITED-X Data Space representing a
+      software resource. Carries domain-specific metadata while delegating GX
+      compliance to the linked SoftwareResourceBase node.
+    slots: [hasSoftwareResource, hasDomainSpecification, hasManifest]
+    slot_usage:
+      hasSoftwareResource: {required: true, multivalued: false}
+      hasDomainSpecification: {required: false, multivalued: true}
+      hasManifest: {required: true, multivalued: false}
+
+  ServiceAsset:
+    description: >-
+      A structured digital asset in the ENVITED-X Data Space representing a
+      service offering. Carries domain-specific metadata while delegating GX
+      compliance to the linked ServiceOfferingBase node.
+    slots: [hasServiceOffering, hasDomainSpecification, hasManifest]
+    slot_usage:
+      hasServiceOffering: {required: true, multivalued: false}
+      hasDomainSpecification: {required: false, multivalued: true}
+      hasManifest: {required: true, multivalued: false}
+
+  CodeAsset:
+    description: >-
+      A structured digital asset in the ENVITED-X Data Space representing a code
+      artifact. Carries domain-specific metadata while delegating GX compliance
+      to the linked CodeArtifactBase node.
+    slots: [hasCodeArtifact, hasDomainSpecification, hasManifest]
+    slot_usage:
+      hasCodeArtifact: {required: true, multivalued: false}
+      hasDomainSpecification: {required: false, multivalued: true}
+      hasManifest: {required: true, multivalued: false}
+
+  # Gaia-X Layer 1 extensions (slots inherited by name from gx).
+  ResourceDescription:
+    is_a: VirtualResource
+    description: >-
+      A base class for ENVITED-X resource descriptions, containing common
+      metadata such as name and description of the simulation asset.
+    comments:
+      - "[Gaia-X 2.5.0] VirtualResource specialization"
+    see_also:
+      - https://w3id.org/gaia-x/development#
+    slots: [name, description, license]
+    slot_usage:
+      name: {required: true}
+      description: {required: true}
+
+  SoftwareResourceBase:
+    is_a: SoftwareResource
+    description: Base class coupling ENVITED-X software assets to gx:SoftwareResource.
+    comments:
+      - "[Gaia-X 2.5.0] SoftwareResource specialization"
+    see_also:
+      - https://w3id.org/gaia-x/development#
+    slots: [name, description, license, copyrightOwnedBy, resourcePolicy]
+    slot_usage:
+      name: {required: true}
+
+  ServiceOfferingBase:
+    is_a: ServiceOffering
+    description: Base class coupling ENVITED-X service assets to gx:ServiceOffering.
+    comments:
+      - "[Gaia-X 2.5.0] ServiceOffering specialization"
+    see_also:
+      - https://w3id.org/gaia-x/development#
+    slots: [name, description, providedBy, serviceOfferingTermsAndConditions]
+    slot_usage:
+      name: {required: true}
+
+  CodeArtifactBase:
+    is_a: CodeArtifact
+    description: Base class coupling ENVITED-X code assets to gx:CodeArtifact.
+    comments:
+      - "[Gaia-X 2.5.0] CodeArtifact specialization"
+    see_also:
+      - https://w3id.org/gaia-x/development#
+    slots: [name, description, license, copyrightOwnedBy, resourcePolicy]
+    slot_usage:
+      name: {required: true}
+
+  # Open cross-ontology facet bases (extended by leaf domains).
+  EnvitedXDomainSpecification:
+    class_uri: envited-x:DomainSpecification
+    description: >-
+      A metadata extension that enriches an asset with additional structured
+      information. Unlike envited-x:ResourceDescription, extensions do not
+      represent standalone retrievable data assets but serve as auxiliary
+      metadata linked to an asset.
+    slots: [hasContent, hasFormat, hasDataSource, hasQuality, hasQuantity]
+    slot_usage:
+      hasContent: {required: true, multivalued: true}
+      hasFormat: {required: false, multivalued: true}
+
+  # ManifestShape (inherited via is_a: Manifest) already enforces the JSON-LD
+  # artifact metadata condition; EnvitedXManifest narrows only access role and
+  # category to the ENVITED-X vocabulary.
+  EnvitedXManifest:
+    class_uri: envited-x:Manifest
+    is_a: Manifest
+    description: >-
+      Defines a general manifest structure that can be extended for specific
+      asset types, such as HD maps or vehicle models. Every link it lists uses
+      the ENVITED-X access roles and categories.
+    slot_usage:
+      hasManifestReference:
+        range: Link
+        range_expression:
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
+      hasLicense:
+        range: Link
+        range_expression:
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXLicenseCategoryEnum}
+      hasArtifacts:
+        range: Link
+        range_expression:
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXCategoryEnum}
+      hasReferencedArtifacts:
+        range: Link
+        range_expression:
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXCategoryEnum}
+
+  SimulationManifest:
+    is_a: EnvitedXManifest
+    description: >-
+      The manifest of a simulation asset: among its artifacts it has at least
+      one link each of category simulation data, documentation, metadata and
+      media. A manifest need not carry this type to be held to the rule:
+      SimulationAsset applies it to its manifest, inline or external.
+    # The four conditions are written once, at SimulationAsset.hasManifest.
+    all_of: *simulation_manifest_rule
+
+  ExtendedLink:
+    is_a: ArtifactLink
+    description: A manifest link whose access role and category come from the ENVITED-X vocabulary.
+    slot_usage:
+      hasAccessRole: {range: EnvitedXAccessRoleEnum}
+      hasCategory: {range: EnvitedXCategoryEnum}
+
+  ManifestLinkReference:
+    is_a: ExtendedLink
+    description: >-
+      A link to an asset's manifest held elsewhere: it has the category
+      manifest:isManifest and names the manifest by its IRI, typically a DID.
+    slot_usage:
+      hasCategory: {range: EnvitedXManifestCategoryEnum}
+      iri: {required: true}
+
+  LicenseLinkReference:
+    is_a: LicenseLink
+    description: >-
+      The license link of an ENVITED-X manifest. The license itself is stated
+      by gx:license on the resource description.
+    slot_usage:
+      hasAccessRole: {range: EnvitedXAccessRoleEnum}
+      hasCategory: {range: EnvitedXLicenseCategoryEnum}
+
+  EnvitedXManifestLink:
+    class_uri: envited-x:ManifestLink
+    is_a: ManifestLink
+    description: The self-reference of an ENVITED-X manifest.
+    slot_usage:
+      hasAccessRole: {range: EnvitedXAccessRoleEnum}
+      hasCategory: {range: EnvitedXManifestCategoryEnum}
+
+  EnvitedXContent:
+    class_uri: envited-x:Content
+    description: Defines the content that can be extended for specific asset types.
+
+  EnvitedXDataSource:
+    class_uri: envited-x:DataSource
+    description: >-
+      Defines which data resources or measurement systems were used that can be
+      extended for specific asset types.
+
+  EnvitedXFormat:
+    class_uri: envited-x:Format
+    description: >-
+      Contains properties to describe the format that can be extended for
+      specific asset types.
+
+  EnvitedXQuality:
+    class_uri: envited-x:Quality
+    description: >-
+      Contains properties to describe general quality criteria that can be
+      extended for specific asset types.
+
+  EnvitedXQuantity:
+    class_uri: envited-x:Quantity
+    description: >-
+      Contains properties to describe the quantity related criteria that can be
+      extended for specific asset types.
+
+# ============================================================================
+# SLOTS
+# ============================================================================
+slots:
+
+  hasResourceDescription:
+    slot_uri: envited-x:hasResourceDescription
+    description: >-
+      Links an asset or its subclass to its associated ResourceDescription,
+      which provides essential metadata such as name and description, inline or
+      as a link.
+    any_of:
+      - range: ResourceDescription
+      - range: SoftwareResourceBase
+      - range: ServiceOfferingBase
+      - range: CodeArtifactBase
+      - range: Link
+
+  hasSoftwareResource:
+    slot_uri: envited-x:hasSoftwareResource
+    is_a: hasResourceDescription
+    description: Links a SoftwareAsset to its GX-compliant SoftwareResourceBase.
+    any_of:
+      - range: SoftwareResourceBase
+      - range: Link
+        range_expression:
+          any_of:
+            - none_of:
+                - slot_conditions:
+                    hasFileMetadata:
+                      required: true
+                      range_expression:
+                        slot_conditions:
+                          mimeType:
+                            required: true
+                            equals_string: application/ld+json
+            - slot_conditions:
+                iri: {required: true}
+                note: {required: true}
+                manifestConformsTo: {required: true}
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXCategoryEnum}
+
+  hasServiceOffering:
+    slot_uri: envited-x:hasServiceOffering
+    is_a: hasResourceDescription
+    description: Links a ServiceAsset to its GX-compliant ServiceOfferingBase.
+    any_of:
+      - range: ServiceOfferingBase
+      - range: Link
+        range_expression:
+          any_of:
+            - none_of:
+                - slot_conditions:
+                    hasFileMetadata:
+                      required: true
+                      range_expression:
+                        slot_conditions:
+                          mimeType:
+                            required: true
+                            equals_string: application/ld+json
+            - slot_conditions:
+                iri: {required: true}
+                note: {required: true}
+                manifestConformsTo: {required: true}
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXCategoryEnum}
+
+  hasCodeArtifact:
+    slot_uri: envited-x:hasCodeArtifact
+    is_a: hasResourceDescription
+    description: Links a CodeAsset to its GX-compliant CodeArtifactBase.
+    any_of:
+      - range: CodeArtifactBase
+      - range: Link
+        range_expression:
+          any_of:
+            - none_of:
+                - slot_conditions:
+                    hasFileMetadata:
+                      required: true
+                      range_expression:
+                        slot_conditions:
+                          mimeType:
+                            required: true
+                            equals_string: application/ld+json
+            - slot_conditions:
+                iri: {required: true}
+                note: {required: true}
+                manifestConformsTo: {required: true}
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXCategoryEnum}
+
+  hasDomainSpecification:
+    slot_uri: envited-x:hasDomainSpecification
+    description: >-
+      Links an asset to one or more metadata extensions (e.g., georeference
+      metadata, sensor calibration) that provide additional structured
+      information.
+    range: EnvitedXDomainSpecification
+
+  hasManifest:
+    slot_uri: envited-x:hasManifest
+    description: >-
+      Links an asset to its manifest: an inline envited-x:Manifest, or a link
+      that names an external manifest by its IRI, typically a DID.
+    any_of:
+      - range: EnvitedXManifest
+      - range: Link
+        range_expression:
+          any_of:
+            - none_of:
+                - slot_conditions:
+                    hasFileMetadata:
+                      required: true
+                      range_expression:
+                        slot_conditions:
+                          mimeType:
+                            required: true
+                            equals_string: application/ld+json
+            - slot_conditions:
+                iri: {required: true}
+                note: {required: true}
+                manifestConformsTo: {required: true}
+          slot_conditions:
+            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+            hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
+            iri: {required: true}
+
+  hasContent:
+    slot_uri: envited-x:hasContent
+    description: Links a DomainSpecification to the content of the asset.
+    range: EnvitedXContent
+
+  hasDataSource:
+    slot_uri: envited-x:hasDataSource
+    description: Links a DomainSpecification to how the asset was created.
+    range: EnvitedXDataSource
+
+  hasFormat:
+    slot_uri: envited-x:hasFormat
+    description: Links a DomainSpecification to the format details of the asset.
+    range: EnvitedXFormat
+
+  hasQuality:
+    slot_uri: envited-x:hasQuality
+    description: Links a DomainSpecification to the quality or accuracy aspects of the asset.
+    range: EnvitedXQuality
+
+  hasQuantity:
+    slot_uri: envited-x:hasQuantity
+    description: Links a DomainSpecification to the quantity of the asset.
+    range: EnvitedXQuantity
+
+# ============================================================================
+# NAMED INDIVIDUAL VOCABULARIES (reusing manifest v6 canonical base IRIs - R5)
+# ============================================================================
+enums:
+
+  EnvitedXAccessRoleEnum:
+    implements: [owl:NamedIndividual]
+    description: The access roles an ENVITED-X link can have (reuses manifest:isPublic).
+    permissible_values:
+      isPublic:
+        meaning: manifest:isPublic
+      isOwner:
+        meaning: envited-x:isOwner
+        instantiates: [manifest:AccessRole]
+        title: Owner Access Role
+        description: Indicates that the artifact access role is owner in the envited-x context.
+      isRegistered:
+        meaning: envited-x:isRegistered
+        instantiates: [manifest:AccessRole]
+        title: Registered Access Role
+        description: Indicates that the artifact access role is registered user in the envited-x context.
+
+  EnvitedXCategoryEnum:
+    implements: [owl:NamedIndividual]
+    description: >-
+      The categories an ENVITED-X link can have (reuses manifest:isManifest,
+      manifest:isLicense, and manifest:isMiscellaneous).
+    permissible_values:
+      isManifest:
+        meaning: manifest:isManifest
+      isLicense:
+        meaning: manifest:isLicense
+      isMiscellaneous:
+        meaning: manifest:isMiscellaneous
+      isSimulationData:
+        meaning: envited-x:isSimulationData
+        instantiates: [manifest:Category]
+        title: Simulation Data Category
+        description: Indicates that the artifact category is simulation data.
+      isDocumentation:
+        meaning: envited-x:isDocumentation
+        instantiates: [manifest:Category]
+        title: Documentation Category
+        description: Indicates that the artifact category is documentation in the envited-x context.
+      isMedia:
+        meaning: envited-x:isMedia
+        instantiates: [manifest:Category]
+        title: Media Category
+        description: Indicates that the artifact category is media content in the envited-x context.
+      isMetadata:
+        meaning: envited-x:isMetadata
+        instantiates: [manifest:Category]
+        title: Metadata Category
+        description: Indicates that the artifact category is metadata in the envited-x context.
+      isValidationReport:
+        meaning: envited-x:isValidationReport
+        instantiates: [manifest:Category]
+        title: Validation Report Category
+        description: Indicates that the artifact category is a validation report in the envited-x context.
+
+  EnvitedXManifestCategoryEnum:
+    implements: [owl:NamedIndividual]
+    description: The category of a link to a manifest.
+    permissible_values:
+      isManifest:
+        meaning: manifest:isManifest
+
+  EnvitedXLicenseCategoryEnum:
+    implements: [owl:NamedIndividual]
+    description: The category of a license link.
+    permissible_values:
+      isLicense:
+        meaning: manifest:isLicense

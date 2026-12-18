@@ -1,10 +1,10 @@
 {
    "@context": [
       "https://w3id.org/gaia-x/development#",
-      "https://w3id.org/ascs-ev/envited-x/georeference/v5/",
-      "https://w3id.org/ascs-ev/envited-x/manifest/v5/",
+      "https://w3id.org/ascs-ev/envited-x/georeference/v6/",
+      "https://w3id.org/ascs-ev/envited-x/manifest/v6/",
       "https://openlabel.asam.net/V1-0-0/ontologies/",
-      "https://w3id.org/ascs-ev/envited-x/envited-x/v3/",
+      "https://w3id.org/ascs-ev/envited-x/envited-x/v4/",
       "https://w3id.org/ascs-ev/envited-x/scenario/v6/",
       {
          "openlabel": "https://openlabel.asam.net/V1-0-0/ontologies/"
@@ -128,13 +128,13 @@
       "manifest:iri": {
          "@id": "did:web:test.fixture.net:Manifest:test_scenario_manifest_reference"
       },
-      "skos:note": "Reference to the scenario manifest.",
-      "sh:conformsTo": [
+      "manifest:note": "Reference to the scenario manifest.",
+      "manifest:conformsTo": [
          {
-            "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v3/"
+            "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/"
          },
          {
-            "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v5/"
+            "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v6/"
          },
          {
             "@id": "https://w3id.org/ascs-ev/envited-x/scenario/v6/"
@@ -142,11 +142,11 @@
       ],
       "manifest:hasAccessRole": {
          "@type": "manifest:AccessRole",
-         "@id": "envited-x:isPublic"
+         "@id": "manifest:isPublic"
       },
       "manifest:hasCategory": {
          "@type": "manifest:Category",
-         "@id": "envited-x:isManifest"
+         "@id": "manifest:isManifest"
       },
       "manifest:hasFileMetadata": {
          "@type": "manifest:FileMetadata",

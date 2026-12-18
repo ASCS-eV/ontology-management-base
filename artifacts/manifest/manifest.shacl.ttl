@@ -1,312 +1,532 @@
-@prefix manifest: <https://w3id.org/ascs-ev/envited-x/manifest/v5/> .
-@prefix gx: <https://w3id.org/gaia-x/development#> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix manifest: <https://w3id.org/ascs-ev/envited-x/manifest/v6/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-
-# The Shapes Graph URI appends "/shapes" to the Ontology URI
-<https://w3id.org/ascs-ev/envited-x/manifest/v5/shapes>
-    a owl:Ontology ;
-    # The Shapes Graph must import the Domain Ontology
-    owl:imports <https://w3id.org/ascs-ev/envited-x/manifest/v5> .
-
-manifest:ManifestShape a sh:NodeShape ;
-    sh:closed false ;
-    
-    sh:property
-        [   sh:name "manifest reference"@en ;
-            sh:description "Self-reference to the manifest.json providing the structure and list of contents for a domain specific asset."@en ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:node manifest:ManifestLinkReferenceShape ;
-            sh:order 0 ;
-            sh:path manifest:hasManifestReference
-        ] ,
-        [   sh:name "license"@en ;
-            sh:description "Defines the license valid for all content referenced in the manifest. Does not apply to linked data(sets) with explicit license terms."@en ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:node manifest:LicenseLinkReferenceShape ;
-            sh:order 1 ;
-            sh:path manifest:hasLicense
-        ] ,
-        [   sh:name "artifact links"@en ;
-            sh:description "Defines the links to all relevant artifacts for a digital asset. This is extended by the domain specific ontology."@en ;
-            sh:minCount 1 ;
-            sh:node manifest:LinkShape ;
-            sh:order 2 ;
-            sh:path manifest:hasArtifacts
-        ] ,
-        [   sh:name "external artifact links"@en ;
-            sh:description "Defines the links to all related referenced artifacts for a digital asset. This is extended by the domain specific ontology."@en ;
-            sh:minCount 0 ;
-            sh:node manifest:LinkShape ;
-            sh:order 3 ;
-            sh:path manifest:hasReferencedArtifacts
-        ] ;
-    sh:targetClass manifest:Manifest .
-
-#################################################################
-# Shape for manifest:Link
-# (specialization of manifest:Link that points to licenses)
-#################################################################
-manifest:LicenseLinkReferenceShape a sh:NodeShape ;
-    # Ensures base link metadata (filePath, mimeType, etc.)
-    sh:node manifest:LinkShape ;
-    
-    # Specific Narrowing for Licenses:
-    sh:property [
-        sh:path manifest:hasCategory ;
-        sh:class manifest:LicenseCategory ;
-        sh:message "A link used in hasLicense must have a category belonging to manifest:LicenseCategory."@en ;
-    ] .
-
-## Specialized Shape for manifest references
-manifest:ManifestLinkReferenceShape a sh:NodeShape ;
-    sh:node manifest:LinkShape ;
-    sh:property [
-        sh:path manifest:hasCategory ;
-        sh:class manifest:ManifestCategory ;
-        sh:message "A link used in hasManifestReference must have a category belonging to manifest:ManifestCategory."@en ;
-    ] .
-
-manifest:LinkShape a sh:NodeShape ;
-    sh:closed false ;
-    
-    sh:property [
-        sh:name "IRI"@en ;
-        sh:description "IRI required if the file is RDF/JSON-LD."@en ;
-        sh:nodeKind sh:IRI ;
-        sh:maxCount 1 ;
-        sh:minCount 0 ;
-        sh:path manifest:iri ;
-        sh:message "IRI link is required if this file is an RDF/JSON-LD resource."@en ;
-        sh:order 0 ;
-    ],
-    [
-        sh:description "Additional information about the manifest reference."@en ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:path skos:note ;
-        sh:message "A skos:note can provide supplementary information about the manifest reference."@en ;
-    ],
-    [
-        sh:description "Specifies ontology conformance."@en ;
-        sh:minCount 0 ;
-        sh:nodeKind sh:IRI ;
-        sh:path sh:conformsTo ;
-        sh:message "Ontology conformance should be provided for JSON-LD files."@en ;
-    ],
-    [
-        sh:name "access role"@en ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:class manifest:AccessRole ;
-        sh:path manifest:hasAccessRole ;
-        sh:message "Validation of accessRole failed!"@en ;
-    ],
-    [
-        sh:name "category"@en ;
-        sh:description "Specifies artifact category."@en ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:class manifest:Category ;
-        sh:path manifest:hasCategory ;
-        sh:message "Each manifest:Link must have exactly one assigned category."@en ;
-    ],
-    [   
-        sh:name "file metadata"@en ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:node manifest:FileMetadataShape ;
-        sh:path manifest:hasFileMetadata ;
-    ] ;
-    # Conditional constraint for manifest:mimeType
-    sh:or (
-        [   # Branch 1: MIME type is NOT "application/ld+json"
-            sh:property [
-                sh:path ( manifest:hasFileMetadata manifest:mimeType ) ;
-                sh:not [ sh:pattern "^application/ld\\+json$" ] ;
-            ]
-        ]
-        [   # Branch 2: MIME type IS "application/ld+json" but the link is part of manifest:hasManifestReference (exception)
-            sh:property [
-                sh:path ( manifest:hasFileMetadata manifest:mimeType ) ;
-                sh:pattern "^application/ld\\+json$" ;
-                sh:minCount 1 ;
-            ] ;
-            sh:property [
-                sh:path [ sh:inversePath manifest:hasManifestReference ] ;
-                sh:minCount 1 ;
-                sh:message "This link is a manifest reference so the extra properties are not required." ;
-            ]
-        ]
-        [   # Branch 3: MIME type IS "application/ld+json" and NOT part of manifest:hasManifestReference,
-            # so require the additional properties.
-            sh:property [
-                sh:path ( manifest:hasFileMetadata manifest:mimeType ) ;
-                sh:pattern "^application/ld\\+json$" ;
-                sh:minCount 1 ;
-            ] ;
-            sh:property [
-                sh:path manifest:iri ;
-                sh:minCount 1 ;
-                sh:message "If the MIME type is 'application/ld+json' and not a manifest reference, an IRI is required." ;
-            ] ;
-            sh:property [
-                sh:path skos:note ;
-                sh:minCount 1 ;
-                sh:message "If the MIME type is 'application/ld+json' and not a manifest reference, a skos:note is required." ;
-            ] ;
-            sh:property [
-                sh:path sh:conformsTo ;
-                sh:minCount 1 ;
-                sh:message "If the MIME type is 'application/ld+json' and not a manifest reference, ontology conformance is required." ;
-            ]
-        ]
-    ) ;
-
-    sh:targetClass manifest:Link .
-
-
-manifest:FileMetadataShape a sh:NodeShape ;
-    sh:closed false ;
-    
-    sh:property 
-        [   # Path or location for local/remote retrieval
-            sh:name "file location"@en ;
-            sh:description "A local or remote path/URL from which the file can be retrieved (e.g. './manifest_reference.json', 'ipfs://...', 's3://...', 'https://...')."@en ;
-            skos:example "./metadata/gxMetadata.json";
-            sh:datatype xsd:anyURI ;
-            sh:message "Validation of URI failed!"@en ;
-            sh:order 1 ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:path manifest:filePath  
-        ],
-        [
-            sh:name "mime type"@en ;
-            sh:description "Defines the MIME type of the file."@en ;
-            skos:example "application/pdf";
-            sh:datatype xsd:string;
-            sh:message "Validation of the MIME type failed!"@en ;
-            sh:order 2;
-            sh:maxCount 1;
-            sh:minCount 1;
-            sh:path manifest:mimeType;
-            sh:pattern "^(application|audio|font|example|image|message|model|multipart|text|video)/[a-zA-Z0-9!#$&^_.+-]+$|^x-[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+$"^^xsd:string;
-        ],
-        [ 
-            sh:name "content identifier"@en ;
-            sh:description "Defines the IPFS CIDv1 identifier of the file."@en ;
-            skos:example "bafkreic6xmosvgr4a5735itquknu2ljf4fon7wohrzlmabepwkkxtih6um";
-            sh:datatype xsd:string;
-            sh:message "The CIDv1 identifier is not valid or is a CIDv0 identifier."@en ;
-            sh:order 3;
-            sh:maxCount 1;
-            sh:minCount 0;
-            sh:path manifest:cid;
-            sh:pattern "^((?!Qm[1-9A-HJ-NP-Za-km-z]{44,})|b[A-Za-z2-7]{58,}|B[A-Z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|F[0-9A-F]{50,})$" 
-        ],     
-        
-        [
-            sh:name "file size"@en ;
-            sh:description "Specifies the file size in bytes."@en ;
-            skos:example "1048576" ;
-            sh:datatype xsd:integer ;
-            sh:message "Validation of file size failed!"@en ;
-            sh:order 4 ;
-            sh:maxCount 1 ;
-            sh:minCount 0 ;
-            sh:path manifest:fileSize ;
-        ],
-        [
-            sh:name "filename"@en ;
-            sh:description "Specifies the file name (excluding the path) along with its extension."@en ;
-            skos:example "example.txt" ;
-            sh:datatype xsd:string ;
-            sh:message "Filename validation failed!"@en ;
-            sh:order 5 ;
-            sh:maxCount 1 ;
-            sh:minCount 0 ;
-            sh:path manifest:filename ;
-            sh:pattern "^([\\w,\\s-]+(?:\\.[\\w,\\s-]+)*)\\.([A-Za-z0-9]+)$" ;
-        ],
-        [
-            sh:name "timestamp"@en ;
-            sh:description "Represents a date or time associated with the file, such as recording time or creation time."@en ;
-            skos:example "2022-04-01T00:00:00" ;
-            sh:datatype xsd:dateTime ;
-            sh:message "Validation of timestamp failed!"@en ;
-            sh:order 6 ;
-            sh:maxCount 1 ;
-            sh:minCount 0 ;
-            sh:path manifest:timestamp ;
-        ],
-        [
-            sh:name "file dimensions"@en ;
-            sh:description "Defines the dimensions for images and videos."@en ;
-            sh:maxCount 1 ;
-            sh:minCount 0 ;
-            sh:node manifest:DimensionsShape ;
-            sh:order 7 ;
-            sh:path manifest:hasDimensions ;
-        ] ;
-    sh:targetClass manifest:FileMetadata .
-
-
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+manifest:AccessRoleShape a sh:NodeShape ;
+	rdfs:comment "A class representing different access roles of artifacts in a manifest."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b29fd1fd84066 ;
+	sh:targetClass manifest:AccessRole .
+manifest:ArtifactLinkShape a sh:NodeShape ;
+	rdfs:comment "A Link to an artifact of a manifest: its content, license or a referenced artifact. JSON-LD artifacts must state an IRI, a note and ontology conformance."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b5b31114b11b1 ;
+	sh:or _:bb1ac00f140fb ;
+	sh:property _:b55d8bb58a8cc , _:b5cdc6627031a , _:b739bc7d7c80b , _:b955da5893d52 , _:b9d7b05cb1483 , _:baf3941d5ec2c ;
+	sh:targetClass manifest:ArtifactLink .
+manifest:CategoryShape a sh:NodeShape ;
+	rdfs:comment "A class representing different categories of artifacts in a manifest."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b51f39d9daedc ;
+	sh:targetClass manifest:Category .
 manifest:DimensionsShape a sh:NodeShape ;
-    sh:closed false ;
-    
-    sh:property 
-        [
-            sh:name "unit" ;
-            sh:description "Specifies the unit of measurement (e.g., metres, inches)."@en ;
-            skos:example "metres" ;
-            sh:message "Unit must be a valid measurement unit."@en ;
-            sh:order 0 ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:path manifest:unit ;
-            sh:in ("metres" "inches" "pixels") ;
-        ],
-        [
-            sh:name "width" ;
-            sh:description "Specifies the width (x-axis) of the item in appropriate units."@en ;
-            skos:example "1920.0" ;
-            sh:datatype xsd:float ;
-            sh:message "Width must be a positive number."@en ;
-            sh:order 1 ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:path manifest:width ;
-            sh:minExclusive "0.0"^^xsd:float ;
-        ],
-        [
-            sh:name "height" ;
-            sh:description "Specifies the height (y-axis) of the item in appropriate units."@en ;
-            skos:example "1080.0" ;
-            sh:datatype xsd:float ;
-            sh:message "Height must be a positive number."@en ;
-            sh:order 2 ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:path manifest:height ;
-            sh:minExclusive "0.0"^^xsd:float ;
-        ],
-        [
-            sh:name "depth" ;
-            sh:description "Specifies the depth (z-axis) of the item in appropriate units."@en ;
-            skos:example "0.0" ;
-            sh:datatype xsd:float ;
-            sh:message "Depth must be a positive number."@en ;
-            sh:order 3 ;
-            sh:maxCount 1 ;
-            sh:minCount 0 ;
-            sh:path manifest:depth ;
-            sh:minExclusive "0.0"^^xsd:float ;
-        ];
-    sh:targetClass manifest:Dimensions .
+	rdfs:comment "General class for defining the dimensions of a data file, e.g., of type image or video, referenced inside a manifest:FileMetadata."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:bf9929816e44e ;
+	sh:not _:b1c243be5dba2 , _:b64169cdd8c84 , _:b93126f98af0a ;
+	sh:property _:b3865d4eacb2e , _:b82981eeeeaa7 , _:bd52052ad2470 , _:be4d4d232d32f ;
+	sh:targetClass manifest:Dimensions .
+manifest:FileMetadataShape a sh:NodeShape ;
+	rdfs:comment "Represents the properties of a data file referenced within a Link instance."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:bd8c61f41c8f2 ;
+	sh:property _:b016afef78246 , _:b2b12ebd1a8ae , _:b47a40b9527dd , _:b58bd2794440b , _:b63ad01d0c2f2 , _:b9824406cc335 , _:be832242829a2 ;
+	sh:targetClass manifest:FileMetadata .
+manifest:LicenseCategoryShape a sh:NodeShape ;
+	rdfs:comment "Category for license artifacts."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:bccfdfd3c1e63 ;
+	sh:targetClass manifest:LicenseCategory .
+manifest:LicenseLinkShape a sh:NodeShape ;
+	rdfs:comment "A Link used for the license of a manifest."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:bc5bbd0cf4d58 ;
+	sh:or _:bd4d4f5b3199c ;
+	sh:property _:b17aaa0459640 , _:b65ec381c47ce , _:b6a1a68c5615c , _:b8b4e614abc57 , _:bc111c6ab68f0 , _:be234565b8b93 ;
+	sh:targetClass manifest:LicenseLink .
+manifest:LinkShape a sh:NodeShape ;
+	rdfs:comment "Defines a Link instance that connects to data and mandatory metadata within an asset or related published simulation assets; can include web references."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:bc192af765f14 ;
+	sh:property _:b8d49d64c3091 , _:ba301d93e72b2 , _:bb234ec406d7f , _:bd115152c4bfe , _:bf184cc05edf2 , _:bf354d034667d ;
+	sh:targetClass manifest:Link .
+manifest:ManifestCategoryShape a sh:NodeShape ;
+	rdfs:comment "Category for manifest self-reference and external manifest links."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b26d1879d5ec1 ;
+	sh:targetClass manifest:ManifestCategory .
+manifest:ManifestLinkShape a sh:NodeShape ;
+	rdfs:comment "A Link used for the self-reference of a manifest."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b036cea6d566b ;
+	sh:property _:b2ca14ee626dd , _:b59683ebe6789 , _:b851b10030451 , _:be1e69cdd08f1 , _:be74349717ba2 , _:bf4f44bc40200 ;
+	sh:targetClass manifest:ManifestLink .
+manifest:ManifestShape a sh:NodeShape ;
+	rdfs:comment "Defines the structure of an asset (e.g. simulation asset) as list of contents using a manifest.json, listing explicitly included artifacts, referenced artifacts and license information as linked properties. Typically used for archives."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b397a0aed78f0 ;
+	sh:property _:b0b10418a1ea2 , _:b5468b6a5912f , _:b7f54bc87dddd , _:b9b58beb8895d ;
+	sh:targetClass manifest:Manifest .
+manifest:MiscellaneousCategoryShape a sh:NodeShape ;
+	rdfs:comment "Category for miscellaneous artifacts."@en ;
+	sh:closed false ;
+	sh:ignoredProperties _:b1cdfe41047ac ;
+	sh:targetClass manifest:MiscellaneousCategory .
+_:b016afef78246 sh:class manifest:Dimensions ;
+	sh:description "Links a Dimensions instance to its associated FileMetadata, defining the size and scale of the data file; applicable only within FileMetadata instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasDimensions (FileMetadata): Links a Dimensions instance to its associated FileMetadata, defining the size and scale of the data file; applicable only within FileMetadata instances."@en ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 6 ;
+	sh:path manifest:hasDimensions .
+_:b036cea6d566b rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b068ca8f756a7 sh:property _:b14bc4291ba12 .
+_:b068ca8f756a7_1 sh:property _:b14bc4291ba12_1 .
+_:b068ca8f756a7_2 sh:property _:b14bc4291ba12_2 .
+_:b068ca8f756a7_3 sh:property _:b14bc4291ba12_3 .
+_:b068ca8f756a7_4 sh:property _:b14bc4291ba12_4 .
+_:b0b10418a1ea2 sh:class manifest:Link ;
+	sh:description "Links a Manifest to its corresponding manifest reference file, defining the structure and contents of a digital asset; only applicable within Manifest instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasManifestReference (Manifest): Links a Manifest to its corresponding manifest reference file, defining the structure and contents of a digital asset; only applicable within Manifest instances."@en ;
+	sh:minCount 1 ;
+	sh:node _:b8f149bf2b674 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 0 ;
+	sh:path manifest:hasManifestReference .
+_:b10433cff7dcf sh:maxInclusive 0 ;
+	sh:minCount 1 ;
+	sh:path manifest:depth .
+_:b14bc4291ba12 sh:in _:bb7202c07e9fc ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
+_:b14bc4291ba12_1 sh:in _:bb7202c07e9fc_1 ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
+_:b14bc4291ba12_2 sh:in _:bb7202c07e9fc_2 ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
+_:b14bc4291ba12_3 sh:in _:bb7202c07e9fc_3 ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
+_:b14bc4291ba12_4 sh:in _:bb7202c07e9fc_4 ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
+_:b16673827dd64 sh:not _:b79d25ad31c48 .
+_:b16673827dd64_1 sh:not _:b79d25ad31c48_1 .
+_:b16673827dd64_2 sh:not _:b79d25ad31c48_2 .
+_:b17aaa0459640 sh:class manifest:FileMetadata ;
+	sh:description "Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasFileMetadata (LicenseLink): Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path manifest:hasFileMetadata .
+_:b1c243be5dba2 sh:property _:bc2e6be156c26 .
+_:b1cdfe41047ac rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b26d1879d5ec1 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b280724d3de0d rdf:first _:b16673827dd64 ;
+	rdf:rest _:bef5c4093851f .
+_:b29fd1fd84066 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b2b12ebd1a8ae sh:datatype xsd:string ;
+	sh:description "Defines the IPFS CIDv1 identifier of the file."@en ;
+	sh:maxCount 1 ;
+	sh:message "cid (FileMetadata): Defines the IPFS CIDv1 identifier of the file."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path manifest:cid ;
+	sh:pattern "^([bB][A-Za-z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|f([0-9a-f]{2}){36,}|F([0-9A-F]{2}){36,})$" .
+_:b2ca14ee626dd sh:class manifest:ManifestCategory ;
+	sh:description "General property to indicate the category of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasCategory (ManifestLink): General property to indicate the category of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path manifest:hasCategory .
+_:b2e1f330d5097 rdf:first _:b16673827dd64_2 ;
+	rdf:rest _:bef5c4093851f_2 .
+_:b3865d4eacb2e sh:datatype xsd:float ;
+	sh:description "Specifies the width (x-axis) of the item in appropriate units (strictly positive)."@en ;
+	sh:maxCount 1 ;
+	sh:message "width (Dimensions): Specifies the width (x-axis) of the item in appropriate units (strictly positive)."@en ;
+	sh:minCount 1 ;
+	sh:minInclusive "0.0"^^xsd:float ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path manifest:width .
+_:b397a0aed78f0 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b39d325a9145c sh:class manifest:ManifestCategory ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:hasCategory .
+_:b4085f032c656 sh:or _:bf4a88e3cfade .
+_:b43b17f1138d5 sh:property _:b82e9e16e2e6d_3 , _:b956e7920865e_3 , _:be33184745c5c_3 .
+_:b45f56a209340 sh:class manifest:LicenseCategory ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:hasCategory .
+_:b47a40b9527dd sh:datatype xsd:dateTime ;
+	sh:description "Represents a point in time associated with the file, such as its recording time or creation time (with explicit timezone offset or Z)."@en ;
+	sh:maxCount 1 ;
+	sh:message "timestamp (FileMetadata): Represents a point in time associated with the file, such as its recording time or creation time (with explicit timezone offset or Z)."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path manifest:timestamp ;
+	sh:pattern "^[^\\n]*(Z|[+\\-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))$" .
+_:b51f39d9daedc rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b5468b6a5912f sh:class manifest:Link ;
+	sh:description "Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances."@en ;
+	sh:message "hasArtifacts (Manifest): Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances."@en ;
+	sh:minCount 1 ;
+	sh:node _:b4085f032c656 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 2 ;
+	sh:path manifest:hasArtifacts .
+_:b55d8bb58a8cc sh:class manifest:Category ;
+	sh:description "General property to indicate the category of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasCategory (ArtifactLink): General property to indicate the category of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path manifest:hasCategory .
+_:b58bd2794440b sh:datatype xsd:string ;
+	sh:description "Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	sh:maxCount 1 ;
+	sh:message "filename (FileMetadata): Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path manifest:filename ;
+	sh:pattern "^[\\s   -  -   　.]*[^/\\\\\\s   -  -   　.][^/\\\\]*$" .
+_:b59683ebe6789 sh:datatype xsd:string ;
+	sh:description "Additional information about the linked artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "note (ManifestLink): Additional information about the linked artifact."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path manifest:note .
+_:b5b31114b11b1 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:b5b3def0e73fb sh:property _:bde7578b31340_2 .
+_:b5cdc6627031a sh:class manifest:AccessRole ;
+	sh:description "General property to indicate the access role of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasAccessRole (ArtifactLink): General property to indicate the access role of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path manifest:hasAccessRole .
+_:b61f55de08ec0 sh:or _:b2e1f330d5097 ;
+	sh:property _:b45f56a209340 .
+_:b63ad01d0c2f2 sh:datatype xsd:string ;
+	sh:description "Defines the MIME type of the file."@en ;
+	sh:maxCount 1 ;
+	sh:message "mimeType (FileMetadata): Defines the MIME type of the file."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path manifest:mimeType ;
+	sh:pattern "^(application|audio|font|example|haptics|image|message|model|multipart|text|video)/[a-zA-Z0-9!#$&\\^_.+\\-]+$|^x-[a-zA-Z0-9!#$&\\^_.+\\-]+/[a-zA-Z0-9!#$&\\^_.+\\-]+$" .
+_:b64169cdd8c84 sh:property _:b848afe515fd3 .
+_:b65ec381c47ce sh:class manifest:LicenseCategory ;
+	sh:description "General property to indicate the category of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasCategory (LicenseLink): General property to indicate the category of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path manifest:hasCategory .
+_:b692de67050be sh:or _:b280724d3de0d .
+_:b6a1a68c5615c sh:description "Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:message "manifestConformsTo (LicenseLink): Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path manifest:conformsTo .
+_:b739bc7d7c80b sh:class manifest:FileMetadata ;
+	sh:description "Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasFileMetadata (ArtifactLink): Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path manifest:hasFileMetadata .
+_:b79d25ad31c48 sh:property _:bde7578b31340 .
+_:b79d25ad31c48_1 sh:property _:bde7578b31340_1 .
+_:b79d25ad31c48_2 sh:property _:bde7578b31340_3 .
+_:b7be35e24e470 rdf:first "inches" ;
+	rdf:rest _:bef412037cb71 .
+_:b7f54bc87dddd sh:class manifest:Link ;
+	sh:description "Associates a Manifest instance with its corresponding license; only applicable within Manifest instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasLicense (Manifest): Associates a Manifest instance with its corresponding license; only applicable within Manifest instances."@en ;
+	sh:minCount 1 ;
+	sh:node _:b61f55de08ec0 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 1 ;
+	sh:path manifest:hasLicense .
+_:b82981eeeeaa7 sh:datatype xsd:string ;
+	sh:description "Specifies the unit of measurement (e.g., metres, inches, pixels)."@en ;
+	sh:in _:be9a97f2b19aa ;
+	sh:maxCount 1 ;
+	sh:message "unit (Dimensions): Specifies the unit of measurement (e.g., metres, inches, pixels)."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path manifest:unit .
+_:b82e9e16e2e6d sh:minCount 1 ;
+	sh:path manifest:note .
+_:b82e9e16e2e6d_1 sh:minCount 1 ;
+	sh:path manifest:note .
+_:b82e9e16e2e6d_2 sh:minCount 1 ;
+	sh:path manifest:note .
+_:b82e9e16e2e6d_3 sh:minCount 1 ;
+	sh:path manifest:note .
+_:b82e9e16e2e6d_4 sh:minCount 1 ;
+	sh:path manifest:note .
+_:b845af4659184 rdf:first _:b96c4c6ac3138 ;
+	rdf:rest rdf:nil .
+_:b848afe515fd3 sh:maxInclusive 0 ;
+	sh:minCount 1 ;
+	sh:path manifest:height .
+_:b849a0003ba7c sh:property _:bde7578b31340_4 .
+_:b851b10030451 sh:class manifest:AccessRole ;
+	sh:description "General property to indicate the access role of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasAccessRole (ManifestLink): General property to indicate the access role of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path manifest:hasAccessRole .
+_:b8b4e614abc57 sh:datatype xsd:string ;
+	sh:description "Additional information about the linked artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "note (LicenseLink): Additional information about the linked artifact."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path manifest:note .
+_:b8d49d64c3091 sh:datatype xsd:string ;
+	sh:description "Additional information about the linked artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "note (Link): Additional information about the linked artifact."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path manifest:note .
+_:b8f149bf2b674 sh:property _:b39d325a9145c .
+_:b8ff1ac5d5493 sh:property _:b82e9e16e2e6d , _:b956e7920865e , _:be33184745c5c .
+_:b8ff1ac5d5493_1 sh:property _:b82e9e16e2e6d_1 , _:b956e7920865e_1 , _:be33184745c5c_1 .
+_:b8ff1ac5d5493_2 sh:property _:b82e9e16e2e6d_2 , _:b956e7920865e_2 , _:be33184745c5c_2 .
+_:b93126f98af0a sh:property _:b10433cff7dcf .
+_:b955da5893d52 sh:description "Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:message "manifestConformsTo (ArtifactLink): Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path manifest:conformsTo .
+_:b956e7920865e sh:minCount 1 ;
+	sh:path manifest:iri .
+_:b956e7920865e_1 sh:minCount 1 ;
+	sh:path manifest:iri .
+_:b956e7920865e_2 sh:minCount 1 ;
+	sh:path manifest:iri .
+_:b956e7920865e_3 sh:minCount 1 ;
+	sh:path manifest:iri .
+_:b956e7920865e_4 sh:minCount 1 ;
+	sh:path manifest:iri .
+_:b96c4c6ac3138 sh:property _:b82e9e16e2e6d_4 , _:b956e7920865e_4 , _:be33184745c5c_4 .
+_:b9824406cc335 sh:datatype xsd:anyURI ;
+	sh:description "A local or remote path/URL from which the file can be retrieved (e.g. './manifest_reference.json', 'ipfs://...', 's3://...', 'https://...')."@en ;
+	sh:maxCount 1 ;
+	sh:message "filePath (FileMetadata): A local or remote path/URL from which the file can be retrieved (e.g. './manifest_reference.json', 'ipfs://...', 's3://...', 'https://...')."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path manifest:filePath .
+_:b9b58beb8895d sh:class manifest:Link ;
+	sh:description "Associates a Manifest instance with its referenced artifacts, represented as Link instances; only applicable within Manifest instances."@en ;
+	sh:message "hasReferencedArtifacts (Manifest): Associates a Manifest instance with its referenced artifacts, represented as Link instances; only applicable within Manifest instances."@en ;
+	sh:node _:b692de67050be ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path manifest:hasReferencedArtifacts .
+_:b9d7b05cb1483 sh:datatype xsd:string ;
+	sh:description "Additional information about the linked artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "note (ArtifactLink): Additional information about the linked artifact."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path manifest:note .
+_:ba301d93e72b2 sh:description "Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:message "manifestConformsTo (Link): Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path manifest:conformsTo .
+_:baf3941d5ec2c sh:description "IRI required if the file is RDF/JSON-LD."@en ;
+	sh:maxCount 1 ;
+	sh:message "iri (ArtifactLink): IRI required if the file is RDF/JSON-LD."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 0 ;
+	sh:path manifest:iri .
+_:bb1ac00f140fb rdf:first _:be2c3a0c4d96d ;
+	rdf:rest _:b845af4659184 .
+_:bb234ec406d7f sh:class manifest:FileMetadata ;
+	sh:description "Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasFileMetadata (Link): Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path manifest:hasFileMetadata .
+_:bb7202c07e9fc rdf:first "application/ld+json" ;
+	rdf:rest rdf:nil .
+_:bb7202c07e9fc_1 rdf:first "application/ld+json" ;
+	rdf:rest rdf:nil .
+_:bb7202c07e9fc_2 rdf:first "application/ld+json" ;
+	rdf:rest rdf:nil .
+_:bb7202c07e9fc_3 rdf:first "application/ld+json" ;
+	rdf:rest rdf:nil .
+_:bb7202c07e9fc_4 rdf:first "application/ld+json" ;
+	rdf:rest rdf:nil .
+_:bb7502825d198 rdf:first _:b43b17f1138d5 ;
+	rdf:rest rdf:nil .
+_:bc0d818f14800 sh:not _:b849a0003ba7c .
+_:bc111c6ab68f0 sh:description "IRI required if the file is RDF/JSON-LD."@en ;
+	sh:maxCount 1 ;
+	sh:message "iri (LicenseLink): IRI required if the file is RDF/JSON-LD."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 0 ;
+	sh:path manifest:iri .
+_:bc192af765f14 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:bc2e6be156c26 sh:maxInclusive 0 ;
+	sh:minCount 1 ;
+	sh:path manifest:width .
+_:bc5bbd0cf4d58 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:bccfdfd3c1e63 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:bd115152c4bfe sh:description "IRI required if the file is RDF/JSON-LD."@en ;
+	sh:maxCount 1 ;
+	sh:message "iri (Link): IRI required if the file is RDF/JSON-LD."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 0 ;
+	sh:path manifest:iri .
+_:bd4d4f5b3199c rdf:first _:bc0d818f14800 ;
+	rdf:rest _:bb7502825d198 .
+_:bd52052ad2470 sh:datatype xsd:float ;
+	sh:description "Specifies the depth (z-axis) of the item in appropriate units (strictly positive)."@en ;
+	sh:maxCount 1 ;
+	sh:message "depth (Dimensions): Specifies the depth (z-axis) of the item in appropriate units (strictly positive)."@en ;
+	sh:minInclusive "0.0"^^xsd:float ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path manifest:depth .
+_:bd8c61f41c8f2 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:bde7578b31340 sh:minCount 1 ;
+	sh:node _:b068ca8f756a7 ;
+	sh:path manifest:hasFileMetadata .
+_:bde7578b31340_1 sh:minCount 1 ;
+	sh:node _:b068ca8f756a7_1 ;
+	sh:path manifest:hasFileMetadata .
+_:bde7578b31340_2 sh:minCount 1 ;
+	sh:node _:b068ca8f756a7_2 ;
+	sh:path manifest:hasFileMetadata .
+_:bde7578b31340_3 sh:minCount 1 ;
+	sh:node _:b068ca8f756a7_3 ;
+	sh:path manifest:hasFileMetadata .
+_:bde7578b31340_4 sh:minCount 1 ;
+	sh:node _:b068ca8f756a7_4 ;
+	sh:path manifest:hasFileMetadata .
+_:be1e69cdd08f1 sh:class manifest:FileMetadata ;
+	sh:description "Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasFileMetadata (ManifestLink): Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path manifest:hasFileMetadata .
+_:be234565b8b93 sh:class manifest:AccessRole ;
+	sh:description "General property to indicate the access role of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasAccessRole (LicenseLink): General property to indicate the access role of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path manifest:hasAccessRole .
+_:be2c3a0c4d96d sh:not _:b5b3def0e73fb .
+_:be33184745c5c sh:minCount 1 ;
+	sh:path manifest:conformsTo .
+_:be33184745c5c_1 sh:minCount 1 ;
+	sh:path manifest:conformsTo .
+_:be33184745c5c_2 sh:minCount 1 ;
+	sh:path manifest:conformsTo .
+_:be33184745c5c_3 sh:minCount 1 ;
+	sh:path manifest:conformsTo .
+_:be33184745c5c_4 sh:minCount 1 ;
+	sh:path manifest:conformsTo .
+_:be4d4d232d32f sh:datatype xsd:float ;
+	sh:description "Specifies the height (y-axis) of the item in appropriate units (strictly positive)."@en ;
+	sh:maxCount 1 ;
+	sh:message "height (Dimensions): Specifies the height (y-axis) of the item in appropriate units (strictly positive)."@en ;
+	sh:minCount 1 ;
+	sh:minInclusive "0.0"^^xsd:float ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path manifest:height .
+_:be74349717ba2 sh:description "Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:message "manifestConformsTo (ManifestLink): Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path manifest:conformsTo .
+_:be832242829a2 sh:datatype xsd:integer ;
+	sh:description "Specifies the file size in bytes."@en ;
+	sh:maxCount 1 ;
+	sh:message "manifestFileSize (FileMetadata): Specifies the file size in bytes."@en ;
+	sh:minInclusive 0 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path manifest:fileSize .
+_:be9a97f2b19aa rdf:first "metres" ;
+	rdf:rest _:b7be35e24e470 .
+_:bef412037cb71 rdf:first "pixels" ;
+	rdf:rest rdf:nil .
+_:bef5c4093851f rdf:first _:b8ff1ac5d5493 ;
+	rdf:rest rdf:nil .
+_:bef5c4093851f_1 rdf:first _:b8ff1ac5d5493_1 ;
+	rdf:rest rdf:nil .
+_:bef5c4093851f_2 rdf:first _:b8ff1ac5d5493_2 ;
+	rdf:rest rdf:nil .
+_:bf184cc05edf2 sh:class manifest:Category ;
+	sh:description "General property to indicate the category of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasCategory (Link): General property to indicate the category of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path manifest:hasCategory .
+_:bf354d034667d sh:class manifest:AccessRole ;
+	sh:description "General property to indicate the access role of an artifact."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasAccessRole (Link): General property to indicate the access role of an artifact."@en ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path manifest:hasAccessRole .
+_:bf4a88e3cfade rdf:first _:b16673827dd64_1 ;
+	rdf:rest _:bef5c4093851f_1 .
+_:bf4f44bc40200 sh:description "IRI required if the file is RDF/JSON-LD."@en ;
+	sh:maxCount 1 ;
+	sh:message "iri (ManifestLink): IRI required if the file is RDF/JSON-LD."@en ;
+	sh:nodeKind sh:IRI ;
+	sh:order 0 ;
+	sh:path manifest:iri .
+_:bf9929816e44e rdf:first rdf:type ;
+	rdf:rest rdf:nil .

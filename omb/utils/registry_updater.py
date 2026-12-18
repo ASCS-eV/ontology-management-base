@@ -15,6 +15,7 @@ Usage:
 
 import argparse
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Union
@@ -34,6 +35,7 @@ from rdflib import OWL, RDF, URIRef
 from rdflib.namespace import RDFS, SKOS, Namespace
 
 from omb.core.constants import FAST_STORE
+from omb.core.iri_utils import VERSION_SEGMENT
 from omb.core.logging import configure_cli_logging, get_logger
 from omb.core.negative_fixtures import is_negative_fixture
 from omb.core.paths import builtin_data_root
@@ -363,10 +365,16 @@ def update_registry(release_tag: str, ontologies: Dict[str, dict]) -> dict:
             continue
 
         if not info["versionIri"]:
-            logger.warning(
-                "owl:versionIRI missing in %s; using ontology IRI as version IRI",
-                owl_path.name,
-            )
+            if re.search(rf"/{VERSION_SEGMENT}(?:/|$)", info["iri"]):
+                logger.debug(
+                    "owl:versionIRI omitted in %s; using versioned ontology IRI as version IRI",
+                    owl_path.name,
+                )
+            else:
+                logger.warning(
+                    "owl:versionIRI missing in %s; using ontology IRI as version IRI",
+                    owl_path.name,
+                )
             info["versionIri"] = info["iri"]
 
         onto_entry = {

@@ -4,7 +4,7 @@ Single canonical instructions file for human contributors and AI agents working 
 
 ## Project Structure
 
-- `linkml/` — LinkML source models (`openlabel` and domains migrating to LinkML)
+- `linkml/` — LinkML source models (`openlabel`, `manifest`, `georeference`, `envited-x`, `ositrace`, and domains migrating to LinkML)
 - `artifacts/` — Domain OWL ontologies (`.owl.ttl`), SHACL shapes (`.shacl.ttl`), JSON-LD contexts (`.context.jsonld`), JSON Schemas (`.schema.json`), `PROPERTIES.md`, and `artifacts/catalog-v001.xml`
 - `imports/` — Base vocabularies (RDF, RDFS, OWL, SKOS) and verbatim ASAM standard imports (`imports/catalog-v001.xml`)
 - `mappings/` — Declarative W3C RML-Core lifting (`mappings/openlabel/openlabel-v1-lifting.rml.ttl`) and W3C SPARQL 1.1 SKOS migration (`mappings/sparql/skos-*.rq`) artifacts

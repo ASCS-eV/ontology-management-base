@@ -1,0 +1,362 @@
+# ============================================================================
+# SPECIFICATION REFERENCES
+# ============================================================================
+# [ISO 3166-1]
+#   ISO 3166-1:2020 - Codes for the representation of names of countries and
+#   their subdivisions - Part 1: Country code (alpha-2)
+#   https://www.iso.org/iso-3166-country-codes.html
+#   Status: Verified normative ISO standard
+#
+# [ISO 3166-2]
+#   ISO 3166-2:2020 - Codes for the representation of names of countries and
+#   their subdivisions - Part 2: Country subdivision code
+#   https://www.iso.org/iso-3166-country-codes.html
+#   Status: Verified normative ISO standard
+#
+# [ISO 19111 / EPSG]
+#   ISO 19111:2019 - Referencing by coordinates / IOGP EPSG Geodetic Registry
+#   https://epsg.org/
+#   Status: Verified normative standard and registry
+#
+# [ASAM OSI v3.8.0]
+#   ASAM Open Simulation Interface (OSI) v3.8.0 - Coordinate systems, reference
+#   points and coordinate transformation; osi3::GeodeticPosition;
+#   osi3::GroundTruth proj_string and proj_frame_offset
+#   https://opensimulationinterface.github.io/osi-antora-documentation/
+#   Local: submodules/asam-openx-standards/submodules/open-simulation-interface
+#   Status: Verified against pinned open-simulation-interface submodule
+#
+# [ASAM OpenDRIVE V1.9.0]
+#   ASAM OpenDRIVE V1.9.0 - 6.4 Header, 8.2 Inertial coordinate systems,
+#   8.5 Georeferencing
+#   https://www.asam.net/standards/detail/opendrive/
+#   Local: submodules/asam-openx-standards/standards/asam-opendrive/
+#   Status: Verified against the pinned specification text
+#
+# DESIGN DECISIONS
+# ============================================================================
+# 1. Standalone schema (zero runtime metadata imports):
+#    Imports only linkml:types so SchemaView and linkml-lint load it offline
+#    without an import map.
+# 2. Single source of truth for nested classes (no range_expression copies):
+#    ProjectLocation, BoundingBox, GeodeticReferenceSystem, and LatLonCoordinate
+#    declare their constraints once on their own class shapes; OMB's RDFS
+#    rdfs:range entailment types untyped blank-node values automatically.
+# 3. Flat closed string choice via equals_string_in (0 #-fragment enums):
+#    heightSystem uses range: string + equals_string_in so OWL emits a valid
+#    owl:DatatypeProperty with owl:oneOf literals matching SHACL sh:in.
+# 4. Coordinate systems are those of ASAM:
+#    An asset's own data lies in an inertial x/y/z coordinate system, called
+#    inertial in ASAM OpenDRIVE and global in ASAM OSI: right-handed after
+#    ISO 8855 and, where it is georeferenced, with x to the east, y to the
+#    north and z up (ASAM OpenDRIVE 8.2). A projection maps it to geographic
+#    coordinates (the <geoReference> of OpenDRIVE, the proj_string of OSI);
+#    codeEPSG or coordinateSystemName names the projected coordinate
+#    reference system this gives, and heightSystem says what z measures.
+#    A geographic position (hasOrigin, hasViewPoint) is a latitude and a
+#    longitude in decimal degrees regarding WGS 84, as in osi3::GeodeticPosition.
+#    The bounding box is the geographic extent of the asset on the same axes:
+#    x is the longitude and y the latitude, so xMin, yMin, xMax and yMax are
+#    the west, south, east and north limits that the OpenDRIVE header gives
+#    for the inertial extent. It is in degrees and not in the metres of the
+#    inertial system, so that the extent of any asset can be read without its
+#    projection and frame offset.
+# 5. Value bounds and companion SHACL Core ordering:
+#    lat, yMin and yMax are bounded to [-90, 90], lon, xMin and xMax to
+#    [-180, 180], and codeEPSG to >= 1. Cross-slot BoundingBox ordering
+#    (xMin <= xMax, yMin <= yMax) lives in
+#    artifacts/georeference/georeference-bounds.shacl.ttl via sh:lessThanOrEquals
+#    (linkml/GAPS.md G20); a box therefore does not cross the antimeridian.
+# 6. Double precision coordinates:
+#    lat, lon and the bounding box values are xsd:double. Single precision
+#    (xsd:float) resolves a longitude near 180 degrees to about 1.7 m at the
+#    equator, and JSON-LD maps a JSON number with a fraction to xsd:double.
+#    The context terms coerce every number; under a prefixed key a whole
+#    number stays an xsd:integer and is rejected.
+# ============================================================================
+
+id: https://w3id.org/ascs-ev/envited-x/georeference/v6
+name: georeference
+title: Ontology definition for Georeferencing
+description: >-
+  Georeferencing ontology with common classes for location, coordinate
+  reference systems, and spatial properties.
+version: v6
+license: https://www.eclipse.org/legal/epl-2.0/
+source: https://github.com/ASCS-eV/ontology-management-base
+created_by: https://www.asc-s.de/
+contributors:
+  - https://github.com/jdsika
+  - https://github.com/3Dbastian
+  - https://github.com/MircoNierenz
+see_also:
+  - https://w3id.org/ascs-ev/envited-x/georeference/v6/shapes
+  - https://github.com/ASCS-eV/ontology-management-base/blob/main/README.md
+
+annotations:
+  owl:priorVersion: https://w3id.org/ascs-ev/envited-x/georeference/v5
+  dcterms:creator: The GAIA-X 4 PLC AAD Project Team
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  georeference: https://w3id.org/ascs-ev/envited-x/georeference/v6/
+  owl: http://www.w3.org/2002/07/owl#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  dcterms: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+default_prefix: georeference
+default_range: string
+
+imports:
+  - linkml:types
+
+# ============================================================================
+# CLASSES
+# ============================================================================
+classes:
+
+  Georeference:
+    description: >-
+      A georeferencing dataset that defines the coordinate system, location, and
+      spatial properties of a simulation asset. This class serves as an optional
+      metadata extension and does not function as a standalone data resource.
+    slots: [hasProjectLocation, hasGeodeticReferenceSystem]
+    slot_usage:
+      hasProjectLocation: {required: true}
+      hasGeodeticReferenceSystem: {required: true}
+
+  ProjectLocation:
+    description: Describes where the asset is located.
+    slots: [georeferenceCountry, state, georeferenceRegion, city, relationOrArea, hasBoundingBox]
+    slot_usage:
+      hasBoundingBox: {required: true}
+
+  BoundingBox:
+    description: >-
+      Geographic extent of the asset: its limits to the west (xMin), south
+      (yMin), east (xMax) and north (yMax), in decimal degrees regarding
+      WGS 84. The x-axis points east and carries the longitude, the y-axis
+      points north and carries the latitude. The box does not cross the
+      antimeridian.
+    comments:
+      - "[ASAM OpenDRIVE V1.9.0] 8.2 Inertial coordinate systems: for geographic reference x points east and y north; 6.4 Header: west, south, east and north are the minimum and maximum inertial x and y values"
+      - "[ASAM OSI v3.8.0] osi3::GeodeticPosition: longitude and latitude in decimal degrees regarding WGS84"
+    see_also:
+      - https://www.asam.net/standards/detail/opendrive/
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    slots: [xMin, yMin, xMax, yMax]
+    slot_usage:
+      xMin: {required: true}
+      yMin: {required: true}
+      xMax: {required: true}
+      yMax: {required: true}
+
+  GeodeticReferenceSystem:
+    description: >-
+      How the asset's own coordinates relate to the earth: the coordinate
+      reference system of its x and y values, the height system of its z
+      values, and the geographic positions of its origin and viewpoint.
+    comments:
+      - "[ISO 19111 / EPSG] Coordinate reference system identified by EPSG code or name"
+      - "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: a projection (PROJ string, preferably an official EPSG parameter set) relates the inertial coordinates to geographic ones"
+      - "[ASAM OSI v3.8.0] Coordinate systems: global coordinates map to a geographic coordinate system via osi3::GroundTruth::proj_string"
+    see_also:
+      - https://epsg.org/
+      - https://www.asam.net/standards/detail/opendrive/
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    slots: [hasOrigin, hasViewPoint, codeEPSG, coordinateSystemName, heightSystem]
+    slot_usage:
+      hasOrigin: {required: true}
+    any_of:
+      - slot_conditions:
+          codeEPSG: {required: true}
+      - slot_conditions:
+          coordinateSystemName: {required: true}
+
+  LatLonCoordinate:
+    description: >-
+      A geographic position: latitude and longitude in decimal degrees
+      regarding WGS 84.
+    comments:
+      - "[ASAM OSI v3.8.0] osi3::GeodeticPosition: longitude in [-180; 180] and latitude in [-90; 90], in decimal degrees regarding WGS84"
+    see_also:
+      - https://opensimulationinterface.github.io/osi-antora-documentation/
+    slots: [lat, lon]
+    slot_usage:
+      lat: {required: true}
+      lon: {required: true}
+
+# ============================================================================
+# SLOTS
+# ============================================================================
+slots:
+
+  hasProjectLocation:
+    slot_uri: georeference:hasProjectLocation
+    description: >-
+      Contains properties (state, city, region, country, bounding box) to
+      describe the location of the asset.
+    range: ProjectLocation
+
+  hasGeodeticReferenceSystem:
+    slot_uri: georeference:hasGeodeticReferenceSystem
+    description: >-
+      Properties for positions (e.g., origin and viewpoint), coordinate
+      reference system and height system of the asset.
+    range: GeodeticReferenceSystem
+
+  hasBoundingBox:
+    slot_uri: georeference:hasBoundingBox
+    description: Defines the geographic extent of the asset.
+    range: BoundingBox
+
+  hasOrigin:
+    slot_uri: georeference:hasOrigin
+    description: >-
+      Defines the geographic position of the origin of the asset's inertial
+      coordinate system. Where the asset's coordinates are centred on that
+      origin, it is also the centre of the asset.
+    comments:
+      - "[ASAM OSI v3.8.0] Coordinate systems: the origin of the global coordinate system is the global reference point"
+      - "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: the offset should be such that the x and y coordinates are approximately centred around (0;0)"
+    range: LatLonCoordinate
+
+  hasViewPoint:
+    slot_uri: georeference:hasViewPoint
+    description: Defines the geographic position of the imported viewpoint of the asset.
+    range: LatLonCoordinate
+
+  # Unique LinkML names to avoid colliding with Gaia-X `country` and `region`
+  # in importing closures; alias keeps JSON-LD terms unchanged.
+  georeferenceCountry:
+    alias: country
+    slot_uri: georeference:country
+    description: >-
+      Defines an ISO 3166-1 alpha-2 code for the country in which the asset
+      centre is located.
+    comments:
+      - "[ISO 3166-1] Two-letter country code (alpha-2)"
+    see_also:
+      - https://www.iso.org/iso-3166-country-codes.html
+    pattern: "^[a-zA-Z]{2}$"
+    examples: [{value: DE}]
+
+  state:
+    slot_uri: georeference:state
+    description: >-
+      Defines an ISO 3166-2 code for the state or province in which the asset
+      centre is located.
+    comments:
+      - "[ISO 3166-2] Country subdivision code: the alpha-2 country code, a hyphen and up to three letters or digits"
+    see_also:
+      - https://www.iso.org/iso-3166-country-codes.html
+    pattern: "^[a-zA-Z]{2}-[a-zA-Z0-9]{1,3}$"
+    examples: [{value: DE-BY}, {value: FR-2A}]
+
+  georeferenceRegion:
+    alias: region
+    slot_uri: georeference:region
+    description: Specifies the name of the region in which the asset's centre is located.
+    examples: [{value: Upper Bavaria}]
+
+  city:
+    slot_uri: georeference:city
+    description: Specifies the name of the city in which the asset's centre is located.
+    examples: [{value: Munich}]
+
+  relationOrArea:
+    slot_uri: georeference:relationOrArea
+    description: >-
+      Describes the area in which the asset is located, such as the name of the
+      main street or the greater area.
+    examples: [{value: "Highway A8, Greater Area Ingolstadt"}]
+
+  xMin:
+    slot_uri: georeference:xMin
+    description: >-
+      Defines the west limit of the bounding box: its minimum value along the
+      x-axis, a longitude in decimal degrees regarding WGS 84.
+    range: double
+    minimum_value: -180
+    maximum_value: 180
+
+  yMin:
+    slot_uri: georeference:yMin
+    description: >-
+      Defines the south limit of the bounding box: its minimum value along the
+      y-axis, a latitude in decimal degrees regarding WGS 84.
+    range: double
+    minimum_value: -90
+    maximum_value: 90
+
+  xMax:
+    slot_uri: georeference:xMax
+    description: >-
+      Defines the east limit of the bounding box: its maximum value along the
+      x-axis, a longitude in decimal degrees regarding WGS 84.
+    range: double
+    minimum_value: -180
+    maximum_value: 180
+
+  yMax:
+    slot_uri: georeference:yMax
+    description: >-
+      Defines the north limit of the bounding box: its maximum value along the
+      y-axis, a latitude in decimal degrees regarding WGS 84.
+    range: double
+    minimum_value: -90
+    maximum_value: 90
+
+  lat:
+    slot_uri: georeference:lat
+    description: Defines a latitude in decimal degrees regarding WGS 84.
+    comments:
+      - "[ASAM OSI v3.8.0] osi3::GeodeticPosition: latitude in decimal degrees regarding WGS84, range [-90; 90]"
+    range: double
+    minimum_value: -90
+    maximum_value: 90
+
+  lon:
+    slot_uri: georeference:lon
+    description: Defines a longitude in decimal degrees regarding WGS 84.
+    comments:
+      - "[ASAM OSI v3.8.0] osi3::GeodeticPosition: longitude in decimal degrees regarding WGS84, range [-180; 180]"
+    range: double
+    minimum_value: -180
+    maximum_value: 180
+
+  codeEPSG:
+    slot_uri: georeference:codeEPSG
+    description: >-
+      Defines the EPSG code of the coordinate reference system of the asset's
+      x and y coordinates. For the inertial coordinates of ASAM OpenDRIVE and
+      ASAM OSI data it is a projected coordinate reference system, such as
+      32632 (WGS 84 / UTM zone 32N) or 25832 (ETRS89 / UTM zone 32N); 4326
+      (WGS 84, geographic) applies to data given in latitude and longitude.
+    comments:
+      - "[ISO 19111 / EPSG] Positive integer EPSG registry code of a coordinate reference system"
+      - "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: official EPSG parameter sets are highly recommended for the projection"
+    see_also:
+      - https://epsg.org/
+    range: integer
+    minimum_value: 1
+
+  coordinateSystemName:
+    slot_uri: georeference:coordinateSystemName
+    description: >-
+      Describes the coordinate system of the asset by name, as an alternative
+      to the EPSG code, for example where a custom projection or a local
+      Cartesian coordinate system is used.
+    comments:
+      - "[ASAM OpenDRIVE V1.9.0] 8.5 Georeferencing: a custom projection may be defined, and without a projection a local Cartesian coordinate system is assumed"
+
+  heightSystem:
+    slot_uri: georeference:heightSystem
+    description: >-
+      Defines the height system of the asset: what the z values of its
+      inertial coordinate system measure.
+    range: string
+    equals_string_in:
+      - Ellipsoidal height
+      - Orthometric height
+      - Local height

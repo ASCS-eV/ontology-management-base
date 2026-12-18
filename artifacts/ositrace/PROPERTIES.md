@@ -6,167 +6,185 @@ An ontology with common classes to describe ASAM OSI trace files, including sing
 
 ```mermaid
 classDiagram
-class Class_definition_for_Channel
-class Class_definition_for_Content
-class Class_definition_for_DataSource
-class Class_definition_for_DomainSpecification
-class Class_definition_for_Event
-class Class_definition_for_Format
-class Class_definition_for_MovingObject
-class Class_definition_for_OSITrace
-class Class_definition_for_Quality
-class Class_definition_for_Quantity
+class Channel
+class Content
+class DataSource
+class DomainSpecification
+class Event
+class Format
+class MovingObject
+class OSITrace
+class Quality
+class Quantity
 ```
 
 ### Class Hierarchy
 
-- Class definition for Channel (https://w3id.org/ascs-ev/envited-x/ositrace/v6/Channel)
-- Class definition for Content (https://w3id.org/ascs-ev/envited-x/ositrace/v6/Content)
-- Class definition for DataSource (https://w3id.org/ascs-ev/envited-x/ositrace/v6/DataSource)
-- Class definition for DomainSpecification (https://w3id.org/ascs-ev/envited-x/ositrace/v6/DomainSpecification)
-- Class definition for Event (https://w3id.org/ascs-ev/envited-x/ositrace/v6/Event)
-- Class definition for Format (https://w3id.org/ascs-ev/envited-x/ositrace/v6/Format)
-- Class definition for MovingObject (https://w3id.org/ascs-ev/envited-x/ositrace/v6/MovingObject)
-- Class definition for OSITrace (https://w3id.org/ascs-ev/envited-x/ositrace/v6/OSITrace)
-- Class definition for Quality (https://w3id.org/ascs-ev/envited-x/ositrace/v6/Quality)
-- Class definition for Quantity (https://w3id.org/ascs-ev/envited-x/ositrace/v6/Quantity)
+- Channel (https://w3id.org/ascs-ev/envited-x/ositrace/v7/Channel)
+- Content (https://w3id.org/ascs-ev/envited-x/ositrace/v7/Content)
+- DataSource (https://w3id.org/ascs-ev/envited-x/ositrace/v7/DataSource)
+- DomainSpecification (https://w3id.org/ascs-ev/envited-x/ositrace/v7/DomainSpecification)
+- Event (https://w3id.org/ascs-ev/envited-x/ositrace/v7/Event)
+- Format (https://w3id.org/ascs-ev/envited-x/ositrace/v7/Format)
+- MovingObject (https://w3id.org/ascs-ev/envited-x/ositrace/v7/MovingObject)
+- OSITrace (https://w3id.org/ascs-ev/envited-x/ositrace/v7/OSITrace)
+- Quality (https://w3id.org/ascs-ev/envited-x/ositrace/v7/Quality)
+- Quantity (https://w3id.org/ascs-ev/envited-x/ositrace/v7/Quantity)
 
 ### Class Definitions
 
 |Class|IRI|Description|Parents|
 |---|---|---|---|
-|Class definition for Channel|https://w3id.org/ascs-ev/envited-x/ositrace/v6/Channel|Represents a single channel in an MCAP container file. Each channel carries messages of one OSI top-level type at a specific OSI schema version. Linked from ositrace:Format via ositrace:hasChannel.||
-|Class definition for Content|https://w3id.org/ascs-ev/envited-x/ositrace/v6/Content|Attributes for the content of ASAM OSI trace files.|Content|
-|Class definition for DataSource|https://w3id.org/ascs-ev/envited-x/ositrace/v6/DataSource|Attributes for the data source of ASAM OSI trace files.|DataSource|
-|Class definition for DomainSpecification|https://w3id.org/ascs-ev/envited-x/ositrace/v6/DomainSpecification|OSI trace DomainSpecification containing additional metadata information of the simulation asset.|DomainSpecification|
-|Class definition for Event|https://w3id.org/ascs-ev/envited-x/ositrace/v6/Event|Attributes for event in ASAM OSI trace files.||
-|Class definition for Format|https://w3id.org/ascs-ev/envited-x/ositrace/v6/Format|Attributes for the format of ASAM OSI trace files, covering both single-channel .osi files and multi-channel MCAP containers.|Format|
-|Class definition for MovingObject|https://w3id.org/ascs-ev/envited-x/ositrace/v6/MovingObject|Attributes for moving objects in ASAM OSI trace files.||
-|Class definition for OSITrace|https://w3id.org/ascs-ev/envited-x/ositrace/v6/OSITrace|Attributes for ASAM OSI trace files.|SimulationAsset|
-|Class definition for Quality|https://w3id.org/ascs-ev/envited-x/ositrace/v6/Quality|Attributes for the quality of ASAM OSI trace files.|Quality|
-|Class definition for Quantity|https://w3id.org/ascs-ev/envited-x/ositrace/v6/Quantity|Attributes for the quantity of ASAM OSI trace files.|Quantity|
+|Channel|https://w3id.org/ascs-ev/envited-x/ositrace/v7/Channel|An OSI channel of a multi-channel trace file: a data stream of serialized messages of one OSI top-level type, written with one OSI schema version and one protobuf version. Linked from ositrace:Format via ositrace:hasChannel. Channels of the file that carry no ASAM OSI messages are not described.||
+|Content|https://w3id.org/ascs-ev/envited-x/ositrace/v7/Content|Attributes for the content of ASAM OSI trace files.|Content|
+|DataSource|https://w3id.org/ascs-ev/envited-x/ositrace/v7/DataSource|Attributes for the origin of an ASAM OSI trace file: the data sources and the system it was created with, who created it and when.|DataSource|
+|DomainSpecification|https://w3id.org/ascs-ev/envited-x/ositrace/v7/DomainSpecification|OSI trace DomainSpecification containing additional metadata information of the simulation asset.|DomainSpecification|
+|Event|https://w3id.org/ascs-ev/envited-x/ositrace/v7/Event|Attributes for an event of interest in ASAM OSI trace files.||
+|Format|https://w3id.org/ascs-ev/envited-x/ositrace/v7/Format|Attributes for the format of ASAM OSI trace files, covering both single-channel .osi/.txth files and multi-channel MCAP containers.|Format|
+|MovingObject|https://w3id.org/ascs-ev/envited-x/ositrace/v7/MovingObject|Attributes for moving objects in ASAM OSI trace files.||
+|OSITrace|https://w3id.org/ascs-ev/envited-x/ositrace/v7/OSITrace|Attributes for ASAM OSI trace files.|SimulationAsset|
+|Quality|https://w3id.org/ascs-ev/envited-x/ositrace/v7/Quality|Attributes for the quality of ASAM OSI trace files.|Quality|
+|Quantity|https://w3id.org/ascs-ev/envited-x/ositrace/v7/Quantity|Attributes for the quantity of ASAM OSI trace files.|Quantity|
 
 ## Prefixes
 
-- envited-x: <https://w3id.org/ascs-ev/envited-x/envited-x/v3/>
-- georeference: <https://w3id.org/ascs-ev/envited-x/georeference/v5/>
-- manifest: <https://w3id.org/ascs-ev/envited-x/manifest/v5/>
-- ositrace: <https://w3id.org/ascs-ev/envited-x/ositrace/v6/>
-- owl: <http://www.w3.org/2002/07/owl#>
+- envited-x: <https://w3id.org/ascs-ev/envited-x/envited-x/v4/>
+- georeference: <https://w3id.org/ascs-ev/envited-x/georeference/v6/>
+- manifest: <https://w3id.org/ascs-ev/envited-x/manifest/v6/>
+- ositrace: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/>
 - rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+- rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 - sh: <http://www.w3.org/ns/shacl#>
-- skos: <http://www.w3.org/2004/02/skos/core#>
 - xsd: <http://www.w3.org/2001/XMLSchema#>
 
 ### SHACL Properties
 
-#### ositrace:accuracyLaneModel2d {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracylanemodel2d .property-anchor }
-#### ositrace:accuracyLaneModelHeight {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracylanemodelheight .property-anchor }
-#### ositrace:accuracyObjects {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracyobjects .property-anchor }
-#### ositrace:accuracySignals {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracysignals .property-anchor }
-#### ositrace:calibration {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-calibration .property-anchor }
-#### ositrace:compression {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-compression .property-anchor }
-#### ositrace:description {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-description .property-anchor }
-#### ositrace:fileFormat {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-fileformat .property-anchor }
-#### ositrace:formatType {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-formattype .property-anchor }
-#### ositrace:granularity {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-granularity .property-anchor }
-#### ositrace:hasChannel {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-haschannel .property-anchor }
-#### ositrace:hasContent {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hascontent .property-anchor }
-#### ositrace:hasDataSource {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasdatasource .property-anchor }
-#### ositrace:hasDomainSpecification {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasdomainspecification .property-anchor }
-#### ositrace:hasEvent {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasevent .property-anchor }
-#### ositrace:hasFormat {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasformat .property-anchor }
-#### ositrace:hasGeoreference {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasgeoreference .property-anchor }
-#### ositrace:hasHostMovingObject {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hashostmovingobject .property-anchor }
-#### ositrace:hasManifest {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasmanifest .property-anchor }
-#### ositrace:hasQuality {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasquality .property-anchor }
-#### ositrace:hasQuantity {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasquantity .property-anchor }
-#### ositrace:hasResourceDescription {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasresourcedescription .property-anchor }
-#### ositrace:hasTargetMovingObject {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hastargetmovingobject .property-anchor }
-#### ositrace:identifier {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-identifier .property-anchor }
-#### ositrace:laneTypes {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-lanetypes .property-anchor }
-#### ositrace:levelOfDetail {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-levelofdetail .property-anchor }
-#### ositrace:maxOsiVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-maxosiversion .property-anchor }
-#### ositrace:maxProtobufVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-maxprotobufversion .property-anchor }
-#### ositrace:measurementSystem {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-measurementsystem .property-anchor }
-#### ositrace:messageType {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-messagetype .property-anchor }
-#### ositrace:minOsiVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-minosiversion .property-anchor }
-#### ositrace:minProtobufVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-minprotobufversion .property-anchor }
-#### ositrace:numberFrames {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-numberframes .property-anchor }
-#### ositrace:numberOfChannels {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-numberofchannels .property-anchor }
-#### ositrace:numberOfMessages {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-numberofmessages .property-anchor }
-#### ositrace:osiTraceFormatVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-ositraceformatversion .property-anchor }
-#### ositrace:osiVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-osiversion .property-anchor }
-#### ositrace:precision {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-precision .property-anchor }
-#### ositrace:protobufVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-protobufversion .property-anchor }
-#### ositrace:roadTypes {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-roadtypes .property-anchor }
-#### ositrace:scenarioIdentifier {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-scenarioidentifier .property-anchor }
-#### ositrace:startTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-starttime .property-anchor }
-#### ositrace:stopTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-stoptime .property-anchor }
-#### ositrace:tag {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-tag .property-anchor }
-#### ositrace:time {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-time .property-anchor }
-#### ositrace:topic {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-topic .property-anchor }
-#### ositrace:trafficDirection {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-trafficdirection .property-anchor }
-#### ositrace:usedDataSources {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-useddatasources .property-anchor }
-#### ositrace:validationReport {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-validationreport .property-anchor }
-#### ositrace:validationReportType {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-validationreporttype .property-anchor }
-#### ositrace:version {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-version .property-anchor }
-#### ositrace:zeroTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-zerotime .property-anchor }
+#### envited-x:hasContent {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hascontent .property-anchor }
+#### envited-x:hasDataSource {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdatasource .property-anchor }
+#### envited-x:hasDomainSpecification {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdomainspecification .property-anchor }
+#### envited-x:hasFormat {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasformat .property-anchor }
+#### envited-x:hasManifest {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasmanifest .property-anchor }
+#### envited-x:hasQuality {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasquality .property-anchor }
+#### envited-x:hasQuantity {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasquantity .property-anchor }
+#### envited-x:hasResourceDescription {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasresourcedescription .property-anchor }
+#### ositrace:accuracyLaneModel2d {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracylanemodel2d .property-anchor }
+#### ositrace:accuracyLaneModelHeight {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracylanemodelheight .property-anchor }
+#### ositrace:accuracyObjects {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracyobjects .property-anchor }
+#### ositrace:accuracySignals {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracysignals .property-anchor }
+#### ositrace:authors {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-authors .property-anchor }
+#### ositrace:calibration {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-calibration .property-anchor }
+#### ositrace:compression {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-compression .property-anchor }
+#### ositrace:creationTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-creationtime .property-anchor }
+#### ositrace:description {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-description .property-anchor }
+#### ositrace:fileFormat {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-fileformat .property-anchor }
+#### ositrace:formatType {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-formattype .property-anchor }
+#### ositrace:granularity {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-granularity .property-anchor }
+#### ositrace:hasChannel {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-haschannel .property-anchor }
+#### ositrace:hasContent {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hascontent .property-anchor }
+#### ositrace:hasDataSource {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasdatasource .property-anchor }
+#### ositrace:hasDomainSpecification {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasdomainspecification .property-anchor }
+#### ositrace:hasEvent {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasevent .property-anchor }
+#### ositrace:hasFormat {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasformat .property-anchor }
+#### ositrace:hasGeoreference {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasgeoreference .property-anchor }
+#### ositrace:hasHostMovingObject {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hashostmovingobject .property-anchor }
+#### ositrace:hasManifest {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasmanifest .property-anchor }
+#### ositrace:hasQuality {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasquality .property-anchor }
+#### ositrace:hasQuantity {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasquantity .property-anchor }
+#### ositrace:hasResourceDescription {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasresourcedescription .property-anchor }
+#### ositrace:hasTargetMovingObject {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hastargetmovingobject .property-anchor }
+#### ositrace:identifier {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-identifier .property-anchor }
+#### ositrace:laneTypes {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-lanetypes .property-anchor }
+#### ositrace:levelOfDetail {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-levelofdetail .property-anchor }
+#### ositrace:maxOsiVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-maxosiversion .property-anchor }
+#### ositrace:maxProtobufVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-maxprotobufversion .property-anchor }
+#### ositrace:measurementSystem {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-measurementsystem .property-anchor }
+#### ositrace:messageType {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-messagetype .property-anchor }
+#### ositrace:minOsiVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-minosiversion .property-anchor }
+#### ositrace:minProtobufVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-minprotobufversion .property-anchor }
+#### ositrace:numberFrames {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-numberframes .property-anchor }
+#### ositrace:numberOfChannels {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-numberofchannels .property-anchor }
+#### ositrace:numberOfMessages {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-numberofmessages .property-anchor }
+#### ositrace:osiTraceFormatVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-ositraceformatversion .property-anchor }
+#### ositrace:osiVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-osiversion .property-anchor }
+#### ositrace:precision {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-precision .property-anchor }
+#### ositrace:protobufVersion {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-protobufversion .property-anchor }
+#### ositrace:roadTypes {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-roadtypes .property-anchor }
+#### ositrace:scenarioIdentifier {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-scenarioidentifier .property-anchor }
+#### ositrace:startTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-starttime .property-anchor }
+#### ositrace:stopTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-stoptime .property-anchor }
+#### ositrace:tag {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-tag .property-anchor }
+#### ositrace:time {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-time .property-anchor }
+#### ositrace:topic {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-topic .property-anchor }
+#### ositrace:trafficDirection {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-trafficdirection .property-anchor }
+#### ositrace:usedDataSources {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-useddatasources .property-anchor }
+#### ositrace:validationReport {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-validationreport .property-anchor }
+#### ositrace:validationReportType {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-validationreporttype .property-anchor }
+#### ositrace:version {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-version .property-anchor }
+#### ositrace:zeroTime {: #prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-zerotime .property-anchor }
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
-|OSITraceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasresourcedescription"></a>hasResourceDescription|1|1|||ositrace.shacl.ttl|
-|OSITraceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasdomainspecification"></a>hasDomainSpecification|1|1|||ositrace.shacl.ttl|
-|OSITraceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasmanifest"></a>hasManifest|1|1|||ositrace.shacl.ttl|
-|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hascontent"></a>hasContent|1|1|Attributes describing the content of the OSI trace.||ositrace.shacl.ttl|
-|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasformat"></a>hasFormat|1|1|File format details of the OSI trace.||ositrace.shacl.ttl|
-|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasquality"></a>hasQuality|1|1|Quality metrics of the OSI trace.||ositrace.shacl.ttl|
-|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasquantity"></a>hasQuantity|1|1|Quantitative metrics describing the OSI trace.||ositrace.shacl.ttl|
-|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasdatasource"></a>hasDataSource|1|1|Data sources used to create the OSI trace.||ositrace.shacl.ttl|
-|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasgeoreference"></a>hasGeoreference||1|Georeferencing information for the OSI trace.||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-roadtypes"></a>roadTypes|||Covered/used road types, defined over the ASAM OpenDRIVE element t_road_type. Complete e_roadType enumeration (13 values) as defined in submodules/asam-openx-standards/standards/asam-opendrive/schema/OpenDRIVE_Road.xsd (ASAM OpenDRIVE V1.9.0) and specified in ASAM OpenDRIVE v1.9.0 §10.4 'Road type'. No e_roadType value is deprecated.||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-lanetypes"></a>laneTypes|||Covered lane types. Complete ASAM OpenDRIVE e_laneType enumeration (31 values) as defined in submodules/asam-openx-standards/standards/asam-opendrive/schema/OpenDRIVE_Lane.xsd (ASAM OpenDRIVE V1.9.0) and specified in ASAM OpenDRIVE v1.9.0 §11.8 'Additional lane properties'. Identical to the v1.8+ branch enforced on hdmap:DomainSpecificationShape. Deprecated by ASAM OpenDRIVE V1.9.0 and accepted here only so that existing assets stay valid: 'sidewalk' (use 'walking'), 'bus' and 'taxi' (use the lane <access> element), 'mwyEntry' (use 'entry'), 'mwyExit' (use 'exit'), and 'special1', 'special2', 'special3' with no replacement named. 'bidirectional' is deprecated by the v1.9.0 specification §11.8 in favour of the lane @direction attribute, but is not marked deprecated in the schema. Prefer the non-deprecated spellings in new self-descriptions.||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-levelofdetail"></a>levelOfDetail|||Covered object classes. Complete ASAM OpenDRIVE e_objectType enumeration (27 values) as defined in submodules/asam-openx-standards/standards/asam-opendrive/schema/OpenDRIVE_Object.xsd (ASAM OpenDRIVE V1.9.0) and specified in ASAM OpenDRIVE v1.9.0 §13 'Objects', plus 'truck', which is not an e_objectType in any schema pinned by this repository and is carried as an ENVITED-X ecosystem extension for parity with hdmap:DomainSpecificationShape. Deprecated by ASAM OpenDRIVE V1.9.0 and accepted here only so that existing assets stay valid: 'patch' (use 'roadSurface'), 'railing' and 'soundBarrier' (use 'barrier'), 'streetLamp' and 'wind' (use 'pole'), and 'car', 'bus', 'trailer', 'bike', 'motorbike', 'tram', 'train', 'pedestrian' with no replacement named - describe traffic participants as ositrace:MovingObject instead. Prefer the non-deprecated values in new self-descriptions.||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-trafficdirection"></a>trafficDirection||1|Traffic direction, i.e. right-hand or left-hand traffic||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-granularity"></a>granularity|1||Level of granularity of the trace content, aligned with what the ASAM OSI top-level message types carry: 'object list' for GroundTruth and for the DetectedMovingObject/DetectedStationaryObject lists of SensorData; 'detection list' for the SensorData FeatureData detections; 'raw data' for the unprocessed sensor input of SensorView (radar and lidar Reflection lists, camera image data, ultrasonic). Without 'raw data' a SensorView trace cannot satisfy this mandatory property. See ASAM OSI v3.8.0 osi_sensorview.proto, osi_sensordata.proto and osi_groundtruth.proto, pinned at submodules/asam-openx-standards/submodules/open-simulation-interface.||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-scenarioidentifier"></a>scenarioIdentifier|||Identifier of scenario performed in the trace file|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-starttime"></a>startTime|1|1|Exact start timestamp of the recorded trace|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-stoptime"></a>stopTime|1|1|Exact stop timestamp of the recorded trace|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hashostmovingobject"></a>hasHostMovingObject|1|1|Host moving object in trace file||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hastargetmovingobject"></a>hasTargetMovingObject|||Target moving object(s) in trace file||ositrace.shacl.ttl|
-|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-hasevent"></a>hasEvent|0||Description of events of interest in trace file||ositrace.shacl.ttl|
-|DataSourceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-measurementsystem"></a>measurementSystem||1|Main acquisition device|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|DataSourceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-useddatasources"></a>usedDataSources|||Basic data for the creation of the trace.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|SingleChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-formattype"></a>formatType|1|1|Top-level OSI message type carried by the trace file. Complete set of the ten single-channel trace file types enumerated in ASAM OSI v3.8.0 'OSI trace file naming conventions' (sv, svc, gt, hvd, sd, tc, tcu, tu, mr, su), pinned at submodules/asam-openx-standards/submodules/open-simulation-interface. This property and ositrace:messageType on ositrace:ChannelShape model the same ten OSI types in two lexical forms: formatType == 'ASAM OSI ' + messageType. Unifying them would invalidate existing self-descriptions, so both spellings are kept; a future major version should collapse them.||ositrace.shacl.ttl|
-|SingleChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-fileformat"></a>fileFormat||1|Serialization of the single-channel trace file, per ASAM OSI v3.8.0 'OSI trace file formats' section 'Single channel trace file formats': 'OSI' for the binary .osi format (messages prefixed by a four-byte little-endian unsigned length), 'TXTH' for the human-readable .txth format (protocol buffer text format, newline-separated). Not required, so single-channel self-descriptions that omit it stay valid; but because this shape is sh:closed false the property was previously accepted with any value, so declaring it outside {OSI, TXTH} is now a violation. The multi-channel counterpart is the mandatory 'MCAP' discriminator on ositrace:MultiChannelFormatShape.||ositrace.shacl.ttl|
-|SingleChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-version"></a>version|1|1|Version of data format (OSI version / protobuf version).|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|fileFormat|1|1|File format discriminator. Must be 'MCAP' for multi-channel files.||ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-haschannel"></a>hasChannel|1||Channels in the MCAP container. Each channel carries messages of one OSI top-level type.||ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-compression"></a>compression||1|MCAP chunk compression algorithm.||ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-ositraceformatversion"></a>osiTraceFormatVersion||1|MCAP metadata record name identifying the file as an OSI trace (always 'net.asam.osi.trace').|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-zerotime"></a>zeroTime||1|Zero-time reference point for the MCAP recording.|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-minosiversion"></a>minOsiVersion||1|Minimum OSI schema version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-maxosiversion"></a>maxOsiVersion||1|Maximum OSI schema version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-minprotobufversion"></a>minProtobufVersion||1|Minimum protobuf version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|MultiChannelFormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-maxprotobufversion"></a>maxProtobufVersion||1|Maximum protobuf version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-topic"></a>topic|1|1|Unique MCAP topic name identifying this channel.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-messagetype"></a>messageType|1|1|OSI top-level message type carried by this channel. Same ten ASAM OSI v3.8.0 types as ositrace:formatType on ositrace:SingleChannelFormatShape, in the bare lexical form: formatType == 'ASAM OSI ' + messageType.||ositrace.shacl.ttl|
-|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-osiversion"></a>osiVersion|1|1|OSI schema version used by this channel.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-protobufversion"></a>protobufVersion||1|Protobuf version used for serialization in this channel.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-numberofmessages"></a>numberOfMessages||1|Number of messages in this channel.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
-|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-description"></a>description||1|Human-readable description of this channel.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracysignals"></a>accuracySignals|0|1|Accuracy of traffic relevant objects, signs and signals.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracyobjects"></a>accuracyObjects|0|1|Accuracy of objects in the traffic space, which do not directly affect the traffic.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracylanemodelheight"></a>accuracyLaneModelHeight|0|1|Accuracy lane modell height|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-precision"></a>precision|0|1|Precision of measured road network (relative accuracy).|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-accuracylanemodel2d"></a>accuracyLaneModel2d|0|1|Accuracy of lane modell 2d.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-calibration"></a>calibration|0|1|Description of any calibration steps performed prior to measurement.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-validationreport"></a>validationReport|0|1|Link to OSI trace file validation report, if any exists. The report should be of type 'vv-report:VvReport' according to https://w3id.org/gaia-x4plcaad/ontologies/vv-report/v2.|<http://www.w3.org/2001/XMLSchema#anyURI>|ositrace.shacl.ttl|
-|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-validationreporttype"></a>validationReportType|0|1|Type of OSI trace validation report, if any exists. As mime-type.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|QuantityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-numberframes"></a>numberFrames||1|Number of frames/messages in the trace file. For MCAP files, this is the total across all channels.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
-|QuantityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-numberofchannels"></a>numberOfChannels||1|Number of channels in the MCAP container (MCAP files only).|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
-|MovingObjectShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-identifier"></a>identifier|1|1|Moving object identifier in trace file.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
-|MovingObjectShape|ositrace|description||1|Description of moving object in the trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|EventShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-time"></a>time|1|1|Exact timestamp of the event in the recorded trace.|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
-|EventShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v6-tag"></a>tag|1|1|Unique tag of the event in trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
-|EventShape|ositrace|description||1|Description of event in the trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-messagetype"></a>messageType|1|1|OSI top-level message type carried by this channel: the name of its schema record without the osi3 package (SensorView for osi3.SensorView).|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-topic"></a>topic|1|1|Name of the channel, unique within the trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-numberofmessages"></a>numberOfMessages||1|Number of messages in this channel.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
+|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-osiversion"></a>osiVersion|1|1|OSI schema version used by this channel.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-description"></a>description||1|Human-readable description of this channel, moving object, or event.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ChannelShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-protobufversion"></a>protobufVersion|1|1|Protobuf version used for serialization in this channel.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hashostmovingobject"></a>hasHostMovingObject|1|1|Host moving object in the trace file.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-starttime"></a>startTime|1|1|Exact start timestamp of the recorded trace (with explicit timezone offset or Z).|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-lanetypes"></a>laneTypes|||Covered lane types from the ASAM OpenDRIVE V1.9.0 e_laneType enumeration. Deprecated values retained for existing assets: 'sidewalk' (use 'walking'), 'bus' and 'taxi' (use lane access), 'mwyEntry' (use 'entry'), 'mwyExit' (use 'exit'), 'special1', 'special2', 'special3', and 'bidirectional'.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-stoptime"></a>stopTime|1|1|Exact stop timestamp of the recorded trace (with explicit timezone offset or Z).|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-roadtypes"></a>roadTypes|||Covered or used road types from the ASAM OpenDRIVE e_roadType enumeration.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-trafficdirection"></a>trafficDirection||1|Traffic direction, i.e. right-hand or left-hand traffic.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-scenarioidentifier"></a>scenarioIdentifier|||Identifier of the scenario performed in the trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasevent"></a>hasEvent|||Description of events of interest in the trace file.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hastargetmovingobject"></a>hasTargetMovingObject|||Target moving object(s) in the trace file.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-levelofdetail"></a>levelOfDetail|||Covered object classes from the ASAM OpenDRIVE V1.9.0 e_objectType enumeration (plus the ENVITED-X 'truck' extension). Deprecated values retained for existing assets: 'patch' (use 'roadSurface'), 'railing' and 'soundBarrier' (use 'barrier'), 'streetLamp' and 'wind' (use 'pole'), and 'car', 'bus', 'trailer', 'bike', 'motorbike', 'tram', 'train', 'pedestrian' (prefer ositrace:MovingObject).|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|ContentShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-granularity"></a>granularity|1||Level of granularity of the trace content: object list (GroundTruth or SensorData detected objects), detection list (SensorData FeatureData), or raw data (unprocessed SensorView reflections/images).|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|DataSourceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-measurementsystem"></a>measurementSystem||1|Main acquisition device or simulation tool.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|DataSourceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-useddatasources"></a>usedDataSources|||Data sources used in the creation of the data in the trace file, one value per source.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|DataSourceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-creationtime"></a>creationTime||1|Point in real calendar time at which the recording of the data in the trace file was started, for example when the recording system began to write the file (with explicit timezone offset or Z). It differs from startTime where the trace holds simulated time.|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
+|DataSourceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-authors"></a>authors|||Entities, not tools, involved in the creation of the data in the trace file, one value per entity. The tool is the measurementSystem.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdatasource"></a>hasDataSource||1|Links a DomainSpecification to how the asset was created.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hascontent"></a>hasContent|1|1|Attributes describing the content of the OSI trace.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasdatasource"></a>hasDataSource|1|1|Data sources used to create the OSI trace.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasquantity"></a>hasQuantity||1|Links a DomainSpecification to the quantity of the asset.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hascontent"></a>hasContent|1||Links a DomainSpecification to the content of the asset.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasgeoreference"></a>hasGeoreference||1|Links an OSI trace DomainSpecification to its georeferencing information.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasquality"></a>hasQuality|1|1|Quality metrics of the OSI trace.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasformat"></a>hasFormat|||Links a DomainSpecification to the format details of the asset.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasquantity"></a>hasQuantity|1|1|Quantitative metrics describing the OSI trace.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasformat"></a>hasFormat|1|1|File format details of the OSI trace.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|DomainSpecificationShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasquality"></a>hasQuality||1|Links a DomainSpecification to the quality or accuracy aspects of the asset.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|EventShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-time"></a>time|1|1|Exact timestamp of the event in the recorded trace (with explicit timezone offset or Z).|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
+|EventShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-tag"></a>tag|1|1|Unique tag of the event in the trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|EventShape|ositrace|description||1|Human-readable description of this channel, moving object, or event.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-version"></a>version||1|Version of the data format of a single-channel trace file (OSI version / protobuf version).|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-minosiversion"></a>minOsiVersion||1|Minimum OSI schema version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-formattype"></a>formatType||1|Top-level ASAM OSI message type carried by a single-channel trace file.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-zerotime"></a>zeroTime||1|Point in real or simulated calendar time that corresponds to time 0 of all timestamps in the trace file (with explicit timezone offset or Z).|<http://www.w3.org/2001/XMLSchema#dateTime>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-ositraceformatversion"></a>osiTraceFormatVersion||1|Version of the OSI trace file format the MCAP file conforms to: the 'version' entry of its 'net.asam.osi.trace' metadata record. It is the OSI release that defines the file format, not the OSI schema version of the recorded messages.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-minprotobufversion"></a>minProtobufVersion||1|Minimum protobuf version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-compression"></a>compression|||Compression of the chunk records of a multi-channel trace file. Each chunk record names its own compression, so a file whose chunks differ has one value per compression in use.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-maxprotobufversion"></a>maxProtobufVersion||1|Maximum protobuf version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-fileformat"></a>fileFormat|1|1|Serialization container format of the OSI trace file (OSI, TXTH, or MCAP).|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-haschannel"></a>hasChannel|||OSI channels of a multi-channel trace file. Each channel carries messages of one OSI top-level type.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|FormatShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-maxosiversion"></a>maxOsiVersion||1|Maximum OSI schema version across all channels.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|MovingObjectShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-identifier"></a>identifier|1|1|Moving object identifier in the trace file.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
+|MovingObjectShape|ositrace|description||1|Human-readable description of this channel, moving object, or event.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|OSITraceShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasmanifest"></a>hasManifest|1|1|Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID.||ositrace.shacl.ttl|
+|OSITraceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasmanifest"></a>hasManifest|1|1|Links an OSI trace asset to its manifest: an inline envited-x:Manifest, or a manifest:Link pointing to an external manifest representation.||ositrace.shacl.ttl|
+|OSITraceShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasresourcedescription"></a>hasResourceDescription|1|1|Links an asset or its subclass to its associated ResourceDescription, which provides essential metadata such as name and description, inline or as a link.||ositrace.shacl.ttl|
+|OSITraceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasresourcedescription"></a>hasResourceDescription|1|1|Links an OSI trace asset to a standard ResourceDescription instance from envited-x.||ositrace.shacl.ttl|
+|OSITraceShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-hasdomainspecification"></a>hasDomainSpecification|1|1|Links an OSI trace asset to its specific metadata (DomainSpecification), which carries OSI trace-specific attributes.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|OSITraceShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdomainspecification"></a>hasDomainSpecification|||Links an asset to one or more metadata extensions (e.g., georeference metadata, sensor calibration) that provide additional structured information.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracysignals"></a>accuracySignals||1|Accuracy of traffic-relevant objects, signs, and signals.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-validationreport"></a>validationReport||1|IRI link to an OSI trace file validation report (typically of type vv-report:VvReport).|<http://www.w3.org/ns/shacl#IRI>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-precision"></a>precision||1|Precision of measured road network (relative accuracy).|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-validationreporttype"></a>validationReportType||1|MIME media type of the OSI trace validation report.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-calibration"></a>calibration||1|Description of any calibration steps performed prior to measurement.|<http://www.w3.org/2001/XMLSchema#string>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracylanemodel2d"></a>accuracyLaneModel2d||1|Accuracy of the 2D lane model.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracylanemodelheight"></a>accuracyLaneModelHeight||1|Accuracy of lane model height.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
+|QualityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-accuracyobjects"></a>accuracyObjects||1|Accuracy of objects in the traffic space that do not directly affect traffic.|<http://www.w3.org/2001/XMLSchema#float>|ositrace.shacl.ttl|
+|QuantityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-numberframes"></a>numberFrames||1|Number of frames in the trace file: the number of messages of a single-channel file, and for a multi-channel file the largest number of messages in one of its channels.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
+|QuantityShape|ositrace|<a id="prop-https---w3id-org-ascs-ev-envited-x-ositrace-v7-numberofchannels"></a>numberOfChannels||1|Number of OSI channels in a multi-channel trace file: the number of channels its Format lists.|<http://www.w3.org/2001/XMLSchema#integer>|ositrace.shacl.ttl|
