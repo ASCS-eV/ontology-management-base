@@ -1,0 +1,400 @@
+@prefix access-right: <http://publications.europa.eu/resource/authority/access-right/> .
+@prefix simulation-asset: <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix schema: <https://schema.org/> .
+access-right:NON_PUBLIC a dcterms:RightsStatement , owl:NamedIndividual , simulation-asset:AccessRight ;
+	rdfs:label "NON_PUBLIC"@en .
+access-right:PUBLIC a dcterms:RightsStatement , owl:NamedIndividual , simulation-asset:AccessRight ;
+	rdfs:label "PUBLIC"@en .
+access-right:RESTRICTED a dcterms:RightsStatement , owl:NamedIndividual , simulation-asset:AccessRight ;
+	rdfs:label "RESTRICTED"@en .
+dcterms:RightsStatement a owl:Class .
+dcterms:accessRights a owl:ObjectProperty .
+dcterms:conformsTo a owl:AnnotationProperty .
+dcterms:contributor a owl:AnnotationProperty .
+dcterms:created a owl:DatatypeProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:description a owl:DatatypeProperty .
+dcterms:format a owl:ObjectProperty .
+dcterms:hasPart a owl:ObjectProperty .
+dcterms:identifier a owl:AnnotationProperty .
+dcterms:isPartOf a owl:ObjectProperty .
+dcterms:isVersionOf a owl:ObjectProperty .
+dcterms:issued a owl:DatatypeProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:requires a owl:ObjectProperty .
+dcterms:source a owl:AnnotationProperty .
+dcterms:title a owl:AnnotationProperty .
+dcterms:type a owl:ObjectProperty .
+pav:createdBy a owl:AnnotationProperty .
+pav:version a owl:AnnotationProperty .
+spdx:Checksum a owl:Class ;
+	rdfs:comment "The result of applying a hash algorithm to a file (SPDX 2.3), as DCAT 3 recommends for distributions."@en ;
+	rdfs:label "Checksum"@en ;
+	rdfs:subClassOf _:b0ca788c990a4 , _:b257d8176870a , _:b282edcc6d543 , _:bb3c6e3a1afaa , _:bba599883fb07 , _:bcf73163f2650 ;
+	skos:exactMatch simulation-asset:Checksum ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+spdx:ChecksumAlgorithm a owl:Class .
+spdx:algorithm a owl:ObjectProperty .
+spdx:checksum a owl:ObjectProperty .
+spdx:checksumAlgorithm_sha256 a spdx:ChecksumAlgorithm , owl:NamedIndividual , simulation-asset:ChecksumAlgorithm ;
+	rdfs:label "checksumAlgorithm_sha256"@en .
+spdx:checksumAlgorithm_sha384 a spdx:ChecksumAlgorithm , owl:NamedIndividual , simulation-asset:ChecksumAlgorithm ;
+	rdfs:label "checksumAlgorithm_sha384"@en .
+spdx:checksumAlgorithm_sha512 a spdx:ChecksumAlgorithm , owl:NamedIndividual , simulation-asset:ChecksumAlgorithm ;
+	rdfs:label "checksumAlgorithm_sha512"@en .
+spdx:checksumValue a owl:DatatypeProperty .
+xsd:hexBinary a rdfs:Datatype .
+skos:Concept a owl:Class .
+skos:exactMatch a owl:AnnotationProperty .
+skos:inScheme a owl:AnnotationProperty .
+dcat:Catalog a owl:Class ;
+	rdfs:comment "A curated collection of dataset descriptions (W3C DCAT 3), e.g. every simulation asset of one source-repository revision. As in DCAT 3, a catalog is itself a dataset."@en ;
+	rdfs:label "Catalog"@en ;
+	rdfs:subClassOf dcat:Dataset , _:b2a75f5d5bc76 , _:b36b28b18ac7e , _:bf732841d4538 ;
+	skos:exactMatch simulation-asset:Catalog ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcat:Dataset a owl:Class ;
+	rdfs:comment "A collection of data published or curated by a single agent (W3C DCAT 3). Every resource a simulation needs or produces is one: a scenario, a road network, a 3D model, an OSI trace."@en ;
+	rdfs:label "Dataset"@en ;
+	rdfs:subClassOf _:b1be2a04ea3aa , _:b23a7f0d56f64 , _:b2b163e8007ef , _:b2c987b61e3eb , _:b42410b308753 , _:b4667df63b169 , _:b49e8e50e2803 , _:b601125a3fc38 , _:b6c8dfcb2f04a , _:b7ea966e7ee66 , _:b81a14846f629 , _:b919370f04f26 , _:bb027510ce292 , _:bbb39c1f41c70 , _:bc6785cc18175 , _:bc6a599995029 , _:bea9332330244 ;
+	skos:exactMatch simulation-asset:Dataset ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcat:Distribution a owl:Class ;
+	rdfs:comment "A specific representation of a dataset (W3C DCAT 3), typically a file, identified by its checksum and reachable through an access or download URL."@en ;
+	rdfs:label "Distribution"@en ;
+	rdfs:subClassOf _:b0faed37663cc , _:b44be8e3a66d4 , _:b4d9e4cc90b08 , _:b5bc91aa5615d , _:b86bc9c5b735c , _:b87b515d3c184 , _:b8efc7536a514 , _:bd0f0fcf49007 ;
+	skos:exactMatch simulation-asset:Distribution ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+dcat:accessURL a owl:ObjectProperty .
+dcat:byteSize a owl:DatatypeProperty .
+dcat:dataset a owl:ObjectProperty .
+dcat:distribution a owl:ObjectProperty .
+dcat:downloadURL a owl:ObjectProperty .
+dcat:hasCurrentVersion a owl:ObjectProperty .
+dcat:keyword a owl:DatatypeProperty .
+dcat:mediaType a owl:ObjectProperty .
+dcat:previousVersion a owl:ObjectProperty .
+dcat:version a owl:DatatypeProperty .
+prov:Activity a owl:Class ;
+	rdfs:comment "Something that occurs over a period of time and acts upon or with entities (W3C PROV-O), e.g. a build, a conversion, a batch campaign or a simulation run."@en ;
+	rdfs:label "Activity"@en ;
+	rdfs:subClassOf _:b212823734206 , _:b4ca8223dc357 , _:b742325f3431b , _:b95eca8b978d5 , _:b980dc58ac7c4 , _:ba6e2a8b55292 , _:baf5bba9e0eca , _:bd75da86035e8 , _:bf0a589a31cbc ;
+	skos:exactMatch simulation-asset:Activity ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+prov:SoftwareAgent a owl:Class ;
+	rdfs:comment "Running software that bears responsibility for an activity (W3C PROV-O), e.g. a simulator, container image or converter in a given version."@en ;
+	rdfs:label "SoftwareAgent"@en ;
+	rdfs:subClassOf _:b0cb7defa844a , _:b152bf239a263 , _:b1f5733158aa6 , _:b26ebe52a6386 , _:b5ce3e466324d , _:bb0c5a0d35845 , _:bc6ed266a783d , _:bd7ffe906df30 , _:bf445d40d6c1f , _:bfab798043969 , _:bfe81674480b0 ;
+	skos:exactMatch simulation-asset:SoftwareAgent ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+prov:endedAtTime a owl:DatatypeProperty .
+prov:startedAtTime a owl:DatatypeProperty .
+prov:used a owl:ObjectProperty .
+prov:wasAssociatedWith a owl:ObjectProperty .
+prov:wasDerivedFrom a owl:ObjectProperty .
+prov:wasGeneratedBy a owl:ObjectProperty .
+prov:wasInformedBy a owl:ObjectProperty .
+foaf:name a owl:DatatypeProperty .
+schema:about a owl:ObjectProperty .
+schema:softwareVersion a owl:DatatypeProperty .
+simulation-asset:AccessRight a owl:Class ;
+	rdfs:comment "Access rights from the EU access-right authority table."@en ;
+	rdfs:label "AccessRight"@en ;
+	owl:oneOf _:b6e32dc4d2dbf ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> ;
+	linkml:permissible_values access-right:NON_PUBLIC , access-right:PUBLIC , access-right:RESTRICTED .
+simulation-asset:ChecksumAlgorithm a owl:Class ;
+	rdfs:comment "Hash algorithms, as SPDX 2.3 checksum-algorithm individuals."@en ;
+	rdfs:label "ChecksumAlgorithm"@en ;
+	owl:oneOf _:b44b2fa98ece7 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> ;
+	linkml:permissible_values spdx:checksumAlgorithm_sha256 , spdx:checksumAlgorithm_sha384 , spdx:checksumAlgorithm_sha512 .
+simulation-asset:ResourceType a owl:Class ;
+	rdfs:comment "The role a dataset plays in a simulation."@en ;
+	rdfs:label "ResourceType"@en ;
+	owl:oneOf _:bdc757b59c8ce ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> ;
+	linkml:permissible_values simulation-asset:entityCatalog , simulation-asset:objectModel , simulation-asset:previewMedia , simulation-asset:roadNetwork , simulation-asset:scenarioDescription , simulation-asset:sceneryModel , simulation-asset:simulationTrace , simulation-asset:simulatorConfiguration , simulation-asset:simulatorResource .
+simulation-asset:SimulationAsset a owl:Class ;
+	rdfs:comment "A self-contained set of data that lets a simulator execute one simulation: a scenario together with the datasets it needs (road network, 3D models, simulator resources), listed as its parts. It is the unit a build system or data platform manages internally and the unit a marketplace offers externally. Its content is described by reference (about), not by subclassing."@en ;
+	rdfs:label "SimulationAsset"@en ;
+	rdfs:subClassOf dcat:Dataset , _:bd7be434fdcc0 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+simulation-asset:SimulationRun a owl:Class ;
+	rdfs:comment "One execution of a simulator. It used a simulation asset (and possibly further configuration datasets) and was carried out by a simulator; the results it produced point back to it with prov:wasGeneratedBy."@en ;
+	rdfs:label "SimulationRun"@en ;
+	rdfs:subClassOf prov:Activity , _:b30b9259f05f6 , _:b7f874e145ad4 ;
+	skos:inScheme <https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> .
+simulation-asset:entityCatalog dcterms:title "Entity catalog"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A reusable entity or object catalog referenced by a scenario, e.g. an OpenSCENARIO VehicleCatalog."@en ;
+	rdfs:label "entityCatalog"@en .
+simulation-asset:objectModel dcterms:title "Object model"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A 3D model of a road user or another movable object, e.g. in glTF."@en ;
+	rdfs:label "objectModel"@en .
+simulation-asset:previewMedia dcterms:title "Preview media"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "Visual preview media depicting the scenario or trace, e.g. a thumbnail image or animated clip."@en ;
+	rdfs:label "previewMedia"@en .
+simulation-asset:roadNetwork dcterms:title "Road network"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A road network or map, e.g. in ASAM OpenDRIVE or NDS."@en ;
+	rdfs:label "roadNetwork"@en .
+simulation-asset:scenarioDescription dcterms:title "Scenario description"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A description of the dynamic content of a simulation, e.g. in ASAM OpenSCENARIO XML."@en ;
+	rdfs:label "scenarioDescription"@en .
+simulation-asset:sceneryModel dcterms:title "Scenery model"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A 3D model of the static environment, e.g. in glTF."@en ;
+	rdfs:label "sceneryModel"@en .
+simulation-asset:simulationTrace dcterms:title "Simulation trace"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A recording of a simulation run, e.g. an ASAM OSI trace."@en ;
+	rdfs:label "simulationTrace"@en .
+simulation-asset:simulatorConfiguration dcterms:title "Simulator configuration"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A simulator or renderer configuration file paired with the scenario, e.g. world or weather settings."@en ;
+	rdfs:label "simulatorConfiguration"@en .
+simulation-asset:simulatorResource dcterms:title "Simulator resource"@en ;
+	a owl:NamedIndividual , skos:Concept , simulation-asset:ResourceType ;
+	rdfs:comment "A resource the simulator needs to execute the content, e.g. a sensor lookup table or a material definition."@en ;
+	rdfs:label "simulatorResource"@en .
+<https://w3id.org/ascs-ev/envited-x/simulation-asset/v1> dcterms:contributor <https://github.com/jdsika> ;
+	dcterms:creator "The GAIA-X 4 PLC AAD Project Team"@en ;
+	dcterms:license "https://www.eclipse.org/legal/epl-2.0/" ;
+	dcterms:source <https://github.com/ASCS-eV/ontology-management-base> ;
+	dcterms:title "Ontology definition for simulation-asset"@en ;
+	pav:createdBy <https://www.asc-s.de/> ;
+	pav:version "v1" ;
+	a owl:Ontology ;
+	rdfs:comment "A marketplace-neutral core for describing simulation assets (scenarios, road networks, 3D models, simulation results) and their lineage. It is a profile of W3C DCAT 3, PROV-O, DCMI Terms and SPDX 2.3: the classes and properties are the standard terms; the profile only adds the constraints needed to reproduce a simulation from its description."@en ;
+	rdfs:label "simulation-asset"@en ;
+	rdfs:seeAlso <https://spdx.github.io/spdx-spec/v2.3/> , simulation-asset:shapes , <https://www.w3.org/TR/prov-o/> , <https://www.w3.org/TR/vocab-dcat-3/> .
+linkml:permissible_values a owl:AnnotationProperty .
+_:b0bd7361a4a52 rdf:first simulation-asset:entityCatalog ;
+	rdf:rest _:bd6c2ff7ce4a8 .
+_:b0ca788c990a4 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty spdx:checksumValue .
+_:b0cb7defa844a a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty prov:wasGeneratedBy .
+_:b0df3ee8eedc0 rdf:first simulation-asset:simulationTrace ;
+	rdf:rest rdf:nil .
+_:b0faed37663cc a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:downloadURL .
+_:b152bf239a263 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:description .
+_:b1be2a04ea3aa a owl:Restriction ;
+	owl:allValuesFrom simulation-asset:ResourceType ;
+	owl:onProperty dcterms:type .
+_:b1f5733158aa6 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty schema:softwareVersion .
+_:b212823734206 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty prov:startedAtTime .
+_:b23a7f0d56f64 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty dcterms:created .
+_:b257d8176870a a owl:Restriction ;
+	owl:allValuesFrom xsd:hexBinary ;
+	owl:onProperty spdx:checksumValue .
+_:b26ebe52a6386 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty foaf:name .
+_:b282edcc6d543 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty spdx:algorithm .
+_:b2a75f5d5bc76 a owl:Restriction ;
+	owl:allValuesFrom dcat:Dataset ;
+	owl:onProperty dcat:dataset .
+_:b2b163e8007ef a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:type .
+_:b2c987b61e3eb a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:previousVersion .
+_:b30b9259f05f6 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty prov:wasAssociatedWith .
+_:b3503b503488b rdf:first _:bed447026b00c ;
+	rdf:rest rdf:nil .
+_:b36b28b18ac7e a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:issued .
+_:b42410b308753 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:isVersionOf .
+_:b435a4a7c4d39 xsd:minInclusive 0 .
+_:b44b2fa98ece7 rdf:first spdx:checksumAlgorithm_sha256 ;
+	rdf:rest _:b6e78637d7641 .
+_:b44be8e3a66d4 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:accessURL .
+_:b4667df63b169 a owl:Restriction ;
+	owl:allValuesFrom dcat:Distribution ;
+	owl:onProperty dcat:distribution .
+_:b49e8e50e2803 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:version .
+_:b4aaf0d4454ba rdf:first simulation-asset:simulatorConfiguration ;
+	rdf:rest _:b0bd7361a4a52 .
+_:b4ca8223dc357 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:isPartOf .
+_:b4d9e4cc90b08 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:format .
+_:b5b57bb3d1bf4 rdf:first xsd:integer ;
+	rdf:rest _:b3503b503488b .
+_:b5bc91aa5615d a owl:Restriction ;
+	owl:allValuesFrom _:b61c4b423754b ;
+	owl:onProperty dcat:byteSize .
+_:b5ce3e466324d a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty foaf:name .
+_:b601125a3fc38 a owl:Restriction ;
+	owl:allValuesFrom dcat:Dataset ;
+	owl:onProperty dcterms:hasPart .
+_:b61c4b423754b a rdfs:Datatype ;
+	owl:intersectionOf _:b5b57bb3d1bf4 .
+_:b6c8dfcb2f04a a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty prov:wasGeneratedBy .
+_:b6e32dc4d2dbf rdf:first access-right:PUBLIC ;
+	rdf:rest _:b9defbbd1c862 .
+_:b6e78637d7641 rdf:first spdx:checksumAlgorithm_sha384 ;
+	rdf:rest _:b7665f6344bb3 .
+_:b742325f3431b a owl:Restriction ;
+	owl:allValuesFrom prov:SoftwareAgent ;
+	owl:onProperty prov:wasAssociatedWith .
+_:b7665f6344bb3 rdf:first spdx:checksumAlgorithm_sha512 ;
+	rdf:rest rdf:nil .
+_:b7ea966e7ee66 a owl:Restriction ;
+	owl:allValuesFrom simulation-asset:AccessRight ;
+	owl:onProperty dcterms:accessRights .
+_:b7f874e145ad4 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty prov:used .
+_:b81a14846f629 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcterms:description .
+_:b867e62af7d75 rdf:first access-right:NON_PUBLIC ;
+	rdf:rest rdf:nil .
+_:b86bc9c5b735c a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:byteSize .
+_:b87b515d3c184 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty spdx:checksum .
+_:b8efc7536a514 a owl:Restriction ;
+	owl:allValuesFrom spdx:Checksum ;
+	owl:onProperty spdx:checksum .
+_:b919370f04f26 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:hasCurrentVersion .
+_:b95eca8b978d5 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty prov:endedAtTime .
+_:b980dc58ac7c4 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty prov:endedAtTime .
+_:b9defbbd1c862 rdf:first access-right:RESTRICTED ;
+	rdf:rest _:b867e62af7d75 .
+_:ba6e2a8b55292 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:description .
+_:baf5bba9e0eca a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcat:keyword .
+_:bb027510ce292 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:accessRights .
+_:bb0c5a0d35845 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:created .
+_:bb3c6e3a1afaa a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty spdx:algorithm .
+_:bba599883fb07 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty spdx:checksumValue .
+_:bba8989c478bd rdf:first simulation-asset:objectModel ;
+	rdf:rest _:bf113a4451913 .
+_:bbb39c1f41c70 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcat:version .
+_:bc6785cc18175 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcat:keyword .
+_:bc6a599995029 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:created .
+_:bc6ed266a783d a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcat:keyword .
+_:bcf73163f2650 a owl:Restriction ;
+	owl:allValuesFrom simulation-asset:ChecksumAlgorithm ;
+	owl:onProperty spdx:algorithm .
+_:bd0f0fcf49007 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcat:mediaType .
+_:bd6c2ff7ce4a8 rdf:first simulation-asset:previewMedia ;
+	rdf:rest _:b0df3ee8eedc0 .
+_:bd75da86035e8 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcterms:description .
+_:bd7be434fdcc0 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty dcterms:hasPart .
+_:bd7ffe906df30 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty dcterms:created .
+_:bdac8876900ae rdf:first _:b435a4a7c4d39 ;
+	rdf:rest rdf:nil .
+_:bdc757b59c8ce rdf:first simulation-asset:scenarioDescription ;
+	rdf:rest _:beb6d0431535f .
+_:bea9332330244 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:description .
+_:beb6d0431535f rdf:first simulation-asset:roadNetwork ;
+	rdf:rest _:bba8989c478bd .
+_:bed447026b00c a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
+	owl:withRestrictions _:bdac8876900ae .
+_:bf0a589a31cbc a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty prov:startedAtTime .
+_:bf113a4451913 rdf:first simulation-asset:sceneryModel ;
+	rdf:rest _:bf3227060b941 .
+_:bf3227060b941 rdf:first simulation-asset:simulatorResource ;
+	rdf:rest _:b4aaf0d4454ba .
+_:bf445d40d6c1f a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty dcterms:description .
+_:bf732841d4538 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty dcterms:issued .
+_:bfab798043969 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty schema:softwareVersion .
+_:bfe81674480b0 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty foaf:name .
