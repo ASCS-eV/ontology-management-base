@@ -144,7 +144,6 @@ def test_ontology_header_meets_metadata_purpose(domain):
         assert isinstance(graph.value(ontology, DCTERMS.creator), Literal)
 
 
-<<<<<<< HEAD
 @pytest.mark.parametrize("domain", LINKML_DOMAINS)
 def test_owl_2_dl_and_shacl_consistency_gate(domain):
     """Block OWL 2 DL regressions and OWL-vs-SHACL contradictions across every LinkML domain."""

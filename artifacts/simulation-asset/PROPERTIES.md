@@ -1,5 +1,7 @@
 ## simulation-asset Properties
 
+A marketplace-neutral core for describing simulation assets (scenarios, road networks, 3D models, simulation results) and their lineage. It is a profile of W3C DCAT 3, PROV-O, DCMI Terms and SPDX 2.3: the classes and properties are the standard terms; the profile only adds the constraints needed to reproduce a simulation from its description.
+
 ### Class Diagram
 
 ```mermaid

@@ -212,7 +212,6 @@ that pattern (`osiTraceFormatVersion` is the `version` entry of the
 
 ## Generator gaps
 
-<<<<<<< HEAD
 | | Gap | Status / Consequence |
 |---|---|---|
 | G3 | gen-shacl narrows slot-level `exactly_one_of` to default range | Open; avoided via class-level `any_of` + explicit exclusions |

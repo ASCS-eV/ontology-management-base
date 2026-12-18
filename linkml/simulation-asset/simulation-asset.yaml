@@ -31,24 +31,25 @@ description: >-
     profile of W3C DCAT 3, PROV-O, DCMI Terms and SPDX 2.3: the classes and
     properties are the standard terms; the profile only adds the constraints
     needed to reproduce a simulation from its description.
-source: https://github.com/ASCS-eV/ontology-management-base/releases/tag/v0.6.0
+version: v1
+license: https://www.eclipse.org/legal/epl-2.0/
+source: https://github.com/ASCS-eV/ontology-management-base
+created_by: https://www.asc-s.de/
 contributors:
   - https://github.com/jdsika
 see_also:
+  - https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/shapes
   - https://www.w3.org/TR/vocab-dcat-3/
   - https://www.w3.org/TR/prov-o/
   - https://spdx.github.io/spdx-spec/v2.3/
 
-license: https://www.eclipse.org/legal/epl-2.0/
-
-conforms_to: https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/shapes
+annotations:
+  dcterms:creator: The GAIA-X 4 PLC AAD Project Team
 
 prefixes:
   sh: http://www.w3.org/ns/shacl#
   skos: http://www.w3.org/2004/02/skos/core#
   linkml: https://w3id.org/linkml/
-  ontology-header: https://w3id.org/ascs-ev/envited-x/ontology-header/v1/
-  ontologyheader_ontology: https://w3id.org/ascs-ev/envited-x/ontology-header/
   simulation-asset: https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/
   dcat: http://www.w3.org/ns/dcat#
   dcterms: http://purl.org/dc/terms/
@@ -65,25 +66,8 @@ prefixes:
 default_prefix: simulation-asset
 default_range: string
 
-instantiates: [ontology-header:OntologyHeader]
-# The header names the release with dcterms:source, as every generated domain
-# does, so prov:wasDerivedFrom is only the lineage of the data. The header and
-# the data share dcterms:title, dcterms:license, dcterms:conformsTo and
-# dcterms:identifier; an ontology annotation needs an annotation property, and
-# in OWL 2 DL no IRI is declared as more than one kind of property (§5.8.1), so
-# these four slots implement owl:AnnotationProperty and only the SHACL shapes,
-# the contract, constrain them (GAPS G26). The design is derived from manifest
-# v6; docs/concepts/simulation-asset-core.md maps it.
-annotations:
-  owl:versionInfo: v1
-  dcterms:identifier: https://w3id.org/ascs-ev/envited-x/simulation-asset
-  dcterms:references: https://www.w3.org/TR/vocab-dcat-3/
-  dcterms:creator: The GAIA-X 4 PLC AAD Project Team
-  dcterms:publisher: https://www.asc-s.de/
-
 imports:
   - linkml:types
-  - ontologyheader_ontology:v1
 
 types:
   # An XML Schema datatype a standard names, declared by `uri` and `base` only:

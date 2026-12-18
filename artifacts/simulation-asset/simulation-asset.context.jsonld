@@ -7,8 +7,6 @@
       "dcterms": "http://purl.org/dc/terms/",
       "foaf": "http://xmlns.com/foaf/0.1/",
       "linkml": "https://w3id.org/linkml/",
-      "ontology-header": "https://w3id.org/ascs-ev/envited-x/ontology-header/v1/",
-      "ontologyheader_ontology": "https://w3id.org/ascs-ev/envited-x/ontology-header/",
       "owl": "http://www.w3.org/2002/07/owl#",
       "prov": "http://www.w3.org/ns/prov#",
       "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -170,7 +168,16 @@
          "@id": "spdx:Checksum",
          "@context": {
             "algorithm": {
-               "@id": "spdx:algorithm"
+               "@id": "spdx:algorithm",
+               "@type": "@vocab",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id",
+                  "checksumAlgorithm_sha256": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256",
+                  "checksumAlgorithm_sha384": "http://spdx.org/rdf/terms#checksumAlgorithm_sha384",
+                  "checksumAlgorithm_sha512": "http://spdx.org/rdf/terms#checksumAlgorithm_sha512"
+               }
             }
          }
       },
@@ -178,10 +185,34 @@
          "@id": "dcat:Dataset",
          "@context": {
             "type": {
-               "@id": "dcterms:type"
+               "@id": "dcterms:type",
+               "@type": "@vocab",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id",
+                  "scenarioDescription": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/scenarioDescription",
+                  "roadNetwork": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/roadNetwork",
+                  "objectModel": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/objectModel",
+                  "sceneryModel": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/sceneryModel",
+                  "simulatorResource": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/simulatorResource",
+                  "simulatorConfiguration": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/simulatorConfiguration",
+                  "entityCatalog": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/entityCatalog",
+                  "previewMedia": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/previewMedia",
+                  "simulationTrace": "https://w3id.org/ascs-ev/envited-x/simulation-asset/v1/simulationTrace"
+               }
             },
             "accessRights": {
-               "@id": "dcterms:accessRights"
+               "@id": "dcterms:accessRights",
+               "@type": "@vocab",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id",
+                  "PUBLIC": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+                  "RESTRICTED": "http://publications.europa.eu/resource/authority/access-right/RESTRICTED",
+                  "NON_PUBLIC": "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+               }
             }
          }
       },
