@@ -193,7 +193,7 @@ def _declared_properties(graph: Graph) -> Set[str]:
 def check_owl_shacl_sanity(
     cand_owl: Graph, cand_shacl: Graph, namespace: str
 ) -> List[str]:
-    """Catch OWL 2 DL and OWL/SHACL contradictions that additive diffing hides."""
+    """Catch structural OWL and OWL/SHACL contradictions that additive diffing hides."""
     from rdflib.namespace import SKOS, XSD
 
     problems: List[str] = []

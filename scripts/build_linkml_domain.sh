@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Generate OWL / SHACL / JSON-LD context for one LinkML domain into a directory,
 # and a JSON Schema where the domain has a structural schema.
-# The LinkML generators are the only thing that runs here: whatever they cannot
-# express is a gap to be named, not something to patch up afterwards.
+# The LinkML generators are the only thing that runs here: no step adds, removes
+# or rewrites a term of their output.
 #
 # The generators and Python are taken from PATH, as `just generate-domain` provides
 # them through `uv run` (also in the dev container and on Windows, where the
@@ -152,10 +152,10 @@ for suffix in ${artifacts}; do
     fi
 done
 
-# An IRI that is an unexpanded CURIE (`<manifest:iri>`, `<xsd:float>`) matches
+# An IRI that is an unexpanded CURIE (`<nowhere:Thing>`) matches
 # nothing, so a shape using it as a path or datatype silently constrains nothing or
-# rejects everything. It appears when a schema's shapes use a prefix the schema does
-# not declare (linkml/GAPS.md M10, G13). Read the output and fail on one.
+# rejects everything. It appears when a schema uses a prefix that is declared
+# nowhere. Read the output and fail on one.
 python - "${repo}/scripts" "${outdir}/${domain}.owl.ttl" "${outdir}/${domain}.shacl.ttl" <<'EOF'
 import sys
 from rdflib import Graph

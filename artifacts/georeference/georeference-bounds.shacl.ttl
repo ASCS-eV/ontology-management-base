@@ -6,8 +6,8 @@
     a owl:Ontology ;
     owl:imports <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 
-# Pure W3C SHACL Core cross-slot ordering constraints that LinkML's metamodel
-# cannot express natively (linkml/GAPS.md G20): xMin <= xMax and yMin <= yMax.
+# SHACL Core constraints on the order of two properties, for which the LinkML
+# metamodel has no element: xMin <= xMax and yMin <= yMax.
 georeference:BoundingBoxOrderingShape a sh:NodeShape ;
     sh:targetClass georeference:BoundingBox ;
     sh:property [

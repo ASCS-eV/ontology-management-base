@@ -5,18 +5,15 @@
 #   ISO 3166-1:2020 - Codes for the representation of names of countries and
 #   their subdivisions - Part 1: Country code (alpha-2)
 #   https://www.iso.org/iso-3166-country-codes.html
-#   Status: Verified normative ISO standard
 #
 # [ISO 3166-2]
 #   ISO 3166-2:2020 - Codes for the representation of names of countries and
 #   their subdivisions - Part 2: Country subdivision code
 #   https://www.iso.org/iso-3166-country-codes.html
-#   Status: Verified normative ISO standard
 #
 # [ISO 19111 / EPSG]
 #   ISO 19111:2019 - Referencing by coordinates / IOGP EPSG Geodetic Registry
 #   https://epsg.org/
-#   Status: Verified normative standard and registry
 #
 # [ASAM OSI v3.8.0]
 #   ASAM Open Simulation Interface (OSI) v3.8.0 - Coordinate systems, reference
@@ -24,25 +21,23 @@
 #   osi3::GroundTruth proj_string and proj_frame_offset
 #   https://opensimulationinterface.github.io/osi-antora-documentation/
 #   Local: submodules/asam-openx-standards/submodules/open-simulation-interface
-#   Status: Verified against pinned open-simulation-interface submodule
 #
 # [ASAM OpenDRIVE V1.9.0]
 #   ASAM OpenDRIVE V1.9.0 - 6.4 Header, 8.2 Inertial coordinate systems,
 #   8.5 Georeferencing
 #   https://www.asam.net/standards/detail/opendrive/
 #   Local: submodules/asam-openx-standards/standards/asam-opendrive/
-#   Status: Verified against the pinned specification text
 #
 # DESIGN DECISIONS
 # ============================================================================
-# 1. Standalone schema (zero runtime metadata imports):
+# 1. Standalone schema:
 #    Imports only linkml:types so SchemaView and linkml-lint load it offline
 #    without an import map.
-# 2. Single source of truth for nested classes (no range_expression copies):
+# 2. Nested classes state their constraints once:
 #    ProjectLocation, BoundingBox, GeodeticReferenceSystem, and LatLonCoordinate
 #    declare their constraints once on their own class shapes; OMB's RDFS
 #    rdfs:range entailment types untyped blank-node values automatically.
-# 3. Flat closed string choice via equals_string_in (0 #-fragment enums):
+# 3. Flat closed string choice via equals_string_in:
 #    heightSystem uses range: string + equals_string_in so OWL emits a valid
 #    owl:DatatypeProperty with owl:oneOf literals matching SHACL sh:in.
 # 4. Coordinate systems are those of ASAM:
@@ -65,8 +60,8 @@
 #    lat, yMin and yMax are bounded to [-90, 90], lon, xMin and xMax to
 #    [-180, 180], and codeEPSG to >= 1. Cross-slot BoundingBox ordering
 #    (xMin <= xMax, yMin <= yMax) lives in
-#    artifacts/georeference/georeference-bounds.shacl.ttl via sh:lessThanOrEquals
-#    (linkml/GAPS.md G20); a box therefore does not cross the antimeridian.
+#    artifacts/georeference/georeference-bounds.shacl.ttl via
+#    sh:lessThanOrEquals; a box therefore does not cross the antimeridian.
 # 6. Double precision coordinates:
 #    lat, lon and the bounding box values are xsd:double. Single precision
 #    (xsd:float) resolves a longitude near 180 degrees to about 1.7 m at the

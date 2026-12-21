@@ -4,13 +4,11 @@
 # [EVES-003]
 #   ENVITED Ecosystem Specification (EVES-003) - ENVITED-X Asset Architecture
 #   https://ascs-ev.github.io/EVES/
-#   Status: Verified against ENVITED-X ecosystem specifications
 #
 # [Gaia-X 2.5.0]
 #   Gaia-X Trust Framework / Service Characteristics Ontology (25.11 / v2.5.0)
 #   https://w3id.org/gaia-x/development#
 #   Local: submodules/service-characteristics/linkml/
-#   Status: Verified against pinned service-characteristics submodule
 #
 # DESIGN DECISIONS
 # ============================================================================
@@ -19,13 +17,12 @@
 #    wrapper containers while ResourceDescription, SoftwareResourceBase,
 #    ServiceOfferingBase, and CodeArtifactBase subclass gx:* directly via
 #    is_a and inherit Gaia-X slots by name.
-# 2. Canonical shared named individuals (R5 resolved):
+# 2. Shared named individuals:
 #    EnvitedXAccessRoleEnum and EnvitedXCategoryEnum reuse manifest:isPublic,
 #    manifest:isManifest, manifest:isLicense, and manifest:isMiscellaneous
-#    from manifest v6 instead of minting duplicate envited-x:* IRIs; envited-x
-#    mints only its seven genuinely new individuals (isOwner, isRegistered,
-#    isSimulationData, isDocumentation, isMedia, isMetadata,
-#    isValidationReport).
+#    from manifest v6, so each concept has one IRI; envited-x declares only
+#    its own seven individuals (isOwner, isRegistered, isSimulationData,
+#    isDocumentation, isMedia, isMetadata, isValidationReport).
 # 3. Open cross-ontology facet bases intentionally omit abstract: true:
 #    EnvitedXDomainSpecification, EnvitedXContent, EnvitedXDataSource,
 #    EnvitedXFormat, EnvitedXQuality, and EnvitedXQuantity are extended by
@@ -33,12 +30,12 @@
 #    them abstract: true inside a --no-mergeimports schema with 0 local
 #    subclasses would emit an unsatisfiable 0-child covering constraint that
 #    rejects downstream subclasses.
-# 4. Non-redundant SHACL shapes + external-manifest SHACL Core guard:
+# 4. Inherited manifest shape and the check of external manifests:
 #    EnvitedXManifest inherits manifest:ManifestShape's JSON-LD artifact check
-#    and narrows only access role and category, cutting SHACL bloat sharply.
-#    External linked manifests of a SimulationAsset are checked via the pure
+#    and narrows only access role and category.
+#    External linked manifests of a SimulationAsset are checked via the
 #    SHACL Core two-hop path in envited-x-constraints.shacl.ttl.
-# 5. Zero internal import-only prefixes in published JSON-LD context:
+# 5. No import-only prefixes in the JSON-LD context:
 #    Gaia-X and manifest are imported by absolute IRI (mapped in importmap.json)
 #    so no artificial *_ontology prefixes leak into envited-x.context.jsonld.
 # ============================================================================
@@ -557,7 +554,7 @@ slots:
     range: EnvitedXQuantity
 
 # ============================================================================
-# NAMED INDIVIDUAL VOCABULARIES (reusing manifest v6 canonical base IRIs - R5)
+# NAMED INDIVIDUAL VOCABULARIES (reusing the base individuals of manifest v6)
 # ============================================================================
 enums:
 

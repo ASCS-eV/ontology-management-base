@@ -43,7 +43,7 @@ Installed console entry points: `onto-validate`, `onto-check-conformance`, `onto
 2. **Fail fast:** Raise specific exceptions on missing catalog entries or invalid input; no silent `None` fallbacks.
 3. **Validation pipeline:** `check-syntax` -> `check-artifact-coherence` (domain mode only) -> `check-data-conformance` -> `check-failing-tests` (works in both domain mode and `--data-paths` mode; a file is a negative fixture iff a `.expected` snapshot sits beside it; `--update-expected` records snapshots).
 4. **Coverage & TBox boundary:** Every validated document must contribute an RDF term targeted by an active SHACL shape. Data documents may extend external namespaces, but may not declare TBox axioms on subjects inside catalog-owned ontology namespaces.
-5. **Native LinkML generation:** Use `gen-owl`, `gen-shacl`, `gen-jsonld-context`, and `gen-json-schema` natively via `just generate-domain` (no custom pre/post-processing scripts). `.gitattributes` (`eol=lf`) and `justfile` normalize LF line endings automatically across Windows and Linux.
+5. **Native LinkML generation:** Use `gen-owl`, `gen-shacl`, `gen-jsonld-context`, and `gen-json-schema` natively via `just generate-domain` (no custom pre/post-processing scripts). Model a schema by the rules of `docs/authoring/linkml-modelling-guidelines.md`. `.gitattributes` (`eol=lf`) and `justfile` normalize LF line endings automatically across Windows and Linux.
 
 ## W3ID Namespaces & OpenLABEL Family
 

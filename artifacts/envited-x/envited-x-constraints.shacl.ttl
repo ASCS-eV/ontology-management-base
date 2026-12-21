@@ -8,11 +8,11 @@
     a owl:Ontology ;
     owl:imports <https://w3id.org/ascs-ev/envited-x/envited-x/v4> .
 
-# Pure W3C SHACL Core two-hop property-path constraint that LinkML's metamodel
-# cannot express natively (linkml/GAPS.md G5): when a SimulationAsset links to
-# an external manifest whose triples are present in the validation graph, that
-# manifest must satisfy SimulationManifestShape (simulation data, documentation,
-# metadata, and media artifacts) even if it declares only @type envited-x:Manifest.
+# SHACL Core constraint over a path of two properties: when a SimulationAsset
+# links to an external manifest whose triples are present in the validation
+# graph, that manifest must satisfy SimulationManifestShape (simulation data,
+# documentation, metadata, and media artifacts) even if it declares only
+# @type envited-x:Manifest.
 envited-x:SimulationAssetExternalManifestShape a sh:NodeShape ;
     sh:targetClass envited-x:SimulationAsset ;
     sh:property [

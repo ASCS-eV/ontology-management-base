@@ -5,31 +5,27 @@
 #   ASAM Open Simulation Interface (OSI) v3.8.0 - Trace file formats and naming
 #   https://opensimulationinterface.github.io/osi-antora-documentation/
 #   Local: submodules/asam-openx-standards/submodules/open-simulation-interface
-#   Status: Verified against pinned open-simulation-interface submodule
 #
 # [ASAM OpenDRIVE V1.9.0]
 #   ASAM OpenDRIVE V1.9.0 - Road, lane, and object type enumerations
 #   https://www.asam.net/standards/detail/opendrive/
 #   Local: submodules/asam-openx-standards/standards/asam-opendrive/schema/
-#   Status: Verified against pinned OpenDRIVE XSD schemas
 #
 # [MCAP]
 #   MCAP Container Format Specification
 #   https://mcap.dev/spec
-#   Status: Verified normative container specification
 #
 # [DCMI Metadata Terms]
 #   DCMI Metadata Terms (Dublin Core Metadata Initiative)
 #   https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
-#   Status: Verified DCMI recommendation
 #
 # DESIGN DECISIONS
 # ============================================================================
-# 1. Flat closed string choices via equals_string_in (0 #-fragment enums):
+# 1. Flat closed string choices via equals_string_in:
 #    All nine ASAM OpenDRIVE / ASAM OSI / MCAP closed value sets use
 #    range: string + equals_string_in so OWL emits valid owl:DatatypeProperty
 #    definitions with owl:oneOf data ranges matching SHACL sh:in.
-# 2. Validation report as an RDF IRI node (D5 resolved):
+# 2. Validation report as an RDF IRI node:
 #    validationReport uses range: uri (with --xsd-anyuri-as-iri) because it
 #    references an external vv-report:VvReport resource rather than a relative
 #    archive file path.
@@ -75,11 +71,11 @@
 # 6. The number of frames follows the ASAM OSI trace file naming convention:
 #    the messages of a single-channel file, and for a multi-channel file the
 #    largest number of messages in one of its channels.
-# 7. Single source of truth for nested classes (no range_expression copies):
+# 7. Nested classes state their constraints once:
 #    DomainSpecification, Content, Format, MovingObject, Event, and Channel
 #    declare their required fields once on their own class shapes; RDFS
 #    rdfs:range entailment types untyped blank nodes automatically.
-# 8. Zero internal import-only prefixes in published JSON-LD context:
+# 8. No import-only prefixes in the JSON-LD context:
 #    envited-x v4 and georeference v6 are imported by absolute IRI via
 #    importmap.json so no artificial *_ontology prefixes leak into JSON-LD.
 # ============================================================================

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Exercise generated LinkML artifacts with real RDF, OWL 2 DL, and SHACL consumers.
+"""Exercise generated LinkML artifacts with rdflib and pySHACL.
 
 FEATURE SET:
-  1. Native ontology header conformance across all 5 LinkML domains (no metaclass
-     punning, IRI-valued DCMI/OWL references, untagged version/identifier literals).
-  2. Automated OWL 2 DL & OWL/SHACL consistency gate (no built-in XSD redefinitions,
-     no #-fragment enum classes, no OWL ObjectProperty vs SHACL literal contradictions,
-     no self/alias skos:exactMatch loops, no foreign property pollution, no leaked
-     context prefixes, offline SchemaView loading for standalone schemas).
-  3. Behavioral SHACL verification of domain constraints (G8 positive dimensions,
-     R5 canonical manifest individuals, D5 URI literal vs IRI node, SimulationAsset
+  1. Ontology header of all 5 LinkML domains (the ontology is typed owl:Ontology
+     only, IRI-valued DCMI/OWL references, untagged version and licence).
+  2. Structural invariants of the generated OWL and SHACL graphs (no built-in XSD
+     redefinitions, no #-fragment enum classes, no OWL ObjectProperty vs SHACL
+     literal contradictions, no self/alias skos:exactMatch loops, no foreign
+     property pollution, no leaked context prefixes, offline SchemaView loading for
+     standalone schemas). These read the RDF graphs; no OWL 2 DL profile checker
+     runs here.
+  3. Behavioral SHACL verification of domain constraints (strictly positive
+     dimensions, shared manifest individuals, URI literal vs IRI node, SimulationAsset
      external manifest check, georeference geographic & BoundingBox bounds, and
      ositrace single-channel/MCAP mutual exclusion & non-negative quality bounds).
 
@@ -79,9 +81,9 @@ def conforms(data: Graph, models, *, inference: str = "none") -> bool:
 
 @pytest.mark.parametrize("domain", LINKML_DOMAINS)
 def test_ontology_header_meets_metadata_purpose(domain):
-    """Every LinkML ontology states a clean native owl:Ontology header without
-    metaclass punning, runtime metadata imports, DCMI IRI-guessing hacks, or
-    @en-tagged technical literals."""
+    """The header of every LinkML ontology is typed owl:Ontology only, gives its
+    references as IRIs, and its version and licence as literals without a language
+    tag."""
     graph = Graph().parse(ROOT / f"artifacts/{domain}/{domain}.owl.ttl")
     ontologies = list(graph.subjects(RDF.type, OWL.Ontology))
     assert len(ontologies) == 1
@@ -89,8 +91,8 @@ def test_ontology_header_meets_metadata_purpose(domain):
 
     assert set(graph.objects(ontology, RDF.type)) == {OWL.Ontology}
     assert graph.value(ontology, OWL.versionIRI) is None
-    # Avoid semantically-backwards dcterms:conformsTo and redundant dcterms:identifier
-    # on owl:Ontology (also eliminates G26 OWL 2 DL property-punning clashes with gx).
+    # rdfs:seeAlso names the shapes: an ontology does not conform to its shapes
+    # (dcterms:conformsTo), and the ontology IRI is the identifier (dcterms:identifier).
     assert graph.value(ontology, DCTERMS.conformsTo) is None
     assert graph.value(ontology, DCTERMS.identifier) is None
 
@@ -116,7 +118,7 @@ def test_ontology_header_meets_metadata_purpose(domain):
     see_also_iris = {str(v) for v in graph.objects(ontology, RDFS.seeAlso)}
     assert f"{ontology}/shapes" in see_also_iris
 
-    # Native LinkML string metaslots (version, license; linkml#3546) must be untagged literals.
+    # The version and the licence are literals without a language tag.
     version = graph.value(ontology, PAV_VERSION) or graph.value(
         ontology, OWL.versionInfo
     )
@@ -132,8 +134,9 @@ def test_ontology_header_meets_metadata_purpose(domain):
 
 
 @pytest.mark.parametrize("domain", LINKML_DOMAINS)
-def test_owl_2_dl_and_shacl_consistency_gate(domain):
-    """Block OWL 2 DL regressions and OWL-vs-SHACL contradictions across every LinkML domain."""
+def test_generated_owl_and_shacl_structural_invariants(domain):
+    """The OWL and SHACL graphs of every LinkML domain keep the structural invariants
+    below."""
     owl = Graph().parse(ROOT / f"artifacts/{domain}/{domain}.owl.ttl")
     shacl = Graph()
     for p in sorted((ROOT / f"artifacts/{domain}").glob("*.shacl.ttl")):
@@ -311,7 +314,7 @@ def test_manifest_license_category_is_checked_at_the_property(
 def test_manifest_dimensions_require_strictly_positive_values(
     width, height, depth, expected, local_models
 ):
-    """G8: width, height, and optional depth must be strictly > 0."""
+    """Width, height, and optional depth must be strictly > 0."""
     data = Graph()
     node = URIRef("urn:test:dimensions")
     data.add((node, RDF.type, M.Dimensions))
@@ -465,8 +468,8 @@ def test_every_manifest_link_property_specialises_has_link():
         assert (prop, RDFS.subPropertyOf, M.hasLink) in owl, prop
 
 
-def test_envited_x_reuses_canonical_manifest_individuals_r5():
-    """R5: envited-x v4 reuses manifest:isPublic/isLicense/isManifest/isMiscellaneous
+def test_envited_x_reuses_canonical_manifest_individuals():
+    """envited-x v4 reuses manifest:isPublic/isLicense/isManifest/isMiscellaneous
     rather than minting duplicate envited-x:* IRIs."""
     owl = Graph().parse(ROOT / "artifacts/envited-x/envited-x.owl.ttl")
     for local_name in ("isPublic", "isLicense", "isManifest", "isMiscellaneous"):
@@ -659,9 +662,9 @@ def test_every_point_in_time_ends_in_a_date_time_stamp_timezone(
     assert violates("2024-05-11T13:20:03Z", XSD.dateTimeStamp)
 
 
-def test_ositrace_format_mutual_exclusion_and_quality_and_d5_iri(local_models):
+def test_ositrace_format_mutual_exclusion_and_quality_and_report_iri(local_models):
     """Single-channel OSI forbids hasChannel; osiTraceFormatVersion is a version;
-    Quality accuracies are non-negative; validationReport is an IRI node (D5)."""
+    Quality accuracies are non-negative; validationReport is an IRI node."""
     hybrid = Graph().parse(
         data="""
         @prefix o: <https://w3id.org/ascs-ev/envited-x/ositrace/v7/> .
@@ -734,9 +737,7 @@ LONG_VALUES = [
 ]
 
 
-@pytest.mark.parametrize(
-    "domain", ["manifest", "georeference", "envited-x", "ositrace"]
-)
+@pytest.mark.parametrize("domain", LINKML_DOMAINS)
 def test_generated_patterns_reject_a_long_value_quickly(domain):
     """pySHACL matches sh:pattern with Python's re, which backtracks: a pattern such
     as ``.*Z$`` needs quadratic time to reject a long value, seconds for 20,000

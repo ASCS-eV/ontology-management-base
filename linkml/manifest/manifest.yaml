@@ -4,83 +4,67 @@
 # [EVES-003]
 #   ENVITED Ecosystem Specification (EVES-003) - Asset & Manifest Metadata
 #   https://ascs-ev.github.io/EVES/
-#   Status: Verified against ENVITED-X ecosystem specifications. EVES-003 and
-#   its example write sh:conformsTo, skos:note and envited-x:isPublic,
-#   envited-x:isLicense, envited-x:isManifest for the terms this schema names
-#   manifest:conformsTo, manifest:note, manifest:isPublic, manifest:isLicense
-#   and manifest:isManifest.
 #
 # [RFC 3986]
 #   Uniform Resource Identifier (URI): Generic Syntax (2005-01)
 #   https://www.rfc-editor.org/rfc/rfc3986
-#   Status: Verified normative IETF standard
 #
 # [RFC 2046]
 #   Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types
 #   https://www.rfc-editor.org/rfc/rfc2046
-#   Status: Verified normative IETF standard
 #
 # [IANA Media Types]
 #   Media Types registry: the registered top-level types
 #   https://www.iana.org/assignments/media-types/
-#   Status: Verified against the registry's top-level types
 #
 # [SKOS Reference]
 #   SKOS Simple Knowledge Organization System Reference (W3C Recommendation)
 #   https://www.w3.org/TR/skos-reference/
-#   Status: Verified normative W3C standard
 #
 # [DCMI Metadata Terms]
 #   DCMI Metadata Terms (Dublin Core Metadata Initiative)
 #   https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
-#   Status: Verified DCMI recommendation
 #
 # [IPFS CIDv1]
 #   Content Identifiers (CIDs) Specification - Multiformats
 #   https://github.com/multiformats/cid
 #   https://github.com/multiformats/multibase
-#   Status: Verified against CIDv1 multibase encodings (b/B/z/f/F)
 #
 # [POSIX.1-2017]
 #   The Open Group Base Specifications Issue 7, 2018 edition
 #   (IEEE Std 1003.1-2017) - Base Definitions, 3.170 Filename, 3.136 Dot,
 #   3.137 Dot-Dot
 #   https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html
-#   Status: Verified against the definitions of chapter 3
 #
 # [XML Schema 1.1 Part 2]
 #   W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,
 #   3.4.28 dateTimeStamp
 #   https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp
-#   Status: Verified normative W3C standard
 #
 # DESIGN DECISIONS
 # ============================================================================
-# 1. Standalone root schema (zero runtime metadata imports):
+# 1. Standalone root schema:
 #    manifest sits at the bottom of the ENVITED-X stack and imports only
 #    linkml:types, so standard LinkML tooling (SchemaView, linkml-lint) loads
 #    it directly offline without an import map.
-# 2. Native LinkML ontology header (zero custom generator hacks):
-#    Uses LinkML's standard metamodel header slots: version (pav:version
-#    untagged), license (dcterms:license untagged literal per linkml#3546),
-#    source (repo IRI), created_by (ASCS e.V. IRI via pav:createdBy),
-#    contributors (dcterms:contributor IRIs), and see_also (SHACL shapes +
-#    EVES IRIs), plus owl:priorVersion (W3C OWL 2 ontology IRI) and historical
-#    dcterms:creator. Release tags live in docs/registry.json.
-# 3. Flat closed string choices via equals_string_in (0 #-fragment enums):
+# 2. Ontology header from the schema's metadata elements:
+#    version, license, source, created_by, contributors and see_also give the
+#    header, with owl:priorVersion and dcterms:creator as annotations
+#    (docs/authoring/linkml-modelling-guidelines.md, Rule 16).
+# 3. Flat closed string choices via equals_string_in:
 #    unit uses range: string + equals_string_in so OWL emits a valid
 #    owl:DatatypeProperty with an owl:oneOf data range matching SHACL sh:in.
-# 4. Canonical open named-individual vocabularies (R5 resolved):
+# 4. Open vocabularies of named individuals:
 #    AccessRole and Category stay open OWL classes; ManifestAccessRoleEnum and
-#    ManifestCategoryEnum (implements: [owl:NamedIndividual]) mint the four
-#    canonical base individuals (manifest:isPublic, manifest:isLicense,
-#    manifest:isManifest, manifest:isMiscellaneous) reused by envited-x v4.
-# 5. URI references vs resource IRIs (D5):
+#    ManifestCategoryEnum (implements: [owl:NamedIndividual]) declare the four
+#    base individuals (manifest:isPublic, manifest:isLicense,
+#    manifest:isManifest, manifest:isMiscellaneous), which envited-x reuses.
+# 5. URI references and links to resources:
 #    filePath holds relative or remote archive paths ('./manifest.json',
 #    'ipfs://...') as xsd:anyURI literals (UriReference) so JSON-LD never
 #    resolves relative paths against a local document base; iri and
 #    conformsTo are RDF IRI nodes (range: uri).
-# 6. Strictly positive dimensions (G8):
+# 6. Strictly positive dimensions:
 #    Dimensions combines minimum_value: 0 on width/height/depth with class
 #    none_of exclusions for maximum_value: 0, enforcing > 0 in SHACL while
 #    leaving optional depth exempt when omitted.
@@ -286,7 +270,7 @@ classes:
       depth:
         required: false
         multivalued: false
-    # Enforce strictly positive (> 0) dimensions alongside minimum_value: 0 (G8).
+    # Enforce strictly positive (> 0) dimensions alongside minimum_value: 0.
     none_of:
       - slot_conditions:
           width:
