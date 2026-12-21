@@ -31,10 +31,10 @@ for tool in gen-owl gen-shacl gen-jsonld-context python; do
 done
 
 # Per-domain generator flags; see linkml/<domain>/gen-flags.env.
-OWL_EXTRA_FLAGS="--xsd-anyuri-as-iri"
+OWL_EXTRA_FLAGS=""
 OWL_VACUOUS_FLAGS="--no-describe-external-properties --skip-vacuous-min-zero-cardinality-axioms --skip-vacuous-local-range-axioms"
 SHACL_EXTRA_FLAGS=""
-CONTEXT_EXTRA_FLAGS="--xsd-anyuri-as-iri"
+CONTEXT_EXTRA_FLAGS=""
 OWL_METADATA_FLAGS="--metadata-profile rdfs"
 SHACL_SHAPE_FLAGS="--non-closed --suffix Shape --no-expand-subproperty-of"
 SHACL_MESSAGE_TEMPLATE="{name} ({class}): {description}"
