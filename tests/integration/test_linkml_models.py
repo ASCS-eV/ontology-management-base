@@ -36,6 +36,7 @@ from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS, XSD
 
 from omb.utils.context_resolver import (
     build_context_url_map,
+    inline_jsonld_with_local_contexts,
     load_jsonld_with_local_contexts,
 )
 from omb.utils.registry_resolver import RegistryResolver
@@ -229,6 +230,49 @@ def test_generated_owl_and_shacl_structural_invariants(domain):
     assert not leaked, f"{domain} context leaks unused/internal prefixes: {leaked}"
 
 
+@pytest.mark.parametrize("domain", LINKML_DOMAINS)
+def test_owl_and_shacl_state_the_same_maximum_counts(domain):
+    """A class has the same maximum counts in OWL and in SHACL, its own and inherited ones."""
+    ontologies, shapes = Graph(), Graph()
+    for imported in IMPORT_CLOSURE[domain]:
+        directory = ROOT / f"artifacts/{imported}"
+        ontologies.parse(directory / f"{imported}.owl.ttl")
+        for path in directory.glob("*.shacl.ttl"):
+            shapes.parse(path)
+
+    in_owl = {
+        (cls, ontologies.value(restriction, OWL.onProperty), int(count))
+        for predicate in (OWL.maxCardinality, OWL.cardinality)
+        for restriction, count in ontologies.subject_objects(predicate)
+        for cls in ontologies.subjects(RDFS.subClassOf, restriction)
+    }
+    in_shacl = {
+        (cls, shapes.value(property_shape, SH.path), int(count))
+        for property_shape, count in shapes.subject_objects(SH.maxCount)
+        for shape in shapes.subjects(SH.property, property_shape)
+        for cls in shapes.objects(shape, SH.targetClass)
+    }
+
+    def maximum(stated, cls, prop):
+        ancestors = set(ontologies.transitive_objects(cls, RDFS.subClassOf))
+        return min(
+            (n for c, p, n in stated if p == prop and c in ancestors), default=None
+        )
+
+    own = {
+        (cls, prop)
+        for cls, prop, _ in in_owl | in_shacl
+        if str(cls).startswith(f"https://w3id.org/ascs-ev/envited-x/{domain}/")
+    }
+    assert own, f"{domain} states no maximum count"
+    different = [
+        (str(cls), str(prop), maximum(in_owl, cls, prop), maximum(in_shacl, cls, prop))
+        for cls, prop in sorted(own)
+        if maximum(in_owl, cls, prop) != maximum(in_shacl, cls, prop)
+    ]
+    assert not different, f"Class, property, OWL and SHACL maximum: {different}"
+
+
 @pytest.mark.parametrize("domain", sorted(IMPORT_CLOSURE))
 def test_restrictions_are_on_declared_properties(domain):
     """OWL 2 DL requires every property of an axiom to be declared in its import closure (§5.8.1)."""
@@ -265,6 +309,42 @@ def test_context_defines_schema_for_schema_org_https(domain):
         )
     )["@context"]
     assert context["schema"] == context["sdo"] == str(SDO)
+
+
+@pytest.mark.parametrize(
+    ("link_class", "category_enum"),
+    [
+        ("ExtendedLink", "EnvitedXCategoryEnum"),
+        ("EnvitedXManifestLink", "EnvitedXManifestCategoryEnum"),
+        ("LicenseLinkReference", "EnvitedXLicenseCategoryEnum"),
+        ("ManifestLinkReference", "EnvitedXManifestCategoryEnum"),
+    ],
+)
+def test_envited_x_link_values_keep_their_iri_next_to_other_contexts(
+    link_class, category_enum
+):
+    """The sample data lists contexts after that of envited-x, which replace its `@vocab`."""
+    view = SchemaView(str(ROOT / "linkml/envited-x/envited-x.yaml"))
+    enums = {"hasAccessRole": "EnvitedXAccessRoleEnum", "hasCategory": category_enum}
+    meanings = {
+        slot: {
+            text: URIRef(view.expand_curie(value.meaning))
+            for text, value in view.schema.enums[enum].permissible_values.items()
+        }
+        for slot, enum in enums.items()
+    }
+    sample = ROOT / "tests/data/envited-x/valid/envited-x_instance.json"
+    link = {
+        "@context": json.loads(sample.read_text(encoding="utf-8"))["@context"],
+        "@type": link_class,
+        **{slot: list(iris) for slot, iris in meanings.items()},
+    }
+    contexts = build_context_url_map(RegistryResolver(ROOT), ROOT)
+    graph = Graph().parse(
+        data=inline_jsonld_with_local_contexts(link, contexts), format="json-ld"
+    )
+    for slot, iris in meanings.items():
+        assert set(graph.objects(None, M[slot])) == set(iris.values())
 
 
 @pytest.fixture(scope="module")
