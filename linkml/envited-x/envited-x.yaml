@@ -26,10 +26,10 @@
 # 3. Open cross-ontology facet bases intentionally omit abstract: true:
 #    EnvitedXDomainSpecification, EnvitedXContent, EnvitedXDataSource,
 #    EnvitedXFormat, EnvitedXQuality, and EnvitedXQuantity are extended by
-#    downstream domain ontologies (ositrace, hdmap, scenario, ...). Marking
-#    them abstract: true inside a --no-mergeimports schema with 0 local
-#    subclasses would emit an unsatisfiable 0-child covering constraint that
-#    rejects downstream subclasses.
+#    downstream domain ontologies (ositrace, hdmap, scenario, ...). gen-shacl
+#    rejects an instance of an abstract class unless it also has the type of a
+#    subclass that the schema or the data declares, and this schema does not
+#    know the downstream subclasses.
 # 4. Inherited manifest shape and the check of external manifests:
 #    EnvitedXManifest inherits manifest:ManifestShape's JSON-LD artifact check
 #    and narrows only access role and category.

@@ -1032,7 +1032,7 @@ openlabel:PositioningGps a owl:Class ;
 	skos:note "ISO 34503:2023, 10.5 b) 1) (satellite positioning — GPS)"@en .
 openlabel:QuantitativeValue a owl:Class ;
 	rdfs:label "QuantitativeValue"@en ;
-	rdfs:subClassOf _:b17a60a1906be , _:b7bcb8dd5c35a ;
+	rdfs:subClassOf _:b17a60a1906be , _:b7bcb8dd5c35a , _:b8c8fddb6b394 ;
 	skos:definition "A closed or one-sided interval for a quantitative tag value. At least one of minValue and maxValue is required."@en ;
 	skos:exactMatch schema:QuantitativeValue ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> ;
@@ -1571,7 +1571,6 @@ openlabel:SurfaceTypeUniform a owl:Class ;
 	skos:note "ISO 34504:2024, 4.4.5.7"@en .
 openlabel:Tag a owl:Class ;
 	rdfs:label "Tag"@en ;
-	rdfs:subClassOf _:bed3c6c6e1c5d ;
 	skos:definition "The base tag."@en ;
 	skos:exactMatch asam_openlabel:Tag ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/openlabel/v1.1.0-alpha> .
@@ -2372,6 +2371,8 @@ _:b17a60a1906be a owl:Restriction ;
 _:b17b9aeda1293 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioDescription .
+_:b1f9e92413c91 rdf:first _:ba38696f73741 ;
+	rdf:rest rdf:nil .
 _:b38c240888561 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:ownerName .
@@ -2381,11 +2382,14 @@ _:b38cf12d76ef0 a owl:Restriction ;
 _:b401bbb5e1d68 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:licenseURI .
-_:b4029d07dce78 rdf:first openlabel:AdminTag ;
-	rdf:rest _:b8497bd6e3bfc .
+_:b52318636f1d2 rdf:first _:b64077d261424 ;
+	rdf:rest _:b1f9e92413c91 .
 _:b583d88bad99b a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioDefinition .
+_:b64077d261424 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty openlabel:minValue .
 _:b6e94f76bdfa8 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioParentReference .
@@ -2395,8 +2399,10 @@ _:b7bcb8dd5c35a a owl:Restriction ;
 _:b7ccbf315ded0 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioUniqueReference .
-_:b8497bd6e3bfc rdf:first openlabel:Behaviour ;
-	rdf:rest _:bfc76b2d5a475 .
+_:b8c8fddb6b394 owl:unionOf _:b52318636f1d2 .
+_:ba38696f73741 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty openlabel:maxValue .
 _:bc347b29f6049 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioCreatedDate .
@@ -2406,14 +2412,9 @@ _:bc9877fd55923 a owl:Restriction ;
 _:bdd1fc91db844 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:scenarioVersion .
-_:bed3c6c6e1c5d owl:unionOf _:b4029d07dce78 .
-_:bf27ac824ab29 rdf:first openlabel:RoadUser ;
-	rdf:rest rdf:nil .
 _:bf4668566f08e a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:ownerURL .
 _:bf5a758eca05f a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty openlabel:ownerEmail .
-_:bfc76b2d5a475 rdf:first openlabel:Odd ;
-	rdf:rest _:bf27ac824ab29 .

@@ -43,7 +43,9 @@ slots:
 
 ## Rule 4: concrete `any_of` unions on typed object slots
 
-When an object slot targets an abstract superclass, OWL `rdfs:range` entails that type onto any blank node or IRI, which would let empty objects `{}` or bare strings pass `sh:class`. Add native LinkML `any_of` over the concrete subclasses so `gen-shacl` emits `sh:or`, and use `slot_usage` on narrower subclasses when only a subset of target classes applies.
+When an object slot targets a superclass that only its subclasses give meaning, OWL `rdfs:range` entails that type onto any blank node or IRI, which would let empty objects `{}` or bare strings pass `sh:class`. Add native LinkML `any_of` over the concrete subclasses so `gen-shacl` emits `sh:or`, and use `slot_usage` on narrower subclasses when only a subset of target classes applies.
+
+Do not set `abstract: true` on a class that other ontologies or extension vocabularies extend (`openlabel:Tag`, `envited-x:Content`): `gen-shacl` rejects an instance of an abstract class unless it also has the type of a subclass that the schema or the data declares.
 
 ## Rule 5: honest SKOS mappings and aliases
 
