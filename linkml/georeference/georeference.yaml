@@ -56,12 +56,12 @@
 #    for the inertial extent. It is in degrees and not in the metres of the
 #    inertial system, so that the extent of any asset can be read without its
 #    projection and frame offset.
-# 5. Value bounds and companion SHACL Core ordering:
+# 5. Value bounds and their order:
 #    lat, yMin and yMax are bounded to [-90, 90], lon, xMin and xMax to
-#    [-180, 180], and codeEPSG to >= 1. Cross-slot BoundingBox ordering
-#    (xMin <= xMax, yMin <= yMax) lives in
-#    artifacts/georeference/georeference-bounds.shacl.ttl via
-#    sh:lessThanOrEquals; a box therefore does not cross the antimeridian.
+#    [-180, 180], and codeEPSG to >= 1. BoundingBox annotates its use of xMin
+#    and yMin with sh:lessThanOrEquals, which gen-shacl writes into the
+#    property shape (xMin <= xMax, yMin <= yMax); a box therefore does not
+#    cross the antimeridian.
 # 6. Double precision coordinates:
 #    lat, lon and the bounding box values are xsd:double. Single precision
 #    (xsd:float) resolves a longitude near 180 degrees to about 1.7 m at the
@@ -99,6 +99,7 @@ prefixes:
   xsd: http://www.w3.org/2001/XMLSchema#
   dcterms: http://purl.org/dc/terms/
   rdfs: http://www.w3.org/2000/01/rdf-schema#
+  sh: http://www.w3.org/ns/shacl#
 default_prefix: georeference
 default_range: string
 
@@ -141,8 +142,14 @@ classes:
       - https://opensimulationinterface.github.io/osi-antora-documentation/
     slots: [xMin, yMin, xMax, yMax]
     slot_usage:
-      xMin: {required: true}
-      yMin: {required: true}
+      xMin:
+        required: true
+        annotations:
+          sh:lessThanOrEquals: georeference:xMax
+      yMin:
+        required: true
+        annotations:
+          sh:lessThanOrEquals: georeference:yMax
       xMax: {required: true}
       yMax: {required: true}
 
@@ -270,7 +277,8 @@ slots:
     slot_uri: georeference:xMin
     description: >-
       Defines the west limit of the bounding box: its minimum value along the
-      x-axis, a longitude in decimal degrees regarding WGS 84.
+      x-axis, a longitude in decimal degrees regarding WGS 84. It is not
+      greater than xMax.
     range: double
     minimum_value: -180
     maximum_value: 180
@@ -279,7 +287,8 @@ slots:
     slot_uri: georeference:yMin
     description: >-
       Defines the south limit of the bounding box: its minimum value along the
-      y-axis, a latitude in decimal degrees regarding WGS 84.
+      y-axis, a latitude in decimal degrees regarding WGS 84. It is not
+      greater than yMax.
     range: double
     minimum_value: -90
     maximum_value: 90

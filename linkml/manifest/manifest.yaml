@@ -36,6 +36,10 @@
 #   3.137 Dot-Dot
 #   https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html
 #
+# [Windows file names]
+#   Naming Files, Paths, and Namespaces (Microsoft) - Naming Conventions
+#   https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
+#
 # [XML Schema 1.1 Part 2]
 #   W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,
 #   3.4.28 dateTimeStamp
@@ -112,6 +116,13 @@ default_range: string
 
 imports:
   - linkml:types
+
+settings:
+  # The inside of a character class: every character of an xsd:string except the
+  # control characters (Unicode category Cc), the space, '.', '/' and '\'.
+  # It names the characters it allows, because the characters it excludes include
+  # some that no XML Schema or XPath regular expression can hold, such as NUL.
+  file_name_character: "!-\\-0-\\[\\]-~\u00A0-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF"
 
 # ============================================================================
 # CUSTOM SCALAR TYPES
@@ -517,16 +528,21 @@ slots:
     slot_uri: manifest:filename
     description: >-
       Specifies the file name without its path: one path component. It holds
-      no slash and no backslash, and at least one character that is neither a
-      dot nor whitespace, so that '.' and '..' are not file names. An
-      extension is optional (LICENSE).
+      no slash, no backslash and no control character, and at least one
+      character that is neither a dot nor a space, so that '.' and '..' are not
+      file names. An extension is optional (LICENSE).
     range: string
-    pattern: '^[\s.]*[^/\\\s.][^/\\]*$'
+    structured_pattern:
+      syntax: "^[ .]*[{file_name_character}][ .{file_name_character}]*$"
+      interpolated: true
+      partial_match: true
     comments:
       - "[POSIX.1-2017] 3.170 Filename: a filename holds neither a slash nor NUL, and the filenames dot and dot-dot have special meaning"
+      - "[Windows file names] Naming Conventions: a name holds no backslash and none of the characters 0 to 31"
       - "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"
     see_also:
       - https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html
+      - https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
     examples:
       - value: example.txt
 

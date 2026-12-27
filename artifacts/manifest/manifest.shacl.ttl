@@ -31,7 +31,7 @@ manifest:FileMetadataShape a sh:NodeShape ;
 	rdfs:comment "Represents the properties of a data file referenced within a Link instance."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:bd8c61f41c8f2 ;
-	sh:property _:b016afef78246 , _:b2b12ebd1a8ae , _:b47a40b9527dd , _:b58bd2794440b , _:b63ad01d0c2f2 , _:b9824406cc335 , _:be832242829a2 ;
+	sh:property _:b016afef78246 , _:b2b12ebd1a8ae , _:b47a40b9527dd , _:b63ad01d0c2f2 , _:b65961f9d9822 , _:b9824406cc335 , _:be832242829a2 ;
 	sh:targetClass manifest:FileMetadata .
 manifest:LicenseCategoryShape a sh:NodeShape ;
 	rdfs:comment "Category for license artifacts."@en ;
@@ -199,14 +199,6 @@ _:b55d8bb58a8cc sh:class manifest:Category ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 4 ;
 	sh:path manifest:hasCategory .
-_:b58bd2794440b sh:datatype xsd:string ;
-	sh:description "Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
-	sh:maxCount 1 ;
-	sh:message "filename (FileMetadata): Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
-	sh:nodeKind sh:Literal ;
-	sh:order 4 ;
-	sh:path manifest:filename ;
-	sh:pattern "^[\\s   -  -   　.]*[^/\\\\\\s   -  -   　.][^/\\\\]*$" .
 _:b59683ebe6789 sh:datatype xsd:string ;
 	sh:description "Additional information about the linked artifact."@en ;
 	sh:maxCount 1 ;
@@ -216,7 +208,7 @@ _:b59683ebe6789 sh:datatype xsd:string ;
 	sh:path manifest:note .
 _:b5b31114b11b1 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b5b3def0e73fb sh:property _:bde7578b31340_2 .
+_:b5b3def0e73fb sh:property _:bde7578b31340_1 .
 _:b5cdc6627031a sh:class manifest:AccessRole ;
 	sh:description "General property to indicate the access role of an artifact."@en ;
 	sh:maxCount 1 ;
@@ -237,6 +229,14 @@ _:b63ad01d0c2f2 sh:datatype xsd:string ;
 	sh:path manifest:mimeType ;
 	sh:pattern "^(application|audio|font|example|haptics|image|message|model|multipart|text|video)/[a-zA-Z0-9!#$&\\^_.+\\-]+$|^x-[a-zA-Z0-9!#$&\\^_.+\\-]+/[a-zA-Z0-9!#$&\\^_.+\\-]+$" .
 _:b64169cdd8c84 sh:property _:b848afe515fd3 .
+_:b65961f9d9822 sh:datatype xsd:string ;
+	sh:description "Specifies the file name without its path: one path component. It holds no slash, no backslash and no control character, and at least one character that is neither a dot nor a space, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	sh:maxCount 1 ;
+	sh:message "filename (FileMetadata): Specifies the file name without its path: one path component. It holds no slash, no backslash and no control character, and at least one character that is neither a dot nor a space, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path manifest:filename ;
+	sh:pattern "^[ .]*[!-\\-0-\\[\\]-~ -퟿-�𐀀-􏿿][ .!-\\-0-\\[\\]-~ -퟿-�𐀀-􏿿]*$" .
 _:b65ec381c47ce sh:class manifest:LicenseCategory ;
 	sh:description "General property to indicate the category of an artifact."@en ;
 	sh:maxCount 1 ;
@@ -260,8 +260,8 @@ _:b739bc7d7c80b sh:class manifest:FileMetadata ;
 	sh:order 5 ;
 	sh:path manifest:hasFileMetadata .
 _:b79d25ad31c48 sh:property _:bde7578b31340 .
-_:b79d25ad31c48_1 sh:property _:bde7578b31340_1 .
-_:b79d25ad31c48_2 sh:property _:bde7578b31340_3 .
+_:b79d25ad31c48_1 sh:property _:bde7578b31340_2 .
+_:b79d25ad31c48_2 sh:property _:bde7578b31340_4 .
 _:b7be35e24e470 rdf:first "inches" ;
 	rdf:rest _:bef412037cb71 .
 _:b7f54bc87dddd sh:class manifest:Link ;
@@ -297,7 +297,7 @@ _:b845af4659184 rdf:first _:b96c4c6ac3138 ;
 _:b848afe515fd3 sh:maxInclusive 0 ;
 	sh:minCount 1 ;
 	sh:path manifest:height .
-_:b849a0003ba7c sh:property _:bde7578b31340_4 .
+_:b849a0003ba7c sh:property _:bde7578b31340_3 .
 _:b851b10030451 sh:class manifest:AccessRole ;
 	sh:description "General property to indicate the access role of an artifact."@en ;
 	sh:maxCount 1 ;

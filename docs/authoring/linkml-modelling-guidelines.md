@@ -68,7 +68,7 @@ Declare the prefixes the schema's CURIEs use and those that instance data needs 
 - Keep LinkML YAML pure ASCII.
 - Put normative standard citations (`ISO 34503:2023, 10.2.4`, `PAS 1883:2025, 5.2`, `ISO 34504:2024, 4.4.5.3 b)`) in `comments:`, not embedded in prose `description:` strings.
 - Omit `inlined: true` and `inlined_as_list: true` on semantic-only models that do not generate a structural JSON Schema (`gen-owl`, `gen-shacl`, and `gen-jsonld-context` ignore them).
-- Avoid `range_expression` on `QuantitativeValue` slots when targeting OWL-RL consumers: `gen-owl` translates `range_expression` into anonymous `owl:intersectionOf` ranges that slow OWL-RL reasoning. Express shared `QuantitativeValue` range bounds with pure SHACL Core `sh:targetObjectsOf` shapes in `<domain>-vocabulary.shacl.ttl` and pin parity in unit tests.
+- Avoid `range_expression` on `QuantitativeValue` slots when targeting OWL-RL consumers: `gen-owl` translates `range_expression` into anonymous `owl:intersectionOf` ranges that slow OWL-RL reasoning. State what every `QuantitativeValue` must satisfy on the class.
 
 ## Rule 8: closed string sets and named individuals
 
@@ -101,8 +101,10 @@ LinkML element names are global across an import closure. Where two schemas of o
 - **One of two forms, or at least one of several properties,** is a class-level `any_of` with `slot_conditions` (`GeodeticReferenceSystem`: an EPSG code or a name; `ositrace:Format`: single-channel or multi-channel). `gen-shacl` renders it as `sh:or`, which is SHACL Core. A node that meets no alternative is reported against the `sh:or` with every alternative listed, not against the property it lacks. `gen-shacl` writes the `description` of an alternative as its `sh:message` (`ositrace:Format`).
 - **A condition on another property** ("a JSON-LD artifact states an IRI") is a class-level `any_of` of the negated condition, written with `none_of`, and the consequence (`ArtifactLink`). `gen-shacl` renders it as `sh:or` over `sh:not`. A `rules:` entry states the same, but `gen-shacl` writes a rule as a SHACL-SPARQL constraint, an optional part of SHACL that not every processor implements. The shapes of `manifest`, `georeference`, `envited-x` and `ositrace` use SHACL Core only, and no schema of these domains has a `rules:` entry.
 - **A condition that a class names and a slot also applies** is written once and shared through a YAML anchor (`SimulationManifest` and `SimulationAsset.hasManifest` in `envited-x.yaml`).
+- **A condition on a resource that a link names** is a `range_expression` on the property that holds the IRI (`SimulationAsset.hasManifest`: the manifest behind `iri`). It is one member of an `any_of` whose other member, a `none_of`, admits an IRI that the validated data does not describe.
+- **An order of two properties** ("`xMin` is at most `xMax`") is an annotation with the SHACL property pair constraint on the first slot, in the `slot_usage` of the class (`BoundingBox`: `sh:lessThanOrEquals: georeference:xMax`), and `--include-annotations` in `SHACL_EXTRA_FLAGS`. `gen-shacl` writes it into the property shape. On the slot itself `gen-owl` would write it into the ontology as a text.
 
-The build fails when `gen-shacl` reports that it skipped a rule or a class-level expression. `gen-shacl` leaves out a slot-level `exactly_one_of` and a `path_rule` without a report, so neither is used: state a choice at class level.
+The build fails when `gen-shacl` reports that it skipped a rule or a class-level expression. `gen-shacl` leaves out a slot-level `exactly_one_of`, `none_of` and `all_of` and a `path_rule` without a report, so none of them is used: state a choice or a combination at class level.
 
 ## Rule 12: state a constraint where the value sits
 
@@ -118,19 +120,14 @@ The build fails when `gen-shacl` reports that it skipped a rule or a class-level
 
 - A slot takes the datatype, the bounds and the lexical form of the standard it cites, and names the clause in `comments:` (Rule 7).
 - Anchor a `pattern` at both ends and write it so that a long value that does not match is rejected in linear time: pySHACL matches with Python's `re`, where a pattern such as `.*Z$` takes quadratic time. `test_generated_patterns_reject_a_long_value_quickly` runs every generated `sh:pattern` against long values.
+- A `pattern` that excludes a control character names the characters it allows (`manifest:filename`). A character such as NUL cannot stand in an XML Schema or XPath regular expression, so a class that names the excluded characters has no form that every engine reads. A `structured_pattern` with a character class from `settings` keeps such a pattern readable.
 - A `pattern` on a slot whose range is not a string type is a SHACL constraint only (`manifest:timestamp`): OWL 2 has no pattern facet for `xsd:dateTime`, and `gen-owl` reports that it leaves the facet out.
 
-## Rule 15: companion SHACL files
+## Rule 15: no constraint outside the schema
 
-A constraint is stated in the schema wherever a LinkML element expresses it. These hand-written shapes sit next to the generated ones, in `artifacts/<domain>/<domain>-<topic>.shacl.ttl`:
+State a constraint in the schema, not in a script, the data loader, the validator or a hand-written SHACL file. The shapes of `manifest`, `georeference`, `envited-x` and `ositrace` are the generated ones only.
 
-| File | Constraint | SHACL |
-|---|---|---|
-| `georeference-bounds.shacl.ttl` | `xMin <= xMax` and `yMin <= yMax`. The LinkML metamodel has no element that compares two slots. | Core (`sh:lessThanOrEquals`) |
-| `envited-x-constraints.shacl.ttl` | a manifest that a `SimulationAsset` links to by IRI meets the rule of `SimulationManifest`, where the triples of that manifest are in the validated graph | Core (sequence path) |
-| `openlabel-vocabulary.shacl.ttl` | no undeclared class or property, no node typed with two unrelated classes, no vocabulary term used as an instance: checks an open shape cannot make | SHACL-SPARQL constraints on SHACL-AF SPARQL targets |
-
-A companion file declares its own ontology, `<ontology IRI>/shapes/<topic>`, which imports the domain ontology. A test in `tests/integration/test_linkml_models.py` pins what the `georeference` and `envited-x` files reject.
+One hand-written file sits next to generated shapes, `artifacts/openlabel/openlabel-vocabulary.shacl.ttl`: no undeclared class or property, no node typed with two unrelated classes, no vocabulary term used as an instance. These are checks on nodes of any class, which an open class shape cannot make; the file states them as SHACL-SPARQL constraints on SHACL-AF SPARQL targets. It declares its own ontology, `<ontology IRI>/shapes/vocabulary`, which imports the domain ontology.
 
 ## Rule 16: ontology header
 

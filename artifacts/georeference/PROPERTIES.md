@@ -34,7 +34,6 @@ class ProjectLocation
 ## Prefixes
 
 - georeference: <https://w3id.org/ascs-ev/envited-x/georeference/v6/>
-- owl: <http://www.w3.org/2002/07/owl#>
 - rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 - rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 - sh: <http://www.w3.org/ns/shacl#>
@@ -64,11 +63,9 @@ class ProjectLocation
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
-|BoundingBoxOrderingShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-xmin"></a>xMin|||||georeference-bounds.shacl.ttl|
-|BoundingBoxOrderingShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-ymin"></a>yMin|||||georeference-bounds.shacl.ttl|
+|BoundingBoxShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-ymin"></a>yMin|1|1|Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84. It is not greater than yMax.|<http://www.w3.org/2001/XMLSchema#double>|georeference.shacl.ttl|
 |BoundingBoxShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-xmax"></a>xMax|1|1|Defines the east limit of the bounding box: its maximum value along the x-axis, a longitude in decimal degrees regarding WGS 84.|<http://www.w3.org/2001/XMLSchema#double>|georeference.shacl.ttl|
-|BoundingBoxShape|georeference|xMin|1|1|Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84.|<http://www.w3.org/2001/XMLSchema#double>|georeference.shacl.ttl|
-|BoundingBoxShape|georeference|yMin|1|1|Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84.|<http://www.w3.org/2001/XMLSchema#double>|georeference.shacl.ttl|
+|BoundingBoxShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-xmin"></a>xMin|1|1|Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84. It is not greater than xMax.|<http://www.w3.org/2001/XMLSchema#double>|georeference.shacl.ttl|
 |BoundingBoxShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-ymax"></a>yMax|1|1|Defines the north limit of the bounding box: its maximum value along the y-axis, a latitude in decimal degrees regarding WGS 84.|<http://www.w3.org/2001/XMLSchema#double>|georeference.shacl.ttl|
 |GeodeticReferenceSystemShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-codeepsg"></a>codeEPSG||1|Defines the EPSG code of the coordinate reference system of the asset's x and y coordinates. For the inertial coordinates of ASAM OpenDRIVE and ASAM OSI data it is a projected coordinate reference system, such as 32632 (WGS 84 / UTM zone 32N) or 25832 (ETRS89 / UTM zone 32N); 4326 (WGS 84, geographic) applies to data given in latitude and longitude.|<http://www.w3.org/2001/XMLSchema#integer>|georeference.shacl.ttl|
 |GeodeticReferenceSystemShape|georeference|<a id="prop-https---w3id-org-ascs-ev-envited-x-georeference-v6-heightsystem"></a>heightSystem||1|Defines the height system of the asset: what the z values of its inertial coordinate system measure.|<http://www.w3.org/2001/XMLSchema#string>|georeference.shacl.ttl|

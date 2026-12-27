@@ -7,7 +7,7 @@ georeference:BoundingBoxShape a sh:NodeShape ;
 	rdfs:comment "Geographic extent of the asset: its limits to the west (xMin), south (yMin), east (xMax) and north (yMax), in decimal degrees regarding WGS 84. The x-axis points east and carries the longitude, the y-axis points north and carries the latitude. The box does not cross the antimeridian."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:becef859f66eb ;
-	sh:property _:b4f575e4a84a0 , _:b54474b186616 , _:b8344168a084d , _:ba1466c628b04 ;
+	sh:property _:b1e36519275a0 , _:b4f575e4a84a0 , _:b9bdf73113805 , _:ba1466c628b04 ;
 	sh:targetClass georeference:BoundingBox .
 georeference:GeodeticReferenceSystemShape a sh:NodeShape ;
 	rdfs:comment "How the asset's own coordinates relate to the earth: the coordinate reference system of its x and y values, the height system of its z values, and the geographic positions of its origin and viewpoint."@en ;
@@ -48,6 +48,17 @@ _:b19c27bf0da42 sh:datatype xsd:double ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path georeference:lat .
+_:b1e36519275a0 sh:datatype xsd:double ;
+	sh:description "Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84. It is not greater than yMax."@en ;
+	sh:lessThanOrEquals georeference:yMax ;
+	sh:maxCount 1 ;
+	sh:maxInclusive "90.0"^^xsd:double ;
+	sh:message "yMin (BoundingBox): Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84. It is not greater than yMax."@en ;
+	sh:minCount 1 ;
+	sh:minInclusive "-90.0"^^xsd:double ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path georeference:yMin .
 _:b292f83141bfa sh:minCount 1 ;
 	sh:path georeference:codeEPSG .
 _:b2e54b8aac979 sh:class georeference:BoundingBox ;
@@ -83,16 +94,6 @@ _:b4fc5f40072e7 sh:datatype xsd:double ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path georeference:lon .
-_:b54474b186616 sh:datatype xsd:double ;
-	sh:description "Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
-	sh:maxCount 1 ;
-	sh:maxInclusive "180.0"^^xsd:double ;
-	sh:message "xMin (BoundingBox): Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
-	sh:minCount 1 ;
-	sh:minInclusive "-180.0"^^xsd:double ;
-	sh:nodeKind sh:Literal ;
-	sh:order 0 ;
-	sh:path georeference:xMin .
 _:b5ae183708957 sh:datatype xsd:string ;
 	sh:description "Describes the area in which the asset is located, such as the name of the main street or the greater area."@en ;
 	sh:maxCount 1 ;
@@ -142,16 +143,6 @@ _:b7e248a375f4b sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 3 ;
 	sh:path georeference:coordinateSystemName .
-_:b8344168a084d sh:datatype xsd:double ;
-	sh:description "Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
-	sh:maxCount 1 ;
-	sh:maxInclusive "90.0"^^xsd:double ;
-	sh:message "yMin (BoundingBox): Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
-	sh:minCount 1 ;
-	sh:minInclusive "-90.0"^^xsd:double ;
-	sh:nodeKind sh:Literal ;
-	sh:order 1 ;
-	sh:path georeference:yMin .
 _:b868bf985ede4 sh:class georeference:LatLonCoordinate ;
 	sh:description "Defines the geographic position of the imported viewpoint of the asset."@en ;
 	sh:maxCount 1 ;
@@ -182,6 +173,17 @@ _:b99bf13d88132 sh:datatype xsd:string ;
 	sh:order 0 ;
 	sh:path georeference:country ;
 	sh:pattern "^[a-zA-Z]{2}$" .
+_:b9bdf73113805 sh:datatype xsd:double ;
+	sh:description "Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84. It is not greater than xMax."@en ;
+	sh:lessThanOrEquals georeference:xMax ;
+	sh:maxCount 1 ;
+	sh:maxInclusive "180.0"^^xsd:double ;
+	sh:message "xMin (BoundingBox): Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84. It is not greater than xMax."@en ;
+	sh:minCount 1 ;
+	sh:minInclusive "-180.0"^^xsd:double ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path georeference:xMin .
 _:ba1466c628b04 sh:datatype xsd:double ;
 	sh:description "Defines the north limit of the bounding box: its maximum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
 	sh:maxCount 1 ;

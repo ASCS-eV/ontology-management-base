@@ -136,7 +136,7 @@ georeference:xMax a owl:DatatypeProperty ;
 	rdfs:range _:bace60c29f675 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:xMin a owl:DatatypeProperty ;
-	rdfs:comment "Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84."@en ;
+	rdfs:comment "Defines the west limit of the bounding box: its minimum value along the x-axis, a longitude in decimal degrees regarding WGS 84. It is not greater than xMax."@en ;
 	rdfs:label "xMin"@en ;
 	rdfs:range _:b67afd48e0314 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
@@ -146,7 +146,7 @@ georeference:yMax a owl:DatatypeProperty ;
 	rdfs:range _:b6e5c2d3c0988 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .
 georeference:yMin a owl:DatatypeProperty ;
-	rdfs:comment "Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84."@en ;
+	rdfs:comment "Defines the south limit of the bounding box: its minimum value along the y-axis, a latitude in decimal degrees regarding WGS 84. It is not greater than yMax."@en ;
 	rdfs:label "yMin"@en ;
 	rdfs:range _:bac3f45c06242 ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/georeference/v6> .

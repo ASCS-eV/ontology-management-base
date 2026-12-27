@@ -124,12 +124,12 @@ manifest:fileSize a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> ;
 	skos:prefLabel "fileSize"@en .
 manifest:filename a owl:DatatypeProperty ;
-	rdfs:comment "Specifies the file name without its path: one path component. It holds no slash and no backslash, and at least one character that is neither a dot nor whitespace, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
+	rdfs:comment "Specifies the file name without its path: one path component. It holds no slash, no backslash and no control character, and at least one character that is neither a dot nor a space, so that '.' and '..' are not file names. An extension is optional (LICENSE)."@en ;
 	rdfs:label "filename"@en ;
 	rdfs:range _:bbc211196a2b4 ;
-	rdfs:seeAlso <https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html> ;
+	rdfs:seeAlso <https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file> , <https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html> ;
 	skos:inScheme <https://w3id.org/ascs-ev/envited-x/manifest/v6> ;
-	skos:note "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"@en , "[POSIX.1-2017] 3.170 Filename: a filename holds neither a slash nor NUL, and the filenames dot and dot-dot have special meaning"@en .
+	skos:note "[EVES-003] 1b. Asset Preparation, Folder Structure: the license is the LICENSE file at the asset root"@en , "[POSIX.1-2017] 3.170 Filename: a filename holds neither a slash nor NUL, and the filenames dot and dot-dot have special meaning"@en , "[Windows file names] Naming Conventions: a name holds no backslash and none of the characters 0 to 31"@en .
 manifest:hasAccessRole a owl:ObjectProperty ;
 	rdfs:comment "General property to indicate the access role of an artifact."@en ;
 	rdfs:label "hasAccessRole"@en ;
@@ -280,7 +280,7 @@ _:b0b045a69fdf2 a rdfs:Datatype ;
 _:b0b77e73ad61c a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:hasAccessRole .
-_:b0ba8caeff02e rdf:first _:bf71b373c2465 ;
+_:b0ba8caeff02e rdf:first _:bab37d35de351 ;
 	rdf:rest rdf:nil .
 _:b0d1da1913479 rdf:first _:b0407e770194a ;
 	rdf:rest rdf:nil .
@@ -695,12 +695,6 @@ _:b99b4a3ab63bf rdf:first "metres" ;
 _:b9a46015a5ae8 owl:unionOf _:b0181674f99e9 .
 _:b9c6f0e4cabf6 owl:unionOf _:b54d37b55d316_4 .
 _:b9cf876e228f3 owl:intersectionOf _:b561d7bf76a6e .
-_:b9cfab3da3585 xsd:pattern "[\\s\\p{Z}.]*[^/\\\\\\s\\p{Z}.][^/\\\\]*" .
-_:b9cfab3da3585_1 xsd:pattern "[\\s\\p{Z}.]*[^/\\\\\\s\\p{Z}.][^/\\\\]*" .
-_:b9ea51c85a90c rdf:first _:b9cfab3da3585 ;
-	rdf:rest rdf:nil .
-_:b9ea51c85a90c_1 rdf:first _:b9cfab3da3585_1 ;
-	rdf:rest rdf:nil .
 _:ba15b501ce781 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:depth .
@@ -768,6 +762,14 @@ _:ba9f3573db3c2_6 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:mimeType .
 _:baa76ac3dc2ca owl:complementOf _:b9a46015a5ae8 .
+_:baacf700cd304 xsd:pattern "[ .]*[!-,\\-0-Z\\[\\]\\^_-~ -퟿-�𐀀-􏿿][ .!-,\\-0-Z\\[\\]\\^_-~ -퟿-�𐀀-􏿿]*" .
+_:baacf700cd304_1 xsd:pattern "[ .]*[!-,\\-0-Z\\[\\]\\^_-~ -퟿-�𐀀-􏿿][ .!-,\\-0-Z\\[\\]\\^_-~ -퟿-�𐀀-􏿿]*" .
+_:bab37d35de351 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:bfc23e5fca96f .
+_:bab37d35de351_1 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:bfc23e5fca96f_1 .
 _:bac21a7013661 rdf:first _:b2e68d5711114 ;
 	rdf:rest _:bcd2b56692c34 .
 _:bb04908b6cf45 owl:unionOf _:bc06d77598365 .
@@ -858,7 +860,7 @@ _:bc163edcb9c8d a rdfs:Datatype ;
 	owl:intersectionOf _:bf7055c246910 .
 _:bc51b6e4ebc93 rdf:first _:b68bad6eb1532 ;
 	rdf:rest rdf:nil .
-_:bc51b6e4ebc93_1 rdf:first _:bf71b373c2465_1 ;
+_:bc51b6e4ebc93_1 rdf:first _:bab37d35de351_1 ;
 	rdf:rest rdf:nil .
 _:bc51b6e4ebc93_2 rdf:first _:b1a5cf4ef5527_1 ;
 	rdf:rest rdf:nil .
@@ -1016,18 +1018,16 @@ _:bf7055c246910 rdf:first xsd:string ;
 	rdf:rest _:be214a1c68bd5 .
 _:bf71138b22188 rdf:first manifest:Link ;
 	rdf:rest rdf:nil .
-_:bf71b373c2465 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:b9ea51c85a90c .
-_:bf71b373c2465_1 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:b9ea51c85a90c_1 .
 _:bf7249b0f1bb8 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty manifest:width .
 _:bfc0fa44d53b2 a rdfs:Datatype ;
 	owl:onDatatype xsd:float ;
 	owl:withRestrictions _:b50ffd1c611a6 .
+_:bfc23e5fca96f rdf:first _:baacf700cd304 ;
+	rdf:rest rdf:nil .
+_:bfc23e5fca96f_1 rdf:first _:baacf700cd304_1 ;
+	rdf:rest rdf:nil .
 _:bfd3255b71ae7 a owl:Restriction ;
 	owl:allValuesFrom _:bc6cfa99a911c ;
 	owl:onProperty manifest:height .

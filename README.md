@@ -182,11 +182,9 @@ The MkDocs build runs `hooks/copy_artifacts.py` automatically (see [Contribute](
 | `https://w3id.org/ascs-ev/envited-x/envited-x/v4` | [envited-x/envited-x.owl.ttl](artifacts/envited-x/envited-x.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/envited-x/v4/context` | [envited-x/envited-x.context.jsonld](artifacts/envited-x/envited-x.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/envited-x/v4/shapes` | [envited-x/envited-x.shacl.ttl](artifacts/envited-x/envited-x.shacl.ttl) |
-| `https://w3id.org/ascs-ev/envited-x/envited-x/v4/shapes/constraints` | [envited-x/envited-x-constraints.shacl.ttl](artifacts/envited-x/envited-x-constraints.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/georeference/v6` | [georeference/georeference.owl.ttl](artifacts/georeference/georeference.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/georeference/v6/context` | [georeference/georeference.context.jsonld](artifacts/georeference/georeference.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/georeference/v6/shapes` | [georeference/georeference.shacl.ttl](artifacts/georeference/georeference.shacl.ttl) |
-| `https://w3id.org/ascs-ev/envited-x/georeference/v6/shapes/bounds` | [georeference/georeference-bounds.shacl.ttl](artifacts/georeference/georeference-bounds.shacl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/hdmap/v6` | [hdmap/hdmap.owl.ttl](artifacts/hdmap/hdmap.owl.ttl) |
 | `https://w3id.org/ascs-ev/envited-x/hdmap/v6/context` | [hdmap/hdmap.context.jsonld](artifacts/hdmap/hdmap.context.jsonld) |
 | `https://w3id.org/ascs-ev/envited-x/hdmap/v6/shapes` | [hdmap/hdmap.shacl.ttl](artifacts/hdmap/hdmap.shacl.ttl) |

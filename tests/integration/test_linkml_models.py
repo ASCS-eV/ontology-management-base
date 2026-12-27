@@ -65,12 +65,11 @@ IMPORT_CLOSURE = {
 
 @pytest.fixture(scope="module")
 def local_models():
-    """Load generated OWL and all SHACL files (including companion guards) for the 4 core domains."""
+    """Load the generated OWL and SHACL of the 4 core domains."""
     shapes, ontology = Graph(), Graph()
     for domain in ("manifest", "georeference", "envited-x", "ositrace"):
         ontology.parse(ROOT / f"artifacts/{domain}/{domain}.owl.ttl")
-        for shacl_path in sorted((ROOT / f"artifacts/{domain}").glob("*.shacl.ttl")):
-            shapes.parse(shacl_path)
+        shapes.parse(ROOT / f"artifacts/{domain}/{domain}.shacl.ttl")
     return shapes, ontology
 
 
@@ -425,6 +424,8 @@ SHA256_BASE16 = "01551220" + "5e" * 32
         (M.filename, "-draft notes, v2.txt", True),
         (M.filename, ".gitignore", True),
         (M.filename, "report (final)+v2.pdf", True),
+        (M.filename, "Straße [1]_日本語.xodr", True),
+        (M.filename, "\U0001f697.xodr", True),
         (M.filename, "docs/README.md", False),
         (M.filename, "docs\\README.md", False),
         (M.filename, "", False),
@@ -432,6 +433,12 @@ SHA256_BASE16 = "01551220" + "5e" * 32
         (M.filename, ".", False),
         (M.filename, "..", False),
         (M.filename, "...", False),
+        (M.filename, "\0", False),
+        (M.filename, "Testfeld\0Niedersachsen.xodr", False),
+        (M.filename, "Testfeld\aNiedersachsen.xodr", False),
+        (M.filename, "Testfeld\tNiedersachsen.xodr", False),
+        (M.filename, "Testfeld\x7fNiedersachsen.xodr", False),
+        (M.filename, "Testfeld\x85Niedersachsen.xodr", False),
         (M.cid, "b" + SHA256_BASE32, True),
         (M.cid, "b" + SHA256_BASE32.upper(), True),
         (M.cid, "B" + SHA256_BASE32.upper(), True),
@@ -445,9 +452,9 @@ SHA256_BASE16 = "01551220" + "5e" * 32
     ],
 )
 def test_file_metadata_file_name_and_cid_forms(field, value, expected, local_models):
-    """A file name is one path component: no slash (POSIX filename) or backslash,
-    and not made of dots and whitespace only; an extension is optional (EVES-003:
-    LICENSE).
+    """A file name is one path component: no slash (POSIX filename), backslash or
+    control character, and not made of dots and spaces only; an extension is optional
+    (EVES-003: LICENSE).
     A base32 CIDv1 takes its letters in either case, a base16 one is whole bytes
     in the letter case of its prefix."""
     data = Graph().parse(data=FILE_METADATA, format="turtle")
@@ -563,7 +570,8 @@ def test_simulation_asset_external_manifest_must_satisfy_simulation_manifest(
     local_models,
 ):
     """An external manifest linked from a SimulationAsset via manifest:Link + manifest:iri
-    must satisfy SimulationManifestShape even when typed only envited-x:Manifest."""
+    meets the rule of SimulationManifest even when typed only envited-x:Manifest or
+    manifest:Manifest."""
     shapes_with_gx = Graph() + local_models[0]
     shapes_with_gx.parse(ROOT / "artifacts/gx/gx.shacl.ttl")
     ont_with_gx = Graph() + local_models[1]
@@ -600,6 +608,37 @@ def test_simulation_asset_external_manifest_must_satisfy_simulation_manifest(
         format="turtle",
     )
     assert not conforms(incomplete, models, inference="rdfs")
+
+    manifest = URIRef("urn:ext-manifest")
+
+    def add_artifact(data, category):
+        artifact = URIRef(f"{category}-artifact")
+        data.add((manifest, M.hasArtifacts, artifact))
+        for prop, value in (
+            (RDF.type, M.Link),
+            (M.hasAccessRole, M.isPublic),
+            (M.hasCategory, category),
+            (M.hasFileMetadata, URIRef("urn:test:file")),
+        ):
+            data.add((artifact, prop, value))
+
+    complete = incomplete + Graph().parse(data=FILE_METADATA, format="turtle")
+    for category in (E.isDocumentation, E.isMetadata, E.isMedia):
+        add_artifact(complete, category)
+    assert conforms(complete, models, inference="rdfs")
+
+    complete.set((manifest, RDF.type, M.Manifest))
+    assert conforms(complete, models, inference="rdfs")
+    other_category = URIRef("urn:test:other-category")
+    complete.add((other_category, RDF.type, M.Category))
+    add_artifact(complete, other_category)
+    assert not conforms(complete, models, inference="rdfs"), (
+        "the links of an external manifest use the ENVITED-X categories"
+    )
+
+    undescribed = incomplete + Graph()
+    undescribed.remove((manifest, None, None))
+    assert conforms(undescribed, models, inference="rdfs")
 
 
 MCAP_FORMAT = """
@@ -941,6 +980,9 @@ def test_geodetic_reference_and_geographic_bounds(local_models):
     [
         (10.7207, 52.2967, 10.7304, 52.3158, True),
         (-180.0, -90.0, 180.0, 90.0, True),
+        (10.7207, 52.2967, 10.7207, 52.2967, True),
+        (10.7304, 52.2967, 10.7207, 52.3158, False),
+        (10.7207, 52.3158, 10.7304, 52.2967, False),
         (10.7207, 52.2967, 180.5, 52.3158, False),
         (10.7207, -90.5, 10.7304, 52.3158, False),
         (617365.4, 5795522.1, 618027.9, 5797659.6, False),
@@ -951,7 +993,8 @@ def test_bounding_box_is_a_geographic_extent_in_degrees(
 ):
     """ASAM axes (x east, y north) with the values of osi3::GeodeticPosition: x is a
     longitude in [-180, 180] and y a latitude in [-90, 90]. Values that leave
-    those ranges, as projected metres at UTM scale do, are rejected."""
+    those ranges, as projected metres at UTM scale do, are rejected, and so is a
+    minimum greater than its maximum."""
     box = URIRef("urn:test:box")
     data = Graph()
     data.add((box, RDF.type, G.BoundingBox))

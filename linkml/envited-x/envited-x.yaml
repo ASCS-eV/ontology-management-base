@@ -33,8 +33,9 @@
 # 4. Inherited manifest shape and the check of external manifests:
 #    EnvitedXManifest inherits manifest:ManifestShape's JSON-LD artifact check
 #    and narrows only access role and category.
-#    External linked manifests of a SimulationAsset are checked via the
-#    SHACL Core two-hop path in envited-x-constraints.shacl.ttl.
+#    A manifest that a SimulationAsset links to meets the rule of
+#    SimulationManifest where the validated data describes it. The rule is a
+#    condition on the iri of the link (SimulationAsset.hasManifest).
 # 5. No import-only prefixes in the JSON-LD context:
 #    Gaia-X and manifest are imported by absolute IRI (mapped in importmap.json)
 #    so no artificial *_ontology prefixes leak into envited-x.context.jsonld.
@@ -129,6 +130,12 @@ classes:
         required: false
         multivalued: true
       hasManifest:
+        description: >-
+          Links a simulation asset to its manifest: an inline
+          envited-x:Manifest, or a link that names an external manifest by its
+          IRI, typically a DID. The manifest has simulation data,
+          documentation, metadata and media artifacts, and its links use the
+          ENVITED-X access roles and categories.
         required: true
         multivalued: false
         any_of:
@@ -190,6 +197,45 @@ classes:
                     iri: {required: true}
                     note: {required: true}
                     manifestConformsTo: {required: true}
+              # Where the validated data describes a linked manifest, it meets
+              # the rule of SimulationManifest whichever manifest type it has.
+              # A link whose manifest is not in the data passes.
+              all_of:
+                - any_of:
+                    - none_of:
+                        - slot_conditions:
+                            iri: {required: true, range: Manifest}
+                    - slot_conditions:
+                        iri:
+                          range: Manifest
+                          range_expression:
+                            all_of: *simulation_manifest_rule
+                            # EnvitedXManifest below takes these links by alias.
+                            slot_conditions: &envited_x_manifest_links
+                              hasManifestReference:
+                                range: Link
+                                range_expression:
+                                  slot_conditions:
+                                    hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+                                    hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
+                              hasLicense:
+                                range: Link
+                                range_expression:
+                                  slot_conditions:
+                                    hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+                                    hasCategory: {required: true, range: EnvitedXLicenseCategoryEnum}
+                              hasArtifacts:
+                                range: Link
+                                range_expression:
+                                  slot_conditions:
+                                    hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+                                    hasCategory: {required: true, range: EnvitedXCategoryEnum}
+                              hasReferencedArtifacts:
+                                range: Link
+                                range_expression:
+                                  slot_conditions:
+                                    hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
+                                    hasCategory: {required: true, range: EnvitedXCategoryEnum}
               slot_conditions:
                 hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
                 hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
@@ -299,31 +345,8 @@ classes:
       Defines a general manifest structure that can be extended for specific
       asset types, such as HD maps or vehicle models. Every link it lists uses
       the ENVITED-X access roles and categories.
-    slot_usage:
-      hasManifestReference:
-        range: Link
-        range_expression:
-          slot_conditions:
-            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
-            hasCategory: {required: true, range: EnvitedXManifestCategoryEnum}
-      hasLicense:
-        range: Link
-        range_expression:
-          slot_conditions:
-            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
-            hasCategory: {required: true, range: EnvitedXLicenseCategoryEnum}
-      hasArtifacts:
-        range: Link
-        range_expression:
-          slot_conditions:
-            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
-            hasCategory: {required: true, range: EnvitedXCategoryEnum}
-      hasReferencedArtifacts:
-        range: Link
-        range_expression:
-          slot_conditions:
-            hasAccessRole: {required: true, range: EnvitedXAccessRoleEnum}
-            hasCategory: {required: true, range: EnvitedXCategoryEnum}
+    # The four links are written once, at SimulationAsset.hasManifest.
+    slot_usage: *envited_x_manifest_links
 
   SimulationManifest:
     is_a: EnvitedXManifest

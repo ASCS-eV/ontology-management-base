@@ -95,7 +95,6 @@ EnvitedXManifest <|-- SimulationManifest
 - envited-x: <https://w3id.org/ascs-ev/envited-x/envited-x/v4/>
 - gx: <https://w3id.org/gaia-x/development#>
 - manifest: <https://w3id.org/ascs-ev/envited-x/manifest/v6/>
-- owl: <http://www.w3.org/2002/07/owl#>
 - rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 - rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 - schema: <https://schema.org/>
@@ -104,7 +103,6 @@ EnvitedXManifest <|-- SimulationManifest
 
 ### SHACL Properties
 
-#### <code>envited-x:hasManifest/manifest:iri</code> {: #prop-envited-x-hasmanifest-manifest-iri-7c82761c .property-anchor }
 #### envited-x:hasCodeArtifact {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hascodeartifact .property-anchor }
 #### envited-x:hasContent {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hascontent .property-anchor }
 #### envited-x:hasDataSource {: #prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasdatasource .property-anchor }
@@ -160,7 +158,6 @@ EnvitedXManifest <|-- SimulationManifest
 
 |Shape|Property prefix|Property|MinCount|MaxCount|Description|Datatype/NodeKind|Filename|
 |---|---|---|---|---|---|---|---|
-|SimulationAssetExternalManifestShape||<a id="prop-envited-x-hasmanifest-manifest-iri-7c82761c"></a><code>envited-x:hasManifest/manifest:iri</code>|||||envited-x-constraints.shacl.ttl|
 |CodeArtifactBaseShape|schema|<a id="prop-https---schema-org-description"></a>description||1||<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |CodeArtifactBaseShape|gx|<a id="prop-https---w3id-org-gaia-x-development-license"></a>license|1||A list of SPDX identifiers or URL to document.||envited-x.shacl.ttl|
 |CodeArtifactBaseShape|gx|<a id="prop-https---w3id-org-gaia-x-development-aggregationofresources"></a>aggregationOfResources|||A resolvable link of resources related to the resource and that can exist independently of it.||envited-x.shacl.ttl|
@@ -243,8 +240,8 @@ EnvitedXManifest <|-- SimulationManifest
 |ServiceOfferingBaseShape|gx|<a id="prop-https---w3id-org-gaia-x-development-possiblepersonaldatatransfers"></a>possiblePersonalDataTransfers|||One or more data transfer documents describing if and to which extent Customer data transfers will happen.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |ServiceOfferingBaseShape|schema|name|1|1|A human readable name of the entity.|<http://www.w3.org/2001/XMLSchema#string>|envited-x.shacl.ttl|
 |SimulationAssetShape|envited-x|<a id="prop-https---w3id-org-ascs-ev-envited-x-envited-x-v4-hasresourcedescription"></a>hasResourceDescription|1|1|Links an asset or its subclass to its associated ResourceDescription, which provides essential metadata such as name and description, inline or as a link.||envited-x.shacl.ttl|
-|SimulationAssetShape|envited-x|hasManifest|1|1|Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID.||envited-x.shacl.ttl|
 |SimulationAssetShape|envited-x|hasDomainSpecification|||Links an asset to one or more metadata extensions (e.g., georeference metadata, sensor calibration) that provide additional structured information.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
+|SimulationAssetShape|envited-x|hasManifest|1|1|Links a simulation asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID. The manifest has simulation data, documentation, metadata and media artifacts, and its links use the ENVITED-X access roles and categories.||envited-x.shacl.ttl|
 |SimulationManifestShape|manifest|hasReferencedArtifacts|||Associates a Manifest instance with its referenced artifacts, represented as Link instances; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |SimulationManifestShape|manifest|hasArtifacts|1||Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|
 |SimulationManifestShape|manifest|hasLicense|1|1|Associates a Manifest instance with its corresponding license; only applicable within Manifest instances.|<http://www.w3.org/ns/shacl#BlankNodeOrIRI>|envited-x.shacl.ttl|

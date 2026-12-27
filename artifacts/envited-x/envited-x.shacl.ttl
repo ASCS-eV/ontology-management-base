@@ -104,7 +104,7 @@ envited-x:SimulationAssetShape a sh:NodeShape ;
 	rdfs:comment "A structured digital asset in the ENVITED-X Data Space that aggregates metadata and a structured manifest. Every SimulationAsset is linked to a ResourceDescription, which provides essential metadata, and a Manifest, which defines its internal structure and licensing information."@en ;
 	sh:closed false ;
 	sh:ignoredProperties _:bf1ca94903e0b ;
-	sh:property _:b4b725fe268dc , _:b8e83dbef6e86 , _:b99c981bf0df6 ;
+	sh:property _:b4b725fe268dc , _:b99c981bf0df6 , _:bd94b99da52d8 ;
 	sh:targetClass envited-x:SimulationAsset .
 envited-x:SimulationManifestShape a sh:NodeShape ;
 	rdfs:comment "The manifest of a simulation asset: among its artifacts it has at least one link each of category simulation data, documentation, metadata and media. A manifest need not carry this type to be held to the rule: SimulationAsset applies it to its manifest, inline or external."@en ;
@@ -162,8 +162,6 @@ _:b020e620c58c2 sh:description "Names the ontologies or other established standa
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
 	sh:path manifest:conformsTo .
-_:b021e26773263 rdf:first envited-x:isSimulationData ;
-	rdf:rest _:bec54d8c1f6ea .
 _:b021e34906656 rdf:first "Artistic-1.0-Perl" ;
 	rdf:rest _:b9ebb56f69ed7 .
 _:b021e34906656_1 rdf:first "Artistic-1.0-Perl" ;
@@ -172,14 +170,13 @@ _:b021e34906656_2 rdf:first "Artistic-1.0-Perl" ;
 	rdf:rest _:b9ebb56f69ed7_2 .
 _:b024d7db4c4a7 rdf:first envited-x:isMetadata ;
 	rdf:rest rdf:nil .
-_:b02c52da9fbbc sh:minCount 1 ;
-	sh:path manifest:note .
 _:b031cad431edf rdf:first "GFDL-1.3-only" ;
 	rdf:rest _:bfe1101d3f79b .
 _:b031cad431edf_1 rdf:first "GFDL-1.3-only" ;
 	rdf:rest _:bfe1101d3f79b_1 .
 _:b031cad431edf_2 rdf:first "GFDL-1.3-only" ;
 	rdf:rest _:bfe1101d3f79b_2 .
+_:b032747fce606 sh:in _:bbe179ed9e831 .
 _:b03a4fe4146c4 rdf:first "NPL-1.0" ;
 	rdf:rest _:b8f4465a913d2 .
 _:b03a4fe4146c4_1 rdf:first "NPL-1.0" ;
@@ -199,7 +196,6 @@ _:b03cea95aa345 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path manifest:note .
-_:b040ffc6dd12a sh:node _:b5c815ac5914b , _:b619683b4fb82 , _:baa2548765465 , _:bd3920991d411 .
 _:b041888a195f5 sh:class envited-x:DomainSpecification ;
 	sh:description "Links an asset to one or more metadata extensions (e.g., georeference metadata, sensor calibration) that provide additional structured information."@en ;
 	sh:message "hasDomainSpecification (ServiceAsset): Links an asset to one or more metadata extensions (e.g., georeference metadata, sensor calibration) that provide additional structured information."@en ;
@@ -218,8 +214,10 @@ _:b047760183d0e_1 rdf:first "OGDL-Taiwan-1.0" ;
 	rdf:rest _:b1a0742b9e980_1 .
 _:b047760183d0e_2 rdf:first "OGDL-Taiwan-1.0" ;
 	rdf:rest _:b1a0742b9e980_2 .
-_:b05219173c6ee sh:in _:b6a6fd85221b2 .
-_:b0573c5fda025 sh:in _:b6ec345ad8de4 .
+_:b055fd7d581ac rdf:first envited-x:isSimulationData ;
+	rdf:rest _:b81da0e25b808 .
+_:b058e87d7c053 rdf:first manifest:isManifest ;
+	rdf:rest _:bfda880864442 .
 _:b05cfbac54bad sh:class envited-x:Quantity ;
 	sh:description "Links a DomainSpecification to the quantity of the asset."@en ;
 	sh:maxCount 1 ;
@@ -253,6 +251,8 @@ _:b06fcaca72844_1 rdf:first "Community-Spec-1.0" ;
 	rdf:rest _:bd7f23d1ba3f2_1 .
 _:b06fcaca72844_2 rdf:first "Community-Spec-1.0" ;
 	rdf:rest _:bd7f23d1ba3f2_2 .
+_:b072396643f2b rdf:first _:bbd48a0eb8609 ;
+	rdf:rest rdf:nil .
 _:b0790e9691e81 rdf:first manifest:isPublic ;
 	rdf:rest _:b471b36facf8a .
 _:b0790e9691e81_1 rdf:first manifest:isPublic ;
@@ -273,12 +273,6 @@ _:b08cee4b21655_1 rdf:first "MIT" ;
 	rdf:rest _:b92460bf714ad_1 .
 _:b08cee4b21655_2 rdf:first "MIT" ;
 	rdf:rest _:b92460bf714ad_2 .
-_:b0912c612e6e6 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:bac14c6bd18c5 .
-_:b0967652e83b5 rdf:first envited-x:isValidationReport ;
-	rdf:rest rdf:nil .
 _:b098b4096aeae sh:class envited-x:DomainSpecification ;
 	sh:description "Links an asset to one or more metadata extensions (e.g., georeference metadata, sensor calibration) that provide additional structured information."@en ;
 	sh:message "hasDomainSpecification (CodeAsset): Links an asset to one or more metadata extensions (e.g., georeference metadata, sensor calibration) that provide additional structured information."@en ;
@@ -312,6 +306,9 @@ _:b0a6ea55a8d8c_1 rdf:first "Python-2.0" ;
 	rdf:rest _:b7fa183a84d22_1 .
 _:b0a6ea55a8d8c_2 rdf:first "Python-2.0" ;
 	rdf:rest _:b7fa183a84d22_2 .
+_:b0aa8da527acc sh:minCount 1 ;
+	sh:node _:bbdc0c1c6d32c ;
+	sh:path manifest:hasFileMetadata .
 _:b0adc5d31bfc3 rdf:first "Spencer-94" ;
 	rdf:rest _:b1847bcd095c6 .
 _:b0adc5d31bfc3_1 rdf:first "Spencer-94" ;
@@ -333,8 +330,6 @@ _:b0c03d8c708b2_1 rdf:first "APAFML" ;
 	rdf:rest _:bd6b3228837df_1 .
 _:b0c03d8c708b2_2 rdf:first "APAFML" ;
 	rdf:rest _:bd6b3228837df_2 .
-_:b0c4d7ed117ba rdf:first manifest:isLicense ;
-	rdf:rest _:b8972764682cc .
 _:b0c551a39d2fe sh:description "Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
 	sh:message "manifestConformsTo (LicenseLinkReference): Names the ontologies or other established standards the linked file conforms to, each by its IRI."@en ;
 	sh:nodeKind sh:IRI ;
@@ -376,6 +371,10 @@ _:b0d29935ffacd_1 rdf:first "APSL-1.0" ;
 	rdf:rest _:b349bf145f5d3_1 .
 _:b0d29935ffacd_2 rdf:first "APSL-1.0" ;
 	rdf:rest _:b349bf145f5d3_2 .
+_:b0d4d4041945e rdf:first manifest:isManifest ;
+	rdf:rest _:b8dbbeff96ecd .
+_:b0d8e40740834 rdf:first envited-x:isOwner ;
+	rdf:rest _:b90c3112a0495 .
 _:b0dbb2d7c7aad rdf:first "CC-BY-ND-4.0" ;
 	rdf:rest _:ba830c27b5718 .
 _:b0dbb2d7c7aad_1 rdf:first "CC-BY-ND-4.0" ;
@@ -388,12 +387,18 @@ _:b0e8afd973e18_1 rdf:first "ECL-1.0" ;
 	rdf:rest _:b67c4fccff4ca_1 .
 _:b0e8afd973e18_2 rdf:first "ECL-1.0" ;
 	rdf:rest _:b67c4fccff4ca_2 .
+_:b0e97fc41e00c rdf:first envited-x:isRegistered ;
+	rdf:rest rdf:nil .
 _:b0ee5029f9408 rdf:first "UnixCrypt" ;
 	rdf:rest _:be82aaab89ae2 .
 _:b0ee5029f9408_1 rdf:first "UnixCrypt" ;
 	rdf:rest _:be82aaab89ae2_1 .
 _:b0ee5029f9408_2 rdf:first "UnixCrypt" ;
 	rdf:rest _:be82aaab89ae2_2 .
+_:b0eec75586ef5 rdf:first envited-x:isDocumentation ;
+	rdf:rest rdf:nil .
+_:b0f030b095016 rdf:first envited-x:isMedia ;
+	rdf:rest _:bc2300e0f41a6 .
 _:b0f0fe6b43ffe rdf:first "DRL-1.0" ;
 	rdf:rest _:b704faf38fb9b .
 _:b0f0fe6b43ffe_1 rdf:first "DRL-1.0" ;
@@ -408,6 +413,7 @@ _:b0f67a4c53783_1 rdf:first "MirOS" ;
 	rdf:rest _:bdce635ec0ac7_1 .
 _:b0f67a4c53783_2 rdf:first "MirOS" ;
 	rdf:rest _:bdce635ec0ac7_2 .
+_:b0f9f13637ab5 sh:property _:bf48db025a916 .
 _:b10279840bb1c rdf:first "CERN-OHL-S-2.0" ;
 	rdf:rest _:bfac88c5f9836 .
 _:b10279840bb1c_1 rdf:first "CERN-OHL-S-2.0" ;
@@ -450,6 +456,8 @@ _:b11a6d14f14c7 sh:description "Links a ServiceAsset to its GX-compliant Service
 	sh:or _:b979d0f090f12 ;
 	sh:order 0 ;
 	sh:path envited-x:hasServiceOffering .
+_:b11b32b44c53d rdf:first envited-x:isMedia ;
+	rdf:rest _:bc19ebe8b845a .
 _:b11b803756554 rdf:first "LGPL-2.0-only" ;
 	rdf:rest _:b01f1382c85c0 .
 _:b11b803756554_1 rdf:first "LGPL-2.0-only" ;
@@ -489,16 +497,18 @@ _:b132b1f9758a9 sh:description "One or more cryptographic security standards pro
 	sh:name "Cryptographic security standard"@en ;
 	sh:order 20 ;
 	sh:path gx:cryptographicSecurityStandards .
+_:b134d9bc60aeb sh:and _:bef90e10e4fa9 ;
+	sh:in _:b1a5f9b17d51e ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b13e1d9a8de66 rdf:first "Linux-OpenIB" ;
 	rdf:rest _:b3827a4283bc4 .
 _:b13e1d9a8de66_1 rdf:first "Linux-OpenIB" ;
 	rdf:rest _:b3827a4283bc4_1 .
 _:b13e1d9a8de66_2 rdf:first "Linux-OpenIB" ;
 	rdf:rest _:b3827a4283bc4_2 .
-_:b140aad3057d6 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:bfcd7bbc6bff3 .
+_:b142fb6328356 rdf:first _:b32fae98332d0 ;
+	rdf:rest _:b5c24448cebcd .
 _:b1440d01855c8 rdf:first "APL-1.0" ;
 	rdf:rest _:b2e20f9999f2d .
 _:b1440d01855c8_1 rdf:first "APL-1.0" ;
@@ -528,20 +538,20 @@ _:b14bc4291ba12_6 sh:in _:bb7202c07e9fc_6 ;
 	sh:path manifest:mimeType .
 _:b14fa5458ddcd rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b15932f0cb692 sh:property _:ba3d674a71a97 .
 _:b15bd0638b27f rdf:first "BSD-3-Clause-Open-MPI" ;
 	rdf:rest _:bfcc2d25007c7 .
 _:b15bd0638b27f_1 rdf:first "BSD-3-Clause-Open-MPI" ;
 	rdf:rest _:bfcc2d25007c7_1 .
 _:b15bd0638b27f_2 rdf:first "BSD-3-Clause-Open-MPI" ;
 	rdf:rest _:bfcc2d25007c7_2 .
+_:b160f21afbc03 rdf:first envited-x:isMedia ;
+	rdf:rest _:b4e6a1042e4f1 .
 _:b161e246478e3 rdf:first "AMPAS" ;
 	rdf:rest _:b295c985e3774 .
 _:b161e246478e3_1 rdf:first "AMPAS" ;
 	rdf:rest _:b295c985e3774_1 .
 _:b161e246478e3_2 rdf:first "AMPAS" ;
 	rdf:rest _:b295c985e3774_2 .
-_:b16325f3d9fb2 sh:property _:bca2ffb9b0a03 .
 _:b163687b61f90 sh:property _:b61b7e67d693c .
 _:b16673827dd64 sh:not _:b79d25ad31c48 .
 _:b16673827dd64_1 sh:not _:b79d25ad31c48_1 .
@@ -571,8 +581,6 @@ _:b16de8346444d_1 rdf:first "ANTLR-PD" ;
 	rdf:rest _:bc8f6f0fd1725_1 .
 _:b16de8346444d_2 rdf:first "ANTLR-PD" ;
 	rdf:rest _:bc8f6f0fd1725_2 .
-_:b1700af96d0c4 rdf:first manifest:isPublic ;
-	rdf:rest _:b7787cfe0848a .
 _:b17056c6ecdc1 rdf:first "RPSL-1.0" ;
 	rdf:rest _:bc9f3be2e3568 .
 _:b17056c6ecdc1_1 rdf:first "RPSL-1.0" ;
@@ -609,12 +617,20 @@ _:b17df2a934d09_1 rdf:first "FSFAP" ;
 	rdf:rest _:bd5dd5665c62c_1 .
 _:b17df2a934d09_2 rdf:first "FSFAP" ;
 	rdf:rest _:bd5dd5665c62c_2 .
+_:b183da572b2d5 sh:and _:b4ff2ce2a8373 ;
+	sh:in _:b0eec75586ef5 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b1847bcd095c6 rdf:first "Spencer-99" ;
 	rdf:rest _:bba86cf9f5c8f .
 _:b1847bcd095c6_1 rdf:first "Spencer-99" ;
 	rdf:rest _:bba86cf9f5c8f_1 .
 _:b1847bcd095c6_2 rdf:first "Spencer-99" ;
 	rdf:rest _:bba86cf9f5c8f_2 .
+_:b18762b3ec9db rdf:first envited-x:isMetadata ;
+	rdf:rest _:b36df73207e59 .
+_:b18a60826754a rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
 _:b18aef7e6ff40 rdf:first "BSD-Advertising-Acknowledgement" ;
 	rdf:rest _:b3607ec796538 .
 _:b18aef7e6ff40_1 rdf:first "BSD-Advertising-Acknowledgement" ;
@@ -646,6 +662,11 @@ _:b18e288250241_4 rdf:first manifest:isLicense ;
 	rdf:rest _:b254f447ba6dd_4 .
 _:b1932175ea2d8 sh:class manifest:Link ;
 	sh:node _:bdd6aa54ac8f4_2 .
+_:b194eca82d8e3 sh:node _:b99f5547bd7c9 .
+_:b1955bbf5d600 sh:and _:b6d8728738caf ;
+	sh:in _:bdfcdb8364750 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b195b61ea02a1 rdf:first "SGI-B-1.1" ;
 	rdf:rest _:ba4bc6e724278 .
 _:b195b61ea02a1_1 rdf:first "SGI-B-1.1" ;
@@ -670,9 +691,8 @@ _:b1a0742b9e980_1 rdf:first "TAPR-OHL-1.0" ;
 	rdf:rest _:b76ec41be333b_1 .
 _:b1a0742b9e980_2 rdf:first "TAPR-OHL-1.0" ;
 	rdf:rest _:b76ec41be333b_2 .
-_:b1a760c9f7c34 sh:in _:b36758d7f3337 ;
-	sh:minCount 1 ;
-	sh:path manifest:hasCategory .
+_:b1a5f9b17d51e rdf:first envited-x:isMetadata ;
+	rdf:rest rdf:nil .
 _:b1ac1030e1564 rdf:first "swrule" ;
 	rdf:rest _:bea70b526832f .
 _:b1ac1030e1564_1 rdf:first "swrule" ;
@@ -699,6 +719,8 @@ _:b1b928e9e6533_1 rdf:first "APSL-1.2" ;
 	rdf:rest _:b7aa693e3c67c_1 .
 _:b1b928e9e6533_2 rdf:first "APSL-1.2" ;
 	rdf:rest _:b7aa693e3c67c_2 .
+_:b1bc2618c1f6d rdf:first _:b49f69558e81c ;
+	rdf:rest _:b7e30b0aac8ce .
 _:b1c6456610433 rdf:first "MIT-CMU" ;
 	rdf:rest _:bb492f7a1b275 .
 _:b1c6456610433_1 rdf:first "MIT-CMU" ;
@@ -729,18 +751,24 @@ _:b1cead9d0a73d_6 rdf:first manifest:isMiscellaneous ;
 	rdf:rest _:be42e7995afdf_6 .
 _:b1cead9d0a73d_7 rdf:first manifest:isMiscellaneous ;
 	rdf:rest _:be42e7995afdf_7 .
+_:b1d9093835866 rdf:first envited-x:isRegistered ;
+	rdf:rest rdf:nil .
 _:b1dd811836d31 rdf:first "CC-BY-NC-SA-2.5" ;
 	rdf:rest _:bd194478082af .
 _:b1dd811836d31_1 rdf:first "CC-BY-NC-SA-2.5" ;
 	rdf:rest _:bd194478082af_1 .
 _:b1dd811836d31_2 rdf:first "CC-BY-NC-SA-2.5" ;
 	rdf:rest _:bd194478082af_2 .
+_:b1e1f40178ab7 rdf:first envited-x:isRegistered ;
+	rdf:rest rdf:nil .
 _:b1e44cc907495 rdf:first "Brian-Gladman-3-Clause" ;
 	rdf:rest _:bf81d8c29057e .
 _:b1e44cc907495_1 rdf:first "Brian-Gladman-3-Clause" ;
 	rdf:rest _:bf81d8c29057e_1 .
 _:b1e44cc907495_2 rdf:first "Brian-Gladman-3-Clause" ;
 	rdf:rest _:bf81d8c29057e_2 .
+_:b1e567de610bc rdf:first envited-x:isMetadata ;
+	rdf:rest _:b32b2c82b97b0 .
 _:b1e7adaa2cc0f rdf:first "GFDL-1.1-no-invariants-only" ;
 	rdf:rest _:badba2d640499 .
 _:b1e7adaa2cc0f_1 rdf:first "GFDL-1.1-no-invariants-only" ;
@@ -759,16 +787,14 @@ _:b1ed484ff75d6_1 rdf:first "NTP" ;
 	rdf:rest _:bd28e0bb70dd8_1 .
 _:b1ed484ff75d6_2 rdf:first "NTP" ;
 	rdf:rest _:bd28e0bb70dd8_2 .
-_:b1eda95a5b90f rdf:first envited-x:isMedia ;
-	rdf:rest _:b4965e0b1b417 .
 _:b1ef38fa3237a rdf:first "SHL-0.5" ;
 	rdf:rest _:b66c9ddfac95c .
 _:b1ef38fa3237a_1 rdf:first "SHL-0.5" ;
 	rdf:rest _:b66c9ddfac95c_1 .
 _:b1ef38fa3237a_2 rdf:first "SHL-0.5" ;
 	rdf:rest _:b66c9ddfac95c_2 .
-_:b1f4cbb2c7940 rdf:first manifest:isLicense ;
-	rdf:rest _:b5a718652c300 .
+_:b1efdbe827b35 rdf:first envited-x:isMedia ;
+	rdf:rest rdf:nil .
 _:b1f5c32c56eb7 rdf:first "BSD-2-Clause" ;
 	rdf:rest _:b16d97dacd394 .
 _:b1f5c32c56eb7_1 rdf:first "BSD-2-Clause" ;
@@ -825,14 +851,17 @@ _:b209ed8da1354_1 rdf:first "Unicode-DFS-2016" ;
 	rdf:rest _:bb6eef78aa912_1 .
 _:b209ed8da1354_2 rdf:first "Unicode-DFS-2016" ;
 	rdf:rest _:bb6eef78aa912_2 .
-_:b20b8f2dcd4c3 rdf:first manifest:isMiscellaneous ;
-	rdf:rest _:b3857e57a1bcc .
 _:b21137496f736 rdf:first "Eurosym" ;
 	rdf:rest _:bc7cc00c690cc .
 _:b21137496f736_1 rdf:first "Eurosym" ;
 	rdf:rest _:bc7cc00c690cc_1 .
 _:b21137496f736_2 rdf:first "Eurosym" ;
 	rdf:rest _:bc7cc00c690cc_2 .
+_:b2172548d7b3b sh:property _:b54abc96800c5 .
+_:b21939ed6b09f sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:b194eca82d8e3 .
 _:b22973d68e470 rdf:first "Cronyx" ;
 	rdf:rest _:b55d96812cfa2 .
 _:b22973d68e470_1 rdf:first "Cronyx" ;
@@ -860,6 +889,8 @@ _:b241ed1a097e4 sh:datatype xsd:string ;
 	sh:order 9 ;
 	sh:path gx:keyword .
 _:b2481a95177a2 rdf:first _:b5a7c4c581c27 ;
+	rdf:rest rdf:nil .
+_:b24a97cdadcec rdf:first envited-x:isValidationReport ;
 	rdf:rest rdf:nil .
 _:b24ab22c49202 rdf:first _:bf6ba9053ad55 ;
 	rdf:rest _:bf1ec0f2e52b4 .
@@ -919,6 +950,7 @@ _:b267b4658191d_1 rdf:first "ClArtistic" ;
 	rdf:rest _:bfa795d979f57_1 .
 _:b267b4658191d_2 rdf:first "ClArtistic" ;
 	rdf:rest _:bfa795d979f57_2 .
+_:b2692c2ef7c36 sh:property _:b59e7ab598b6e .
 _:b2693c483ec98 rdf:first "SNIA" ;
 	rdf:rest _:b5ad1703bcf1d .
 _:b2693c483ec98_1 rdf:first "SNIA" ;
@@ -931,6 +963,9 @@ _:b26af7a78da5c_1 rdf:first "Saxpath" ;
 	rdf:rest _:b5b8327c46a38_1 .
 _:b26af7a78da5c_2 rdf:first "Saxpath" ;
 	rdf:rest _:b5b8327c46a38_2 .
+_:b26b976c467c9 sh:in _:bc9141b385abb ;
+	sh:minCount 1 ;
+	sh:path manifest:hasAccessRole .
 _:b26da3ae48a96 rdf:first "CERN-OHL-P-2.0" ;
 	rdf:rest _:b10279840bb1c .
 _:b26da3ae48a96_1 rdf:first "CERN-OHL-P-2.0" ;
@@ -965,6 +1000,7 @@ _:b2782b9f598ac rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:b27db75e13dbb rdf:first rdf:type ;
 	rdf:rest rdf:nil .
+_:b280d505c2558 sh:property _:bb748bff8f68c .
 _:b281af9495b04 rdf:first _:bb63d618088dc ;
 	rdf:rest rdf:nil .
 _:b287b956a565c rdf:first "OLDAP-2.8" ;
@@ -1042,13 +1078,9 @@ _:b2ae48088b30b_1 rdf:first "COIL-1.0" ;
 	rdf:rest _:b91b373cea8d9_1 .
 _:b2ae48088b30b_2 rdf:first "COIL-1.0" ;
 	rdf:rest _:b91b373cea8d9_2 .
-_:b2b5d74ea1902 sh:property _:bb15602881d52_3 , _:be4045072ada5_1 .
+_:b2b5d74ea1902 sh:property _:bb15602881d52_5 , _:be4045072ada5_1 .
 _:b2bb63b241501 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b2be30e03a612 rdf:first _:b6b8104b67b9b ;
-	rdf:rest rdf:nil .
-_:b2bece87cc09f rdf:first envited-x:isDocumentation ;
-	rdf:rest _:b1eda95a5b90f .
 _:b2c4f9b3b185b rdf:first "psfrag" ;
 	rdf:rest _:be595115cc9bb .
 _:b2c4f9b3b185b_1 rdf:first "psfrag" ;
@@ -1073,14 +1105,14 @@ _:b2d4abfc4a0af_1 rdf:first "OLDAP-2.1" ;
 	rdf:rest _:bde41de5b652c_1 .
 _:b2d4abfc4a0af_2 rdf:first "OLDAP-2.1" ;
 	rdf:rest _:bde41de5b652c_2 .
-_:b2d86280987cd rdf:first envited-x:isMedia ;
-	rdf:rest rdf:nil .
 _:b2d8fe9453767 rdf:first manifest:isPublic ;
 	rdf:rest _:bf535b660e910 .
 _:b2d8fe9453767_1 rdf:first manifest:isPublic ;
 	rdf:rest _:bf535b660e910_1 .
 _:b2d8fe9453767_2 rdf:first manifest:isPublic ;
 	rdf:rest _:bf535b660e910_2 .
+_:b2dce2d13476c rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bebeefaf1c194 .
 _:b2dd40801611d sh:class gx:CheckSum ;
 	sh:description "Details on checksum of the software."@en ;
 	sh:maxCount 1 ;
@@ -1106,8 +1138,8 @@ _:b2e57904d37ed_1 rdf:first "LPPL-1.0" ;
 	rdf:rest _:bf7010392732c_1 .
 _:b2e57904d37ed_2 rdf:first "LPPL-1.0" ;
 	rdf:rest _:bf7010392732c_2 .
-_:b2eb8f0ae0c1e rdf:first manifest:isLicense ;
-	rdf:rest _:b20b8f2dcd4c3 .
+_:b2edebdbbf6a6 rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bb22b11f9b9ac .
 _:b2f4e4b801b99 rdf:first "GFDL-1.2-no-invariants-or-later" ;
 	rdf:rest _:b031cad431edf .
 _:b2f4e4b801b99_1 rdf:first "GFDL-1.2-no-invariants-or-later" ;
@@ -1120,10 +1152,6 @@ _:b2f8602d58584_1 rdf:first "Boehm-GC" ;
 	rdf:rest _:b861e9a6eb429_1 .
 _:b2f8602d58584_2 rdf:first "Boehm-GC" ;
 	rdf:rest _:b861e9a6eb429_2 .
-_:b2fb1d0916dc5 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:b896a3110970c .
 _:b2fb2d68757e1 rdf:first "Newsletr" ;
 	rdf:rest _:b32f0d559484a .
 _:b2fb2d68757e1_1 rdf:first "Newsletr" ;
@@ -1189,12 +1217,17 @@ _:b31b8b6d17381_1 rdf:first "OLDAP-2.0" ;
 	rdf:rest _:bf75b5775411d_1 .
 _:b31b8b6d17381_2 rdf:first "OLDAP-2.0" ;
 	rdf:rest _:bf75b5775411d_2 .
+_:b31bce76229df rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:ba7922bcadeb3 .
+_:b32b2c82b97b0 rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
 _:b32f0d559484a rdf:first "NICTA-1.0" ;
 	rdf:rest _:b94b22b3939b7 .
 _:b32f0d559484a_1 rdf:first "NICTA-1.0" ;
 	rdf:rest _:b94b22b3939b7_1 .
 _:b32f0d559484a_2 rdf:first "NICTA-1.0" ;
 	rdf:rest _:b94b22b3939b7_2 .
+_:b32fae98332d0 sh:not _:bd5ef0e6fe5f4 .
 _:b3303aba0cdc8 rdf:first "SMLNJ" ;
 	rdf:rest _:b19b71911e8fb .
 _:b3303aba0cdc8_1 rdf:first "SMLNJ" ;
@@ -1238,6 +1271,8 @@ _:b349bf145f5d3_1 rdf:first "APSL-1.1" ;
 	rdf:rest _:b1b928e9e6533_1 .
 _:b349bf145f5d3_2 rdf:first "APSL-1.1" ;
 	rdf:rest _:b1b928e9e6533_2 .
+_:b3518c977240b rdf:first manifest:isLicense ;
+	rdf:rest _:bf254afd475ce .
 _:b35b4a8c00cde rdf:first "BSD-3-Clause-Clear" ;
 	rdf:rest _:bd0e95d2c1440 .
 _:b35b4a8c00cde_1 rdf:first "BSD-3-Clause-Clear" ;
@@ -1270,7 +1305,7 @@ _:b3607ec796538_1 rdf:first "BSD-Protection" ;
 	rdf:rest _:ba35e462c59ee_1 .
 _:b3607ec796538_2 rdf:first "BSD-Protection" ;
 	rdf:rest _:ba35e462c59ee_2 .
-_:b36758d7f3337 rdf:first manifest:isManifest ;
+_:b36df73207e59 rdf:first envited-x:isValidationReport ;
 	rdf:rest rdf:nil .
 _:b3704de299132 sh:class envited-x:Manifest .
 _:b373e10ef91d0 rdf:first "CUA-OPL-1.0" ;
@@ -1311,10 +1346,11 @@ _:b3835c66a28d6_1 rdf:first "ZPL-1.1" ;
 	rdf:rest _:b3ae71662b443_1 .
 _:b3835c66a28d6_2 rdf:first "ZPL-1.1" ;
 	rdf:rest _:b3ae71662b443_2 .
-_:b3857e57a1bcc rdf:first envited-x:isSimulationData ;
-	rdf:rest _:ba5b0579667be .
 _:b39072e932385 rdf:first _:b776ba32258d5 ;
 	rdf:rest _:bfc5e5f741bbb .
+_:b394ceba320dc sh:in _:b7a02c22bb1ba ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b39592b673087 rdf:first "CC-BY-SA-2.0" ;
 	rdf:rest _:b9fde0738ad9a .
 _:b39592b673087_1 rdf:first "CC-BY-SA-2.0" ;
@@ -1333,6 +1369,7 @@ _:b39b17e481a41_1 rdf:first "Latex2e-translated-notice" ;
 	rdf:rest _:b87ef2d17d299_1 .
 _:b39b17e481a41_2 rdf:first "Latex2e-translated-notice" ;
 	rdf:rest _:b87ef2d17d299_2 .
+_:b39bf1acaa73f sh:in _:bfbc4f344c928 .
 _:b3aa1b95d6702 rdf:first "EPL-2.0" ;
 	rdf:rest _:b0e8afd973e18 .
 _:b3aa1b95d6702_1 rdf:first "EPL-2.0" ;
@@ -1353,9 +1390,6 @@ _:b3b0886c27c0a_1 rdf:first "Motosoto" ;
 	rdf:rest _:be106aeb9a6e1_1 .
 _:b3b0886c27c0a_2 rdf:first "Motosoto" ;
 	rdf:rest _:be106aeb9a6e1_2 .
-_:b3bba16539aee sh:in _:b6ab8ff8c1009 ;
-	sh:minCount 1 ;
-	sh:path manifest:mimeType .
 _:b3c0b461f58e4 sh:class manifest:Link ;
 	sh:description "Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances."@en ;
 	sh:message "hasArtifacts (SimulationManifest): Associates a Manifest instance with its artifacts, represented as Link instances; only applicable within Manifest instances."@en ;
@@ -1411,7 +1445,7 @@ _:b3eca40a6a29e_1 rdf:first "X11-distribute-modifications-variant" ;
 	rdf:rest _:b9512e1eedf47_1 .
 _:b3eca40a6a29e_2 rdf:first "X11-distribute-modifications-variant" ;
 	rdf:rest _:b9512e1eedf47_2 .
-_:b3ecd5fe6ccdb sh:property _:b82e9e16e2e6d_5 , _:b956e7920865e_5 , _:be33184745c5c_5 .
+_:b3ecd5fe6ccdb sh:property _:b82e9e16e2e6d_4 , _:b956e7920865e_4 , _:be33184745c5c_4 .
 _:b3f35865828d6 rdf:first "NBPL-1.0" ;
 	rdf:rest _:b4511d5b642a8 .
 _:b3f35865828d6_1 rdf:first "NBPL-1.0" ;
@@ -1468,6 +1502,8 @@ _:b405f6c2c4103_1 rdf:first "mpich2" ;
 	rdf:rest _:b47678bf1625d_1 .
 _:b405f6c2c4103_2 rdf:first "mpich2" ;
 	rdf:rest _:b47678bf1625d_2 .
+_:b4065bc408766 rdf:first manifest:isLicense ;
+	rdf:rest _:b532411b5e062 .
 _:b40c4fca10269 rdf:first "Xnet" ;
 	rdf:rest _:b959b62442195 .
 _:b40c4fca10269_1 rdf:first "Xnet" ;
@@ -1476,17 +1512,13 @@ _:b40c4fca10269_2 rdf:first "Xnet" ;
 	rdf:rest _:b959b62442195_2 .
 _:b41a7c1da298a rdf:first _:b4d168fa4ef1e ;
 	rdf:rest rdf:nil .
-_:b41b6e00147e1 sh:property _:b82e9e16e2e6d_4 , _:b956e7920865e_4 , _:be33184745c5c_4 .
+_:b41b6e00147e1 sh:property _:b82e9e16e2e6d_5 , _:b956e7920865e_5 , _:be33184745c5c_5 .
 _:b41b7034ea3b6 rdf:first "Kazlib" ;
 	rdf:rest _:b43602c1cf777 .
 _:b41b7034ea3b6_1 rdf:first "Kazlib" ;
 	rdf:rest _:b43602c1cf777_1 .
 _:b41b7034ea3b6_2 rdf:first "Kazlib" ;
 	rdf:rest _:b43602c1cf777_2 .
-_:b4209dcf4bd8e sh:and _:b4d9b61220957 ;
-	sh:in _:bf0891d21aea4 ;
-	sh:minCount 1 ;
-	sh:path manifest:hasCategory .
 _:b4248c657826c rdf:first "fwlw" ;
 	rdf:rest _:bf09e1a50723e .
 _:b4248c657826c_1 rdf:first "fwlw" ;
@@ -1504,8 +1536,10 @@ _:b429a2ad5997f sh:class gx:LegalPerson .
 _:b429a2ad5997f_1 sh:class gx:LegalPerson .
 _:b429a2ad5997f_2 sh:class gx:LegalPerson .
 _:b429a2ad5997f_3 sh:class gx:LegalPerson .
-_:b42ac39639667 rdf:first envited-x:isRegistered ;
-	rdf:rest rdf:nil .
+_:b42c50518ab95 sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:bd71a6bba2766 .
 _:b431a5b300c69 sh:class gx:ContactInformation ;
 	sh:description "The contact information where the customer can contact the provider of this service."@en ;
 	sh:maxCount 1 ;
@@ -1520,6 +1554,7 @@ _:b433c7f083833_1 rdf:first "MIT-feh" ;
 	rdf:rest _:b59dc65ce9412_1 .
 _:b433c7f083833_2 rdf:first "MIT-feh" ;
 	rdf:rest _:b59dc65ce9412_2 .
+_:b434508dd8773 sh:in _:bd155a79163c9 .
 _:b435580599cdb rdf:first _:b58f2490bd5e4 ;
 	rdf:rest _:b1223f0481d6c .
 _:b43602c1cf777 rdf:first "Knuth-CTAN" ;
@@ -1542,8 +1577,9 @@ _:b44331a25f052_1 rdf:first "Widget-Workshop" ;
 	rdf:rest _:b3f9e05cab7ea_1 .
 _:b44331a25f052_2 rdf:first "Widget-Workshop" ;
 	rdf:rest _:b3f9e05cab7ea_2 .
-_:b44c3817fdb52 rdf:first _:b00ed2956aef9_3 ;
+_:b44c3817fdb52 rdf:first _:b00ed2956aef9_1 ;
 	rdf:rest rdf:nil .
+_:b44e90e7f99b3 sh:property _:b1955bbf5d600 .
 _:b4511d5b642a8 rdf:first "Net-SNMP" ;
 	rdf:rest _:b37f2c536362a .
 _:b4511d5b642a8_1 rdf:first "Net-SNMP" ;
@@ -1562,6 +1598,7 @@ _:b457679731859_1 rdf:first "Zimbra-1.4" ;
 	rdf:rest _:b907e4e7d37d5_1 .
 _:b457679731859_2 rdf:first "Zimbra-1.4" ;
 	rdf:rest _:b907e4e7d37d5_2 .
+_:b45c9b3e10d3a sh:node _:bc8d5ff4fa36a .
 _:b46170e34bc2b rdf:first "IPA" ;
 	rdf:rest _:bd31b688faacb .
 _:b46170e34bc2b_1 rdf:first "IPA" ;
@@ -1575,8 +1612,6 @@ _:b4632c1168085 sh:class envited-x:DataSource ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 2 ;
 	sh:path envited-x:hasDataSource .
-_:b46748b27b73f rdf:first envited-x:isValidationReport ;
-	rdf:rest rdf:nil .
 _:b4682370c7fca rdf:first "OSL-2.0" ;
 	rdf:rest _:b000847c378a4 .
 _:b4682370c7fca_1 rdf:first "OSL-2.0" ;
@@ -1643,20 +1678,26 @@ _:b48dde581836f_1 rdf:first "lsof" ;
 	rdf:rest _:b6e13f38ea206_1 .
 _:b48dde581836f_2 rdf:first "lsof" ;
 	rdf:rest _:b6e13f38ea206_2 .
-_:b4965e0b1b417 rdf:first envited-x:isMetadata ;
-	rdf:rest _:b46748b27b73f .
 _:b4991b7cbcab0 rdf:first "Sendmail-8.23" ;
 	rdf:rest _:bd2f629e0aa5f .
 _:b4991b7cbcab0_1 rdf:first "Sendmail-8.23" ;
 	rdf:rest _:bd2f629e0aa5f_1 .
 _:b4991b7cbcab0_2 rdf:first "Sendmail-8.23" ;
 	rdf:rest _:bd2f629e0aa5f_2 .
+_:b49f69558e81c sh:not _:b91137d5e29bf .
+_:b4a11e38219c3 sh:class manifest:Link ;
+	sh:node _:bae6316328f0f ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:hasLicense .
+_:b4a931a3c2539 sh:node _:b9f043f466b53 .
 _:b4af3c4fda88e rdf:first "CC-BY-ND-3.0" ;
 	rdf:rest _:b0dbb2d7c7aad .
 _:b4af3c4fda88e_1 rdf:first "CC-BY-ND-3.0" ;
 	rdf:rest _:b0dbb2d7c7aad_1 .
 _:b4af3c4fda88e_2 rdf:first "CC-BY-ND-3.0" ;
 	rdf:rest _:b0dbb2d7c7aad_2 .
+_:b4afe4a9aaf77 rdf:first _:b434508dd8773 ;
+	rdf:rest rdf:nil .
 _:b4b12d373af73 rdf:first envited-x:isSimulationData ;
 	rdf:rest _:baa3a40775550 .
 _:b4b12d373af73_1 rdf:first envited-x:isSimulationData ;
@@ -1720,8 +1761,10 @@ _:b4c526999892c_1 rdf:first "CC-BY-4.0" ;
 _:b4c526999892c_2 rdf:first "CC-BY-4.0" ;
 	rdf:rest _:b0c86bb1d101f_2 .
 _:b4d168fa4ef1e sh:property _:b82e9e16e2e6d_6 , _:b956e7920865e_6 , _:be33184745c5c_6 .
-_:b4d9b61220957 rdf:first _:b0573c5fda025 ;
-	rdf:rest rdf:nil .
+_:b4dbe8794998e sh:class manifest:Link ;
+	sh:node _:b9c394aaf170d .
+_:b4de14c9a10d8 rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bd90c0e326469 .
 _:b4e1e87b4f097 sh:datatype xsd:string ;
 	sh:description "A human-readable label. Automatically entailed via RDFS inference from schema:name (which is declared as rdfs:subPropertyOf rdfs:label by schema.org). Declared here so that sh:closed SHACL shapes remain valid when an RDFS-aware validator materialises this property."@en ;
 	sh:maxCount 1 ;
@@ -1736,16 +1779,17 @@ _:b4e6476827bf3_1 rdf:first "CPL-1.0" ;
 	rdf:rest _:b7fd4d8cca5cd_1 .
 _:b4e6476827bf3_2 rdf:first "CPL-1.0" ;
 	rdf:rest _:b7fd4d8cca5cd_2 .
-_:b4e69fd988580 sh:minCount 1 ;
-	sh:node _:b98e2842d9a67 ;
-	sh:path manifest:hasFileMetadata .
+_:b4e6a1042e4f1 rdf:first envited-x:isMetadata ;
+	rdf:rest _:b24a97cdadcec .
 _:b4e7206a6c62a rdf:first "LGPL-3.0-only" ;
 	rdf:rest _:b827db1c51b30 .
 _:b4e7206a6c62a_1 rdf:first "LGPL-3.0-only" ;
 	rdf:rest _:b827db1c51b30_1 .
 _:b4e7206a6c62a_2 rdf:first "LGPL-3.0-only" ;
 	rdf:rest _:b827db1c51b30_2 .
-_:b4fc96e7db51c rdf:first _:b72c785aa4fdd ;
+_:b4fc96e7db51c rdf:first _:b72c785aa4fdd_1 ;
+	rdf:rest rdf:nil .
+_:b4ff2ce2a8373 rdf:first _:b032747fce606 ;
 	rdf:rest rdf:nil .
 _:b5025e4a2634c rdf:first "MulanPSL-1.0" ;
 	rdf:rest _:b58416e5b4070 .
@@ -1753,15 +1797,14 @@ _:b5025e4a2634c_1 rdf:first "MulanPSL-1.0" ;
 	rdf:rest _:b58416e5b4070_1 .
 _:b5025e4a2634c_2 rdf:first "MulanPSL-1.0" ;
 	rdf:rest _:b58416e5b4070_2 .
-_:b505db1647e6f rdf:first envited-x:isMetadata ;
-	rdf:rest _:b697df3c0ec75 .
+_:b505bf761fb8f sh:or _:b142fb6328356 .
 _:b5122428777a2 rdf:first "AAL" ;
 	rdf:rest _:b2dffb0bd91d0 .
 _:b5122428777a2_1 rdf:first "AAL" ;
 	rdf:rest _:b2dffb0bd91d0_1 .
 _:b5122428777a2_2 rdf:first "AAL" ;
 	rdf:rest _:b2dffb0bd91d0_2 .
-_:b5238e5cf1360 sh:property _:bb15602881d52_7 , _:bc49909524e6c_1 .
+_:b5238e5cf1360 sh:property _:bb15602881d52_3 , _:bc49909524e6c .
 _:b52bb6ae04eb7 rdf:first "Leptonica" ;
 	rdf:rest _:be13ca52cd7be .
 _:b52bb6ae04eb7_1 rdf:first "Leptonica" ;
@@ -1774,12 +1817,16 @@ _:b52cd1eef1f3d_1 rdf:first "libtiff" ;
 	rdf:rest _:b68082f01eaac_1 .
 _:b52cd1eef1f3d_2 rdf:first "libtiff" ;
 	rdf:rest _:b68082f01eaac_2 .
+_:b52f9650a5315 rdf:first envited-x:isMetadata ;
+	rdf:rest _:b6b53600d5145 .
 _:b5314ac3c17aa rdf:first "Imlib2" ;
 	rdf:rest _:badfa14a8ed1b .
 _:b5314ac3c17aa_1 rdf:first "Imlib2" ;
 	rdf:rest _:badfa14a8ed1b_1 .
 _:b5314ac3c17aa_2 rdf:first "Imlib2" ;
 	rdf:rest _:badfa14a8ed1b_2 .
+_:b532411b5e062 rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:b2dce2d13476c .
 _:b537f28342378 rdf:first "etalab-2.0" ;
 	rdf:rest _:b9d711f1a064e .
 _:b537f28342378_1 rdf:first "etalab-2.0" ;
@@ -1792,6 +1839,10 @@ _:b53d3abc923d3_1 rdf:first "HTMLTIDY" ;
 	rdf:rest _:b8e669eb9cedf_1 .
 _:b53d3abc923d3_2 rdf:first "HTMLTIDY" ;
 	rdf:rest _:b8e669eb9cedf_2 .
+_:b546e25242c84 sh:and _:bd1f065e541ef ;
+	sh:in _:b6d65804788ad ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b547b2ff67a66 sh:datatype xsd:string ;
 	sh:description "Software specific patch number describing patch level of the software."@en ;
 	sh:maxCount 1 ;
@@ -1800,6 +1851,10 @@ _:b547b2ff67a66 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 8 ;
 	sh:path gx:patchLevel .
+_:b54abc96800c5 sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:b787c4ac2d2a4 .
 _:b54c76a925228 rdf:first "CDDL-1.0" ;
 	rdf:rest _:b8ec66b8a9604 .
 _:b54c76a925228_1 rdf:first "CDDL-1.0" ;
@@ -1836,8 +1891,6 @@ _:b55d96812cfa2_1 rdf:first "Crossword" ;
 	rdf:rest _:bd92b8cf5952a_1 .
 _:b55d96812cfa2_2 rdf:first "Crossword" ;
 	rdf:rest _:bd92b8cf5952a_2 .
-_:b563f5fccf440 rdf:first envited-x:isSimulationData ;
-	rdf:rest _:b93a6636b4a3b .
 _:b5648c1b84b35 rdf:first "CC-BY-SA-3.0" ;
 	rdf:rest _:b9f5cc6d5e6c3 .
 _:b5648c1b84b35_1 rdf:first "CC-BY-SA-3.0" ;
@@ -1852,6 +1905,8 @@ _:b571636868275_1 rdf:first "TPL-1.0" ;
 	rdf:rest _:bf0e837a60004_1 .
 _:b571636868275_2 rdf:first "TPL-1.0" ;
 	rdf:rest _:bf0e837a60004_2 .
+_:b5763f3b8475b rdf:first manifest:isLicense ;
+	rdf:rest _:bf25b8fc319ac .
 _:b57d91821b3fe rdf:first manifest:isManifest ;
 	rdf:rest _:b8b6844c93eaf .
 _:b57d91821b3fe_1 rdf:first manifest:isManifest ;
@@ -1860,6 +1915,8 @@ _:b57d91821b3fe_2 rdf:first manifest:isManifest ;
 	rdf:rest _:b8b6844c93eaf_2 .
 _:b57d91821b3fe_3 rdf:first manifest:isManifest ;
 	rdf:rest _:b8b6844c93eaf_3 .
+_:b57dad7e52e56 rdf:first envited-x:isOwner ;
+	rdf:rest _:b1d9093835866 .
 _:b57f78f50a84e rdf:first envited-x:isOwner ;
 	rdf:rest _:b634f3f942f40 .
 _:b57f78f50a84e_1 rdf:first envited-x:isOwner ;
@@ -1897,8 +1954,6 @@ _:b58a2330b79d9 sh:description "A resolvable link of resources related to the re
 	sh:order 10 ;
 	sh:path gx:aggregationOfResources .
 _:b58f2490bd5e4 sh:class envited-x:Manifest .
-_:b59115f497ba2 rdf:first envited-x:isMetadata ;
-	rdf:rest rdf:nil .
 _:b59468135df65 rdf:first "ZPL-2.1" ;
 	rdf:rest rdf:nil .
 _:b59468135df65_1 rdf:first "ZPL-2.1" ;
@@ -1913,7 +1968,7 @@ _:b598691cfcbee_1 rdf:first "RHeCos-1.1" ;
 	rdf:rest _:be69cea3b84ed_1 .
 _:b598691cfcbee_2 rdf:first "RHeCos-1.1" ;
 	rdf:rest _:be69cea3b84ed_2 .
-_:b59acc35fd6cb rdf:first _:b00ed2956aef9 ;
+_:b59acc35fd6cb rdf:first _:b00ed2956aef9_3 ;
 	rdf:rest rdf:nil .
 _:b59dc65ce9412 rdf:first "Ferguson-Twofish" ;
 	rdf:rest _:b1eab51c110f4 .
@@ -1921,22 +1976,20 @@ _:b59dc65ce9412_1 rdf:first "Ferguson-Twofish" ;
 	rdf:rest _:b1eab51c110f4_1 .
 _:b59dc65ce9412_2 rdf:first "Ferguson-Twofish" ;
 	rdf:rest _:b1eab51c110f4_2 .
+_:b59e7ab598b6e sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:be00c2e87aa34 .
 _:b5a1fd85e225c rdf:first manifest:isPublic ;
-	rdf:rest _:b57f78f50a84e_8 .
-_:b5a718652c300 rdf:first manifest:isMiscellaneous ;
-	rdf:rest _:b563f5fccf440 .
+	rdf:rest _:b57f78f50a84e_10 .
 _:b5a7c4c581c27 sh:class manifest:Link ;
-	sh:node _:bdd6aa54ac8f4_1 .
-_:b5a9032ca6026 rdf:first _:b5deae271ca8b ;
-	rdf:rest rdf:nil .
+	sh:node _:bdd6aa54ac8f4 .
 _:b5ad1703bcf1d rdf:first "snprintf" ;
 	rdf:rest _:b1ef38fa3237a .
 _:b5ad1703bcf1d_1 rdf:first "snprintf" ;
 	rdf:rest _:b1ef38fa3237a_1 .
 _:b5ad1703bcf1d_2 rdf:first "snprintf" ;
 	rdf:rest _:b1ef38fa3237a_2 .
-_:b5ad4ace55ca8 sh:class envited-x:Manifest ;
-	sh:node _:b040ffc6dd12a .
 _:b5b8327c46a38 rdf:first "SCEA" ;
 	rdf:rest _:b0205dd648442 .
 _:b5b8327c46a38_1 rdf:first "SCEA" ;
@@ -1949,6 +2002,8 @@ _:b5bb1e871f9fe_1 rdf:first "MTLL" ;
 	rdf:rest _:b2a244fc1dcb4_1 .
 _:b5bb1e871f9fe_2 rdf:first "MTLL" ;
 	rdf:rest _:b2a244fc1dcb4_2 .
+_:b5c24448cebcd rdf:first _:be73647e14824 ;
+	rdf:rest rdf:nil .
 _:b5c3531e1f5c7 rdf:first manifest:isLicense ;
 	rdf:rest _:b1cead9d0a73d_4 .
 _:b5c3531e1f5c7_1 rdf:first manifest:isLicense ;
@@ -1964,27 +2019,28 @@ _:b5c63cf7db065 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path gx:resourcePolicy .
-_:b5c815ac5914b sh:property _:b0912c612e6e6 .
 _:b5cdb049dc415 rdf:first "HP-1989" ;
 	rdf:rest _:b6d97177a9263 .
 _:b5cdb049dc415_1 rdf:first "HP-1989" ;
 	rdf:rest _:b6d97177a9263_1 .
 _:b5cdb049dc415_2 rdf:first "HP-1989" ;
 	rdf:rest _:b6d97177a9263_2 .
-_:b5deae271ca8b sh:class manifest:Link ;
-	sh:node _:ba400e01f79d8 .
 _:b5deae87f2659 rdf:first "TermReadKey" ;
 	rdf:rest _:b166e4ed4b1c1 .
 _:b5deae87f2659_1 rdf:first "TermReadKey" ;
 	rdf:rest _:b166e4ed4b1c1_1 .
 _:b5deae87f2659_2 rdf:first "TermReadKey" ;
 	rdf:rest _:b166e4ed4b1c1_2 .
+_:b5e4db07a54c6 rdf:first envited-x:isOwner ;
+	rdf:rest _:bed4cd99ed198 .
 _:b5e725c0421ed rdf:first "IJG-short" ;
 	rdf:rest _:b453f8c3d0284 .
 _:b5e725c0421ed_1 rdf:first "IJG-short" ;
 	rdf:rest _:b453f8c3d0284_1 .
 _:b5e725c0421ed_2 rdf:first "IJG-short" ;
 	rdf:rest _:b453f8c3d0284_2 .
+_:b5f159be56649 rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:bd1edb57a28cf .
 _:b5f744ba34fb8 rdf:first manifest:isPublic ;
 	rdf:rest _:b57f78f50a84e_11 .
 _:b5f9795878bf8 rdf:first "OSL-1.0" ;
@@ -1993,6 +2049,8 @@ _:b5f9795878bf8_1 rdf:first "OSL-1.0" ;
 	rdf:rest _:b8750f34f0128_1 .
 _:b5f9795878bf8_2 rdf:first "OSL-1.0" ;
 	rdf:rest _:b8750f34f0128_2 .
+_:b5fa18ea04dde rdf:first envited-x:isMedia ;
+	rdf:rest _:be2593bc29301 .
 _:b602b33fc9518 rdf:first "dvipdfm" ;
 	rdf:rest _:b815ee538c567 .
 _:b602b33fc9518_1 rdf:first "dvipdfm" ;
@@ -2011,11 +2069,10 @@ _:b610348d9c9d4_1 rdf:first "BSD-Attribution-HPND-disclaimer" ;
 	rdf:rest _:bcce745da1dd5_1 .
 _:b610348d9c9d4_2 rdf:first "BSD-Attribution-HPND-disclaimer" ;
 	rdf:rest _:bcce745da1dd5_2 .
-_:b6137c55860bb rdf:first _:b5ad4ace55ca8 ;
-	rdf:rest _:b5a9032ca6026 .
-_:b613f062e6904 sh:property _:b8d6db7664238 , _:bb15602881d52 .
-_:b619683b4fb82 sh:property _:ba888552007f1 .
-_:b61a5033486fe sh:property _:bde7578b31340_4 .
+_:b613f062e6904 sh:property _:b8d6db7664238_3 , _:bb15602881d52_6 .
+_:b614e2209e0cd rdf:first manifest:isLicense ;
+	rdf:rest _:b31bce76229df .
+_:b61a5033486fe sh:property _:bde7578b31340_1 .
 _:b61b7e67d693c sh:and _:b6bd1e8569660 ;
 	sh:in _:b024d7db4c4a7 ;
 	sh:minCount 1 ;
@@ -2130,6 +2187,8 @@ _:b66344a29f0b0 sh:description "Links a CodeAsset to its GX-compliant CodeArtifa
 	sh:or _:ba18d27c44783 ;
 	sh:order 0 ;
 	sh:path envited-x:hasCodeArtifact .
+_:b6677e0a023d8 rdf:first _:bb686db341bf6 ;
+	rdf:rest _:bbf0456f44229 .
 _:b66c9ddfac95c rdf:first "SHL-0.51" ;
 	rdf:rest _:b840878fae79e .
 _:b66c9ddfac95c_1 rdf:first "SHL-0.51" ;
@@ -2148,6 +2207,8 @@ _:b66f23651b50b_1 rdf:first "TTYP0" ;
 	rdf:rest _:b69dd87c6aee3_1 .
 _:b66f23651b50b_2 rdf:first "TTYP0" ;
 	rdf:rest _:b69dd87c6aee3_2 .
+_:b66fbdd1b4d87 sh:minCount 1 ;
+	sh:path manifest:conformsTo .
 _:b6708ac560d20 rdf:first "CC-BY-2.5-AU" ;
 	rdf:rest _:bac15df6ecb0c .
 _:b6708ac560d20_1 rdf:first "CC-BY-2.5-AU" ;
@@ -2208,11 +2269,7 @@ _:b68082f01eaac_1 rdf:first "libutil-David-Nugent" ;
 	rdf:rest _:bad9f4c9d51c8_1 .
 _:b68082f01eaac_2 rdf:first "libutil-David-Nugent" ;
 	rdf:rest _:bad9f4c9d51c8_2 .
-_:b68201cb2f2ed sh:property _:b8d6db7664238_2 , _:bb15602881d52_5 .
-_:b68c2449ddaf3 sh:and _:bd094eb9b2ebf ;
-	sh:in _:b2d86280987cd ;
-	sh:minCount 1 ;
-	sh:path manifest:hasCategory .
+_:b68201cb2f2ed sh:property _:b8d6db7664238 , _:bb15602881d52 .
 _:b68c4c1c4575a rdf:first manifest:isManifest ;
 	rdf:rest rdf:nil .
 _:b68d5baaddb37 rdf:first "CDLA-Sharing-1.0" ;
@@ -2233,14 +2290,18 @@ _:b6903a95ce00b_1 rdf:first "Apache-1.1" ;
 	rdf:rest _:baa8cf3ac141c_1 .
 _:b6903a95ce00b_2 rdf:first "Apache-1.1" ;
 	rdf:rest _:baa8cf3ac141c_2 .
+_:b69542c3aed05 rdf:first envited-x:isMetadata ;
+	rdf:rest _:b18a60826754a .
 _:b6957a5c28967 rdf:first "ODC-By-1.0" ;
 	rdf:rest _:be45dcf61b9ec .
 _:b6957a5c28967_1 rdf:first "ODC-By-1.0" ;
 	rdf:rest _:be45dcf61b9ec_1 .
 _:b6957a5c28967_2 rdf:first "ODC-By-1.0" ;
 	rdf:rest _:be45dcf61b9ec_2 .
-_:b697df3c0ec75 rdf:first envited-x:isValidationReport ;
-	rdf:rest rdf:nil .
+_:b69b97994fbfd sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:bdb9775dc77ad .
 _:b69dd87c6aee3 rdf:first "UCAR" ;
 	rdf:rest _:b87cf2e1105c8 .
 _:b69dd87c6aee3_1 rdf:first "UCAR" ;
@@ -2266,17 +2327,20 @@ _:b6a28e6e7927b sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path manifest:note .
-_:b6a6fd85221b2 rdf:first manifest:isManifest ;
-	rdf:rest _:b6f9e9b74edda .
 _:b6aaa0bb2717b rdf:first manifest:isManifest ;
 	rdf:rest _:b18e288250241_4 .
-_:b6ab8ff8c1009 rdf:first "application/ld+json" ;
+_:b6b53600d5145 rdf:first envited-x:isValidationReport ;
 	rdf:rest rdf:nil .
-_:b6b8104b67b9b sh:property _:b02c52da9fbbc , _:b9eedf004b4d5 , _:ba0dc5e34f732 .
 _:b6bd1e8569660 rdf:first _:b29005f5ab39e_1 ;
+	rdf:rest rdf:nil .
+_:b6cf276be43c8 rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:b8053fd8e90b1 .
+_:b6d65804788ad rdf:first envited-x:isSimulationData ;
 	rdf:rest rdf:nil .
 _:b6d6afb7abfc2 rdf:first "public" ;
 	rdf:rest _:b1b294650250c .
+_:b6d8728738caf rdf:first _:bd58628af256d ;
+	rdf:rest rdf:nil .
 _:b6d94b8a8a368 sh:description "A list of copyright owners either as a free form string or as resolvable link to Gaia-X Credential of participants. A copyright owner is a person or organization that has the right to exploit the resource. Copyright owner does not necessarily refer to the author of the resource, who is a natural person and may differ from copyright owner."@en ;
 	sh:message "copyrightOwnedBy (CodeArtifactBase): A list of copyright owners either as a free form string or as resolvable link to Gaia-X Credential of participants. A copyright owner is a person or organization that has the right to exploit the resource. Copyright owner does not necessarily refer to the author of the resource, who is a natural person and may differ from copyright owner."@en ;
 	sh:minCount 1 ;
@@ -2290,6 +2354,10 @@ _:b6d97177a9263_1 rdf:first "BSD-3-Clause-HP" ;
 	rdf:rest _:b482f4746247f_1 .
 _:b6d97177a9263_2 rdf:first "BSD-3-Clause-HP" ;
 	rdf:rest _:b482f4746247f_2 .
+_:b6dbdb11f298e sh:class manifest:Link ;
+	sh:node _:b9d624f5c60e7 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:hasReferencedArtifacts .
 _:b6dc7a3fd79cc rdf:first "iMatix" ;
 	rdf:rest _:b5314ac3c17aa .
 _:b6dc7a3fd79cc_1 rdf:first "iMatix" ;
@@ -2315,10 +2383,12 @@ _:b6e183d230d4a_1 rdf:first "IEC-Code-Components-EULA" ;
 	rdf:rest _:bace0efa62efd_1 .
 _:b6e183d230d4a_2 rdf:first "IEC-Code-Components-EULA" ;
 	rdf:rest _:bace0efa62efd_2 .
-_:b6ec345ad8de4 rdf:first manifest:isManifest ;
-	rdf:rest _:b0c4d7ed117ba .
-_:b6f9e9b74edda rdf:first manifest:isLicense ;
-	rdf:rest _:b9cdc8f7bf1d3 .
+_:b6f1925105c33 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b0f030b095016 .
+_:b6f1ad86f68eb sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:be389da6f7e0d .
 _:b6fb9a82285c0 rdf:first "LAL-1.3" ;
 	rdf:rest _:bfd4d2c2467c7 .
 _:b6fb9a82285c0_1 rdf:first "LAL-1.3" ;
@@ -2355,8 +2425,7 @@ _:b704faf38fb9b_1 rdf:first "D-FSL-1.0" ;
 	rdf:rest _:bc1c213c6f016_1 .
 _:b704faf38fb9b_2 rdf:first "D-FSL-1.0" ;
 	rdf:rest _:bc1c213c6f016_2 .
-_:b70772b465e0b rdf:first manifest:isManifest ;
-	rdf:rest _:b2eb8f0ae0c1e .
+_:b70900f550d5e sh:property _:bb140458e92e6 , _:bf451b0c26969 .
 _:b70bed22ecc03 rdf:first _:bb3c2511f9d91 ;
 	rdf:rest _:b41a7c1da298a .
 _:b70ed0c6aa593 rdf:first "Bahyph" ;
@@ -2457,7 +2526,7 @@ _:b74abe187a762_1 rdf:first "MPL-1.1" ;
 	rdf:rest _:beaf1d1b827c3_1 .
 _:b74abe187a762_2 rdf:first "MPL-1.1" ;
 	rdf:rest _:beaf1d1b827c3_2 .
-_:b74c50975fd84 sh:property _:bde7578b31340_1 .
+_:b74c50975fd84 sh:property _:bde7578b31340_5 .
 _:b74e954d520f3 rdf:first manifest:isPublic ;
 	rdf:rest _:b57f78f50a84e_9 .
 _:b7535e12ebc10 rdf:first "xinetd" ;
@@ -2472,6 +2541,8 @@ _:b7580922149be_1 rdf:first "OPL-UK-3.0" ;
 	rdf:rest _:bb90452b22e07_1 .
 _:b7580922149be_2 rdf:first "OPL-UK-3.0" ;
 	rdf:rest _:bb90452b22e07_2 .
+_:b758b44c38424 rdf:first envited-x:isMetadata ;
+	rdf:rest _:bd468a9fc9237 .
 _:b765fee695e24 rdf:first manifest:isManifest ;
 	rdf:rest _:b5c3531e1f5c7 .
 _:b765fee695e24_1 rdf:first manifest:isManifest ;
@@ -2516,15 +2587,12 @@ _:b76ec8001f196_1 rdf:first "PolyForm-Small-Business-1.0.0" ;
 	rdf:rest _:be4c8937426c7_1 .
 _:b76ec8001f196_2 rdf:first "PolyForm-Small-Business-1.0.0" ;
 	rdf:rest _:be4c8937426c7_2 .
-_:b77219c4e8446 sh:not _:bf5bc20576416 .
 _:b7749e0922e43 rdf:first "SISSL-1.2" ;
 	rdf:rest _:bafd73224f508 .
 _:b7749e0922e43_1 rdf:first "SISSL-1.2" ;
 	rdf:rest _:bafd73224f508_1 .
 _:b7749e0922e43_2 rdf:first "SISSL-1.2" ;
 	rdf:rest _:bafd73224f508_2 .
-_:b7764f61f8fa8 rdf:first envited-x:isMedia ;
-	rdf:rest _:b9ee09a2f0e35 .
 _:b776ba32258d5 sh:in _:bfdcb4b8a00a6_1 .
 _:b776e92ce6bc1 rdf:first "OFL-1.1-RFN" ;
 	rdf:rest _:b9da36999f43d .
@@ -2538,10 +2606,6 @@ _:b777f4f9f7526_1 rdf:first "Noweb" ;
 	rdf:rest _:bb4fc88521e9c_1 .
 _:b777f4f9f7526_2 rdf:first "Noweb" ;
 	rdf:rest _:bb4fc88521e9c_2 .
-_:b7787cfe0848a rdf:first envited-x:isOwner ;
-	rdf:rest _:b42ac39639667 .
-_:b7794314a68de rdf:first envited-x:isValidationReport ;
-	rdf:rest rdf:nil .
 _:b782b74ef3e20 rdf:first "OLDAP-1.4" ;
 	rdf:rest _:b31b8b6d17381 .
 _:b782b74ef3e20_1 rdf:first "OLDAP-1.4" ;
@@ -2554,6 +2618,7 @@ _:b7874ac517daf_1 rdf:first "OLDAP-2.4" ;
 	rdf:rest _:b06808f570337_1 .
 _:b7874ac517daf_2 rdf:first "OLDAP-2.4" ;
 	rdf:rest _:b06808f570337_2 .
+_:b787c4ac2d2a4 sh:node _:bee75386c264c .
 _:b788d985a86eb rdf:first "DL-DE-BY-2.0" ;
 	rdf:rest _:b3d43163f2c6e .
 _:b788d985a86eb_1 rdf:first "DL-DE-BY-2.0" ;
@@ -2578,11 +2643,11 @@ _:b7976c4d1fcb5_1 rdf:first "Libpng" ;
 	rdf:rest _:b35da612e914d_1 .
 _:b7976c4d1fcb5_2 rdf:first "Libpng" ;
 	rdf:rest _:b35da612e914d_2 .
-_:b79d25ad31c48 sh:property _:bde7578b31340 .
-_:b79d25ad31c48_1 sh:property _:bde7578b31340_2 .
-_:b79d25ad31c48_2 sh:property _:bde7578b31340_3 .
+_:b79d25ad31c48 sh:property _:bde7578b31340_2 .
+_:b79d25ad31c48_1 sh:property _:bde7578b31340_3 .
+_:b79d25ad31c48_2 sh:property _:bde7578b31340_4 .
 _:b79d25ad31c48_3 sh:property _:bde7578b31340_6 .
-_:b7a3c948cf35d rdf:first _:b05219173c6ee ;
+_:b7a02c22bb1ba rdf:first manifest:isLicense ;
 	rdf:rest rdf:nil .
 _:b7a4c9ef245b8 rdf:first "MIT-open-group" ;
 	rdf:rest _:ba66da0c21b77 .
@@ -2635,6 +2700,7 @@ _:b7c4827a90c6f_1 rdf:first "Inner-Net-2.0" ;
 	rdf:rest _:b7f062a15e140_1 .
 _:b7c4827a90c6f_2 rdf:first "Inner-Net-2.0" ;
 	rdf:rest _:b7f062a15e140_2 .
+_:b7c4b8ca46c75 sh:property _:ba285956133f8 , _:bcf30d7525056 .
 _:b7c7bcea36858 sh:description "A list of copyright owners either as a free form string or as resolvable link to Gaia-X Credential of participants. A copyright owner is a person or organization that has the right to exploit the resource. Copyright owner does not necessarily refer to the author of the resource, who is a natural person and may differ from copyright owner."@en ;
 	sh:message "copyrightOwnedBy (SoftwareResourceBase): A list of copyright owners either as a free form string or as resolvable link to Gaia-X Credential of participants. A copyright owner is a person or organization that has the right to exploit the resource. Copyright owner does not necessarily refer to the author of the resource, who is a natural person and may differ from copyright owner."@en ;
 	sh:minCount 1 ;
@@ -2662,19 +2728,22 @@ _:b7dfb0f1c2881_1 rdf:first "Plexus" ;
 	rdf:rest _:b987424b26694_1 .
 _:b7dfb0f1c2881_2 rdf:first "Plexus" ;
 	rdf:rest _:b987424b26694_2 .
+_:b7e30b0aac8ce rdf:first _:bb70618e1e27b ;
+	rdf:rest rdf:nil .
 _:b7e84d7517aef rdf:first "BSD-Inferno-Nettverk" ;
 	rdf:rest _:b8f50705266fd .
 _:b7e84d7517aef_1 rdf:first "BSD-Inferno-Nettverk" ;
 	rdf:rest _:b8f50705266fd_1 .
 _:b7e84d7517aef_2 rdf:first "BSD-Inferno-Nettverk" ;
 	rdf:rest _:b8f50705266fd_2 .
-_:b7e9e2e4d9314 sh:property _:b68c2449ddaf3 .
 _:b7ec9b318afc4 rdf:first "Afmparse" ;
 	rdf:rest _:bc7023951aa44 .
 _:b7ec9b318afc4_1 rdf:first "Afmparse" ;
 	rdf:rest _:bc7023951aa44_1 .
 _:b7ec9b318afc4_2 rdf:first "Afmparse" ;
 	rdf:rest _:bc7023951aa44_2 .
+_:b7edf688c0466 sh:minCount 1 ;
+	sh:path manifest:note .
 _:b7eee7e82d824 rdf:first "Dotseqn" ;
 	rdf:rest _:b9b4b0865b608 .
 _:b7eee7e82d824_1 rdf:first "Dotseqn" ;
@@ -2729,6 +2798,10 @@ _:b802b20c0ac42_1 rdf:first "CC-BY-NC-ND-2.0" ;
 	rdf:rest _:b94249b43db7c_1 .
 _:b802b20c0ac42_2 rdf:first "CC-BY-NC-ND-2.0" ;
 	rdf:rest _:b94249b43db7c_2 .
+_:b8053fd8e90b1 rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bdb6e207c8f9e .
+_:b812b34312e8b rdf:first envited-x:isMedia ;
+	rdf:rest _:b9919c1964016 .
 _:b8146de4c5e2f rdf:first "OSL-3.0" ;
 	rdf:rest _:baf504a6884e6 .
 _:b8146de4c5e2f_1 rdf:first "OSL-3.0" ;
@@ -2749,6 +2822,10 @@ _:b8175415765d2_2 rdf:first "BSD-2-Clause-Patent" ;
 	rdf:rest _:b206c25144a8c_2 .
 _:b819674f7cbec rdf:first rdf:type ;
 	rdf:rest rdf:nil .
+_:b81a9c95864a9 rdf:first manifest:isManifest ;
+	rdf:rest _:babd3a920bb9a .
+_:b81da0e25b808 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b9d8058194226 .
 _:b81edb0026a3f rdf:first "private" ;
 	rdf:rest _:b6d6afb7abfc2 .
 _:b8211b5f5d300 rdf:first "CECILL-1.0" ;
@@ -2795,6 +2872,8 @@ _:b82f9a9fffc96_1 rdf:first "FSFULLR" ;
 	rdf:rest _:b30cc2abc3a06_1 .
 _:b82f9a9fffc96_2 rdf:first "FSFULLR" ;
 	rdf:rest _:b30cc2abc3a06_2 .
+_:b832ef38e555d rdf:first envited-x:isMetadata ;
+	rdf:rest rdf:nil .
 _:b83312433b6b6 sh:class gx:Endpoint ;
 	sh:description "Endpoint through which the Service Offering can be accessed."@en ;
 	sh:maxCount 1 ;
@@ -2841,24 +2920,22 @@ _:b85fea35bb07e_1 rdf:first "OCCT-PL" ;
 	rdf:rest _:b6957a5c28967_1 .
 _:b85fea35bb07e_2 rdf:first "OCCT-PL" ;
 	rdf:rest _:b6957a5c28967_2 .
-_:b86090ec240c6 rdf:first _:b429a2ad5997f_1 ;
-	rdf:rest _:ba095a6352cc7_1 .
+_:b86090ec240c6 rdf:first _:b429a2ad5997f ;
+	rdf:rest _:ba095a6352cc7 .
 _:b861e9a6eb429 rdf:first "BSL-1.0" ;
 	rdf:rest _:bf73ce1f318b3 .
 _:b861e9a6eb429_1 rdf:first "BSL-1.0" ;
 	rdf:rest _:bf73ce1f318b3_1 .
 _:b861e9a6eb429_2 rdf:first "BSL-1.0" ;
 	rdf:rest _:bf73ce1f318b3_2 .
-_:b8621016302bc rdf:first envited-x:isMetadata ;
-	rdf:rest _:b0967652e83b5 .
 _:b865ba274ed96 rdf:first "LGPL-2.1-only" ;
 	rdf:rest _:bd1928e608ede .
 _:b865ba274ed96_1 rdf:first "LGPL-2.1-only" ;
 	rdf:rest _:bd1928e608ede_1 .
 _:b865ba274ed96_2 rdf:first "LGPL-2.1-only" ;
 	rdf:rest _:bd1928e608ede_2 .
-_:b867d448e061a rdf:first _:b429a2ad5997f_3 ;
-	rdf:rest _:ba095a6352cc7_2 .
+_:b867d448e061a rdf:first _:b429a2ad5997f_1 ;
+	rdf:rest _:ba095a6352cc7_1 .
 _:b8684a1afb614 rdf:first "TMate" ;
 	rdf:rest _:b07da8525b6f2 .
 _:b8684a1afb614_1 rdf:first "TMate" ;
@@ -2871,8 +2948,6 @@ _:b868d40e781a4_1 rdf:first "Cornell-Lossless-JPEG" ;
 	rdf:rest _:bdeff14640245_1 .
 _:b868d40e781a4_2 rdf:first "Cornell-Lossless-JPEG" ;
 	rdf:rest _:bdeff14640245_2 .
-_:b86a711a700e1 sh:minCount 1 ;
-	sh:path manifest:iri .
 _:b872b546a3cf2 rdf:first "App-s2p" ;
 	rdf:rest _:be1879bb5cee7 .
 _:b872b546a3cf2_1 rdf:first "App-s2p" ;
@@ -2891,6 +2966,8 @@ _:b8750f34f0128_1 rdf:first "OSL-1.1" ;
 	rdf:rest _:b4682370c7fca_1 .
 _:b8750f34f0128_2 rdf:first "OSL-1.1" ;
 	rdf:rest _:b4682370c7fca_2 .
+_:b876b0eebb4f0 rdf:first manifest:isLicense ;
+	rdf:rest _:b5f159be56649 .
 _:b87cf2e1105c8 rdf:first "ulem" ;
 	rdf:rest _:b61c7dd433d61 .
 _:b87cf2e1105c8_1 rdf:first "ulem" ;
@@ -2903,8 +2980,8 @@ _:b87ef2d17d299_1 rdf:first "BSD-3-Clause-LBNL" ;
 	rdf:rest _:b52bb6ae04eb7_1 .
 _:b87ef2d17d299_2 rdf:first "BSD-3-Clause-LBNL" ;
 	rdf:rest _:b52bb6ae04eb7_2 .
-_:b87fe5d9c74a3 rdf:first _:b429a2ad5997f ;
-	rdf:rest _:ba095a6352cc7 .
+_:b87fe5d9c74a3 rdf:first _:b429a2ad5997f_2 ;
+	rdf:rest _:ba095a6352cc7_2 .
 _:b882b22e10a79 rdf:first "FreeBSD-DOC" ;
 	rdf:rest _:be8ae1ae5624f .
 _:b882b22e10a79_1 rdf:first "FreeBSD-DOC" ;
@@ -2917,15 +2994,13 @@ _:b8850b2d3d9c2_1 rdf:first "BSD-3-Clause-No-Nuclear-Warranty" ;
 	rdf:rest _:b15bd0638b27f_1 .
 _:b8850b2d3d9c2_2 rdf:first "BSD-3-Clause-No-Nuclear-Warranty" ;
 	rdf:rest _:b15bd0638b27f_2 .
+_:b88c9885ac9c9 sh:in _:bc84b959a2e1f .
 _:b894cc276053b rdf:first "Minpack" ;
 	rdf:rest _:b7277dc1939e2 .
 _:b894cc276053b_1 rdf:first "Minpack" ;
 	rdf:rest _:b7277dc1939e2_1 .
 _:b894cc276053b_2 rdf:first "Minpack" ;
 	rdf:rest _:b7277dc1939e2_2 .
-_:b896a3110970c sh:node _:b15932f0cb692 .
-_:b8972764682cc rdf:first manifest:isMiscellaneous ;
-	rdf:rest _:bde418d9835b6 .
 _:b89bcf69fa23e rdf:first "LOOP" ;
 	rdf:rest _:beb47fd5252a5 .
 _:b89bcf69fa23e_1 rdf:first "LOOP" ;
@@ -2950,7 +3025,6 @@ _:b8a71cd05cfd4_1 rdf:first "XFree86-1.1" ;
 	rdf:rest _:b7535e12ebc10_1 .
 _:b8a71cd05cfd4_2 rdf:first "XFree86-1.1" ;
 	rdf:rest _:b7535e12ebc10_2 .
-_:b8a8ae7af3c43 sh:in _:bac9a888666a3 .
 _:b8aa9635176d1 rdf:first "MS-LPL" ;
 	rdf:rest _:b90f38725dbac .
 _:b8aa9635176d1_1 rdf:first "MS-LPL" ;
@@ -3012,6 +3086,8 @@ _:b8bf6087e4890_1 rdf:first "Symlinks" ;
 	rdf:rest _:bf6e48254733e_1 .
 _:b8bf6087e4890_2 rdf:first "Symlinks" ;
 	rdf:rest _:bf6e48254733e_2 .
+_:b8d4d5707f34b rdf:first envited-x:isMedia ;
+	rdf:rest _:b1e567de610bc .
 _:b8d6db7664238 sh:in _:b319b458d74c9 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasCategory .
@@ -3024,6 +3100,10 @@ _:b8d6db7664238_2 sh:in _:b319b458d74c9_2 ;
 _:b8d6db7664238_3 sh:in _:b319b458d74c9_3 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasCategory .
+_:b8dbbeff96ecd rdf:first manifest:isLicense ;
+	rdf:rest _:b96ad6644ebce .
+_:b8deff15d5cb9 sh:node _:b0f9f13637ab5 , _:b2692c2ef7c36 , _:b947156c3ab3d , _:bec9009381af6 ;
+	sh:property _:b4a11e38219c3 , _:b6dbdb11f298e , _:bad37be268993 , _:bce1e89874c9f .
 _:b8e06aec6c183 rdf:first "AFL-3.0" ;
 	rdf:rest _:b161e246478e3 .
 _:b8e06aec6c183_1 rdf:first "AFL-3.0" ;
@@ -3038,13 +3118,6 @@ _:b8e669eb9cedf_1 rdf:first "IBM-pibs" ;
 	rdf:rest _:bc4d75b5265de_1 .
 _:b8e669eb9cedf_2 rdf:first "IBM-pibs" ;
 	rdf:rest _:bc4d75b5265de_2 .
-_:b8e83dbef6e86 sh:description "Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
-	sh:maxCount 1 ;
-	sh:message "hasManifest (SimulationAsset): Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
-	sh:minCount 1 ;
-	sh:or _:b6137c55860bb ;
-	sh:order 2 ;
-	sh:path envited-x:hasManifest .
 _:b8e93c8205881 rdf:first "CC-BY-3.0-AT" ;
 	rdf:rest _:b24ea9dd943ef .
 _:b8e93c8205881_1 rdf:first "CC-BY-3.0-AT" ;
@@ -3057,6 +3130,8 @@ _:b8ec66b8a9604_1 rdf:first "CDDL-1.1" ;
 	rdf:rest _:b10b11348dad6_1 .
 _:b8ec66b8a9604_2 rdf:first "CDDL-1.1" ;
 	rdf:rest _:b10b11348dad6_2 .
+_:b8ecf28b28000 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b5fa18ea04dde .
 _:b8ee8517a741e rdf:first "GFDL-1.1-invariants-or-later" ;
 	rdf:rest _:b0cb2a9ff767f .
 _:b8ee8517a741e_1 rdf:first "GFDL-1.1-invariants-or-later" ;
@@ -3075,6 +3150,8 @@ _:b8f50705266fd_1 rdf:first "BUSL-1.1" ;
 	rdf:rest _:bd562814e1b1b_1 .
 _:b8f50705266fd_2 rdf:first "BUSL-1.1" ;
 	rdf:rest _:bd562814e1b1b_2 .
+_:b8f774bdf4a0b rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bed31ee6d2864 .
 _:b8fc67c188068 rdf:first "Bitstream-Vera" ;
 	rdf:rest _:bd9d19ae3eba2 .
 _:b8fc67c188068_1 rdf:first "Bitstream-Vera" ;
@@ -3109,6 +3186,8 @@ _:b907e4e7d37d5_1 rdf:first "Zlib" ;
 	rdf:rest _:bfff5cdf98165_1 .
 _:b907e4e7d37d5_2 rdf:first "Zlib" ;
 	rdf:rest _:bfff5cdf98165_2 .
+_:b90c3112a0495 rdf:first envited-x:isRegistered ;
+	rdf:rest rdf:nil .
 _:b90e22a99f454 rdf:first "xpp" ;
 	rdf:rest _:bd9a9d947f9e7 .
 _:b90e22a99f454_1 rdf:first "xpp" ;
@@ -3121,6 +3200,10 @@ _:b90f38725dbac_1 rdf:first "MS-PL" ;
 	rdf:rest _:b121575b98765_1 .
 _:b90f38725dbac_2 rdf:first "MS-PL" ;
 	rdf:rest _:b121575b98765_2 .
+_:b91089eaadabb sh:in _:befbe0c9dc716 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasAccessRole .
+_:b91137d5e29bf sh:property _:b0aa8da527acc .
 _:b91b373cea8d9 rdf:first "copyleft-next-0.3.0" ;
 	rdf:rest _:b209ba61e8a5e .
 _:b91b373cea8d9_1 rdf:first "copyleft-next-0.3.0" ;
@@ -3139,8 +3222,6 @@ _:b932bd5aa591f_1 rdf:first "OLDAP-2.6" ;
 	rdf:rest _:bdd85599e3dd6_1 .
 _:b932bd5aa591f_2 rdf:first "OLDAP-2.6" ;
 	rdf:rest _:bdd85599e3dd6_2 .
-_:b93a6636b4a3b rdf:first envited-x:isDocumentation ;
-	rdf:rest _:b7764f61f8fa8 .
 _:b940e86118e0a rdf:first "OpenSSL" ;
 	rdf:rest _:b4bef5deec6d1 .
 _:b940e86118e0a_1 rdf:first "OpenSSL" ;
@@ -3160,14 +3241,16 @@ _:b94249b43db7c_1 rdf:first "CC-BY-NC-ND-2.5" ;
 	rdf:rest _:bd3788b68c5fa_1 .
 _:b94249b43db7c_2 rdf:first "CC-BY-NC-ND-2.5" ;
 	rdf:rest _:bd3788b68c5fa_2 .
+_:b9453a9072383 sh:in _:bb7c004a8a48d ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
+_:b947156c3ab3d sh:property _:b21939ed6b09f .
 _:b94b22b3939b7 rdf:first "NIST-PD" ;
 	rdf:rest _:b7ae38bda294a .
 _:b94b22b3939b7_1 rdf:first "NIST-PD" ;
 	rdf:rest _:b7ae38bda294a_1 .
 _:b94b22b3939b7_2 rdf:first "NIST-PD" ;
 	rdf:rest _:b7ae38bda294a_2 .
-_:b94c8238a7452 rdf:first envited-x:isMedia ;
-	rdf:rest _:b505db1647e6f .
 _:b9512e1eedf47 rdf:first "Xdebug-1.03" ;
 	rdf:rest _:bed79cf045172 .
 _:b9512e1eedf47_1 rdf:first "Xdebug-1.03" ;
@@ -3200,12 +3283,22 @@ _:b95de99693f6d_1 rdf:first "VOSTROM" ;
 	rdf:rest _:be0720e8ffd9a_1 .
 _:b95de99693f6d_2 rdf:first "VOSTROM" ;
 	rdf:rest _:be0720e8ffd9a_2 .
+_:b968504eb6bb8 sh:and _:bf6f84b8890f7 ;
+	sh:in _:bceecaebf7496 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
+_:b96ad6644ebce rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:b055fd7d581ac .
 _:b96d6ac2ad562 rdf:first "EUPL-1.1" ;
 	rdf:rest _:bd35a860692e6 .
 _:b96d6ac2ad562_1 rdf:first "EUPL-1.1" ;
 	rdf:rest _:bd35a860692e6_1 .
 _:b96d6ac2ad562_2 rdf:first "EUPL-1.1" ;
 	rdf:rest _:bd35a860692e6_2 .
+_:b96ef4c8187d3 sh:and _:bdfc4d5959010 ;
+	sh:in _:bf6fd40d4a45a ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b97040850dc9b rdf:first "Multics" ;
 	rdf:rest _:b17692b2e163c .
 _:b97040850dc9b_1 rdf:first "Multics" ;
@@ -3246,7 +3339,6 @@ _:b987424b26694_1 rdf:first "libpng-2.0" ;
 	rdf:rest _:be7998d5143dc_1 .
 _:b987424b26694_2 rdf:first "libpng-2.0" ;
 	rdf:rest _:be7998d5143dc_2 .
-_:b98e2842d9a67 sh:property _:b3bba16539aee .
 _:b98f1ccf973dd sh:description "IRI required if the file is RDF/JSON-LD."@en ;
 	sh:maxCount 1 ;
 	sh:message "iri (ManifestLinkReference): IRI required if the file is RDF/JSON-LD."@en ;
@@ -3254,6 +3346,11 @@ _:b98f1ccf973dd sh:description "IRI required if the file is RDF/JSON-LD."@en ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path manifest:iri .
+_:b98f4cd9d697c sh:property _:b6f1ad86f68eb .
+_:b9919c1964016 rdf:first envited-x:isMetadata ;
+	rdf:rest _:bf10f88853bf9 .
+_:b99434d8f34a3 rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:b4de14c9a10d8 .
 _:b99444b445a8d rdf:first "OLDAP-2.2.1" ;
 	rdf:rest _:bb68a25f86688 .
 _:b99444b445a8d_1 rdf:first "OLDAP-2.2.1" ;
@@ -3272,6 +3369,7 @@ _:b99c981bf0df6 sh:class envited-x:DomainSpecification ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 1 ;
 	sh:path envited-x:hasDomainSpecification .
+_:b99f5547bd7c9 sh:property _:b183da572b2d5 .
 _:b9a27585469ef sh:class manifest:Link ;
 	sh:description "Links a Manifest to its corresponding manifest reference file, defining the structure and contents of a digital asset; only applicable within Manifest instances."@en ;
 	sh:maxCount 1 ;
@@ -3287,6 +3385,11 @@ _:b9a474cb459ca_1 rdf:first "SunPro" ;
 	rdf:rest _:b1ac1030e1564_1 .
 _:b9a474cb459ca_2 rdf:first "SunPro" ;
 	rdf:rest _:b1ac1030e1564_2 .
+_:b9ab211981886 sh:property _:b96ef4c8187d3 .
+_:b9ac3ee4a44c7 sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:b45c9b3e10d3a .
 _:b9afe357f28f9 sh:class envited-x:Manifest .
 _:b9b4b0865b608 rdf:first "DSDP" ;
 	rdf:rest _:b602b33fc9518 .
@@ -3300,7 +3403,7 @@ _:b9b8cf35bfc0d_1 rdf:first "EPICS" ;
 	rdf:rest _:b97a40757ac86_1 .
 _:b9b8cf35bfc0d_2 rdf:first "EPICS" ;
 	rdf:rest _:b97a40757ac86_2 .
-_:b9b9a80587012 sh:property _:bde7578b31340_5 .
+_:b9b9a80587012 sh:property _:bde7578b31340 .
 _:b9bfa2d421501 rdf:first "BSD-3-Clause" ;
 	rdf:rest _:b35b4a8c00cde .
 _:b9bfa2d421501_1 rdf:first "BSD-3-Clause" ;
@@ -3317,6 +3420,9 @@ _:b9bffbb47cadb_3 sh:or _:bf2373b7ec3af_3 ;
 	sh:property _:ba09acd215b65_3 , _:be16880aad985_3 .
 _:b9c02189d2506 rdf:first _:b2a8656abb04a_2 ;
 	rdf:rest _:b97ce60f44e12_2 .
+_:b9c394aaf170d sh:node _:b505bf761fb8f ;
+	sh:or _:b1bc2618c1f6d ;
+	sh:property _:b9453a9072383 , _:bab2bc8c1106b , _:bd7f8963e9e64 .
 _:b9c6fc55f2c27 sh:property _:b728bd22d8b7d .
 _:b9c70d3d7eeb6 sh:class envited-x:ResourceDescription .
 _:b9ca93f9d942f sh:class manifest:Link ;
@@ -3330,8 +3436,6 @@ _:b9ca93f9d942f sh:class manifest:Link ;
 	sh:path manifest:hasLicense .
 _:b9cb497a295f5 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:b9cdc8f7bf1d3 rdf:first manifest:isMiscellaneous ;
-	rdf:rest _:b021e26773263 .
 _:b9d0f87f65f7f rdf:first "CC-BY-3.0-NL" ;
 	rdf:rest _:bd5c3f83aa0e9 .
 _:b9d0f87f65f7f_1 rdf:first "CC-BY-3.0-NL" ;
@@ -3346,19 +3450,26 @@ _:b9d18ac495916_2 rdf:first "AGPL-3.0-only" ;
 	rdf:rest _:bcd110d2e3eb6_2 .
 _:b9d32db5670fc rdf:first _:be21d9e6cab5f ;
 	rdf:rest _:b3af9f7c3a8a5 .
+_:b9d624f5c60e7 sh:property _:b26b976c467c9 , _:bab036c55c979 .
 _:b9d711f1a064e rdf:first "EUDatagrid" ;
 	rdf:rest _:bbf568b97c84c .
 _:b9d711f1a064e_1 rdf:first "EUDatagrid" ;
 	rdf:rest _:bbf568b97c84c_1 .
 _:b9d711f1a064e_2 rdf:first "EUDatagrid" ;
 	rdf:rest _:bbf568b97c84c_2 .
+_:b9d8058194226 rdf:first envited-x:isMedia ;
+	rdf:rest _:b18762b3ec9db .
+_:b9d99c071844f sh:and _:b072396643f2b ;
+	sh:in _:b1efdbe827b35 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:b9da36999f43d rdf:first "SimPL-2.0" ;
 	rdf:rest _:b46872f837c93 .
 _:b9da36999f43d_1 rdf:first "SimPL-2.0" ;
 	rdf:rest _:b46872f837c93_1 .
 _:b9da36999f43d_2 rdf:first "SimPL-2.0" ;
 	rdf:rest _:b46872f837c93_2 .
-_:b9e79cb5f8a8a rdf:first _:b72c785aa4fdd_3 ;
+_:b9e79cb5f8a8a rdf:first _:b72c785aa4fdd_2 ;
 	rdf:rest rdf:nil .
 _:b9eb659951d2a rdf:first "URT-RLE" ;
 	rdf:rest _:b4790a3d9bf27 .
@@ -3372,10 +3483,7 @@ _:b9ebb56f69ed7_1 rdf:first "Artistic-1.0-cl8" ;
 	rdf:rest _:b674fc5b4ddf0_1 .
 _:b9ebb56f69ed7_2 rdf:first "Artistic-1.0-cl8" ;
 	rdf:rest _:b674fc5b4ddf0_2 .
-_:b9ee09a2f0e35 rdf:first envited-x:isMetadata ;
-	rdf:rest _:b7794314a68de .
-_:b9eedf004b4d5 sh:minCount 1 ;
-	sh:path manifest:conformsTo .
+_:b9f043f466b53 sh:property _:b968504eb6bb8 .
 _:b9f4e8799eb4c rdf:first "Qhull" ;
 	rdf:rest _:bc1e49b633aae .
 _:b9f4e8799eb4c_1 rdf:first "Qhull" ;
@@ -3431,8 +3539,6 @@ _:ba09acd215b65_2 sh:in _:b57d91821b3fe_2 ;
 _:ba09acd215b65_3 sh:in _:b57d91821b3fe_3 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasCategory .
-_:ba0dc5e34f732 sh:minCount 1 ;
-	sh:path manifest:iri .
 _:ba12ceacef1c6 sh:description "Links a SoftwareAsset to its GX-compliant SoftwareResourceBase."@en ;
 	sh:maxCount 1 ;
 	sh:message "hasSoftwareResource (SoftwareAsset): Links a SoftwareAsset to its GX-compliant SoftwareResourceBase."@en ;
@@ -3442,6 +3548,8 @@ _:ba12ceacef1c6 sh:description "Links a SoftwareAsset to its GX-compliant Softwa
 	sh:path envited-x:hasSoftwareResource .
 _:ba18d27c44783 rdf:first _:bc7c1cdf3d236 ;
 	rdf:rest _:bfb0fbb6f762a .
+_:ba1a430f5d0bc rdf:first manifest:isManifest ;
+	rdf:rest _:b614e2209e0cd .
 _:ba1e80a20b37e sh:class manifest:FileMetadata ;
 	sh:description "Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
 	sh:maxCount 1 ;
@@ -3462,6 +3570,10 @@ _:ba23c7ff14a95_1 rdf:first "BSD-4.3RENO" ;
 	rdf:rest _:b7102b8e23ba8_1 .
 _:ba23c7ff14a95_2 rdf:first "BSD-4.3RENO" ;
 	rdf:rest _:b7102b8e23ba8_2 .
+_:ba285956133f8 sh:in _:bfbd930e07c24 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
+_:ba2cef98d57c9 sh:property _:b546e25242c84 .
 _:ba33dcc894b31 rdf:first "NPOSL-3.0" ;
 	rdf:rest _:b3e934a595d07 .
 _:ba33dcc894b31_1 rdf:first "NPOSL-3.0" ;
@@ -3474,12 +3586,8 @@ _:ba35e462c59ee_1 rdf:first "BSD-Source-Code" ;
 	rdf:rest _:b62ab8a8b81cc_1 .
 _:ba35e462c59ee_2 rdf:first "BSD-Source-Code" ;
 	rdf:rest _:b62ab8a8b81cc_2 .
-_:ba3d674a71a97 sh:and _:b7a3c948cf35d ;
-	sh:in _:bebc8848fd388 ;
-	sh:minCount 1 ;
-	sh:path manifest:hasCategory .
-_:ba400e01f79d8 sh:or _:bf2e16f35efc2 ;
-	sh:property _:b1a760c9f7c34 , _:b86a711a700e1 , _:bbdfd6d010576 .
+_:ba3f151ab747d rdf:first manifest:isLicense ;
+	rdf:rest _:b6cf276be43c8 .
 _:ba42ca9c8a1ab rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:ba4bc6e724278 rdf:first "SGI-B-2.0" ;
@@ -3500,8 +3608,6 @@ _:ba557640d3600_1 rdf:first "YPL-1.0" ;
 	rdf:rest _:b46c13cbe5c89_1 .
 _:ba557640d3600_2 rdf:first "YPL-1.0" ;
 	rdf:rest _:b46c13cbe5c89_2 .
-_:ba5b0579667be rdf:first envited-x:isDocumentation ;
-	rdf:rest _:b94c8238a7452 .
 _:ba6512f828d43 rdf:first manifest:isManifest ;
 	rdf:rest rdf:nil .
 _:ba66da0c21b77 rdf:first "MIT-testregex" ;
@@ -3528,6 +3634,8 @@ _:ba73d3a5549cc_1 rdf:first "HPND-UC" ;
 	rdf:rest _:b905d9a283de9_1 .
 _:ba73d3a5549cc_2 rdf:first "HPND-UC" ;
 	rdf:rest _:b905d9a283de9_2 .
+_:ba7922bcadeb3 rdf:first envited-x:isSimulationData ;
+	rdf:rest _:b6f1925105c33 .
 _:ba7fc106e9661 rdf:first "GFDL-1.1-invariants-only" ;
 	rdf:rest _:b1e7adaa2cc0f .
 _:ba7fc106e9661_1 rdf:first "GFDL-1.1-invariants-only" ;
@@ -3552,10 +3660,6 @@ _:ba830c27b5718_1 rdf:first "CC-BY-NC-1.0" ;
 	rdf:rest _:bfebe5452e033_1 .
 _:ba830c27b5718_2 rdf:first "CC-BY-NC-1.0" ;
 	rdf:rest _:bfebe5452e033_2 .
-_:ba888552007f1 sh:minCount 1 ;
-	sh:path manifest:hasArtifacts ;
-	sh:qualifiedMinCount 1 ;
-	sh:qualifiedValueShape _:bf9e1c5b00442 .
 _:ba97e52aaa9d3 sh:description "A resolvable link to the Gaia-X Credential of the participant providing the service. The provider may be a gx:LegalPerson (a juristic person, e.g. a company) or a gx:NaturalPerson (a human individual acting as a provider, e.g. a sole trader or freelancer). Machine/workload identities (gx:ServiceEntity) are intentionally excluded — a machine operates services on behalf of a person but is never their legal provider."@en ;
 	sh:maxCount 1 ;
 	sh:message "providedBy (ServiceOfferingBase): A resolvable link to the Gaia-X Credential of the participant providing the service. The provider may be a gx:LegalPerson (a juristic person, e.g. a company) or a gx:NaturalPerson (a human individual acting as a provider, e.g. a sole trader or freelancer). Machine/workload identities (gx:ServiceEntity) are intentionally excluded — a machine operates services on behalf of a person but is never their legal provider."@en ;
@@ -3570,7 +3674,6 @@ _:ba9ec6f584d40 sh:description "General property to indicate the category of an 
 	sh:minCount 1 ;
 	sh:order 4 ;
 	sh:path manifest:hasCategory .
-_:baa2548765465 sh:property _:b2fb1d0916dc5 .
 _:baa3a40775550 rdf:first envited-x:isDocumentation ;
 	rdf:rest _:bea1be4763278 .
 _:baa3a40775550_1 rdf:first envited-x:isDocumentation ;
@@ -3605,27 +3708,33 @@ _:baae7d25c9f6d_1 rdf:first "HaskellReport" ;
 	rdf:rest _:b7a5a4b294eb3_1 .
 _:baae7d25c9f6d_2 rdf:first "HaskellReport" ;
 	rdf:rest _:b7a5a4b294eb3_2 .
+_:bab036c55c979 sh:in _:bcb6b42b3242a ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
+_:bab2bc8c1106b sh:minCount 1 ;
+	sh:path manifest:iri .
 _:bab390ff37671 rdf:first "CC-BY-NC-SA-1.0" ;
 	rdf:rest _:b7917b6edf7b5 .
 _:bab390ff37671_1 rdf:first "CC-BY-NC-SA-1.0" ;
 	rdf:rest _:b7917b6edf7b5_1 .
 _:bab390ff37671_2 rdf:first "CC-BY-NC-SA-1.0" ;
 	rdf:rest _:b7917b6edf7b5_2 .
-_:bac14c6bd18c5 sh:node _:b7e9e2e4d9314 .
+_:babd3a920bb9a rdf:first manifest:isLicense ;
+	rdf:rest _:bee36f16b0795 .
 _:bac15df6ecb0c rdf:first "CC-BY-2.5" ;
 	rdf:rest _:b8e93c8205881 .
 _:bac15df6ecb0c_1 rdf:first "CC-BY-2.5" ;
 	rdf:rest _:b8e93c8205881_1 .
 _:bac15df6ecb0c_2 rdf:first "CC-BY-2.5" ;
 	rdf:rest _:b8e93c8205881_2 .
-_:bac9a888666a3 rdf:first manifest:isManifest ;
-	rdf:rest _:b1f4cbb2c7940 .
 _:bace0efa62efd rdf:first "ImageMagick" ;
 	rdf:rest _:b6dc7a3fd79cc .
 _:bace0efa62efd_1 rdf:first "ImageMagick" ;
 	rdf:rest _:b6dc7a3fd79cc_1 .
 _:bace0efa62efd_2 rdf:first "ImageMagick" ;
 	rdf:rest _:b6dc7a3fd79cc_2 .
+_:bace441c820d9 rdf:first manifest:isPublic ;
+	rdf:rest _:bc277d9cd1dee .
 _:bad2dd5d25aee sh:datatype xsd:string ;
 	sh:description "Version of the software."@en ;
 	sh:maxCount 1 ;
@@ -3633,6 +3742,10 @@ _:bad2dd5d25aee sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 7 ;
 	sh:path gx:version .
+_:bad37be268993 sh:class manifest:Link ;
+	sh:node _:b70900f550d5e ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:hasArtifacts .
 _:bad9f4c9d51c8 rdf:first "LAL-1.2" ;
 	rdf:rest _:b6fb9a82285c0 .
 _:bad9f4c9d51c8_1 rdf:first "LAL-1.2" ;
@@ -3670,6 +3783,7 @@ _:badfa14a8ed1b_1 rdf:first "IJG" ;
 	rdf:rest _:b5e725c0421ed_1 .
 _:badfa14a8ed1b_2 rdf:first "IJG" ;
 	rdf:rest _:b5e725c0421ed_2 .
+_:bae6316328f0f sh:property _:b394ceba320dc , _:b91089eaadabb .
 _:bae90de9cd7e4 rdf:first _:b7cac6c06a924 ;
 	rdf:rest rdf:nil .
 _:baed49ae56d9a sh:description "A resolvable link of resources related to the resource and that can exist independently of it."@en ;
@@ -3684,6 +3798,8 @@ _:baf504a6884e6_1 rdf:first "O-UDA-1.0" ;
 	rdf:rest _:bbaba773ff1ab_1 .
 _:baf504a6884e6_2 rdf:first "O-UDA-1.0" ;
 	rdf:rest _:bbaba773ff1ab_2 .
+_:baf5ccad9b0b8 sh:minCount 1 ;
+	sh:path manifest:iri .
 _:baf83c1f8ae87 rdf:first "MMIXware" ;
 	rdf:rest _:b3b0886c27c0a .
 _:baf83c1f8ae87_1 rdf:first "MMIXware" ;
@@ -3706,7 +3822,7 @@ _:bafdf2e671113 rdf:first manifest:isManifest ;
 	rdf:rest rdf:nil .
 _:bafdf2e671113_1 rdf:first manifest:isManifest ;
 	rdf:rest rdf:nil .
-_:baff57097fd09 rdf:first _:b72c785aa4fdd_1 ;
+_:baff57097fd09 rdf:first _:b72c785aa4fdd ;
 	rdf:rest rdf:nil .
 _:bb0005a75ae87 sh:and _:bd884cfc5188e ;
 	sh:in _:bf80463cdac94 ;
@@ -3746,6 +3862,9 @@ _:bb138dff6af40_1 rdf:first "OCLC-2.0" ;
 	rdf:rest _:b978841a4579f_1 .
 _:bb138dff6af40_2 rdf:first "OCLC-2.0" ;
 	rdf:rest _:b978841a4579f_2 .
+_:bb140458e92e6 sh:in _:b058e87d7c053 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:bb15602881d52 sh:in _:bed45fb276a17 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasAccessRole .
@@ -3776,6 +3895,8 @@ _:bb1a9a2ea2a36 sh:description "IRI required if the file is RDF/JSON-LD."@en ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path manifest:iri .
+_:bb22b11f9b9ac rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b11b32b44c53d .
 _:bb3c2511f9d91 sh:not _:b9b9a80587012 .
 _:bb492f7a1b275 rdf:first "CMU-Mach" ;
 	rdf:rest _:b1792fdb52f85 .
@@ -3816,12 +3937,16 @@ _:bb680797fb8e6_1 rdf:first "GPL-2.0-only" ;
 	rdf:rest _:bf4832459d887_1 .
 _:bb680797fb8e6_2 rdf:first "GPL-2.0-only" ;
 	rdf:rest _:bf4832459d887_2 .
+_:bb686db341bf6 sh:class envited-x:Manifest ;
+	sh:node _:bdabee9cf1bb4 .
 _:bb68a25f86688 rdf:first "OLDAP-2.3" ;
 	rdf:rest _:b7874ac517daf .
 _:bb68a25f86688_1 rdf:first "OLDAP-2.3" ;
 	rdf:rest _:b7874ac517daf_1 .
 _:bb68a25f86688_2 rdf:first "OLDAP-2.3" ;
 	rdf:rest _:b7874ac517daf_2 .
+_:bb68cc9bcd8a7 rdf:first manifest:isPublic ;
+	rdf:rest _:b0d8e40740834 .
 _:bb6a7112d7874 rdf:first "Zend-2.0" ;
 	rdf:rest _:b1c97de43e966 .
 _:bb6a7112d7874_1 rdf:first "Zend-2.0" ;
@@ -3834,6 +3959,7 @@ _:bb6eef78aa912_1 rdf:first "Unicode-TOU" ;
 	rdf:rest _:b7580922149be_1 .
 _:bb6eef78aa912_2 rdf:first "Unicode-TOU" ;
 	rdf:rest _:b7580922149be_2 .
+_:bb70618e1e27b sh:property _:b66fbdd1b4d87 , _:b7edf688c0466 , _:baf5ccad9b0b8 .
 _:bb715e699e985 rdf:first "CERN-OHL-1.1" ;
 	rdf:rest _:b9076741af005 .
 _:bb715e699e985_1 rdf:first "CERN-OHL-1.1" ;
@@ -3861,6 +3987,10 @@ _:bb7272c046062 sh:class envited-x:Quality ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 3 ;
 	sh:path envited-x:hasQuality .
+_:bb748bff8f68c sh:and _:b4afe4a9aaf77 ;
+	sh:in _:b832ef38e555d ;
+	sh:minCount 1 ;
+	sh:path manifest:hasCategory .
 _:bb764eebdc5c6 rdf:first "CC-BY-NC-SA-2.0-DE" ;
 	rdf:rest _:b1dd811836d31 .
 _:bb764eebdc5c6_1 rdf:first "CC-BY-NC-SA-2.0-DE" ;
@@ -3873,12 +4003,16 @@ _:bb77b3c8680de_1 rdf:first "CC-BY-NC-ND-3.0" ;
 	rdf:rest _:badb9172020b1_1 .
 _:bb77b3c8680de_2 rdf:first "CC-BY-NC-ND-3.0" ;
 	rdf:rest _:badb9172020b1_2 .
+_:bb7c004a8a48d rdf:first manifest:isManifest ;
+	rdf:rest rdf:nil .
 _:bb7d0b1671190 rdf:first "CC-BY-SA-1.0" ;
 	rdf:rest _:be3249fac633c .
 _:bb7d0b1671190_1 rdf:first "CC-BY-SA-1.0" ;
 	rdf:rest _:be3249fac633c_1 .
 _:bb7d0b1671190_2 rdf:first "CC-BY-SA-1.0" ;
 	rdf:rest _:be3249fac633c_2 .
+_:bb8850d8b250d rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:bc603e4d8c171 .
 _:bb888493c0e0a rdf:first "CC-BY-NC-3.0-DE" ;
 	rdf:rest _:be3dc08408cda .
 _:bb888493c0e0a_1 rdf:first "CC-BY-NC-3.0-DE" ;
@@ -3910,8 +4044,6 @@ _:bb9c110b76a89_1 rdf:first "W3C-20150513" ;
 	rdf:rest _:bade3d6d7b462_1 .
 _:bb9c110b76a89_2 rdf:first "W3C-20150513" ;
 	rdf:rest _:bade3d6d7b462_2 .
-_:bb9c328291582 rdf:first _:be5147c02c621 ;
-	rdf:rest rdf:nil .
 _:bb9d909c8fc01 rdf:first "SMPPL" ;
 	rdf:rest _:b3977452164b1 .
 _:bb9d909c8fc01_1 rdf:first "SMPPL" ;
@@ -3961,21 +4093,24 @@ _:bbcd11605cc77 sh:class gx:ServiceOffering ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 5 ;
 	sh:path gx:dependsOn .
+_:bbd48a0eb8609 sh:in _:b81a9c95864a9 .
+_:bbdc0c1c6d32c sh:property _:bfa86f70ab6e1 .
 _:bbde10b5a6d36 rdf:first "curl" ;
 	rdf:rest _:b788d985a86eb .
 _:bbde10b5a6d36_1 rdf:first "curl" ;
 	rdf:rest _:b788d985a86eb_1 .
 _:bbde10b5a6d36_2 rdf:first "curl" ;
 	rdf:rest _:b788d985a86eb_2 .
-_:bbdfd6d010576 sh:in _:b1700af96d0c4 ;
-	sh:minCount 1 ;
-	sh:path manifest:hasAccessRole .
+_:bbe179ed9e831 rdf:first manifest:isManifest ;
+	rdf:rest _:b4065bc408766 .
 _:bbe89f05b580d rdf:first "CECILL-B" ;
 	rdf:rest _:b0cb6a0ebf609 .
 _:bbe89f05b580d_1 rdf:first "CECILL-B" ;
 	rdf:rest _:b0cb6a0ebf609_1 .
 _:bbe89f05b580d_2 rdf:first "CECILL-B" ;
 	rdf:rest _:b0cb6a0ebf609_2 .
+_:bbf0456f44229 rdf:first _:b4dbe8794998e ;
+	rdf:rest rdf:nil .
 _:bbf1c41e92c2a sh:description "General property to indicate the category of an artifact."@en ;
 	sh:in _:b68c4c1c4575a ;
 	sh:maxCount 1 ;
@@ -4004,6 +4139,8 @@ _:bc0ca55bd57f5 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path schema:description .
+_:bc19ebe8b845a rdf:first envited-x:isMetadata ;
+	rdf:rest _:bec91a96c44fa .
 _:bc1c213c6f016 rdf:first "diffmark" ;
 	rdf:rest _:b2700683dc882 .
 _:bc1c213c6f016_1 rdf:first "diffmark" ;
@@ -4016,6 +4153,13 @@ _:bc1e49b633aae_1 rdf:first "Rdisc" ;
 	rdf:rest _:b17056c6ecdc1_1 .
 _:bc1e49b633aae_2 rdf:first "Rdisc" ;
 	rdf:rest _:b17056c6ecdc1_2 .
+_:bc2300e0f41a6 rdf:first envited-x:isMetadata ;
+	rdf:rest _:bd7f61bac8428 .
+_:bc24b67046686 sh:in _:bc7954774542b .
+_:bc277d9cd1dee rdf:first envited-x:isOwner ;
+	rdf:rest _:b0e97fc41e00c .
+_:bc2a20d0d971e rdf:first envited-x:isMedia ;
+	rdf:rest _:b69542c3aed05 .
 _:bc31012462080 sh:class gx:DataAccountExport ;
 	sh:description "One or more methods to export data out of the service."@en ;
 	sh:message "dataAccountExport (ServiceOfferingBase): One or more methods to export data out of the service."@en ;
@@ -4044,6 +4188,8 @@ _:bc3d6e3cd11e9_1 rdf:first "ADSL" ;
 	rdf:rest _:b6559b6fe2a0a_1 .
 _:bc3d6e3cd11e9_2 rdf:first "ADSL" ;
 	rdf:rest _:b6559b6fe2a0a_2 .
+_:bc3ddd85444db rdf:first manifest:isPublic ;
+	rdf:rest _:b5e4db07a54c6 .
 _:bc47cbc0aeae1 sh:class manifest:FileMetadata ;
 	sh:description "Associates a FileMetadata instance with its corresponding Link; only applicable within Link instances."@en ;
 	sh:maxCount 1 ;
@@ -4072,13 +4218,15 @@ _:bc4d75b5265de_2 rdf:first "IPL-1.0" ;
 	rdf:rest _:b252d4787728e_2 .
 _:bc5464e648e2b rdf:first _:b3704de299132 ;
 	rdf:rest _:bffdd88e954e4 .
+_:bc603e4d8c171 rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bc919d5d7a5fa .
 _:bc616ab790771 rdf:first "NLOD-2.0" ;
 	rdf:rest _:b777f4f9f7526 .
 _:bc616ab790771_1 rdf:first "NLOD-2.0" ;
 	rdf:rest _:b777f4f9f7526_1 .
 _:bc616ab790771_2 rdf:first "NLOD-2.0" ;
 	rdf:rest _:b777f4f9f7526_2 .
-_:bc64ce4dadc61 rdf:first _:b72c785aa4fdd_2 ;
+_:bc64ce4dadc61 rdf:first _:b72c785aa4fdd_3 ;
 	rdf:rest rdf:nil .
 _:bc7023951aa44 rdf:first "Aladdin" ;
 	rdf:rest _:bc3d6e3cd11e9 .
@@ -4086,6 +4234,8 @@ _:bc7023951aa44_1 rdf:first "Aladdin" ;
 	rdf:rest _:bc3d6e3cd11e9_1 .
 _:bc7023951aa44_2 rdf:first "Aladdin" ;
 	rdf:rest _:bc3d6e3cd11e9_2 .
+_:bc7954774542b rdf:first manifest:isManifest ;
+	rdf:rest _:ba3f151ab747d .
 _:bc7c1cdf3d236 sh:class envited-x:CodeArtifactBase .
 _:bc7cc00c690cc rdf:first "Fair" ;
 	rdf:rest _:b433c7f083833 .
@@ -4100,7 +4250,9 @@ _:bc7d135b3295c_1 rdf:first "Lucida-Bitmap-Fonts" ;
 _:bc7d135b3295c_2 rdf:first "Lucida-Bitmap-Fonts" ;
 	rdf:rest _:b0b297435e2e5_2 .
 _:bc82f197050db sh:class manifest:Link ;
-	sh:node _:bdd6aa54ac8f4 .
+	sh:node _:bdd6aa54ac8f4_1 .
+_:bc84b959a2e1f rdf:first manifest:isManifest ;
+	rdf:rest _:b5763f3b8475b .
 _:bc84ccefbd94c sh:datatype xsd:string ;
 	sh:description "A human readable name of the entity."@en ;
 	sh:maxCount 1 ;
@@ -4114,12 +4266,17 @@ _:bc8d576768272 rdf:first manifest:isLicense ;
 	rdf:rest rdf:nil .
 _:bc8d576768272_1 rdf:first manifest:isLicense ;
 	rdf:rest rdf:nil .
+_:bc8d5ff4fa36a sh:property _:b134d9bc60aeb .
 _:bc8f6f0fd1725 rdf:first "ANTLR-PD-fallback" ;
 	rdf:rest _:bdb0b44ded10a .
 _:bc8f6f0fd1725_1 rdf:first "ANTLR-PD-fallback" ;
 	rdf:rest _:bdb0b44ded10a_1 .
 _:bc8f6f0fd1725_2 rdf:first "ANTLR-PD-fallback" ;
 	rdf:rest _:bdb0b44ded10a_2 .
+_:bc9141b385abb rdf:first manifest:isPublic ;
+	rdf:rest _:b57dad7e52e56 .
+_:bc919d5d7a5fa rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b8d4d5707f34b .
 _:bc961c492c909 sh:description "A resolvable link of resources related to an entity and that can exist independently of it."@en ;
 	sh:message "aggregationOfResources (ServiceOfferingBase): A resolvable link of resources related to an entity and that can exist independently of it."@en ;
 	sh:name "aggregation of"@en ;
@@ -4165,10 +4322,6 @@ _:bc9f3be2e3568_1 rdf:first "RPL-1.1" ;
 	rdf:rest _:bdef5fd5565f9_1 .
 _:bc9f3be2e3568_2 rdf:first "RPL-1.1" ;
 	rdf:rest _:bdef5fd5565f9_2 .
-_:bca2ffb9b0a03 sh:and _:bb9c328291582 ;
-	sh:in _:b59115f497ba2 ;
-	sh:minCount 1 ;
-	sh:path manifest:hasCategory .
 _:bca40a4129d27 rdf:first _:b3332722d83e1 ;
 	rdf:rest _:b44c3817fdb52 .
 _:bca7ffa309dbd rdf:first rdf:type ;
@@ -4192,6 +4345,8 @@ _:bcac4ce7db117_1 rdf:first "SGP4" ;
 _:bcac4ce7db117_2 rdf:first "SGP4" ;
 	rdf:rest _:bfab285e71ccb_2 .
 _:bcb2a1172756a sh:in _:bfdcb4b8a00a6_2 .
+_:bcb6b42b3242a rdf:first manifest:isManifest ;
+	rdf:rest _:bec4826977c57 .
 _:bcbc7098427e3 rdf:first "CC-BY-NC-ND-3.0-IGO" ;
 	rdf:rest _:bb77b3c8680de .
 _:bcbc7098427e3_1 rdf:first "CC-BY-NC-ND-3.0-IGO" ;
@@ -4213,6 +4368,13 @@ _:bcd110d2e3eb6_1 rdf:first "AGPL-3.0-or-later" ;
 	rdf:rest _:b6a0f8ec3961f_1 .
 _:bcd110d2e3eb6_2 rdf:first "AGPL-3.0-or-later" ;
 	rdf:rest _:b6a0f8ec3961f_2 .
+_:bcd4527ea0980 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:be2ce57fe4e80 .
+_:bcd7da173c955 sh:property _:b42c50518ab95 .
+_:bce1e89874c9f sh:class manifest:Link ;
+	sh:node _:b7c4b8ca46c75 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:hasManifestReference .
 _:bced8d1335e46 sh:property _:b4b33398af452 , _:be73fbda27118 , _:bf3415c6c5d0a .
 _:bced8d1335e46_1 sh:property _:b4b33398af452_1 , _:be73fbda27118_1 , _:bf3415c6c5d0a_1 .
 _:bced8d1335e46_2 sh:property _:b4b33398af452_2 , _:be73fbda27118_2 , _:bf3415c6c5d0a_2 .
@@ -4222,12 +4384,19 @@ _:bcee54dd0d4ae_1 rdf:first "NASA-1.3" ;
 	rdf:rest _:b67e147c34177_1 .
 _:bcee54dd0d4ae_2 rdf:first "NASA-1.3" ;
 	rdf:rest _:b67e147c34177_2 .
+_:bceecaebf7496 rdf:first envited-x:isMedia ;
+	rdf:rest rdf:nil .
+_:bcf30d7525056 sh:in _:bc3ddd85444db ;
+	sh:minCount 1 ;
+	sh:path manifest:hasAccessRole .
 _:bcfd17a90aab2 rdf:first "Latex2e" ;
 	rdf:rest _:b39b17e481a41 .
 _:bcfd17a90aab2_1 rdf:first "Latex2e" ;
 	rdf:rest _:b39b17e481a41_1 .
 _:bcfd17a90aab2_2 rdf:first "Latex2e" ;
 	rdf:rest _:b39b17e481a41_2 .
+_:bcff14a47d475 rdf:first "application/ld+json" ;
+	rdf:rest rdf:nil .
 _:bd02c063e2191 rdf:first "CC-BY-2.0" ;
 	rdf:rest _:b6708ac560d20 .
 _:bd02c063e2191_1 rdf:first "CC-BY-2.0" ;
@@ -4240,8 +4409,6 @@ _:bd068640a681b_1 rdf:first "LZMA-SDK-9.22" ;
 	rdf:rest _:bddae09d9cb80_1 .
 _:bd068640a681b_2 rdf:first "LZMA-SDK-9.22" ;
 	rdf:rest _:bddae09d9cb80_2 .
-_:bd094eb9b2ebf rdf:first _:b8a8ae7af3c43 ;
-	rdf:rest rdf:nil .
 _:bd0db5e21da51 rdf:first "CC-BY-NC-SA-3.0-IGO" ;
 	rdf:rest _:b4c2527c9b004 .
 _:bd0db5e21da51_1 rdf:first "CC-BY-NC-SA-3.0-IGO" ;
@@ -4254,12 +4421,18 @@ _:bd0e95d2c1440_1 rdf:first "BSD-3-Clause-flex" ;
 	rdf:rest _:b76bdfe4b6b39_1 .
 _:bd0e95d2c1440_2 rdf:first "BSD-3-Clause-flex" ;
 	rdf:rest _:b76bdfe4b6b39_2 .
+_:bd11278973d45 sh:class manifest:Manifest ;
+	sh:node _:b8deff15d5cb9 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:iri .
 _:bd132f65326c8 rdf:first "SGI-OpenGL" ;
 	rdf:rest _:bcac4ce7db117 .
 _:bd132f65326c8_1 rdf:first "SGI-OpenGL" ;
 	rdf:rest _:bcac4ce7db117_1 .
 _:bd132f65326c8_2 rdf:first "SGI-OpenGL" ;
 	rdf:rest _:bcac4ce7db117_2 .
+_:bd155a79163c9 rdf:first manifest:isManifest ;
+	rdf:rest _:b3518c977240b .
 _:bd1857f7e0a30 rdf:first "SWL" ;
 	rdf:rest _:bb9d909c8fc01 .
 _:bd1857f7e0a30_1 rdf:first "SWL" ;
@@ -4293,6 +4466,12 @@ _:bd1c6260b4d36_1 rdf:first "BSD-3-Clause-No-Military-License" ;
 _:bd1c6260b4d36_2 rdf:first "BSD-3-Clause-No-Military-License" ;
 	rdf:rest _:b982a9600593b_2 .
 _:bd1ea9eca0bf8 sh:property _:bb0005a75ae87 .
+_:bd1edb57a28cf rdf:first envited-x:isSimulationData ;
+	rdf:rest _:bcd4527ea0980 .
+_:bd1f065e541ef rdf:first _:bf544f45f7b60 ;
+	rdf:rest rdf:nil .
+_:bd21dbbeb905f rdf:first envited-x:isSimulationData ;
+	rdf:rest _:b8ecf28b28000 .
 _:bd2471c3a97f8 sh:description "IRI required if the file is RDF/JSON-LD."@en ;
 	sh:maxCount 1 ;
 	sh:message "iri (LicenseLinkReference): IRI required if the file is RDF/JSON-LD."@en ;
@@ -4305,7 +4484,7 @@ _:bd28e0bb70dd8_1 rdf:first "NTP-0" ;
 	rdf:rest _:bb138dff6af40_1 .
 _:bd28e0bb70dd8_2 rdf:first "NTP-0" ;
 	rdf:rest _:bb138dff6af40_2 .
-_:bd2d1b3226a1b rdf:first _:b429a2ad5997f_2 ;
+_:bd2d1b3226a1b rdf:first _:b429a2ad5997f_3 ;
 	rdf:rest _:b281af9495b04 .
 _:bd2f629e0aa5f rdf:first "SSPL-1.0" ;
 	rdf:rest _:bd92fba8a32a5 .
@@ -4337,7 +4516,6 @@ _:bd3788b68c5fa_1 rdf:first "CC-BY-NC-ND-3.0-DE" ;
 	rdf:rest _:bcbc7098427e3_1 .
 _:bd3788b68c5fa_2 rdf:first "CC-BY-NC-ND-3.0-DE" ;
 	rdf:rest _:bcbc7098427e3_2 .
-_:bd3920991d411 sh:property _:b140aad3057d6 .
 _:bd418f989588e sh:in _:b2d8fe9453767 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasAccessRole .
@@ -4347,6 +4525,8 @@ _:bd418f989588e_1 sh:in _:b2d8fe9453767_1 ;
 _:bd418f989588e_2 sh:in _:b2d8fe9453767_2 ;
 	sh:minCount 1 ;
 	sh:path manifest:hasAccessRole .
+_:bd468a9fc9237 rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
 _:bd4a7c5ab6b63 rdf:first "GLWTPL" ;
 	rdf:rest _:b0cc40167bcfa .
 _:bd4a7c5ab6b63_1 rdf:first "GLWTPL" ;
@@ -4365,6 +4545,7 @@ _:bd562814e1b1b_1 rdf:first "bzip2-1.0.6" ;
 	rdf:rest _:b738efeaf8222_1 .
 _:bd562814e1b1b_2 rdf:first "bzip2-1.0.6" ;
 	rdf:rest _:b738efeaf8222_2 .
+_:bd58628af256d sh:in _:ba1a430f5d0bc .
 _:bd58c4eb62a2d sh:property _:bb15602881d52_1 , _:be4045072ada5 .
 _:bd5a088abdf66 rdf:first "MPL-2.0-no-copyleft-exception" ;
 	rdf:rest _:be1ba5a573b5b .
@@ -4384,6 +4565,7 @@ _:bd5dd5665c62c_1 rdf:first "FSFUL" ;
 	rdf:rest _:bdc0ba4c80428_1 .
 _:bd5dd5665c62c_2 rdf:first "FSFUL" ;
 	rdf:rest _:bdc0ba4c80428_2 .
+_:bd5ef0e6fe5f4 sh:property _:bf66b9e8078f9 .
 _:bd68e7bb6fb13 rdf:first "CC-BY-ND-2.0" ;
 	rdf:rest _:b46b5573aef41 .
 _:bd68e7bb6fb13_1 rdf:first "CC-BY-ND-2.0" ;
@@ -4404,6 +4586,7 @@ _:bd6d5887a1f23 sh:class manifest:FileMetadata ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 5 ;
 	sh:path manifest:hasFileMetadata .
+_:bd71a6bba2766 sh:node _:b9ab211981886 .
 _:bd795b5c11cfc rdf:first "LPPL-1.3c" ;
 	rdf:rest _:bcfd17a90aab2 .
 _:bd795b5c11cfc_1 rdf:first "LPPL-1.3c" ;
@@ -4416,6 +4599,8 @@ _:bd7be56b951ab_1 rdf:first "BlueOak-1.0.0" ;
 	rdf:rest _:b2f8602d58584_1 .
 _:bd7be56b951ab_2 rdf:first "BlueOak-1.0.0" ;
 	rdf:rest _:b2f8602d58584_2 .
+_:bd7c28fbc5e82 rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
 _:bd7cdfbfe3680 sh:datatype xsd:string ;
 	sh:description "A human-readable label. Automatically entailed via RDFS inference from schema:name (which is declared as rdfs:subPropertyOf rdfs:label by schema.org). Declared here so that sh:closed SHACL shapes remain valid when an RDFS-aware validator materialises this property."@en ;
 	sh:maxCount 1 ;
@@ -4430,6 +4615,11 @@ _:bd7f23d1ba3f2_1 rdf:first "C-UDA-1.0" ;
 	rdf:rest _:b76803d7851d3_1 .
 _:bd7f23d1ba3f2_2 rdf:first "C-UDA-1.0" ;
 	rdf:rest _:b76803d7851d3_2 .
+_:bd7f61bac8428 rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
+_:bd7f8963e9e64 sh:in _:bb68cc9bcd8a7 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasAccessRole .
 _:bd801c7ab0b17 sh:class gx:VirtualResource .
 _:bd8440dabd17a rdf:first "NCSA" ;
 	rdf:rest _:b0ee5029f9408 .
@@ -4443,6 +4633,8 @@ _:bd897b1777804 sh:and _:b63b65026c265 ;
 	sh:in _:b170ee29d745a ;
 	sh:minCount 1 ;
 	sh:path manifest:hasCategory .
+_:bd90c0e326469 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:bc2a20d0d971e .
 _:bd92a526f2012 rdf:first "NLPL" ;
 	rdf:rest _:be043bf8cdcd0 .
 _:bd92a526f2012_1 rdf:first "NLPL" ;
@@ -4461,6 +4653,13 @@ _:bd92fba8a32a5_1 rdf:first "SGI-B-1.0" ;
 	rdf:rest _:b195b61ea02a1_1 .
 _:bd92fba8a32a5_2 rdf:first "SGI-B-1.0" ;
 	rdf:rest _:b195b61ea02a1_2 .
+_:bd94b99da52d8 sh:description "Links a simulation asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID. The manifest has simulation data, documentation, metadata and media artifacts, and its links use the ENVITED-X access roles and categories."@en ;
+	sh:maxCount 1 ;
+	sh:message "hasManifest (SimulationAsset): Links a simulation asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID. The manifest has simulation data, documentation, metadata and media artifacts, and its links use the ENVITED-X access roles and categories."@en ;
+	sh:minCount 1 ;
+	sh:or _:b6677e0a023d8 ;
+	sh:order 2 ;
+	sh:path envited-x:hasManifest .
 _:bd9a9d947f9e7 rdf:first "XSkat" ;
 	rdf:rest _:ba557640d3600 .
 _:bd9a9d947f9e7_1 rdf:first "XSkat" ;
@@ -4479,6 +4678,7 @@ _:bdaa476389d7d_1 rdf:first "FDK-AAC" ;
 	rdf:rest _:b882b22e10a79_1 .
 _:bdaa476389d7d_2 rdf:first "FDK-AAC" ;
 	rdf:rest _:b882b22e10a79_2 .
+_:bdabee9cf1bb4 sh:node _:b2172548d7b3b , _:b98f4cd9d697c , _:bcd7da173c955 , _:beeaaa6f07aa4 .
 _:bdae764cc39ee sh:description "IRI required if the file is RDF/JSON-LD."@en ;
 	sh:maxCount 1 ;
 	sh:message "iri (EnvitedXManifestLink): IRI required if the file is RDF/JSON-LD."@en ;
@@ -4509,6 +4709,9 @@ _:bdb62e05f023f_1 sh:minCount 1 ;
 	sh:path manifest:iri .
 _:bdb62e05f023f_2 sh:minCount 1 ;
 	sh:path manifest:iri .
+_:bdb6e207c8f9e rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b160f21afbc03 .
+_:bdb9775dc77ad sh:node _:b280d505c2558 .
 _:bdc0ba4c80428 rdf:first "FSFULLRWD" ;
 	rdf:rest _:b82f9a9fffc96 .
 _:bdc0ba4c80428_1 rdf:first "FSFULLRWD" ;
@@ -4521,10 +4724,10 @@ _:bdce635ec0ac7_1 rdf:first "Parity-6.0.0" ;
 	rdf:rest _:bea51d595dfde_1 .
 _:bdce635ec0ac7_2 rdf:first "Parity-6.0.0" ;
 	rdf:rest _:bea51d595dfde_2 .
-_:bdd0a02e0c9c9 rdf:first _:b00ed2956aef9_1 ;
+_:bdd0a02e0c9c9 rdf:first _:b00ed2956aef9_2 ;
 	rdf:rest rdf:nil .
 _:bdd10a2d4e422 rdf:first manifest:isPublic ;
-	rdf:rest _:b57f78f50a84e_10 .
+	rdf:rest _:b57f78f50a84e_8 .
 _:bdd38041ca88e rdf:first "HPND-Markus-Kuhn" ;
 	rdf:rest _:bea80d68936f6 .
 _:bdd38041ca88e_1 rdf:first "HPND-Markus-Kuhn" ;
@@ -4555,14 +4758,14 @@ _:bddc83a625070_1 rdf:first "RSA-MD" ;
 	rdf:rest _:b7f360a983732_1 .
 _:bddc83a625070_2 rdf:first "RSA-MD" ;
 	rdf:rest _:b7f360a983732_2 .
+_:bde26794a579b rdf:first envited-x:isOwner ;
+	rdf:rest _:b1e1f40178ab7 .
 _:bde277efa7f37 rdf:first "CPOL-1.02" ;
 	rdf:rest _:b54c76a925228 .
 _:bde277efa7f37_1 rdf:first "CPOL-1.02" ;
 	rdf:rest _:b54c76a925228_1 .
 _:bde277efa7f37_2 rdf:first "CPOL-1.02" ;
 	rdf:rest _:b54c76a925228_2 .
-_:bde418d9835b6 rdf:first envited-x:isSimulationData ;
-	rdf:rest _:b2bece87cc09f .
 _:bde41de5b652c rdf:first "OLDAP-2.2" ;
 	rdf:rest _:b99444b445a8d .
 _:bde41de5b652c_1 rdf:first "OLDAP-2.2" ;
@@ -4602,25 +4805,30 @@ _:bdef5fd5565f9_1 rdf:first "RPL-1.5" ;
 	rdf:rest _:b598691cfcbee_1 .
 _:bdef5fd5565f9_2 rdf:first "RPL-1.5" ;
 	rdf:rest _:b598691cfcbee_2 .
-_:bdefaa9de4832 sh:property _:b8d6db7664238_1 , _:bb15602881d52_2 .
+_:bdefaa9de4832 sh:property _:b8d6db7664238_2 , _:bb15602881d52_4 .
 _:bdeff14640245 rdf:first "CC-BY-1.0" ;
 	rdf:rest _:bd02c063e2191 .
 _:bdeff14640245_1 rdf:first "CC-BY-1.0" ;
 	rdf:rest _:bd02c063e2191_1 .
 _:bdeff14640245_2 rdf:first "CC-BY-1.0" ;
 	rdf:rest _:bd02c063e2191_2 .
+_:bdfc4d5959010 rdf:first _:b88c9885ac9c9 ;
+	rdf:rest rdf:nil .
 _:bdfccd3cb406d rdf:first "EFL-2.0" ;
 	rdf:rest _:b29364b6751d7 .
 _:bdfccd3cb406d_1 rdf:first "EFL-2.0" ;
 	rdf:rest _:b29364b6751d7_1 .
 _:bdfccd3cb406d_2 rdf:first "EFL-2.0" ;
 	rdf:rest _:b29364b6751d7_2 .
+_:bdfcdb8364750 rdf:first envited-x:isSimulationData ;
+	rdf:rest rdf:nil .
 _:bdfd2360e5828 rdf:first "OLFL-1.3" ;
 	rdf:rest _:b79520663feb9 .
 _:bdfd2360e5828_1 rdf:first "OLFL-1.3" ;
 	rdf:rest _:b79520663feb9_1 .
 _:bdfd2360e5828_2 rdf:first "OLFL-1.3" ;
 	rdf:rest _:b79520663feb9_2 .
+_:be00c2e87aa34 sh:node _:b44e90e7f99b3 .
 _:be043bf8cdcd0 rdf:first "Nokia" ;
 	rdf:rest _:b2fc6223b724d .
 _:be043bf8cdcd0_1 rdf:first "Nokia" ;
@@ -4684,7 +4892,6 @@ _:be1879bb5cee7_1 rdf:first "AML" ;
 	rdf:rest _:b0d29935ffacd_1 .
 _:be1879bb5cee7_2 rdf:first "AML" ;
 	rdf:rest _:b0d29935ffacd_2 .
-_:be1a51bc0f9b8 sh:property _:b4209dcf4bd8e .
 _:be1ba5a573b5b rdf:first "MPEG-SSG" ;
 	rdf:rest _:bb559d6dd629e .
 _:be1ba5a573b5b_1 rdf:first "MPEG-SSG" ;
@@ -4699,6 +4906,8 @@ _:be213f0de4e53 sh:description "Links an asset to its manifest: an inline envite
 	sh:order 2 ;
 	sh:path envited-x:hasManifest .
 _:be21d9e6cab5f sh:in _:bfdcb4b8a00a6 .
+_:be2593bc29301 rdf:first envited-x:isMetadata ;
+	rdf:rest _:bd7c28fbc5e82 .
 _:be2694889d4eb sh:class gx:Signature ;
 	sh:description "Details with respect to signature of the software."@en ;
 	sh:maxCount 1 ;
@@ -4706,6 +4915,8 @@ _:be2694889d4eb sh:class gx:Signature ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 6 ;
 	sh:path gx:signature .
+_:be2ce57fe4e80 rdf:first envited-x:isMedia ;
+	rdf:rest _:b758b44c38424 .
 _:be2cf0c56f1e7 rdf:first "Zed" ;
 	rdf:rest _:bf7a4c4faddb6 .
 _:be2cf0c56f1e7_1 rdf:first "Zed" ;
@@ -4750,6 +4961,7 @@ _:be369fbf799ec_1 rdf:first "OGL-UK-3.0" ;
 	rdf:rest _:b732aed826b22_1 .
 _:be369fbf799ec_2 rdf:first "OGL-UK-3.0" ;
 	rdf:rest _:b732aed826b22_2 .
+_:be389da6f7e0d sh:node _:ba2cef98d57c9 .
 _:be3c58137a050 rdf:first "Entessa" ;
 	rdf:rest _:b9b8cf35bfc0d .
 _:be3c58137a050_1 rdf:first "Entessa" ;
@@ -4796,6 +5008,8 @@ _:be45dcf61b9ec_1 rdf:first "ODbL-1.0" ;
 	rdf:rest _:b68d779813bb9_1 .
 _:be45dcf61b9ec_2 rdf:first "ODbL-1.0" ;
 	rdf:rest _:b68d779813bb9_2 .
+_:be48879e8262b rdf:first envited-x:isMedia ;
+	rdf:rest _:b52f9650a5315 .
 _:be4ac638364d5 rdf:first "CC-PDDC" ;
 	rdf:rest _:b4025052b0a57 .
 _:be4ac638364d5_1 rdf:first "CC-PDDC" ;
@@ -4808,7 +5022,6 @@ _:be4c8937426c7_1 rdf:first "PostgreSQL" ;
 	rdf:rest _:b2c4f9b3b185b_1 .
 _:be4c8937426c7_2 rdf:first "PostgreSQL" ;
 	rdf:rest _:b2c4f9b3b185b_2 .
-_:be5147c02c621 sh:in _:b70772b465e0b .
 _:be55f05fb18f6 rdf:first "Linux-man-pages-copyleft" ;
 	rdf:rest _:bdb20d6676445 .
 _:be55f05fb18f6_1 rdf:first "Linux-man-pages-copyleft" ;
@@ -4834,6 +5047,7 @@ _:be69cea3b84ed_1 rdf:first "RSCPL" ;
 	rdf:rest _:bddc83a625070_1 .
 _:be69cea3b84ed_2 rdf:first "RSCPL" ;
 	rdf:rest _:bddc83a625070_2 .
+_:be73647e14824 sh:property _:bd11278973d45 .
 _:be73fbda27118 sh:minCount 1 ;
 	sh:path manifest:note .
 _:be73fbda27118_1 sh:minCount 1 ;
@@ -4864,8 +5078,6 @@ _:be8ae1ae5624f_1 rdf:first "FreeImage" ;
 	rdf:rest _:bdb11a89e2a61_1 .
 _:be8ae1ae5624f_2 rdf:first "FreeImage" ;
 	rdf:rest _:bdb11a89e2a61_2 .
-_:be8eeeb5ee1b0 rdf:first envited-x:isMedia ;
-	rdf:rest _:b8621016302bc .
 _:be94a15e52b6f rdf:first "ssh-keyscan" ;
 	rdf:rest _:b3303aba0cdc8 .
 _:be94a15e52b6f_1 rdf:first "ssh-keyscan" ;
@@ -4957,8 +5169,8 @@ _:beba5c174f38f rdf:first rdf:type ;
 	rdf:rest rdf:nil .
 _:beba99f8040db rdf:first "CCPA2018" ;
 	rdf:rest _:b37ab53b72bdc .
-_:bebc8848fd388 rdf:first envited-x:isSimulationData ;
-	rdf:rest rdf:nil .
+_:bebeefaf1c194 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:b812b34312e8b .
 _:bec192a104dd5 sh:datatype xsd:string ;
 	sh:description "A human readable name of the entity."@en ;
 	sh:maxCount 1 ;
@@ -4974,8 +5186,11 @@ _:bec233c20c134_1 rdf:first "Beerware" ;
 	rdf:rest _:bba819ccdd301_1 .
 _:bec233c20c134_2 rdf:first "Beerware" ;
 	rdf:rest _:bba819ccdd301_2 .
-_:bec54d8c1f6ea rdf:first envited-x:isDocumentation ;
-	rdf:rest _:be8eeeb5ee1b0 .
+_:bec4826977c57 rdf:first manifest:isLicense ;
+	rdf:rest _:b99434d8f34a3 .
+_:bec9009381af6 sh:property _:b69b97994fbfd .
+_:bec91a96c44fa rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
 _:becc0449da6d8 sh:datatype xsd:string ;
 	sh:description "Additional information about the linked artifact."@en ;
 	sh:maxCount 1 ;
@@ -4983,6 +5198,8 @@ _:becc0449da6d8 sh:datatype xsd:string ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path manifest:note .
+_:bed31ee6d2864 rdf:first envited-x:isDocumentation ;
+	rdf:rest _:be48879e8262b .
 _:bed378ec78122 rdf:first "GFDL-1.3-no-invariants-or-later" ;
 	rdf:rest _:b69fd1e0aa196 .
 _:bed378ec78122_1 rdf:first "GFDL-1.3-no-invariants-or-later" ;
@@ -5005,6 +5222,8 @@ _:bed45fb276a17_6 rdf:first manifest:isPublic ;
 	rdf:rest _:b57f78f50a84e_6 .
 _:bed45fb276a17_7 rdf:first manifest:isPublic ;
 	rdf:rest _:b57f78f50a84e_7 .
+_:bed4cd99ed198 rdf:first envited-x:isRegistered ;
+	rdf:rest rdf:nil .
 _:bed79cf045172 rdf:first "Xerox" ;
 	rdf:rest _:b03c64a71d4f8 .
 _:bed79cf045172_1 rdf:first "Xerox" ;
@@ -5017,7 +5236,11 @@ _:bedbd7e79230b_1 rdf:first "OLDAP-1.3" ;
 	rdf:rest _:b782b74ef3e20_1 .
 _:bedbd7e79230b_2 rdf:first "OLDAP-1.3" ;
 	rdf:rest _:b782b74ef3e20_2 .
-_:bee1e04680df3 sh:property _:b8d6db7664238_3 , _:bb15602881d52_6 .
+_:bee1e04680df3 sh:property _:b8d6db7664238_1 , _:bb15602881d52_2 .
+_:bee36f16b0795 rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:bd21dbbeb905f .
+_:bee75386c264c sh:property _:b9d99c071844f .
+_:beeaaa6f07aa4 sh:property _:b9ac3ee4a44c7 .
 _:bef5c4093851f rdf:first _:b8ff1ac5d5493 ;
 	rdf:rest rdf:nil .
 _:bef5c4093851f_1 rdf:first _:b8ff1ac5d5493_1 ;
@@ -5026,8 +5249,10 @@ _:bef5c4093851f_2 rdf:first _:b8ff1ac5d5493_2 ;
 	rdf:rest rdf:nil .
 _:bef5c4093851f_3 rdf:first _:b8ff1ac5d5493_3 ;
 	rdf:rest rdf:nil .
-_:bf0891d21aea4 rdf:first envited-x:isDocumentation ;
+_:bef90e10e4fa9 rdf:first _:b39bf1acaa73f ;
 	rdf:rest rdf:nil .
+_:befbe0c9dc716 rdf:first manifest:isPublic ;
+	rdf:rest _:bde26794a579b .
 _:bf09e1a50723e rdf:first "GD" ;
 	rdf:rest _:bfdfd9cd5e756 .
 _:bf09e1a50723e_1 rdf:first "GD" ;
@@ -5052,6 +5277,8 @@ _:bf10145b1f73e_1 rdf:first "Abstyles" ;
 	rdf:rest _:b234470896ebd_1 .
 _:bf10145b1f73e_2 rdf:first "Abstyles" ;
 	rdf:rest _:b234470896ebd_2 .
+_:bf10f88853bf9 rdf:first envited-x:isValidationReport ;
+	rdf:rest rdf:nil .
 _:bf18fa88f3859 sh:class gx:LegalDocument ;
 	sh:description "A list of legal documents in relation to the service or the customer."@en ;
 	sh:message "legalDocuments (ServiceOfferingBase): A list of legal documents in relation to the service or the customer."@en ;
@@ -5077,6 +5304,10 @@ _:bf2373b7ec3af_2 rdf:first _:b16673827dd64_2 ;
 	rdf:rest _:bef5c4093851f_2 .
 _:bf2373b7ec3af_3 rdf:first _:b16673827dd64_3 ;
 	rdf:rest _:bef5c4093851f_3 .
+_:bf254afd475ce rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:b2edebdbbf6a6 .
+_:bf25b8fc319ac rdf:first manifest:isMiscellaneous ;
+	rdf:rest _:b8f774bdf4a0b .
 _:bf2b728d4792a sh:description "General property to indicate the access role of an artifact."@en ;
 	sh:in _:b74e954d520f3 ;
 	sh:maxCount 1 ;
@@ -5084,8 +5315,6 @@ _:bf2b728d4792a sh:description "General property to indicate the access role of 
 	sh:minCount 1 ;
 	sh:order 3 ;
 	sh:path manifest:hasAccessRole .
-_:bf2e16f35efc2 rdf:first _:b77219c4e8446 ;
-	rdf:rest _:b2be30e03a612 .
 _:bf325e09dc98d rdf:first "BSD-3-Clause-No-Nuclear-License-2014" ;
 	rdf:rest _:b8850b2d3d9c2 .
 _:bf325e09dc98d_1 rdf:first "BSD-3-Clause-No-Nuclear-License-2014" ;
@@ -5108,12 +5337,19 @@ _:bf3e9a57cebe7_2 rdf:first "python-ldap" ;
 	rdf:rest _:b0a6ea55a8d8c_2 .
 _:bf418775350cf rdf:first "RFC8446" ;
 	rdf:rest _:b7ac509ba17a8 .
+_:bf451b0c26969 sh:in _:bace441c820d9 ;
+	sh:minCount 1 ;
+	sh:path manifest:hasAccessRole .
 _:bf4832459d887 rdf:first "GPL-2.0-or-later" ;
 	rdf:rest _:b0113af820952 .
 _:bf4832459d887_1 rdf:first "GPL-2.0-or-later" ;
 	rdf:rest _:b0113af820952_1 .
 _:bf4832459d887_2 rdf:first "GPL-2.0-or-later" ;
 	rdf:rest _:b0113af820952_2 .
+_:bf48db025a916 sh:minCount 1 ;
+	sh:path manifest:hasArtifacts ;
+	sh:qualifiedMinCount 1 ;
+	sh:qualifiedValueShape _:b4a931a3c2539 .
 _:bf5100dfa1838 rdf:first "CC-BY-NC-ND-1.0" ;
 	rdf:rest _:b802b20c0ac42 .
 _:bf5100dfa1838_1 rdf:first "CC-BY-NC-ND-1.0" ;
@@ -5126,7 +5362,7 @@ _:bf535b660e910_1 rdf:first envited-x:isOwner ;
 	rdf:rest _:b630e5f271e83_1 .
 _:bf535b660e910_2 rdf:first envited-x:isOwner ;
 	rdf:rest _:b630e5f271e83_2 .
-_:bf5bc20576416 sh:property _:b4e69fd988580 .
+_:bf544f45f7b60 sh:in _:b0d4d4041945e .
 _:bf5ec1029a3b8 rdf:first envited-x:isMetadata ;
 	rdf:rest _:b29e66812a8bb .
 _:bf5ec1029a3b8_1 rdf:first envited-x:isMetadata ;
@@ -5143,6 +5379,10 @@ _:bf5ec1029a3b8_6 rdf:first envited-x:isMetadata ;
 	rdf:rest _:b29e66812a8bb_6 .
 _:bf5ec1029a3b8_7 rdf:first envited-x:isMetadata ;
 	rdf:rest _:b29e66812a8bb_7 .
+_:bf66b9e8078f9 sh:class manifest:Manifest ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path manifest:iri .
 _:bf6b55be43f4d sh:description "Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
 	sh:maxCount 1 ;
 	sh:message "hasManifest (ServiceAsset): Links an asset to its manifest: an inline envited-x:Manifest, or a link that names an external manifest by its IRI, typically a DID."@en ;
@@ -5170,6 +5410,10 @@ _:bf6e95c14048d_1 rdf:first "Kastrup" ;
 	rdf:rest _:b41b7034ea3b6_1 .
 _:bf6e95c14048d_2 rdf:first "Kastrup" ;
 	rdf:rest _:b41b7034ea3b6_2 .
+_:bf6f84b8890f7 rdf:first _:bc24b67046686 ;
+	rdf:rest rdf:nil .
+_:bf6fd40d4a45a rdf:first envited-x:isDocumentation ;
+	rdf:rest rdf:nil .
 _:bf7010392732c rdf:first "LPPL-1.1" ;
 	rdf:rest _:b4054bba82594 .
 _:bf7010392732c_1 rdf:first "LPPL-1.1" ;
@@ -5224,7 +5468,6 @@ _:bf8e605312328_2 rdf:first "MIT-advertising" ;
 	rdf:rest _:bf217eedefbfc_2 .
 _:bf963ce44c583 rdf:first manifest:isLicense ;
 	rdf:rest rdf:nil .
-_:bf9e1c5b00442 sh:node _:b16325f3d9fb2 .
 _:bf9ee11047743 rdf:first "SSH-short" ;
 	rdf:rest _:be94a15e52b6f .
 _:bf9ee11047743_1 rdf:first "SSH-short" ;
@@ -5237,6 +5480,9 @@ _:bfa795d979f57_1 rdf:first "Clips" ;
 	rdf:rest _:b1c6456610433_1 .
 _:bfa795d979f57_2 rdf:first "Clips" ;
 	rdf:rest _:b1c6456610433_2 .
+_:bfa86f70ab6e1 sh:in _:bcff14a47d475 ;
+	sh:minCount 1 ;
+	sh:path manifest:mimeType .
 _:bfab285e71ccb rdf:first "OFL-1.0" ;
 	rdf:rest _:bb09a313829a1 .
 _:bfab285e71ccb_1 rdf:first "OFL-1.0" ;
@@ -5256,7 +5502,11 @@ _:bfaee5da568de sh:class gx:DataTransfer ;
 	sh:nodeKind sh:BlankNodeOrIRI ;
 	sh:order 18 ;
 	sh:path gx:possiblePersonalDataTransfers .
-_:bfb0fbb6f762a rdf:first _:b00ed2956aef9_2 ;
+_:bfb0fbb6f762a rdf:first _:b00ed2956aef9 ;
+	rdf:rest rdf:nil .
+_:bfbc4f344c928 rdf:first manifest:isManifest ;
+	rdf:rest _:b876b0eebb4f0 .
+_:bfbd930e07c24 rdf:first manifest:isManifest ;
 	rdf:rest rdf:nil .
 _:bfc522a334675 rdf:first "LPPL-1.3a" ;
 	rdf:rest _:bd795b5c11cfc .
@@ -5272,7 +5522,6 @@ _:bfcc2d25007c7_1 rdf:first "BSD-3-Clause-Sun" ;
 	rdf:rest _:b76741d6187bf_1 .
 _:bfcc2d25007c7_2 rdf:first "BSD-3-Clause-Sun" ;
 	rdf:rest _:b76741d6187bf_2 .
-_:bfcd7bbc6bff3 sh:node _:be1a51bc0f9b8 .
 _:bfd4d2c2467c7 rdf:first "LiLiQ-P-1.1" ;
 	rdf:rest _:b7f3a2bd31ac3 .
 _:bfd4d2c2467c7_1 rdf:first "LiLiQ-P-1.1" ;
@@ -5294,7 +5543,9 @@ _:bfd69854dad58_1 rdf:first "CrystalStacker" ;
 	rdf:rest _:b373e10ef91d0_1 .
 _:bfd69854dad58_2 rdf:first "CrystalStacker" ;
 	rdf:rest _:b373e10ef91d0_2 .
-_:bfd7b1dea573c sh:property _:bb15602881d52_4 , _:bc49909524e6c .
+_:bfd7b1dea573c sh:property _:bb15602881d52_7 , _:bc49909524e6c_1 .
+_:bfda880864442 rdf:first manifest:isLicense ;
+	rdf:rest _:bb8850d8b250d .
 _:bfdcb4b8a00a6 rdf:first "Glide" ;
 	rdf:rest _:bf10145b1f73e .
 _:bfdcb4b8a00a6_1 rdf:first "Glide" ;
