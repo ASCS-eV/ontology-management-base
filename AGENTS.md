@@ -4,7 +4,7 @@ Single canonical instructions file for human contributors and AI agents working 
 
 ## Project Structure
 
-- `linkml/` — LinkML source models (`openlabel` and domains migrating to LinkML)
+- `linkml/` — LinkML source models (`openlabel`, `manifest`, `georeference`, `envited-x`, `ositrace`, and domains migrating to LinkML)
 - `artifacts/` — Domain OWL ontologies (`.owl.ttl`), SHACL shapes (`.shacl.ttl`), JSON-LD contexts (`.context.jsonld`), JSON Schemas (`.schema.json`), `PROPERTIES.md`, and `artifacts/catalog-v001.xml`
 - `imports/` — Base vocabularies (RDF, RDFS, OWL, SKOS) and verbatim ASAM standard imports (`imports/catalog-v001.xml`)
 - `mappings/` — Declarative W3C RML-Core lifting (`mappings/openlabel/openlabel-v1-lifting.rml.ttl`) and W3C SPARQL 1.1 SKOS migration (`mappings/sparql/skos-*.rq`) artifacts
@@ -43,7 +43,7 @@ Installed console entry points: `onto-validate`, `onto-check-conformance`, `onto
 2. **Fail fast:** Raise specific exceptions on missing catalog entries or invalid input; no silent `None` fallbacks.
 3. **Validation pipeline:** `check-syntax` -> `check-artifact-coherence` (domain mode only) -> `check-data-conformance` -> `check-failing-tests` (works in both domain mode and `--data-paths` mode; a file is a negative fixture iff a `.expected` snapshot sits beside it; `--update-expected` records snapshots).
 4. **Coverage & TBox boundary:** Every validated document must contribute an RDF term targeted by an active SHACL shape. Data documents may extend external namespaces, but may not declare TBox axioms on subjects inside catalog-owned ontology namespaces.
-5. **Native LinkML generation:** Use `gen-owl`, `gen-shacl`, `gen-jsonld-context`, and `gen-json-schema` natively via `just generate-domain` (no custom pre/post-processing scripts). `.gitattributes` (`eol=lf`) and `justfile` normalize LF line endings automatically across Windows and Linux.
+5. **Native LinkML generation:** Use `gen-owl`, `gen-shacl`, `gen-jsonld-context`, and `gen-json-schema` natively via `just generate-domain` (no custom pre/post-processing scripts). Model a schema by the rules of `docs/authoring/linkml-modelling-guidelines.md`. `.gitattributes` (`eol=lf`) and `justfile` normalize LF line endings automatically across Windows and Linux.
 
 ## W3ID Namespaces & OpenLABEL Family
 

@@ -3,12 +3,60 @@
 Unit tests for omb.utils.properties_updater.
 """
 
+import html
 import json
+import re
 from pathlib import Path
 
 import pytest
+import rdflib
 
-from omb.utils import properties_updater
+from omb.utils import (
+    class_model,
+    class_page_generator,
+    doc_helpers,
+    properties_updater,
+)
+
+
+DECLARED_ONLY_OWL = """
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <http://example.org/domain/> .
+@prefix other: <http://example.org/other/> .
+
+<http://example.org/domain> a owl:Ontology, other:Header .
+other:Header a owl:Class .
+other:Described a owl:Class ; rdfs:label "Described here" .
+ex:Thing a owl:Class ; rdfs:subClassOf other:Described, ex:Parent .
+ex:Parent a owl:Class .
+"""
+# other:Header is only declared and belongs to another namespace; ex:Parent is only
+# declared too, but in the ontology's own namespace.
+DESCRIBED = {
+    "http://example.org/domain/Parent",
+    "http://example.org/domain/Thing",
+    "http://example.org/other/Described",
+}
+
+
+def test_extract_class_definitions_declared_only_class_is_left_out(temp_dir: Path):
+    """A class an ontology only declares belongs to the ontology that defines it."""
+    owl_file = temp_dir / "domain.owl.ttl"
+    owl_file.write_text(DECLARED_ONLY_OWL, encoding="utf-8")
+
+    classes = properties_updater.extract_class_definitions(owl_file)
+
+    assert set(classes) == DESCRIBED
+
+
+def test_extract_classes_declared_only_class_gets_no_page():
+    """The class pages follow the same rule as the properties pages."""
+    graph = rdflib.Graph().parse(data=DECLARED_ONLY_OWL, format="turtle")
+
+    classes = class_page_generator.extract_classes(graph, "domain")
+
+    assert set(classes) == DESCRIBED
 
 
 def test_extract_shacl_properties_from_ttl(temp_dir: Path):
@@ -36,6 +84,137 @@ ex:Shape a sh:NodeShape ;
     assert str(props[0].min_count) == "1"
     assert str(props[0].max_count) == "2"
     assert props[0].filename == "shape.shacl.ttl"
+
+
+PROPERTY_PATHS_TTL = """@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+
+ex:Shape a sh:NodeShape ;
+  sh:targetClass ex:Thing ;
+  sh:property [ sh:path ( ex:first ex:second ) ; sh:minCount 1 ] ,
+              [ sh:path [ sh:alternativePath ( ex:first ex:second ) ] ] ,
+              [ sh:path ( [ sh:zeroOrMorePath ex:first ] ex:second ) ] ,
+              [ sh:path [ sh:inversePath ex:first ] ] .
+"""
+PROPERTY_PATHS = [
+    "^ex:first",
+    "ex:first*/ex:second",
+    "ex:first/ex:second",
+    "ex:first|ex:second",
+]
+
+
+def test_extract_shacl_properties_property_path_is_written_as_sparql_path():
+    """A path that is no single property has a blank node, whose label is not stable."""
+    runs = []
+    for _ in range(2):
+        graph = rdflib.Graph().parse(data=PROPERTY_PATHS_TTL, format="turtle")
+        props = properties_updater.extract_shacl_properties(graph, "shape.shacl.ttl")
+        assert not any(prop.is_predicate for prop in props)
+        runs.append(sorted(prop.path for prop in props))
+
+    assert runs == [PROPERTY_PATHS, PROPERTY_PATHS]
+
+
+def test_render_properties_property_path_is_inline_code_with_its_own_anchor():
+    renders = []
+    for _ in range(2):
+        graph = rdflib.Graph().parse(data=PROPERTY_PATHS_TTL, format="turtle")
+        props = properties_updater.extract_shacl_properties(graph, "shape.shacl.ttl")
+        prefixes = properties_updater.extract_prefixes(graph)
+        renders.append(
+            (
+                properties_updater.render_properties_table(props, prefixes),
+                properties_updater.render_property_anchor_headings(props, prefixes),
+            )
+        )
+    assert renders[0] == renders[1]
+    table, headings = renders[0]
+
+    # Markdown stays active inside HTML code and GitHub ends a cell at any pipe, so
+    # every such character of a path is a character reference.
+    cells = [
+        "<code>^ex:first</code>",
+        "<code>ex:first&#42;/ex:second</code>",
+        "<code>ex:first/ex:second</code>",
+        "<code>ex:first&#124;ex:second</code>",
+    ]
+    anchors = []
+    for cell in cells:
+        (anchor,) = re.findall(
+            rf'<a id="(prop-[a-z0-9-]+)"></a>{re.escape(cell)}', table
+        )
+        assert f"#### {cell} {{: #{anchor} .property-anchor }}" in headings
+        anchors.append(anchor)
+    # ex:first/ex:second and ex:first|ex:second share every letter and digit.
+    assert len(set(anchors)) == len(cells)
+    assert all(row.count("|") == 9 for row in table.splitlines())
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "ex:a|^<http://example.org/b>",
+        "ex:part_of*/ex:sub_class*",
+        "ex:__init__/ex:__x__",
+        "!(ex:a|ex:b)/ex:c+",
+        "ex:a`b`[c](d)\\e",
+    ],
+)
+def test_markdown_code_cell_renders_as_one_cell_of_literal_code(path):
+    """Python-Markdown, which builds the documentation site, keeps the cell whole and
+    reads no character of the path as Markdown."""
+    markdown = pytest.importorskip("markdown")
+    cell = doc_helpers.markdown_code_cell(path)
+
+    page = markdown.markdown(
+        f"|Path|Count|\n|---|---|\n|{cell}|1|", extensions=["tables", "attr_list"]
+    )
+
+    first, second = re.findall(r"<td>(.*?)</td>", page)
+    assert second == "1"
+    (code,) = re.findall(r"^<code>([^<]*)</code>$", first)
+    assert html.unescape(code) == path
+
+
+def test_render_property_anchor_headings_path_with_underscores_keeps_its_anchor():
+    """Markdown reads ``__init__`` in an attribute list as emphasis and drops the id."""
+    markdown = pytest.importorskip("markdown")
+    prop = properties_updater.ShaclProperty(
+        shape="ex:Shape",
+        path="ex:__init__/ex:a_b_c",
+        min_count=None,
+        max_count=None,
+        description=None,
+        datatype=None,
+        node_kind=None,
+        filename="shape.shacl.ttl",
+        is_predicate=False,
+    )
+
+    (heading,) = properties_updater.render_property_anchor_headings([prop], {})
+    page = markdown.markdown(heading, extensions=["attr_list", "toc"])
+
+    (anchor,) = re.findall(r'<h4 class="property-anchor" id="(prop-[a-z0-9-]+)">', page)
+    assert f'<a id="{anchor}"></a>' in properties_updater.render_properties_table(
+        [prop], {}
+    )
+
+
+def test_extract_properties_property_path_names_the_class_page_row():
+    graph = rdflib.Graph().parse(data=PROPERTY_PATHS_TTL, format="turtle")
+    thing = "http://example.org/Thing"
+    classes = {
+        thing: class_model.ClassInfo(
+            iri=thing, label="Thing", comment=None, domain="ex", parents=[]
+        )
+    }
+
+    class_model.extract_properties(graph, classes)
+
+    assert sorted((p.path, p.name) for p in classes[thing].properties) == [
+        (path, doc_helpers.markdown_code_cell(path)) for path in PROPERTY_PATHS
+    ]
 
 
 def test_prefix_helpers(temp_dir: Path):

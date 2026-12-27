@@ -1,25 +1,23 @@
 {
    "@context": {
       "scenario": "https://w3id.org/ascs-ev/envited-x/scenario/v6/",
-      "envited-x": "https://w3id.org/ascs-ev/envited-x/envited-x/v3/",
-      "manifest": "https://w3id.org/ascs-ev/envited-x/manifest/v5/",
+      "envited-x": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/",
+      "manifest": "https://w3id.org/ascs-ev/envited-x/manifest/v6/",
       "gx": "https://w3id.org/gaia-x/development#",
-      "sh": "http://www.w3.org/ns/shacl#",
       "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-      "xsd": "http://www.w3.org/2001/XMLSchema#",
-      "skos": "http://www.w3.org/2004/02/skos/core#"
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
    },
    "@id": "did:web:test.fixture.net:Manifest:test_scenario_manifest_reference",
-   "@type": "envited-x:Manifest",
+   "@type": "envited-x:SimulationManifest",
    "manifest:hasManifestReference": {
       "@type": "manifest:Link",
       "manifest:hasAccessRole": {
          "@type": "manifest:AccessRole",
-         "@id": "envited-x:isPublic"
+         "@id": "manifest:isPublic"
       },
       "manifest:hasCategory": {
          "@type": "manifest:Category",
-         "@id": "envited-x:isManifest"
+         "@id": "manifest:isManifest"
       },
       "manifest:hasFileMetadata": {
          "@type": "manifest:FileMetadata",
@@ -40,11 +38,11 @@
       },
       "manifest:hasAccessRole": {
          "@type": "manifest:AccessRole",
-         "@id": "envited-x:isPublic"
+         "@id": "manifest:isPublic"
       },
       "manifest:hasCategory": {
          "@type": "manifest:Category",
-         "@id": "envited-x:isLicense"
+         "@id": "manifest:isLicense"
       },
       "manifest:hasFileMetadata": {
          "@type": "manifest:FileMetadata",
@@ -89,7 +87,7 @@
          "@type": "manifest:Link",
          "manifest:hasAccessRole": {
             "@type": "manifest:AccessRole",
-            "@id": "envited-x:isPublic"
+            "@id": "manifest:isPublic"
          },
          "manifest:hasCategory": {
             "@type": "manifest:Category",
@@ -116,15 +114,15 @@
          "manifest:iri": {
             "@id": "did:web:registry.envited-x.net:Scenario:kdHiux4L4it3ZsaBTMWWCX9v2sSuH3XCHPaN"
          },
-         "skos:note": {
+         "manifest:note": {
             "@value": "Ensure that 'manifest_reference.json' contains all required categories: simulationData, documentation, metadata, media."
          },
-         "sh:conformsTo": [
+         "manifest:conformsTo": [
             {
-               "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v3/"
+               "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/"
             },
             {
-               "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v5/"
+               "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v6/"
             },
             {
                "@id": "https://w3id.org/ascs-ev/envited-x/scenario/v6/"
@@ -132,7 +130,7 @@
          ],
          "manifest:hasAccessRole": {
             "@type": "manifest:AccessRole",
-            "@id": "envited-x:isPublic"
+            "@id": "manifest:isPublic"
          },
          "manifest:hasCategory": {
             "@type": "manifest:Category",
@@ -158,7 +156,7 @@
          "@type": "manifest:Link",
          "manifest:hasAccessRole": {
             "@type": "manifest:AccessRole",
-            "@id": "envited-x:isPublic"
+            "@id": "manifest:isPublic"
          },
          "manifest:hasCategory": {
             "@type": "manifest:Category",
@@ -196,13 +194,13 @@
          "@type": "manifest:Link",
          "manifest:hasAccessRole": {
             "@type": "manifest:AccessRole",
-            "@id": "envited-x:isPublic"
+            "@id": "manifest:isPublic"
          },
          "manifest:hasCategory": {
             "@type": "manifest:Category",
             "@id": "envited-x:isSimulationData"
          },
-         "skos:note": {
+         "manifest:note": {
             "@value": "Vehicle Catalog Reference (Required by Scenario Schema)"
          },
          "manifest:hasFileMetadata": {
@@ -228,15 +226,15 @@
          "manifest:iri": {
             "@id": "did:web:registry.envited-x.net:HdMap:wDgNY3gZAxMe3LjhdAZ9TbPiYnQ-yybNhCu8"
          },
-         "skos:note": {
+         "manifest:note": {
             "@value": "Ensure that 'manifest_reference.json' contains all required categories: simulationData, documentation, metadata, media."
          },
-         "sh:conformsTo": [
+         "manifest:conformsTo": [
             {
-               "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v3/"
+               "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/"
             },
             {
-               "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v5/"
+               "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v6/"
             },
             {
                "@id": "https://w3id.org/ascs-ev/envited-x/hdmap/v6/"
@@ -244,7 +242,7 @@
          ],
          "manifest:hasAccessRole": {
             "@type": "manifest:AccessRole",
-            "@id": "envited-x:isPublic"
+            "@id": "manifest:isPublic"
          },
          "manifest:hasCategory": {
             "@type": "manifest:Category",
@@ -271,15 +269,15 @@
          "manifest:iri": {
             "@id": "did:web:registry.envited-x.net:EnvironmentModel:6w462bGIheP4YgwebemsXr3yjIqvhi90EDIi"
          },
-         "skos:note": {
+         "manifest:note": {
             "@value": "Ensure that 'manifest_reference.json' contains all required categories: simulationData, documentation, metadata, media."
          },
-         "sh:conformsTo": [
+         "manifest:conformsTo": [
             {
-               "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v3/"
+               "@id": "https://w3id.org/ascs-ev/envited-x/envited-x/v4/"
             },
             {
-               "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v5/"
+               "@id": "https://w3id.org/ascs-ev/envited-x/manifest/v6/"
             },
             {
                "@id": "https://w3id.org/ascs-ev/envited-x/environment-model/v5/"
@@ -287,7 +285,7 @@
          ],
          "manifest:hasAccessRole": {
             "@type": "manifest:AccessRole",
-            "@id": "envited-x:isPublic"
+            "@id": "manifest:isPublic"
          },
          "manifest:hasCategory": {
             "@type": "manifest:Category",

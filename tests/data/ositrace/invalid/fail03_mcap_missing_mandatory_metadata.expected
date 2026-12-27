@@ -1,0 +1,33 @@
+======================================================================================================================================================
+=                                                           ❌ SHACL validation failed for:                                                          =
+=                                                                                                                                                    =
+=                                                  ['fail03_mcap_missing_mandatory_metadata.json']                                                   =
+=                                                                                                                                                    =
+======================================================================================================================================================
+=                                                                                                                                                    =
+=                                                           Structured Validation Errors:                                                            =
+= -------------------------------------------------------------------------------------------------------------------------------------------------- =
+= 🔹 [Violation] Node: [BNODE]                                                                                                                       =
+=    Error:            Node [ ... ] must conform to one or more shapes in [ rdfs:comment Literal("Single-channel trace file (.osi binary or .txth    =
+=                      text), which holds neither channels nor chunks nor a metadata record.", lang=en, datatype=rdf:langString) ; sh:message        =
+=                      Literal("Single-channel trace file (.osi binary or .txth text), which holds neither channels nor chunks nor a metadata        =
+=                      record.", lang=en, datatype=rdf:langString) ; sh:property [ sh:in ( Literal("OSI", datatype=xsd:string) Literal("TXTH",       =
+=                      datatype=xsd:string) ) ; sh:path ositrace:fileFormat ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path            =
+=                      ositrace:compression ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path ositrace:hasChannel ], [ sh:maxCount       =
+=                      Literal("0", datatype=xsd:integer) ; sh:path ositrace:maxOsiVersion ], [ sh:maxCount Literal("0", datatype=xsd:integer) ;     =
+=                      sh:path ositrace:maxProtobufVersion ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path ositrace:minOsiVersion ], [ =
+=                      sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path ositrace:minProtobufVersion ], [ sh:maxCount Literal("0",            =
+=                      datatype=xsd:integer) ; sh:path ositrace:osiTraceFormatVersion ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path  =
+=                      ositrace:formatType ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:version ] ] , [ rdfs:comment       =
+=                      Literal("Multi-channel trace file (.mcap) with its channels and the mandatory entries of its net.asam.osi.trace metadata      =
+=                      record. The channels state the message types and versions, so it has neither formatType nor version.", lang=en,               =
+=                      datatype=rdf:langString) ; sh:message Literal("Multi-channel trace file (.mcap) with its channels and the mandatory entries   =
+=                      of its net.asam.osi.trace metadata record. The channels state the message types and versions, so it has neither formatType    =
+=                      nor version.", lang=en, datatype=rdf:langString) ; sh:property [ sh:in ( Literal("MCAP", datatype=xsd:string) ) ; sh:path     =
+=                      ositrace:fileFormat ], [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:path ositrace:formatType ], [ sh:maxCount        =
+=                      Literal("0", datatype=xsd:integer) ; sh:path ositrace:version ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path   =
+=                      ositrace:hasChannel ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:maxOsiVersion ], [ sh:minCount     =
+=                      Literal("1", datatype=xsd:integer) ; sh:path ositrace:maxProtobufVersion ], [ sh:minCount Literal("1", datatype=xsd:integer)  =
+=                      ; sh:path ositrace:minOsiVersion ], [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:minProtobufVersion ], =
+=                      [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path ositrace:osiTraceFormatVersion ] ]                                 =
+======================================================================================================================================================

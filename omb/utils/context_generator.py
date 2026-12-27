@@ -256,8 +256,7 @@ def extract_property_datatypes(
 
             # Only process properties from this domain
             if not path_str.startswith(domain_iri):
-                # Also handle external properties we want to map
-                # (skos:note, sh:conformsTo)
+                # Also handle external properties we want to map (skos:note).
                 # NOTE: schema: properties (name, description) are NOT mapped
                 # here — they come from the gx context. Duplicating them in
                 # domain contexts would override domain-specific terms with
@@ -265,14 +264,6 @@ def extract_property_datatypes(
                 if path_str.startswith(str(SKOS)):
                     local_name = path_str.replace(str(SKOS), "")
                     properties[local_name] = {"@id": f"skos:{local_name}"}
-                elif path_str.startswith(str(SH)):
-                    local_name = path_str.replace(str(SH), "")
-                    if local_name == "conformsTo":
-                        properties[local_name] = {
-                            "@id": "sh:conformsTo",
-                            "@type": "@id",
-                            "@container": "@set",
-                        }
                 continue
 
             # Extract local name using namespace-aware splitting
@@ -857,12 +848,12 @@ def _run_tests() -> bool:
     try:
         g = Graph()
         g.bind("gx", "https://w3id.org/gaia-x/development#")
-        g.bind("manifest", "https://w3id.org/ascs-ev/envited-x/manifest/v5/")
+        g.bind("manifest", "https://w3id.org/ascs-ev/envited-x/manifest/v6/")
 
         ns_lookup = _build_ns_prefix_lookup(g)
         assert _lookup_prefix(ns_lookup, "https://w3id.org/gaia-x/development#") == "gx"
         assert (
-            _lookup_prefix(ns_lookup, "https://w3id.org/ascs-ev/envited-x/manifest/v5")
+            _lookup_prefix(ns_lookup, "https://w3id.org/ascs-ev/envited-x/manifest/v6")
             == "manifest"
         )
 

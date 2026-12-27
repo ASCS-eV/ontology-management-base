@@ -2,7 +2,7 @@
 
 ## Overview
 
-This folder contains the core **ENVITED-X ontology** (`https://w3id.org/ascs-ev/envited-x/envited-x/v3`), defining the shared wrapper classes (`SimulationAsset`, `SoftwareAsset`, `ServiceAsset`, `CodeAsset`) and GX base resource classes (`ResourceDescription`, `SoftwareResourceBase`, `ServiceOfferingBase`, `CodeArtifactBase`) that integrate domain ontologies with the Gaia-X Trust Framework.
+This folder contains the core **ENVITED-X ontology** (`https://w3id.org/ascs-ev/envited-x/envited-x/v4`), defining the shared wrapper classes (`SimulationAsset`, `SoftwareAsset`, `ServiceAsset`, `CodeAsset`) and GX base resource classes (`ResourceDescription`, `SoftwareResourceBase`, `ServiceOfferingBase`, `CodeArtifactBase`) that integrate domain ontologies with the Gaia-X Trust Framework.
 
 See [Gaia-X Integration Pattern](../../docs/gaiax/gx-integration-pattern.md) and the [ENVITED Ecosystem Specification (EVES-003)](https://ascs-ev.github.io/EVES/EVES-003/eves-003.html).
 

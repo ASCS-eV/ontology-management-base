@@ -29,10 +29,10 @@ Corpus: 8 seed(s), 2070 mutation(s) of them, 150 instances generated from L and 
 ### 3a. Soundness corpus (L-grammar + mutations → must be A-valid)
 
 - corpus size: **2228**
-- AGREE (both accept): 490
+- AGREE (both accept): 500
 - AGREE (both reject): 1410
-- LINKML-STRICTER (A accept / L reject): 19 — expected (Δ refinements)
-- disclosed looser (A reject / L accept, declared benign): 309 [null_optional=51, simple_dict_object_form=7, unchecked_section=275]
+- LINKML-STRICTER (A accept / L reject): 20 — expected (Δ refinements)
+- disclosed looser (A reject / L accept, declared benign): 298 [null_optional=46, simple_dict_object_form=5, unchecked_section=271]
 - **UNDISCLOSED LINKML-LOOSER (A reject / L accept): ✅ empty**
 
 ### 3b. Completeness corpus (A|τ-valid → measure L strictness)
@@ -50,15 +50,15 @@ Every declared location must be needed by at least one instance; the instance co
 
 | Category | Allowed at | Instances | Why |
 |---|---|---|---|
-| `null_optional` | `openlabel.actions.*` | 14 | DISCLOSED, bounded LinkML GENERATOR DEFECT (not a model error): gen-json-schema adds a {"type": "null"} alternative to inlined-dict values whose range has no required slot, without consulting --no-include-null, which jsonschema.genopts passes. Only the labelling passthrough entries have such a range. The fix belongs in the generator; once it is fixed this declaration is no longer needed, and the gate then fails until it is removed. |
-| `null_optional` | `openlabel.contexts.*` | 12 | 〃 |
-| `null_optional` | `openlabel.events.*` | 8 | 〃 |
-| `null_optional` | `openlabel.frames.*` | 13 | 〃 |
-| `null_optional` | `openlabel.objects.*` | 13 | 〃 |
+| `null_optional` | `openlabel.actions.*` | 9 | DISCLOSED, bounded LinkML GENERATOR DEFECT (not a model error): gen-json-schema adds a {"type": "null"} alternative to inlined-dict values whose range has no required slot, without consulting --no-include-null, which jsonschema.genopts passes. Only the labelling passthrough entries have such a range. The fix belongs in the generator; once it is fixed this declaration is no longer needed, and the gate then fails until it is removed. |
+| `null_optional` | `openlabel.contexts.*` | 18 | 〃 |
+| `null_optional` | `openlabel.events.*` | 6 | 〃 |
+| `null_optional` | `openlabel.frames.*` | 11 | 〃 |
+| `null_optional` | `openlabel.objects.*` | 7 | 〃 |
 | `null_optional` | `openlabel.relations.*` | 1 | 〃 |
 | `simple_dict_object_form` | `openlabel.tags.*.resource_uid.*` | 2 | DISCLOSED, bounded LinkML expressivity limit: tag.resource_uid and resources are ASAM id->string maps (the patternProperties value is a bare string). LinkML models each as an inlined simple-dict (an identifier plus one required value slot), which ALWAYS also accepts the object form of the value, not just the bare string. Keys and the string form are validated identically. An inlined simple-dict cannot be restricted to scalar-only values. |
-| `simple_dict_object_form` | `openlabel.resources.*` | 7 | 〃 |
-| `unchecked_section` | `$ref` into `#/$defs/Unchecked*` | 275 | By design, not a defect: the labelling sections are accepted without being validated, because spec 8.1.1 lets tagging and labelling data share a file and ASAM closes the openlabel object. L types them with the Unchecked* definitions, and content below that point is not something L claims to check. Not covered here, because L still checks them: the keys wherever ASAM constrains them (the UID-keyed sections and frames; ASAM leaves streams and coordinate_systems keys open), and the object type of each entry of the UID-keyed sections and frames (apart from the null branch declared as null_optional). The entries of streams and coordinate_systems are content of their UncheckedSection, so they are not type-checked. |
+| `simple_dict_object_form` | `openlabel.resources.*` | 5 | 〃 |
+| `unchecked_section` | `$ref` into `#/$defs/Unchecked*` | 271 | By design, not a defect: the labelling sections are accepted without being validated, because spec 8.1.1 lets tagging and labelling data share a file and ASAM closes the openlabel object. L types them with the Unchecked* definitions, and content below that point is not something L claims to check. Not covered here, because L still checks them: the keys wherever ASAM constrains them (the UID-keyed sections and frames; ASAM leaves streams and coordinate_systems keys open), and the object type of each entry of the UID-keyed sections and frames (apart from the null branch declared as null_optional). The entries of streams and coordinate_systems are content of their UncheckedSection, so they are not type-checked. |
 
 ## 5. Result
 
