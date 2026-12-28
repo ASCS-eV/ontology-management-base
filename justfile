@@ -215,6 +215,13 @@ registry-update tag="":
     {{run}} python -m omb.utils.registry_updater --release-tag "$tag"
     echo "[OK] Registry update complete"
 
+# ===== OWL 2 DL =====
+
+# Check every ontology against config/owl-dl-baseline.json and reason over its valid fixtures.
+# Needs the `open-ontologies` binary on PATH or in $OPEN_ONTOLOGIES. Add --update-baseline to record.
+validate-owl-dl *args:
+    {{run}} python scripts/check_owl_dl.py {{args}}
+
 # ===== Derived ASAM vocabularies =====
 
 # Re-derive imports/opendrive, imports/openlabel and imports/openscenario from the standards submodule.
