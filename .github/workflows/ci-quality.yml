@@ -167,6 +167,34 @@ jobs:
       - name: Run Target Class Checks
         run: just validate --run check-artifact-coherence ${{ needs.changes.outputs.domains }}
 
+  # --- JOB 3b: OWL 2 DL ---
+  # Not gated on `changes`: all domains take well under a minute, and a new release of
+  # the tool can only change the counts together with the pin and the baseline.
+  owl-dl:
+    name: OWL 2 DL Profile & Consistency
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.12"
+      OPEN_ONTOLOGIES_VERSION: v3.0.1
+      OPEN_ONTOLOGIES_SHA256: 4176c57dcbdf9adf9cc79177455c3780e0803e2111eed911ef7c2c2c1cce8ba4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
+      - name: Install Open Ontologies
+        run: |
+          bin="$RUNNER_TEMP/open-ontologies"
+          curl -fsSL -o "$bin" "https://github.com/fabio-rovai/open-ontologies/releases/download/$OPEN_ONTOLOGIES_VERSION/open-ontologies-x86_64-unknown-linux-gnu"
+          echo "$OPEN_ONTOLOGIES_SHA256  $bin" | sha256sum --check
+          chmod +x "$bin"
+          echo "OPEN_ONTOLOGIES=$bin" >> "$GITHUB_ENV"
+      - name: Compare with the baseline and reason over the valid fixtures
+        run: just validate-owl-dl
+
   # --- JOB 4: Unit & Integration Tests ---
   unit-tests:
     name: Unit & Integration Tests (${{ matrix.os }}, py${{ matrix.python-version }})
